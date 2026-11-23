@@ -7,7 +7,7 @@ namespace ClutterHunt
     {
         public Font DeveloperFont=>interfaceFont;
         public bool DeveloperEntryAvailable=>victorySettlement==null||!victorySettlement.IsVisible||victorySettlement.IsSettlement;
-        public bool DeveloperBusy=>busy||!IsReady||!isActiveAndEnabled;
+        public bool DeveloperBusy=>busy||victoryActionInProgress||!IsReady||!isActiveAndEnabled;
         private IUnRegister developerGateSubscription,developerBusySubscription,developerNavigationSubscription,developerWinSubscription;
         private void InitializeDeveloperPresentation()
         {

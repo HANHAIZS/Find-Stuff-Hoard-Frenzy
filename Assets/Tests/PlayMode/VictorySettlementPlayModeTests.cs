@@ -45,6 +45,25 @@ public sealed class VictorySettlementPlayModeTests
         Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler),Is.EqualTo(target.gameObject));
     }
     private static Transform Continue(Transform p)=>p.Find("PopupContent/Settlement/Continue");
+    [UnityTest] public IEnumerator ContinueAwardsThirtyOnceAndFliesCoinsToTheVisibleWalletBeforeNavigation()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;var wallet=app.GetModel<WalletModel>();var before=wallet.Coins.Value;
+        Win(view);yield return null;var popup=Popup(view);var icon=popup.Find("Wallet HUD/Icon");Assert.That(icon,Is.Not.Null,"Victory needs a top-left coin destination.");
+        Assert.That(icon.GetComponent<Image>().sprite.name,Is.EqualTo("Coins"));Assert.That(popup.Find("PopupContent/Settlement/Coins/Reward Amount").GetComponent<Text>().text,Is.EqualTo("30"));
+        Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);Canvas.ForceUpdateCanvases();Assert.That(popup.Find("PopupContent/Settlement/Coins/Reward Amount").GetComponent<Text>().cachedTextGenerator.characterCountVisible,Is.GreaterThanOrEqualTo(2),"Reward amount must visibly render both digits.");var generation=app.GetModel<LevelModel>().ReadyGeneration;
+        Click(Continue(popup));Continue(popup).GetComponent<Button>().onClick.Invoke();Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));Assert.That(app.GetModel<MenuModel>().Loading.Value,Is.False,"Collection effect should be visible before scene loading.");
+        var effects=popup.Find("Coin Reward Effects");Assert.That(effects,Is.Not.Null);var coins=effects.GetComponentsInChildren<Image>();Assert.That(coins.Length,Is.GreaterThan(3));Assert.That(coins.All(c=>!c.raycastTarget),Is.True);
+        var from=coins[0].rectTransform.anchoredPosition;yield return new WaitForSecondsRealtime(.12f);Assert.That(Vector2.Distance(coins[0].rectTransform.anchoredPosition,from),Is.GreaterThan(10f));
+        yield return GameplayTestSupport.WaitForLevelReady(4,generation);Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));
+    }
+    [UnityTest] public IEnumerator InterruptingCoinCollectionKeepsTheSavedRewardAndReopeningCannotClaimAgain()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();wallet.Energy.Value=0;var before=wallet.Coins.Value;
+        Win(view);yield return null;var popup=Popup(view);Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);Click(Continue(popup));yield return null;
+        Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));view.enabled=false;yield return null;Assert.That(popup.gameObject.activeSelf,Is.False);
+        view.enabled=true;yield return null;Assert.That(popup.gameObject.activeSelf,Is.True);Assert.That(popup.Find("Coin Reward Effects").childCount,Is.Zero);
+        Click(Continue(popup));yield return new WaitForSecondsRealtime(.3f);Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().EnergyShortageOpen.Value,Is.True);
+    }
     [UnityTest] public IEnumerator EarnedStarsAppearInOrderAndBounceAtPausedTimeScale()
     {
         foreach(var count in new[]{3,2,1})
@@ -109,7 +128,7 @@ public sealed class VictorySettlementPlayModeTests
         yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;var w=app.GetModel<WalletModel>();w.Energy.Value=0;
         Win(v);yield return null;var p=Popup(v);Assert.That(p,Is.Not.Null,"Two-stage victory popup is missing.");Click(p.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
-        Click(Continue(p));yield return new WaitForSecondsRealtime(.3f);
+        Click(Continue(p));yield return new WaitForSecondsRealtime(1.1f);
         Assert.That(app.GetModel<MenuModel>().EnergyShortageOpen.Value,Is.True);Assert.That(p.gameObject.activeSelf,Is.True);
         var shortage=v.GetComponentsInChildren<EnergyShortagePopupView>(true).Single().transform;
         var close=shortage.GetComponentsInChildren<Button>(true).First(x=>x.name=="Close");Click(close.transform);yield return new WaitForSecondsRealtime(.25f);
@@ -283,6 +302,9 @@ public sealed class VictorySettlementPlayModeTests
         LogAssert.Expect(LogType.Warning,"Missing or invalid victory popup: MissingVictoryPopup");Win(v);yield return null;
         Assert.That(v.transform.Find("Safe Area/Layers/Popups/Result Modal").gameObject.activeSelf,Is.True);
         Assert.That(v.transform.Find("Pages").GetComponent<CanvasGroup>().blocksRaycasts,Is.False);
+        yield return new WaitForSecondsRealtime(.35f);var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();var coins=wallet.Coins.Value;var generation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
+        Click(((Button)typeof(FirstLevelView).GetField("confirm",Private).GetValue(v)).transform);
+        yield return GameplayTestSupport.WaitForLevelReady(4,generation);Assert.That(wallet.Coins.Value,Is.EqualTo(coins+30),"Fallback Continue must also grant the earned reward.");
     }
 }
 #endif

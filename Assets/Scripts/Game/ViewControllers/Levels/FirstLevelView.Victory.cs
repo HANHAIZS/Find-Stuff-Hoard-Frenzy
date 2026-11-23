@@ -69,23 +69,38 @@ namespace ClutterHunt
         }
         private void ContinueVictory()
         {
-            if (!VictoryVisible || !victorySettlement.IsSettlement || !CanActOnVictory()) return;
-            victoryActionInProgress = true;
+            if(!VictoryVisible||!victorySettlement.IsSettlement||!CanActOnVictory())return;
+            victoryActionInProgress=true;victorySettlement.RefreshInteraction();
+            if(!TryClaimVictoryReward(out var amount))
+            {
+                victoryActionInProgress=false;victorySettlement.RefreshInteraction();return;
+            }
+            victorySettlement.PlayCoinReward(amount,CompleteVictoryContinue);
+        }
+        private bool TryClaimVictoryReward(out int amount)
+        {
+            var reward=this.SendCommand<VictoryReward>(new ClaimVictoryRewardCommand());amount=reward.Amount;
+            if(!reward.Succeeded)ShowNotice(storageFullWallet.SaveNotice.Value??"Unable to collect reward. Please try again.");
+            return reward.Succeeded;
+        }
+        private void CompleteVictoryContinue()
+        {
             try
             {
+                if(!isActiveAndEnabled)return;
                 var target=nextLevel;
-                if (!this.SendCommand<bool>(new OpenGameSceneCommand(target)))
+                if(!this.SendCommand<bool>(new OpenGameSceneCommand(target)))
                 {
-                    if (target > 0 && storageFullWallet.Energy.Value <= 0) OpenEnergyShortage();
+                    if(target>0&&storageFullWallet.Energy.Value<=0)OpenEnergyShortage();
                     else ShowNotice(navigation.Notice.Value);
                 }
                 RefreshLevelInput();
             }
-            finally { victoryActionInProgress = false; }
+            finally{victoryActionInProgress=false;}
         }
         private void SuspendVictory()
         {
-            victorySettlement?.HideForOwner(); victoryConfetti?.Stop();
+            victorySettlement?.HideForOwner(); victoryConfetti?.Stop();victoryActionInProgress=false;
         }
         private void DisposeVictory()
         {

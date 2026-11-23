@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace ClutterHunt
 {
-    public sealed class VictorySettlementPopupView : ClutterHuntController
+    public sealed partial class VictorySettlementPopupView : ClutterHuntController
     {
         public const string ResourceKey = "Prefabs/UI/Popups/VictorySettlementPopup";
         [SerializeField] private RectTransform content, backdrop, celebration, settlement;
@@ -45,6 +45,7 @@ namespace ClutterHunt
             UiMotion.BindButton(continueButton);
             starScales = new Vector3[stars.Length];
             for (var i=0;i<stars.Length;i++) starScales[i]=stars[i].rectTransform.localScale;
+            InitializeCoinReward();
             initialized = true;
         }
         internal void Show(double seconds, int count)
@@ -164,8 +165,9 @@ namespace ClutterHunt
             var available = upper - lower;
             content.localScale = Vector3.one * Mathf.Min(available.x / 498f, available.y / 1080f);
             content.anchoredPosition = (lower + upper) * .5f;
+            if(rewardWallet!=null)rewardWallet.anchoredPosition=new Vector2(lower.x+120f,upper.y-102f);
         }
-        private void OnDisable() { if (initialized) { CancelEntrance(); CancelStarEntrance(); } }
-        private void OnDestroy() { continueAction = null; canAct = null; }
+        private void OnDisable() { if (initialized) { CancelEntrance(); CancelStarEntrance(); CancelCoinReward(); } }
+        private void OnDestroy() { DisposeCoinReward(); continueAction = null; canAct = null; }
     }
 }

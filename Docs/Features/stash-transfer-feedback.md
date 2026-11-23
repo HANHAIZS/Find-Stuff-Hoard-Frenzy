@@ -4,7 +4,7 @@ title: Fast visible auto-collection from stash to baskets
 status: Verified
 owner: Project
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-24
 ---
 
 # Fast stash-to-basket feedback
@@ -51,3 +51,5 @@ Real-pointer multiple-item return, cancellation/replay, full courtyard win/Conti
 - Project convention validator passed with the existing nested Request ownership warning; compile check reported0errors. No scene/prefab/art/Inspector changes, new resources, Canvas or per-frame QFramework lookup. One transient noninteractive Image per active transfer and a bounded queue; no device sweep or Player build for this presentation-only change.
 
 Changed production sources:LevelSystem.cs (committed notifications), Events/Levels/StashToOrderEvent.cs, FirstLevelView.StashTransfers.cs (scene-owned queue/flight/cleanup), and focused FirstLevelView hooks in core/Room/Spine/Settings. Resource ownership stays with the existing Effects/HUD domain.
+
+2026-11-24regression correction: an outgoing view can retain its original definition while a test/command replaces the shared model with a different board. CancelCollectionFeedback now refreshes only if IsReady and the definition reference still matches, preventing stale array access during disable. Reproduced in the full coin-reward regression, then ExistingNextLevelButtonAcceptsItsAuthoredScenePath plus affected23tests passed (jobcda5bce8bed5403a8f7e9fe70b724fc6). Normal same-board cancellation still renders committed state.

@@ -42,6 +42,7 @@ namespace ClutterHunt
         public int RemainingCount { get; private set; }
         public double ElapsedSeconds { get; internal set; }
         public int VictoryStars { get; internal set; }
+        public bool VictoryRewardClaimed { get; internal set; }
         public int OrderSlotCount { get; private set; }
         public int CurrentStashCapacity => openStashSlots.Count;
         internal IReadOnlyList<bool> RemainingItems => remaining;
@@ -70,6 +71,7 @@ namespace ClutterHunt
             Status = LevelStatus.Playing;
             ElapsedSeconds = 0;
             VictoryStars = 0;
+            VictoryRewardClaimed=false;
             RemainingCount = definition.placements.Length;
             remaining = new bool[RemainingCount];
             for (var i = 0; i < remaining.Length; i++)

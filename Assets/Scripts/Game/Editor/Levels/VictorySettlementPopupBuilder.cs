@@ -35,6 +35,45 @@ namespace ClutterHunt.Editor
             var r = Rect(name, parent, size, position).gameObject.AddComponent<VictoryRaysGraphic>(); r.color = tint; r.raycastTarget = false;
             var binding = new SerializedObject(r); binding.FindProperty("upperHalf").boolValue = upperHalf; binding.ApplyModifiedPropertiesWithoutUndo();
         }
+        public static void AuthorCoinRewardUI(GameObject root)
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play Mode before authoring.");
+            var pile=(RectTransform)root.transform.Find("PopupContent/Settlement/Coins");
+            var font=root.transform.Find("PopupContent/Settlement/Timer/Time").GetComponent<Text>().font;
+            var amount=pile.Find("Reward Amount");
+            if(amount==null)
+            {
+                var text=Rect("Reward Amount",pile,new Vector2(68,42),new Vector2(45,-34)).gameObject.AddComponent<Text>();
+                text.font=font;text.fontSize=34;text.text="30";text.alignment=TextAnchor.MiddleCenter;text.color=Color.white;text.raycastTarget=false;
+                var outline=text.gameObject.AddComponent<Outline>();outline.effectColor=new Color32(126,72,12,255);outline.effectDistance=new Vector2(2,-2);amount=text.transform;
+            }
+            var amountText=amount.GetComponent<Text>();
+            amountText.rectTransform.sizeDelta=new Vector2(76,56);amountText.horizontalOverflow=HorizontalWrapMode.Overflow;amountText.verticalOverflow=VerticalWrapMode.Overflow;
+            var wallet=root.transform.Find("Wallet HUD");
+            if(wallet==null)
+            {
+                wallet=Rect("Wallet HUD",root.transform,new Vector2(208,76),new Vector2(-240,678));
+                Picture("AmountPanel",wallet,"Assets/Sprites/UI/MainMenu/Wallet/AmountPanel.png",new Vector2(164,64),new Vector2(18,0));
+                Picture("Icon",wallet,"Assets/Sprites/UI/MainMenu/Wallet/Coins.png",new Vector2(64,72),new Vector2(-78,0));
+                var balance=Rect("Balance",wallet,new Vector2(138,50),new Vector2(26,0)).gameObject.AddComponent<Text>();
+                balance.font=font;balance.fontSize=30;balance.resizeTextForBestFit=true;balance.resizeTextMinSize=18;balance.resizeTextMaxSize=30;
+                balance.text="1600";balance.color=new Color32(153,77,42,255);balance.alignment=TextAnchor.MiddleCenter;balance.raycastTarget=false;
+            }
+            var effects=root.transform.Find("Coin Reward Effects");
+            if(effects==null)
+            {
+                var rect=Rect("Coin Reward Effects",root.transform,Vector2.zero,Vector2.zero);rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=rect.offsetMax=Vector2.zero;effects=rect;
+            }
+            wallet.SetAsLastSibling();
+            var binding=new SerializedObject(root.GetComponent<VictorySettlementPopupView>());
+            binding.FindProperty("rewardWallet").objectReferenceValue=wallet;
+            binding.FindProperty("coinPile").objectReferenceValue=pile;
+            binding.FindProperty("coinEffects").objectReferenceValue=effects;
+            binding.FindProperty("coinIcon").objectReferenceValue=wallet.Find("Icon").GetComponent<Image>();
+            binding.FindProperty("coinBalance").objectReferenceValue=wallet.Find("Balance").GetComponent<Text>();
+            binding.FindProperty("rewardAmount").objectReferenceValue=amount.GetComponent<Text>();
+            binding.ApplyModifiedPropertiesWithoutUndo();
+        }
         public static void Build()
         {
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode before authoring.");
@@ -89,6 +128,7 @@ namespace ClutterHunt.Editor
                 var stars = binding.FindProperty("stars"); stars.arraySize = 3;
                 stars.GetArrayElementAtIndex(0).objectReferenceValue = left; stars.GetArrayElementAtIndex(1).objectReferenceValue = center; stars.GetArrayElementAtIndex(2).objectReferenceValue = right;
                 binding.ApplyModifiedPropertiesWithoutUndo(); settlement.gameObject.SetActive(false); root.SetActive(false);
+                AuthorCoinRewardUI(root);
                 PrefabUtility.SaveAsPrefabAsset(root,Path);
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }

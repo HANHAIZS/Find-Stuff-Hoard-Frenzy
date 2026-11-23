@@ -142,6 +142,7 @@ public sealed class EnergyShortagePopupPlayModeTests
                         result=view.transform.Find("Safe Area/Layers/Popups/Victory Settlement Popup");
                         Assert.That(result,Is.Not.Null);Click(result.Find("DimBackground"));yield return null;
                         Click(result.Find("PopupContent/Settlement/Continue"));
+                        yield return new WaitForSecondsRealtime(.95f);
                     }
                     for(var i=0;i<5;i++)yield return null;Canvas.ForceUpdateCanvases();var popup=Popup;Assert.That(popup,Is.Not.Null,scene);
                     var content=popup.transform.Find("PopupContent");Assert.That(popup.GetComponentsInChildren<Canvas>(true),Is.Empty);

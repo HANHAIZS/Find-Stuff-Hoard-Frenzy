@@ -4,7 +4,7 @@ title: Two-stage victory celebration and timed star settlement
 status: Verified
 owner: Project
 created: 2026-11-22
-updated: 2026-11-23
+updated: 2026-11-24
 ---
 
 # Two-stage victory celebration and timed star settlement
@@ -21,11 +21,11 @@ Replace the existing generic victory result with the user's two reference screen
 - Confirmed by user: time ≤300 seconds earns3 stars; >300 and ≤900 seconds earns2; >900 seconds earns1. The 10–15 minute interval explicitly remains2 stars.
 - Confirmed timing semantics: actual active gameplay only; setting/quit modals, storage-full failure waiting and application pause or focus-loss time are excluded. A paid storage revival retains accumulated time; replay starts a fresh timer. Victory and celebration do not keep increasing it.
 - Continue uses the existing next-level/energy navigation. Repeated clicks cannot trigger multiple loads or spend energy twice. Insufficient energy retains settlement and uses the existing energy-shortage popup. With no installed next level, Continue returns to Home instead of loading an absent scene.
-- Coin pile is reference artwork only; no new coin reward amount was specified or granted.
+- Continue awards30coins once per won round, with a30pile label, top-left balance/icon and coin-flight/count-up feedback before navigation. See [victory-coin-reward.md](victory-coin-reward.md).
 
 ## Out of scope
 
-New levels, leaderboards, best-score/star persistence, economy rewards, store pricing, failure-popup redesign, new music/audio and Blender.
+New levels, leaderboards, best-score/star persistence, store pricing, failure-popup redesign, new music/audio and Blender.
 
 ## Ownership and architecture
 
@@ -46,7 +46,7 @@ No save schema changes. Existing victory/progression persistence remains exactly
 
 ## Integrations and failure behavior
 
-Offline victory presentation uses local assets; no Lanhu account request at runtime. Missing/bad presentation assets keep the existing generic victory fallback and never block level completion/navigation. Missing optional confetti does not suppress settlement. Scene loading gates both stages; teardown cancels animation and stops confetti. No coin reward, grant or energy spend before the accepted Continue action.
+Offline victory presentation uses local assets; no Lanhu account request at runtime. Missing/bad presentation assets keep the existing generic victory fallback and never block level completion/navigation. Missing optional confetti does not suppress settlement. Scene loading gates both stages; teardown cancels animation and stops confetti. No grant or energy spend before the accepted Continue action. Accepted Continue saves the30coin claim once before the visual flight; retry after navigation/energy failure cannot claim again.
 
 ## Performance considerations
 

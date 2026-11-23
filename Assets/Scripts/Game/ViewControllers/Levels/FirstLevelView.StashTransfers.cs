@@ -87,7 +87,7 @@ namespace ClutterHunt
             collectionGhost=null;collectionMark=null;busy=false;
             if(stashFlight!=null)Destroy(stashFlight.gameObject);
             stashFlight=null;
-            if(IsReady)RenderState();
+            if(IsReady&&ReferenceEquals(definition,model.Definition))RenderState();
         }
     }
 }

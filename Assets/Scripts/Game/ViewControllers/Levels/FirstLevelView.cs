@@ -478,6 +478,7 @@ namespace ClutterHunt
             if (navigation.Loading.Value || navigation.EnergyShortageOpen.Value || (resultMotion!=null && resultMotion.IsClosing)) return;
             if (model.Status == LevelStatus.Won && nextLevel>0)
             {
+                if(!TryClaimVictoryReward(out _))return;
                 confirm.interactable = false;
                 cancel.interactable = false;
                 if (!this.SendCommand<bool>(new OpenGameSceneCommand(nextLevel)))
