@@ -1,0 +1,46 @@
+{
+  "baseline": "3d9b79d",
+  "removedImages": 47,
+  "removedScenes": 9,
+  "removedAssetAndMetaFiles": 112,
+  "retainedHashesUnchanged": 608,
+  "nativeSerializedObjectsChecked": 2071,
+  "nativeMissingReferences": 0,
+  "buildScenes": [
+    "Startup",
+    "MainMenu",
+    "Gameplay"
+  ],
+  "currentMigrationToolsPass": true,
+  "independentReview": "no actionable findings",
+  "editMode": {
+    "passed": 107,
+    "total": 107,
+    "job": "92fdd21383be419abcd50238d0ea71d4"
+  },
+  "playMode": {
+    "passed": 99,
+    "total": 99,
+    "job": "c8760c0cd45646fc9e15dfcb25ef97ad"
+  },
+  "sourceBytesRemovedIncludingMetadata": 1685328,
+  "playerBuild": {
+    "target": "StandaloneOSX",
+    "development": false,
+    "result": "succeeded",
+    "errors": 0,
+    "warnings": 0,
+    "durationSeconds": 14.471269,
+    "sizeMiB": 307.12,
+    "job": "build-ab945dc255"
+  },
+  "editorRestored": {
+    "scene": "Gameplay",
+    "level": 3,
+    "remainingItems": 200,
+    "ready": true,
+    "saveStore": "FileSaveStore",
+    "originalViewportRestored": true,
+    "originalPlayStateRestored": true
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "baseline": "3d9b79d",
+  "backup": "/Users/zhangshuai/Documents/ChatGPT/Hunt/Backups/clutter-hunt-unused-assets-2026-11-23.zip",
+  "assetCount": 56,
+  "originalBytesIncludingMeta": 1685328,
+  "assets": [
+    {
+      "path": "Assets/InitTestScene639309055797104570.unity",
+      "guid": "3baa53c72a3504aa686e74b2b32eba78",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 14308,
+      "sha256": "ea971e7cea5446e951f3c1c9ea77fb5ab7ab6b7d492b606b8f492993fb565742",
+      "metaSha256": "c22e4b74286602b0490e98fd5946c3626be9c3da412efc49ce858d8752103228"
+    },
+    {
+      "path": "Assets/InitTestScene639309074131836600.unity",
+      "guid": "dbc5b113910cb4083a717a4b3cd9dbf4",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 14310,
+      "sha256": "c2c67c72d0beebed16198717fd8b592c097c0006418e9bfbf251a59de6980074",
+      "metaSha256": "7afe20f28f184c9c88c89894b82971ae40f71c364bb433651a4e0cf94cbd2ab4"
+    },
+    {
+      "path": "Assets/Scenes/Level01.unity",
+      "guid": "8470c8abfac1a4b129938f30b7c58568",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 14380,
+      "sha256": "b15237aec879d00d67aa44aee26a7dacc861c482651dde5ccc414da1663c8fd1",
+      "metaSha256": "fee0e092d53e05072f7a9e213d38be254ec3fb338c3715b055d63a9ef100e11e"
+    },
+    {
+      "path": "Assets/Scenes/Level02.unity",
+      "guid": "de0a561ecc60048bdae9140973933659",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 16894,
+      "sha256": "3e1e6640830e28c966c9cd2b7292ea8d5e7430c50245ba51b23e9d011e7dbc34",
+      "metaSha256": "b5e03b548f94f66acee2bf6226833f6825e45647d0d89980f38bb33a00eca35c"
+    },
+    {
+      "path": "Assets/Scenes/Level03.unity",
+      "guid": "5b9c102cdc78d4ada9a33229c2ab471f",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 21285,
+      "sha256": "07151ff0b33867d9f8181e179510ce9b6c6c221a8b128c4bcacfef63e5635162",
+      "metaSha256": "0f4900649fd594ca29e2707eb58dd13a12e6fd437db356841177099418ef1e03"
+    },
+    {
+      "path": "Assets/Scenes/Level04.unity",
+      "guid": "5d376da59c2e845d5b3a7654821d9b06",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 20278,
+      "sha256": "694f6c77c0aae89302da4019f33fe34dfb76a6b1c8f00cef19aac8dd02f9d9c1",
+      "metaSha256": "9eb48eca7caab6d053b356fa58464528049e9ce7d63d12b2ab826a9c9d60c359"
+    },
+    {
+      "path": "Assets/Scenes/Level05.unity",
+      "guid": "716051d889c854f4a8614ecda3dc5246",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 19630,
+      "sha256": "7ff86b3d46f20f1bd91cfa5d1b8d36415a998b36e11df4b243c60df3ecb2c1e5",
+      "metaSha256": "8ba34ad29730ed1892ff1c306af4725df0e1940ecab39a0cab9a2eef9c9170a4"
+    },
+    {
+      "path": "Assets/Scenes/Level06.unity",
+      "guid": "6855e0799bc0247ad89e29470e377c69",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 21646,
+      "sha256": "001b8f1bd69b6d3acb2787a36c33d4e92cf6e0a5f41fb8147fc145b9d1d7cfea",
+      "metaSha256": "5261b9903f951842478de352bdc61fac83866c1ad5d7f2164515a02a02263c45"
+    },
+    {
+      "path": "Assets/Scenes/Level07.unity",
+      "guid": "595775baa2a464828b8b85efcbcbc723",
+      "type": "UnityEditor.SceneAsset",
+      "reason": "obsolete non-build scene after Gameplay migration",
+      "size": 19695,
+      "sha256": "afa12283743db0bf39aaeaebb5f232844d9d6660ed2785270ac1dba1bd0369f7",
+      "metaSha256": "c5090461d92ced0e2f1ab329b51990d6c70b20ad2ca7698f8f204b606d7986ce"
+    },
+    {
+      "path": "Assets/Sprites/Level01/Settings.png",
+      "guid": "1cdd8146447854b179e503a4cbc13a5b",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 1062,
+      "sha256": "1f0ee490277bddadac6f66def42082068c72411162ee3c71d1f21988c4eba7e6",
+      "metaSha256": "38b65645e6e548c93926df9d9b8c541ad45f7fca23e9ec40f04ea487f30b1deb"
+    },
+    {
+      "path": "Assets/Sprites/Level01/Study.jpg",
+      "guid": "6cfbc976455b54f2bb6ffac476e13c0a",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 613231,
+      "sha256": "69eaaa3a21b750ceb3a0146dfaa9d70dbe2e9e5b6fcd5b8f84939e6bc9644db7",
+      "metaSha256": "65fc884d76433d9e5c3c2bc675793d81affd220bd678ccff98ca67f8f8240480"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Bedroom.jpg",
+      "guid": "f477913b8e764622917cb0aefc4a310a",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 256410,
+      "sha256": "48523e03d745701f960e3e42ed0a132b19c6e25d19a0ce9874d5490059ffb328",
+      "metaSha256": "e91e96395a9f106efa839189dfb83c820db841aacaed3e412297a0cf1ff847ab"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/104-notes.png",
+      "guid": "1d7769cf2f91343dc87ce2b0d021ba7f",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 7299,
+      "sha256": "58b2378a4fe01c8e0cc0e2ea0440afe125b1473e0fa79f938b434981afed4788",
+      "metaSha256": "725eca40321ca83fad51e4bef7ec30a429a9b6f89986593c7b69c78b9ed1302f"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/104-pen.png",
+      "guid": "629eb1e6816a044d68332a8fd08f6617",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 5904,
+      "sha256": "36cbeb0da47813777ad9be4c0b11ba6675c74ce8601e2a442760e6021254fef4",
+      "metaSha256": "c910374b39c5a86d169093f48ed4375530fe776c5b44084aafea06f103a4ce29"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/104-ruler.png",
+      "guid": "874d03947ed6c4bb5a24675c83fdbad5",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 7360,
+      "sha256": "2a5478c5a2acbaa5b7e2bd6857878f50e1b244d72e08811b238d209c27917f63",
+      "metaSha256": "6116137a89ea9aa9f0390b42d98f47932d2b66983e4282d00de9bcc86e932384"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/105-reader.png",
+      "guid": "9aadca16fe56d49788c38eee95e76580",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 6313,
+      "sha256": "29285c74f22385a12dd5c39912d7b264be78677e630982e3d4486005ca5951f0",
+      "metaSha256": "099fe99eb405f1661ebcbe0d6a405918d53f54ebcd126275c0c9b6114b29dca6"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/105-round.png",
+      "guid": "ce68f4c8e16ba4c03a629da3fc9c7d53",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 7011,
+      "sha256": "51e78ab2ed2b9452abfdc58c07bc125e3f13af36168431f0488e223e6b2e4d55",
+      "metaSha256": "76810dc1885e69bc2219effb9672fd1857dc97bbeaa6d62bbc680549a2c43bae"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/105-sun.png",
+      "guid": "5529bb3ccf53a4970bfafdf46fea4d36",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 9256,
+      "sha256": "4e4b1eb7b97c62fe18572db44a2b678ffe79499dfa940a2408cf79246d0504dd",
+      "metaSha256": "46f02e280045bb781488ec98714b9d9be65af013818b9cdf0844d4257b29e2c8"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/11-1.png",
+      "guid": "52f0c2a6c4ed42679a15b033d0a59b1e",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 3265,
+      "sha256": "9aac80b30acbe1c1cf849bda703f100b7b9dbeb8041ab1364bb29f31eb51be39",
+      "metaSha256": "8b0fe4584b172a12f7b294c2b4fff81e6a989996c3036457cbcd0058cbaee84f"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/11-6.png",
+      "guid": "8611b882ea0a4546b727a27907f500ef",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 22846,
+      "sha256": "927a016b8956423658f1030ae0bcf73976482ac77756a867d1e51c31f1b14e7f",
+      "metaSha256": "d56823805f943bd08086f398eac829dccce7fe6c1aefcfba74976d3e0a0be11d"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/11-9.png",
+      "guid": "e568c26964fd41078920cabd90789e89",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 5708,
+      "sha256": "7869148c40a8254f8a9dd66cbd8fdf6a229efe26cf1823840512676d0c20196e",
+      "metaSha256": "90316f87ac348578d9dfd4d59e346d07eefa73eef85b08b598941b3188b0ad21"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/14-1.png",
+      "guid": "e0364e44b73c4337b662165eac3b612f",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 9735,
+      "sha256": "1cafe4739edb82debf40a04fa24a19d4cf71ed03abf44be53c2eb888ce8c0571",
+      "metaSha256": "dfa299fba8c385221ec0744091c4d180de7225e0c0711afa5ba94a918ac49aeb"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/14-2.png",
+      "guid": "99eab886a2744fd88a3bc54c8cf1d5a7",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 8998,
+      "sha256": "a9cd12b2fd349cc61d401dcb89d6f1c746aee4ff4ec239334ee6672a2ce92536",
+      "metaSha256": "b8ab90ada4d7999712f52cab0ea9c199d99c8a4870bf0120513ee0b42fe93559"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/14-3.png",
+      "guid": "e4277bbaaa954ec7a99a45be80304d1b",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 8417,
+      "sha256": "b0f310da316265c38ed8e72f3115fcfe02a96ef706a567f85456eece524dcd1e",
+      "metaSha256": "9019cf2838de11aab83187996420b3a9cb23e2ba14647f3fb00cf557de975703"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/14-4.png",
+      "guid": "366c5432235f4a4a86b7c6a11d20b2d3",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 11882,
+      "sha256": "9b32fc1c742c39f1bfd2d9fa1686dece299f6641eb01a968c4a3899c62a24bfe",
+      "metaSha256": "43267169110cb41899454054cf3182e87833cccd6f893cf3ede9f165d162e452"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/16-12.png",
+      "guid": "655d9240642e41d99b9774d1a36c5e5d",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 4718,
+      "sha256": "450eafcc7966a0a0f11d3f7fee6782d668b577051855c01ab9725b7e7c8cdab5",
+      "metaSha256": "57ae2701a883464d07d70c8021be8809b869934fba6b241109a1dc620e2a5ad4"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/16-3.png",
+      "guid": "56f71c43eadb4cb5bc3f703db8c48272",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 24588,
+      "sha256": "bbb40c4825b8e7cff4156939b6ebc3caa115e192636ff31fe573538537a7b2e7",
+      "metaSha256": "ad341a48988f59978704fbe02dc213949a9673988897763d50b19817ce919e47"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/16-9.png",
+      "guid": "29c26d79bf3347e58a0cb779b34e9b6b",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 4541,
+      "sha256": "18566507edc05985f019a0b57fe70a108fee806ea5b4a407092c042237778e3f",
+      "metaSha256": "57ecfb538dc19295cc83b7e09c7d65a2a4a3b6ef65f3354506dec8a44d8c8cd8"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/17-1.png",
+      "guid": "9de77d4f1bfc4bff94de7edf23199172",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 4663,
+      "sha256": "443cada06017338de542544db04571ccd87a32fe6c8372dbc9a1afcc2f221c02",
+      "metaSha256": "1851bf63718bdc231a6d84999c47a17631e49fccf3e23433de73c4be329519b3"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/17-3.png",
+      "guid": "f7d7973cd7fd407cac4a2820bac39e49",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 3342,
+      "sha256": "f402c916fff98a73739b66856f5c5cc1e10765870b252c7147f39c86dc7cd6ed",
+      "metaSha256": "477344c8644eec5d7c62f6c7ad4c2ddf1e5a5ba3b072fcb4267f3c09910ea636"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/17-5.png",
+      "guid": "ecda874ac69f45d7b44598802ba7bd75",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 24194,
+      "sha256": "c8f4ff07267dd6558119b641375f45caf5503fa1b3dde6a6c7e1d8949bfff28f",
+      "metaSha256": "dcb179d3b296e7a264c2d380a0bb2fb90ec8b86c503a6821669852fdc036e3de"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/17-7.png",
+      "guid": "9d3dd666d05b4e259b26f9aa901fe526",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 8651,
+      "sha256": "8feac270bb2589db88b9fa0e5bf7fc5a89d53f8fedc8c15270bd3fd79bc4a63a",
+      "metaSha256": "7d26d4734f1f6b950426952d2895103926224428e3e78101d0ecadbde613d7e6"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/25-12.png",
+      "guid": "6147e467272e4e36b546838a350e79fb",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 6908,
+      "sha256": "51090d898d3dc693d4a9259105bbe36d881b5cb5a875e55084206768ba03f833",
+      "metaSha256": "ceadc5afdee6406513c1d2bfb77e1ba08baf433d6f20b8cfe6a3bf5b7a4df7cd"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/25-17.png",
+      "guid": "1b1f4810ae8c44cbb404202926c9a057",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 2373,
+      "sha256": "e37d6b6140fbabf113fa369aecbc7433e41b3d99c404da778d455aa942cf553b",
+      "metaSha256": "fbb6a64eb8b863e1ec18bf2eb1dd4379091ec48e3a88e814528e19e93ff339fb"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/25-19.png",
+      "guid": "3816c9e3ea574bc285231d92851baf02",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 2066,
+      "sha256": "5b7868bbbfd0355bb573b5cdd09fbf5238255954d3eac82dbc83d326329bb4bc",
+      "metaSha256": "85f91b70f6ff42b4407f9535391514f1b01391e25e0d1c80065939aa617d5bcd"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/25-5.png",
+      "guid": "5fbab8205a01443fbbca3d2a5ea7f664",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 2686,
+      "sha256": "7f0f57066dfad8f7124fe08e3fa3b757c6ae8d5cd4dec3344aa992d03b8a7f17",
+      "metaSha256": "bd3337a06371f41aa0b43a548cd666b7661733323c93bf3849c5ce937aa78321"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/28-1.png",
+      "guid": "eb91eeb816d442b49c13db766bbe81ad",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 4195,
+      "sha256": "32e474ef1939221c9ce356b1f59a41e6f664813bc7048b37cb582ec3631fb59f",
+      "metaSha256": "a15f012047bc0d166f19fda3ce1ac8dbf5ff688eb8dc0c3332a8ddc1a5184272"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/28-4.png",
+      "guid": "f7c35c8ec37e49068d1e7f3bb5d9900c",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 4673,
+      "sha256": "81f8bf634cb6e5328bb549eaeff7f9eae731ff76de6a3f6bc30bdeda94bac567",
+      "metaSha256": "6e197d8994f72a50aecab1ae790e6b1eb4faf26c98c65fa1e1b6fd288cba8a2a"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/3-10.png",
+      "guid": "5780eebc271c45bcbfbf3168394e7568",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 66218,
+      "sha256": "92fe7deadc4d3ae3759451f30f2ac9687051865fa38dcd9e2dd4eff8ea04d8ee",
+      "metaSha256": "96b9a2149358618351e2383a3cb905effbeea6f17be73d2b39c4fa6bb8f4a181"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/3-3.png",
+      "guid": "ed66ca2f637749fb9b9322d008f6b81f",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 15454,
+      "sha256": "0b26c965cbf313a1d4850baad56e4fb13cbe460dcd957adc88e1e3e176a3fdaf",
+      "metaSha256": "a47b24e50c9abe5661c54ef7b0aa47c3e8560122c80d08d6c2e69b27e3522c69"
+    },
+    {
+      "path": "Assets/Sprites/Level02/Items/3-5.png",
+      "guid": "4a43a5d2296b48a2b0c58af5582af8a8",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 16177,
+      "sha256": "e4a4540fdfe171654eae042add7cb85b8bb8da28cc0224aa34bb4fed76e86b17",
+      "metaSha256": "9c684bc7f8e9d517f32aa509ad7a2a53d9b1893e286eec1de2419801a19e7435"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/11-6.png",
+      "guid": "d8f15d5cd60d049d5ac30a330c97626d",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 22846,
+      "sha256": "927a016b8956423658f1030ae0bcf73976482ac77756a867d1e51c31f1b14e7f",
+      "metaSha256": "25cf126afa097518e7968ae882db374d1fe824684f25714a9f3aeba674be686c"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/14-1.png",
+      "guid": "92dd1eaa57a144cc4ae73eb11ca71736",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 9735,
+      "sha256": "1cafe4739edb82debf40a04fa24a19d4cf71ed03abf44be53c2eb888ce8c0571",
+      "metaSha256": "8ac2ff1fe0d4ee70f04a8561195adcade2f5aa7e2795a9fdbf2699ec001f6b25"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/14-2.png",
+      "guid": "8633d1a629106430b9ddf80be1526b13",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 8998,
+      "sha256": "a9cd12b2fd349cc61d401dcb89d6f1c746aee4ff4ec239334ee6672a2ce92536",
+      "metaSha256": "c5aa7a3c8b40d098ebb5a2132bdd60c98426a2e5006a6026c689925a74583964"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/14-3.png",
+      "guid": "02c86a8f8c69645c98149a4a9541178d",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 8417,
+      "sha256": "b0f310da316265c38ed8e72f3115fcfe02a96ef706a567f85456eece524dcd1e",
+      "metaSha256": "da810b7f106285f4cddeff2c4758b5fea41cb374e951f67642f261ecceaae70b"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/14-4.png",
+      "guid": "0f740f0dcdfe44a13b590f13fa1e709c",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 11882,
+      "sha256": "9b32fc1c742c39f1bfd2d9fa1686dece299f6641eb01a968c4a3899c62a24bfe",
+      "metaSha256": "a4bfb8031f60b5cd963385fbbb583432b114c6e0415d25e0fbb7c3d01b9ba0c9"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/16-3.png",
+      "guid": "0027a7d7e84624f8aa1e109145b69016",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 24588,
+      "sha256": "bbb40c4825b8e7cff4156939b6ebc3caa115e192636ff31fe573538537a7b2e7",
+      "metaSha256": "c0e78a8c2a8ccc79ad1504fa4f407cc6d7ad791378f82ddb218c143613d96093"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/3-10.png",
+      "guid": "aec747f06a58c433db6f0475f43440c0",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 66218,
+      "sha256": "92fe7deadc4d3ae3759451f30f2ac9687051865fa38dcd9e2dd4eff8ea04d8ee",
+      "metaSha256": "3975666c84344eee449d3b9b78a7096e6d80cb1ab3978c2423f5532d19bd1258"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/3-3.png",
+      "guid": "15b62d7a5456b49d3a13bdedeb0797b4",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 15454,
+      "sha256": "0b26c965cbf313a1d4850baad56e4fb13cbe460dcd957adc88e1e3e176a3fdaf",
+      "metaSha256": "f6cc642f9e76b9afea4ee98a94abeba0d96f5387b442c7c81b608581973a3fd0"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Redrawn/3-5.png",
+      "guid": "40c251cda6418429a874f508bc55e864",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 16177,
+      "sha256": "e4a4540fdfe171654eae042add7cb85b8bb8da28cc0224aa34bb4fed76e86b17",
+      "metaSha256": "93d01fba3393ef2751f0402a26214188304c2b65e4a0a3369e3bcea376faf35a"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Special/12-4.png",
+      "guid": "d0f0018943a564464af2e97eb44ae48f",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 4323,
+      "sha256": "eb160b32f90d8a5b4095e11bf0250d571320ab603b08340fade5344beb935550",
+      "metaSha256": "3240d541d7005fd67ce95ae5052e67b539241bea6ff68108ef50b77007e119ca"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Special/47-1.png",
+      "guid": "ad11596671028461fb79c058e3cdb807",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 4219,
+      "sha256": "7bb03b48751dfa6382ac6a4e9aecca3bf20e02ab640569fe5994ee225e8c0236",
+      "metaSha256": "0105706700745caff778677447c966c38e9a6edfbb65eb1212b19b8c287690a4"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Special/47-4.png",
+      "guid": "bf7c6a939a55a439eb3361c665887a94",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 5919,
+      "sha256": "c4a1f7dd23ab3f03186da329e4cf4da5bc87755518b2d63364822d2b42899112",
+      "metaSha256": "2dba5570b1878ab7b4fddad4812ef318dc17e8898c37b170289afafec21606cf"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Special/50-7.png",
+      "guid": "01376e1a396af4acfbf5d01d1fad343f",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 6682,
+      "sha256": "1901b5852114a290821b0c11f4c86564cacfd58eb0b27379427fc0d4c18daf37",
+      "metaSha256": "155fe6a610936b6731f0ff4340711273f5c4d302f2051da4ece21f09b62231d0"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Special/50-8.png",
+      "guid": "d0d5f8ef0639d45a8bd70a477283020e",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 6632,
+      "sha256": "357b7694699a9f81533502ffce6ae62dad371a0236820fe656d758174f48d17f",
+      "metaSha256": "a07c1536204e43d93c6abc15875131a4c61d290de01fde6c29095dc848926dc6"
+    },
+    {
+      "path": "Assets/Sprites/Level03/Special/50-9.png",
+      "guid": "3b1980f03dfe14842842eb9ff195c75e",
+      "type": "UnityEngine.Texture2D",
+      "reason": "outside protected runtime/editor dependency closure",
+      "size": 5992,
+      "sha256": "49b774f287a9b7d342be1850991f98c57e60d30a18322655bdf353dbe6f75956",
+      "metaSha256": "73b4e2c3a5df09ee1eeec93db2d2eb169c3eb29d2d7f306f3954eb411be6ccba"
+    }
+  ]
+}

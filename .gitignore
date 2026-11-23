@@ -65,3 +65,7 @@ mono_crash.*
 /Temp.meta
 /Logs.meta
 /UserSettings.meta
+
+# Unity Test Runner creates these temporary bootstrap scenes during PlayMode runs.
+/Assets/InitTestScene[0-9]*.unity
+/Assets/InitTestScene[0-9]*.unity.meta
