@@ -16,7 +16,7 @@ namespace ClutterHunt
         public PreparedLevel PreparedContent=>request!=null&&!request.Abandoned?request.Content?.Content:null;
         private sealed class Request
         {
-            public long Generation;public int Level;public string Scene;public MenuTab Tab;
+            public long Generation;public int Level;public string Scene,RecoveryNotice;public MenuTab Tab;
             public bool Charged,SceneDone,ViewReady,Preview,Abandoned,CleanupStarted,OwnerReleased;
             public float Elapsed,FullHold;public bool FullBarRendered;
             public ILevelPreparation Content;public Action Prepared;
@@ -61,9 +61,9 @@ namespace ClutterHunt
             return Begin(LevelCatalog.GameplayScene,level,false,false,MenuTab.Home,true);
         }
 #endif
-        private bool Begin(string scene,int level,bool spend,bool transition,MenuTab tab,bool preview)
+        private bool Begin(string scene,int level,bool spend,bool transition,MenuTab tab,bool preview,string recoveryNotice=null)
         {
-            var next=new Request{Generation=++generation,Level=level,Scene=scene,Tab=tab,Preview=preview,SceneDone=preview};
+            var next=new Request{Generation=++generation,Level=level,Scene=scene,Tab=tab,Preview=preview,SceneDone=preview,RecoveryNotice=recoveryNotice};
             // Reserve transaction identity before wallet observers can reenter navigation.
             request=next;
             if(spend&&!wallet.TrySpendEnergy()){request=null;menu.Notice.Value="Not enough energy.";return false;}
@@ -124,11 +124,16 @@ namespace ClutterHunt
         {
             if(request!=null)return;
             menu.Notice.Value="Unable to open this level. Returning home.";
-            if(gateway.CanLoad("MainMenu"))Begin("MainMenu",0,false,false,MenuTab.Home,false);
+            if(gateway.CanLoad("MainMenu"))Begin("MainMenu",0,false,false,MenuTab.Home,false,menu.Notice.Value);
         }
         internal void ReleaseView(long ticket)
         {
-            if(ticket==activeGeneration){ReleaseActive();if(request==null)levelModel.CurrentLevel=0;}
+            if(ticket==activeGeneration)
+            {
+                ReleaseActive();
+                if(request==null)levelModel.CurrentLevel=0;
+                else ReleaseTransition();
+            }
             else if(request!=null&&ticket==request.Generation&&!request.Abandoned)Fail(request);
         }
         private void TryFinish(Request next)
@@ -156,7 +161,13 @@ namespace ClutterHunt
             catch(Exception){Fail(next);}
         }
         private void Succeed(Request next)
-        {if(!ReferenceEquals(request,next)||next.Abandoned)return;next.Charged=false;Clear(next);}
+        {
+            if(!ReferenceEquals(request,next)||next.Abandoned)return;
+            next.Charged=false;
+            // Publish after the recovered menu has bound its notice listener and cleanup is done.
+            if(!string.IsNullOrEmpty(next.RecoveryNotice))menu.Notice.Value=next.RecoveryNotice;
+            Clear(next);
+        }
         private void ReleaseActive()
         {
             if(activeContent==null)return;
@@ -182,11 +193,12 @@ namespace ClutterHunt
             var activated=next.Level>0&&(next.Preview||(next.Operation!=null&&next.SceneDone&&gateway.ActiveSceneName==LevelCatalog.GameplayScene));
             var recovery=(activated||next.OwnerReleased)&&next.Scene==LevelCatalog.GameplayScene;
             if(recovery){ReleaseActive();levelModel.CurrentLevel=0;}
+            var failureNotice=menu.Notice.Value;
             recovering=true;
             try
             {
                 Clear(next);
-                if(recovery&&gateway.CanLoad("MainMenu")){Begin("MainMenu",0,false,false,MenuTab.Home,false);ReleaseTransition();}
+                if(recovery&&gateway.CanLoad("MainMenu")){Begin("MainMenu",0,false,false,MenuTab.Home,false,failureNotice);ReleaseTransition();}
             }
             finally{recovering=false;}
         }

@@ -30,6 +30,51 @@ public sealed class SharedGameplayPlayModeTests
         Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(5));
         yield return GameplayTestSupport.WaitForMenuReady();
     }
+    [UnityTest]public IEnumerator DestroyedGameplayOwnerStillTimesOutAndRefundsThePendingEntry()
+    {
+        var provider=new SwitchableProvider();
+        ClutterHuntApp.OnRegisterPatch=a=>{a.RegisterUtility<ISaveStore>(new MemorySaveStore());a.RegisterUtility<ILevelPresentationProvider>(provider);};
+        yield return GameplayTestSupport.LoadLevel(1);
+        var app=ClutterHuntApp.Interface;app.GetSystem<MenuNavigationSystem>().ForegroundTimeoutSeconds=.2f;
+        provider.Stall=true;Assert.That(app.SendCommand<bool>(new OpenGameSceneCommand(1)),Is.True);
+        UnityEngine.Object.Destroy(UnityEngine.Object.FindObjectOfType<FirstLevelView>().gameObject);
+        var deadline=Time.realtimeSinceStartup+2;
+        while(app.GetModel<MenuModel>().Loading.Value&&Time.realtimeSinceStartup<deadline)yield return null;
+        Assert.That(app.GetModel<MenuModel>().Loading.Value,Is.False,"Gameplay owner teardown must preserve the foreground timeout driver.");
+        Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(5));yield return GameplayTestSupport.WaitForMenuReady();
+        Assert.That(app.GetModel<LevelModel>().CurrentLevel,Is.Zero);
+    }
+    [UnityTest]public IEnumerator ActivatedInitializationFailureShowsItsReasonOnTheRecoveredMenu()
+    {
+        ClutterHuntApp.OnRegisterPatch=a=>{a.RegisterUtility<ISaveStore>(new MemorySaveStore());a.RegisterUtility<ILevelPresentationProvider>(new BrokenViewProvider());};
+        yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();
+        var old=UnityEngine.Object.FindObjectOfType<MainMenuView>();var oldId=old.GetInstanceID();
+        old.transform.Find("Content/Layers/Pages/SafeArea/PageContent/HomeContent/PlayButton").GetComponent<Button>().onClick.Invoke();
+        yield return GameplayTestSupport.WaitForMenuReady();
+        var app=ClutterHuntApp.Interface;var menu=UnityEngine.Object.FindObjectOfType<MainMenuView>();
+        Assert.That(menu.GetInstanceID(),Is.Not.EqualTo(oldId));Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(5));
+        Assert.That(app.GetModel<MenuModel>().Notice.Value,Is.Not.Null.And.Not.Empty,"Recovery must retain a visible explanation.");
+        var notice=(Text)typeof(MainMenuView).GetField("notice",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(menu);
+        Assert.That(notice.text,Is.EqualTo(app.GetModel<MenuModel>().Notice.Value));Assert.That(notice.transform.parent.gameObject.activeInHierarchy,Is.True);
+    }
+    private sealed class SwitchableProvider:ILevelPresentationProvider
+    {
+        private readonly ResourcesLevelPresentationProvider inner=new ResourcesLevelPresentationProvider();public bool Stall;
+        public bool Contains(int level)=>inner.Contains(level);
+        public ILevelPreparation Prepare(int level)=>Stall?new NeverReadyProvider().Prepare(level):inner.Prepare(level);
+        public ILevelResourceOperation CollectUnused()=>inner.CollectUnused();
+    }
+    private sealed class BrokenViewProvider:ILevelPresentationProvider
+    {
+        public bool Contains(int level)=>true;public ILevelPreparation Prepare(int level)=>new BrokenContent();
+        public ILevelResourceOperation CollectUnused()=>null;
+        private sealed class BrokenContent:ILevelPreparation
+        {
+            public PreparedLevel ContentValue=new PreparedLevel(Resources.Load<LevelPresentation>("Levels/Presentations/Level01"),null);
+            public PreparedLevel Content=>ContentValue;public string Error=>null;public float Progress=>1;public bool IsDone=>true;
+            public event Action Completed{add{}remove{}}public void Dispose(){ContentValue=null;}
+        }
+    }
     private sealed class NeverReadyProvider:ILevelPresentationProvider
     {
         public bool Contains(int level)=>true;public ILevelPreparation Prepare(int level)=>new Pending();

@@ -6,20 +6,20 @@
             "level": 0,
             "leases": 0,
             "loadedPresentations": 0,
-            "nativeBytes": 331640307,
-            "textureBytes": 1098706315,
-            "managedBytes": 664674304,
+            "nativeBytes": 333572143,
+            "textureBytes": 1155381043,
+            "managedBytes": 666185728,
             "transitionPeakNativeBytes": 0,
-            "seconds": 0.2688140869140625
+            "seconds": 0.300506591796875
         },
         {
             "stage": "cycle1-level1",
             "level": 1,
             "leases": 1,
             "loadedPresentations": 1,
-            "nativeBytes": 271030386,
-            "textureBytes": 1036120669,
-            "managedBytes": 664379392,
+            "nativeBytes": 272960322,
+            "textureBytes": 1092795397,
+            "managedBytes": 664965120,
             "transitionPeakNativeBytes": 0,
             "seconds": 0.0
         },
@@ -28,42 +28,42 @@
             "level": 2,
             "leases": 1,
             "loadedPresentations": 1,
-            "nativeBytes": 278135692,
-            "textureBytes": 1060823829,
-            "managedBytes": 665645056,
-            "transitionPeakNativeBytes": 296436825,
-            "seconds": 0.331329345703125
+            "nativeBytes": 278523800,
+            "textureBytes": 1117498557,
+            "managedBytes": 666230784,
+            "transitionPeakNativeBytes": 296267993,
+            "seconds": 0.3443756103515625
         },
         {
             "stage": "cycle1-2-to-7",
             "level": 7,
             "leases": 1,
             "loadedPresentations": 1,
-            "nativeBytes": 289500853,
-            "textureBytes": 1077149067,
-            "managedBytes": 666767360,
-            "transitionPeakNativeBytes": 315479440,
-            "seconds": 0.4654083251953125
+            "nativeBytes": 291297609,
+            "textureBytes": 1133823795,
+            "managedBytes": 667381760,
+            "transitionPeakNativeBytes": 317407367,
+            "seconds": 0.4598846435546875
         },
         {
             "stage": "cycle1-7-to-menu",
             "level": 0,
             "leases": 0,
             "loadedPresentations": 0,
-            "nativeBytes": 316883368,
-            "textureBytes": 1140069547,
-            "managedBytes": 664944640,
-            "transitionPeakNativeBytes": 362754629,
-            "seconds": 0.2387237548828125
+            "nativeBytes": 318816292,
+            "textureBytes": 1196744275,
+            "managedBytes": 665550848,
+            "transitionPeakNativeBytes": 360965277,
+            "seconds": 0.2382354736328125
         },
         {
             "stage": "cycle2-level1",
             "level": 1,
             "leases": 1,
             "loadedPresentations": 1,
-            "nativeBytes": 271027026,
-            "textureBytes": 1036120669,
-            "managedBytes": 665214976,
+            "nativeBytes": 272957994,
+            "textureBytes": 1092795397,
+            "managedBytes": 665833472,
             "transitionPeakNativeBytes": 0,
             "seconds": 0.0
         },
@@ -72,33 +72,33 @@
             "level": 2,
             "leases": 1,
             "loadedPresentations": 1,
-            "nativeBytes": 276779124,
-            "textureBytes": 1060823829,
-            "managedBytes": 665640960,
-            "transitionPeakNativeBytes": 294428659,
-            "seconds": 0.2942352294921875
+            "nativeBytes": 278528352,
+            "textureBytes": 1117498557,
+            "managedBytes": 666230784,
+            "transitionPeakNativeBytes": 296361752,
+            "seconds": 0.2960968017578125
         },
         {
             "stage": "cycle2-2-to-7",
             "level": 7,
             "leases": 1,
             "loadedPresentations": 1,
-            "nativeBytes": 288266829,
-            "textureBytes": 1077149067,
-            "managedBytes": 666763264,
-            "transitionPeakNativeBytes": 313470878,
-            "seconds": 0.380462646484375
+            "nativeBytes": 291722113,
+            "textureBytes": 1133823795,
+            "managedBytes": 667381760,
+            "transitionPeakNativeBytes": 315322505,
+            "seconds": 0.3828582763671875
         },
         {
             "stage": "cycle2-7-to-menu",
             "level": 0,
             "leases": 0,
             "loadedPresentations": 0,
-            "nativeBytes": 316886120,
-            "textureBytes": 1140069547,
-            "managedBytes": 664944640,
-            "transitionPeakNativeBytes": 363428729,
-            "seconds": 0.22503662109375
+            "nativeBytes": 318818316,
+            "textureBytes": 1196744275,
+            "managedBytes": 665550848,
+            "transitionPeakNativeBytes": 364169310,
+            "seconds": 0.225921630859375
         }
     ]
 }

@@ -1,7 +1,7 @@
 ---
 id: single-gameplay-scene
 title: 七关共用 Gameplay 场景
-status: Verifying
+status: Verified
 owner: Project
 created: 2026-11-23
 updated: 2026-11-23
@@ -9,7 +9,7 @@ updated: 2026-11-23
 
 # 七关共用 Gameplay 场景
 
-本方案已获用户确认，核心迁移已实现，正在完成原生机型验证和独立审阅。输入为用户要求、当前Git基线62ae597和升级包的静态审阅；包内提示词不是执行授权。用户确认方案后，再制定实施步骤并进入代码迁移。
+本方案已获用户确认并完成迁移、回归、原生机型检查及独立审阅。输入为用户要求、当前Git基线62ae597和升级包的静态审阅；包内提示词不是执行授权。用户确认方案后，再制定实施步骤并进入代码迁移。
 
 ## Goal
 
@@ -133,40 +133,40 @@ LevelCatalog.Count保持7。唯一性、1～7完整性、配置自报levelId与�
 
 ## Acceptance criteria
 
-- [ ] 发布Build Settings仅Startup/MainMenu/Gameplay，七关实际可玩且无错关资源。
-- [ ] 既有美术与七个.bytes哈希保持，庭院24件/6类、后六关物品与订单不变。
-- [ ] 同一Gameplay切关与同关重进具有新的就绪代次；CurrentLevel不在请求刚发出时抢先改变。
-- [ ] 1→2→…→7与末关回菜单、返回商店/菜单、重玩、失败复活、体力不足、设置和退出均保持现有行为。
-- [ ] 配置不存在/损坏/错号、场景失败、就绪失败、超时和重复请求不吞体力、不留下死锁，失败后可重试。
-- [ ] 轻目录无全七关硬依赖；当前/准备中资源生命周期和回收有审计/运行证据。
-- [ ] 庭院生成器与共享UI工具适配后可重复运行，配置/场景GUID和呈现稳定。
-- [ ] 所有迁移后的EditMode/PlayMode通过；现有96+91测试作为基线，允许为新增失败/资源路径增加有意义的用例。
-- [ ] iPhone12/13/14共12配置复核布局和所有可拾取物品可达性；性能结论标明Editor或设备证据。
+- [x] 发布Build Settings仅Startup/MainMenu/Gameplay，七关实际可玩且无错关资源。
+- [x] 既有美术与七个.bytes哈希保持，庭院24件/6类、后六关物品与订单不变。
+- [x] 同一Gameplay切关与同关重进具有新的就绪代次；CurrentLevel不在请求刚发出时抢先改变。
+- [x] 1→2→…→7与末关回菜单、返回商店/菜单、重玩、失败复活、体力不足、设置和退出均保持现有行为。
+- [x] 配置不存在/损坏/错号、场景失败、就绪失败、超时和重复请求不吞体力、不留下死锁，失败后可重试。
+- [x] 轻目录无全七关硬依赖；当前/准备中资源生命周期和回收有审计/运行证据。
+- [x] 庭院生成器与共享UI工具适配后可重复运行，配置/场景GUID和呈现稳定。
+- [x] 所有迁移后的EditMode/PlayMode通过；现有96+91测试作为基线，允许为新增失败/资源路径增加有意义的用例。
+- [x] iPhone12/13/14共12配置复核布局和所有可拾取物品可达性；性能结论标明Editor或设备证据。
 
 ## Verification matrix
 
 | Boundary | Evidence required | Result |
 | --- | --- | --- |
-| 配置导出 | 七关逐字段/完整数组/下一关链/共享字段/哈希对比 | Pending |
-| 内容提供者 | 缺失、损坏、错号、重复Sprite、延迟成功/失败、租约释放与共享资源 | Pending |
-| 导航事务 | 一次预留/消费/退款、并发拒绝、两种就绪顺序、迟到回调、菜单回退 | Pending |
-| 真实流程 | 点击菜单/Continue后等待正确Gameplay代次；真实拾取/结算/重玩/恢复 | Pending |
-| 测试迁移 | 准备用LoadLevel；动作后只等待就绪，禁止手动加载掩盖导航失败 | Pending |
-| 同场景复用 | Scene名相同也必须证明新View/新代次、正确定义和UI就绪 | Pending |
-| 资源/呈现 | 当前资源直接/间接依赖审计、跨关回收记录、12机型原生截图 | Pending |
-| 构建/规范 | Unity编译、项目校验、非开发构建场景和资源完整性 | Pending |
-| 发布范围 | 无DevPanel/加币/解锁改动，旧场景不在Build Settings | Pending |
+| 配置导出 | 七关逐字段/完整数组/下一关链/共享字段/哈希对比 | 通过：七关完整引用读回＋578个哈希保持 |
+| 内容提供者 | 缺失、损坏、错号、重复Sprite、延迟成功/失败、租约释放与共享资源 | 通过：配置验证＋真实异步租约/取消/缺失测试 |
+| 导航事务 | 一次预留/消费/退款、并发拒绝、两种就绪顺序、迟到回调、菜单回退 | 通过：8个专项事务用例＋真实 owner 销毁/恢复回归 |
+| 真实流程 | 点击菜单/Continue后等待正确Gameplay代次；真实拾取/结算/重玩/恢复 | 通过：真实点击、庭院24件完成、Continue、复活及退出 |
+| 测试迁移 | 准备用LoadLevel；动作后只等待就绪，禁止手动加载掩盖导航失败 | 通过：动作后只等待新代次/当前关/就绪和Loading结束 |
+| 同场景复用 | Scene名相同也必须证明新View/新代次、正确定义和UI就绪 | 通过：同场景新代次、同关重进及两轮真实跨关 |
+| 资源/呈现 | 当前资源直接/间接依赖审计、跨关回收记录、12机型原生截图 | 通过：84组原生模拟器检查、12张截图、两轮卸载样本 |
+| 构建/规范 | Unity编译、项目校验、非开发构建场景和资源完整性 | 通过：107 EditMode＋99 PlayMode；macOS非开发构建0错误0警告；规范校验通过（1条已审阅提示） |
+| 发布范围 | 无DevPanel/加币/解锁改动，旧场景不在Build Settings | 通过：构建仅3场景；未新增开发面板或经济功能 |
 
 WaitForLevelReady(level, afterGeneration)必须同时检查Gameplay、实际CurrentLevel、View就绪、事务Loading已结束及代次大于动作前。只改CurrentLevel断言或只等场景名都会在共享场景下误判。测试准备helper可以走受控准备路径；菜单、下一关和重开行为测试必须点击/发真实命令后等待，不允许代为加载目标。
 
 ## Definition of Done
 
-- [ ] 设计确认后才开始实现，实施阶段按约定提交并保留回退点。
-- [ ] 模块职责和Commands写状态符合项目规则，未改Foundation。
-- [ ] 三场景、七份配置、加载事务及所有入口实际验证完成。
-- [ ] 玩法/存档/美术/UI保持，工具和测试已迁移，失败恢复与资源生命周期有证据。
-- [ ] 编译、项目校验、回归、原生读回与机型检查通过，剩余硬件验证范围如实记录。
-- [ ] 只在上述实现证据满足后标Verified；本稿当前为Draft。
+- [x] 设计确认后才开始实现，实施阶段按约定提交并保留回退点。
+- [x] 模块职责和Commands写状态符合项目规则，未改Foundation。
+- [x] 三场景、七份配置、加载事务及所有入口实际验证完成。
+- [x] 玩法/存档/美术/UI保持，工具和测试已迁移，失败恢复与资源生命周期有证据。
+- [x] 编译、项目校验、回归、原生读回与机型检查通过，剩余硬件验证范围如实记录。
+- [x] 只在上述实现证据满足后标Verified；本功能当前为Verified。
 
 ## Decision log
 
@@ -180,9 +180,14 @@ WaitForLevelReady(level, afterGeneration)必须同时检查Gameplay、实际Curr
 - Native export/readback: seven presentations preserve every Sprite slot, background, encrypted reference and horizontal setting; slots24/65/126/112/103/131/104; placements24/80/200/203/200/191/170; next1→2→3→4→5→6→7→0.
 - Gameplay native shell has18 dependencies and no per-level references; catalog has no PNG dependency. Build Settings exactlyStartup/MainMenu/Gameplay. Old seven scene files retained unchanged.
 - Hash audit:578 protected source PNG/encrypted/old-scene files unchanged, including all seven.bytes.
-- EditMode107/107 (75a3b67206054a47b16d2fd2042a48c4); PlayMode97/97 (28a33b572e184ecfacd574020bbbdc82). Added both readiness orderings, stale callbacks, duplicate/reentrant entry, resource failure, background-excluded timeout, activated recovery, destroyed-owner timeout, real async leases and two actual1→2→7→menu cycles.
+- Final EditMode107/107 (38157e873c0047dcb3846c66796b5ae1); PlayMode99/99 (b853f401f53240b298dc8378cd3013d5). Added both readiness orderings, stale callbacks, duplicate/reentrant entry, resource failure, background-excluded timeout, activated recovery, destroyed-owner timeout, real async leases and two actual1→2→7→menu cycles.
 - Native tools repeated twice: export validation, shared scene installation, courtyard build and shared-font setup preserve nine configuration/scene GUIDs and all seven encrypted byte files. Font maintenance updates fonts only, avoiding a navigation-art rebuild.
 - Scene-local tick drives normal loading; a temporary onBeforeRender callback covers destroyed loading owners, checks the last advanced frame, and unsubscribes on completion/abandonment. No permanent GameObject or Canvas added.
 - Resource sample lives in Docs/Evidence/single-gameplay-scene/resource-lifecycle-editor.json once final evidence is collected. Two cycles show one live presentation/lease in Gameplay and zero on menu, and the retired configuration object is actually unloaded. Editor texture sums include Editor-wide resources; no device savings claim.
 - Existing replay energy charge is preserved; draft claim of free replay corrected from source audit.
-- Pending:84 native Simulator combinations (seven levels × twelve iPhone12/13/14 profiles), fresh-context branch review and final restored Editor state.
+- Native Simulator84/84 combinations passed (seven levels × twelve iPhone12/13/14 models):84 white-rim/center checks,84 geometry/alpha-outline reachability checks after occlusion removal and allowed pan,12 actual first-level captures. Full actual pickup and courtyard solve are separately covered in PlayMode.
+- Independent whole-branch review identified two issues (gameplay-owner timeout handoff and recovery notice); both reproduced RED and fixed GREEN with real scene tests. Focused reviewer confirmation found no remaining actionable issue; final full regression passed107/107 EditMode and99/99 PlayMode.
+
+- Non-development StandaloneOSX Player build succeeded (build-0076920dc4),0 errors/0 warnings,37.94s,307.12MiB, exactly three scenes. This verifies Player compilation including the non-Editor bootstrap path; it is not an iOS device performance test.
+- Final default-registration preview: Gameplay level1,24 items,IsReady=true,Loading=false,FileSaveStore. Editor left stopped in Assets/Scenes/Gameplay.unity, preview default1; original fast-enter options/GameView size/runInBackground restored.
+- Hardware scope: the twelve iPhone checks use Unity Device Simulator; iOS device builds, touch behavior and device memory/performance remain outside this local verification.

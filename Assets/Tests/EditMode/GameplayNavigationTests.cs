@@ -68,6 +68,7 @@ namespace ClutterHunt.Tests
             Assert.That(Open(),Is.True);Prepare();var ticket=Nav.PendingGeneration;Arrive();App.SendCommand(new GameplayFailedCommand(ticket));
             Assert.That(gateway.LastScene,Is.EqualTo("MainMenu"));Assert.That(Energy,Is.EqualTo(5));App.SendCommand(new GameplayReadyCommand(ticket));
             Assert.That(Menu.Loading.Value,Is.True);gateway.ActiveSceneName="MainMenu";gateway.Operation.Finish();Assert.That(Menu.Loading.Value,Is.False);Assert.That(Level.CurrentLevel,Is.Zero);
+            Assert.That(Menu.Notice.Value,Is.Not.Null.And.Not.Empty,"Activated failure must explain recovery after menu readiness.");
         }
         [Test]public void ReentrantWalletObserverCannotChargeOrStartAnotherRequest()
         {

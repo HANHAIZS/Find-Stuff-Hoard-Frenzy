@@ -2,12 +2,12 @@
   "editMode": {
     "total": 107,
     "passed": 107,
-    "job": "7fed57f55f2745f28a7c45f5e7fa8abd"
+    "job": "38157e873c0047dcb3846c66796b5ae1"
   },
   "playMode": {
-    "total": 97,
-    "passed": 97,
-    "job": "28a33b572e184ecfacd574020bbbdc82"
+    "total": 99,
+    "passed": 99,
+    "job": "b853f401f53240b298dc8378cd3013d5"
   },
   "protectedFilesUnchanged": 578,
   "spriteSlots": [
@@ -34,6 +34,63 @@
     "Gameplay"
   ],
   "nativeToolsRepeatedTwice": true,
-  "deviceSimulator": "pending",
-  "independentReview": "pending"
+  "deviceSimulator": {
+    "models": [
+      "iPhone 12",
+      "iPhone 12 mini",
+      "iPhone 12 Pro",
+      "iPhone 12 Pro Max",
+      "iPhone 13",
+      "iPhone 13 mini",
+      "iPhone 13 Pro",
+      "iPhone 13 Pro Max",
+      "iPhone 14",
+      "iPhone 14 Plus",
+      "iPhone 14 Pro",
+      "iPhone 14 Pro Max"
+    ],
+    "levelProfileCases": 84,
+    "whiteRimAlignmentChecks": 84,
+    "alphaOutlineReachabilityChecks": 84,
+    "screenshots": 12,
+    "scope": "Native Device Simulator; geometry/allowed pan checked after occlusion removal, with separate real pickup and courtyard solve tests"
+  },
+  "independentReview": {
+    "findings": 2,
+    "status": "two findings fixed; focused reviewer confirmation clean",
+    "redJob": "314fc444b2624e5a91e8a70b185220d3",
+    "greenJob": "d1e4acf6b3974057ace8b3e022fb6384"
+  },
+  "playerBuild": {
+    "target": "StandaloneOSX",
+    "development": false,
+    "result": "succeeded",
+    "errors": 0,
+    "warnings": 0,
+    "durationSeconds": 37.941665,
+    "sizeMiB": 307.12,
+    "job": "build-0076920dc4",
+    "output": "/private/tmp/shared-gameplay/Build/ClutterHuntValidation.app",
+    "scenes": [
+      "Startup",
+      "MainMenu",
+      "Gameplay"
+    ]
+  },
+  "editorRestored": {
+    "scene": "Assets/Scenes/Gameplay.unity",
+    "playing": false,
+    "previewLevel": 1,
+    "defaultSaveStore": "GameFoundation.Save.FileSaveStore",
+    "freshPreviewItems": 24,
+    "freshPreviewReady": true,
+    "originalFastEnterOptionsRestored": true,
+    "originalGameViewSizeRestored": true,
+    "runInBackground": true
+  },
+  "conventionValidation": {
+    "passed": true,
+    "warnings": 1,
+    "advisory": "Private nested Request is owned by MenuNavigationSystem; manually reviewed."
+  }
 }

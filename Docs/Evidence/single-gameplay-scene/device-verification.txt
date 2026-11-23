@@ -1,0 +1,252 @@
+Apple iPhone 12 | level=1 | identity/generation=1/1 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 | level=2 | identity/generation=2/2 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 | level=3 | identity/generation=3/3 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 | level=4 | identity/generation=4/4 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 | level=5 | identity/generation=5/5 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 | level=6 | identity/generation=6/6 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 | level=7 | identity/generation=7/7 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 mini | level=1 | identity/generation=1/8 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 mini | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 mini | barHeight=110.1946 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | bottomGapUnits=0.0001831055 | minButtonSafeMarginPixels=-29.5588 | safeCenterMarginPixels=51.05658 | minPhysicalMarginUnits=44.99927 | safeHitFraction=0.8166677 | trayGapPixels=21.49747
+Apple iPhone 12 mini | level=2 | identity/generation=2/9 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 mini | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 mini | barHeight=110.1946 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | bottomGapUnits=0.0001831055 | minButtonSafeMarginPixels=-29.5588 | safeCenterMarginPixels=51.05658 | minPhysicalMarginUnits=44.99927 | safeHitFraction=0.8166677 | trayGapPixels=21.49747
+Apple iPhone 12 mini | level=3 | identity/generation=3/10 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 mini | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 mini | barHeight=110.1946 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | bottomGapUnits=0.0001831055 | minButtonSafeMarginPixels=-29.5588 | safeCenterMarginPixels=51.05658 | minPhysicalMarginUnits=44.99927 | safeHitFraction=0.8166677 | trayGapPixels=21.49747
+Apple iPhone 12 mini | level=4 | identity/generation=4/11 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 mini | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 mini | barHeight=110.1946 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | bottomGapUnits=0.0001831055 | minButtonSafeMarginPixels=-29.5588 | safeCenterMarginPixels=51.05658 | minPhysicalMarginUnits=44.99927 | safeHitFraction=0.8166677 | trayGapPixels=21.49747
+Apple iPhone 12 mini | level=5 | identity/generation=5/12 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 mini | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 mini | barHeight=110.1946 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | bottomGapUnits=0.0001831055 | minButtonSafeMarginPixels=-29.5588 | safeCenterMarginPixels=51.05658 | minPhysicalMarginUnits=44.99927 | safeHitFraction=0.8166677 | trayGapPixels=21.49747
+Apple iPhone 12 mini | level=6 | identity/generation=6/13 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 mini | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 mini | barHeight=110.1946 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | bottomGapUnits=0.0001831055 | minButtonSafeMarginPixels=-29.5588 | safeCenterMarginPixels=51.05658 | minPhysicalMarginUnits=44.99927 | safeHitFraction=0.8166677 | trayGapPixels=21.49747
+Apple iPhone 12 mini | level=7 | identity/generation=7/14 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 mini | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 mini | barHeight=110.1946 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | bottomGapUnits=0.0001831055 | minButtonSafeMarginPixels=-29.5588 | safeCenterMarginPixels=51.05658 | minPhysicalMarginUnits=44.99927 | safeHitFraction=0.8166677 | trayGapPixels=21.49747
+Apple iPhone 12 Pro | level=1 | identity/generation=1/15 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 Pro | level=2 | identity/generation=2/16 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 Pro | level=3 | identity/generation=3/17 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 Pro | level=4 | identity/generation=4/18 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 Pro | level=5 | identity/generation=5/19 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 Pro | level=6 | identity/generation=6/20 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 Pro | level=7 | identity/generation=7/21 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 12 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 12 Pro Max | level=1 | identity/generation=1/22 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 12 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 12 Pro Max | level=2 | identity/generation=2/23 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 12 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 12 Pro Max | level=3 | identity/generation=3/24 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 12 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 12 Pro Max | level=4 | identity/generation=4/25 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 12 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 12 Pro Max | level=5 | identity/generation=5/26 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 12 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 12 Pro Max | level=6 | identity/generation=6/27 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 12 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 12 Pro Max | level=7 | identity/generation=7/28 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 12 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 12 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 13 | level=1 | identity/generation=1/29 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 | level=2 | identity/generation=2/30 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 | level=3 | identity/generation=3/31 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 | level=4 | identity/generation=4/32 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 | level=5 | identity/generation=5/33 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 | level=6 | identity/generation=6/34 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 | level=7 | identity/generation=7/35 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 mini | level=1 | identity/generation=1/36 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 mini | all five button centers share the white rim Y=-742.0001
+Apple iPhone 13 mini | barHeight=110.8694 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-29.5872 | safeCenterMarginPixels=51.1051 | minPhysicalMarginUnits=45.60852 | safeHitFraction=0.8166665 | trayGapPixels=21.51793
+Apple iPhone 13 mini | level=2 | identity/generation=2/37 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 mini | all five button centers share the white rim Y=-742
+Apple iPhone 13 mini | barHeight=110.8694 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-29.5872 | safeCenterMarginPixels=51.1051 | minPhysicalMarginUnits=45.60852 | safeHitFraction=0.8166665 | trayGapPixels=21.51793
+Apple iPhone 13 mini | level=3 | identity/generation=3/38 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 mini | all five button centers share the white rim Y=-742
+Apple iPhone 13 mini | barHeight=110.8694 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-29.5872 | safeCenterMarginPixels=51.1051 | minPhysicalMarginUnits=45.60852 | safeHitFraction=0.8166665 | trayGapPixels=21.51793
+Apple iPhone 13 mini | level=4 | identity/generation=4/39 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 mini | all five button centers share the white rim Y=-742
+Apple iPhone 13 mini | barHeight=110.8694 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-29.5872 | safeCenterMarginPixels=51.1051 | minPhysicalMarginUnits=45.60852 | safeHitFraction=0.8166665 | trayGapPixels=21.51793
+Apple iPhone 13 mini | level=5 | identity/generation=5/40 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 mini | all five button centers share the white rim Y=-742
+Apple iPhone 13 mini | barHeight=110.8694 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-29.5872 | safeCenterMarginPixels=51.1051 | minPhysicalMarginUnits=45.60852 | safeHitFraction=0.8166665 | trayGapPixels=21.51793
+Apple iPhone 13 mini | level=6 | identity/generation=6/41 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 mini | all five button centers share the white rim Y=-742
+Apple iPhone 13 mini | barHeight=110.8694 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-29.5872 | safeCenterMarginPixels=51.1051 | minPhysicalMarginUnits=45.60852 | safeHitFraction=0.8166665 | trayGapPixels=21.51793
+Apple iPhone 13 mini | level=7 | identity/generation=7/42 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 mini | all five button centers share the white rim Y=-742
+Apple iPhone 13 mini | barHeight=110.8694 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-29.5872 | safeCenterMarginPixels=51.1051 | minPhysicalMarginUnits=45.60852 | safeHitFraction=0.8166665 | trayGapPixels=21.51793
+Apple iPhone 13 Pro | level=1 | identity/generation=1/43 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 Pro | level=2 | identity/generation=2/44 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 Pro | level=3 | identity/generation=3/45 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 Pro | level=4 | identity/generation=4/46 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 Pro | level=5 | identity/generation=5/47 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 Pro | level=6 | identity/generation=6/48 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 Pro | level=7 | identity/generation=7/49 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro | all five button centers share the white rim Y=-741.9998
+Apple iPhone 13 Pro | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 13 Pro Max | level=1 | identity/generation=1/50 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 13 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 13 Pro Max | level=2 | identity/generation=2/51 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 13 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 13 Pro Max | level=3 | identity/generation=3/52 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 13 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 13 Pro Max | level=4 | identity/generation=4/53 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 13 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 13 Pro Max | level=5 | identity/generation=5/54 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 13 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 13 Pro Max | level=6 | identity/generation=6/55 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 13 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 13 Pro Max | level=7 | identity/generation=7/56 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 13 Pro Max | all five button centers share the white rim Y=-742
+Apple iPhone 13 Pro Max | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 14 | level=1 | identity/generation=1/57 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 14 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 14 | level=2 | identity/generation=2/58 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 14 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 14 | level=3 | identity/generation=3/59 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 14 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 14 | level=4 | identity/generation=4/60 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 14 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 14 | level=5 | identity/generation=5/61 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 14 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 14 | level=6 | identity/generation=6/62 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 14 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 14 | level=7 | identity/generation=7/63 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 | all five button centers share the white rim Y=-741.9998
+Apple iPhone 14 | barHeight=107.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.28053 | safeCenterMarginPixels=55.75793 | minPhysicalMarginUnits=42.95514 | safeHitFraction=0.816668 | trayGapPixels=23.47697
+Apple iPhone 14 Plus | level=1 | identity/generation=1/64 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Plus | all five button centers share the white rim Y=-742
+Apple iPhone 14 Plus | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 14 Plus | level=2 | identity/generation=2/65 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Plus | all five button centers share the white rim Y=-742
+Apple iPhone 14 Plus | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 14 Plus | level=3 | identity/generation=3/66 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Plus | all five button centers share the white rim Y=-742
+Apple iPhone 14 Plus | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 14 Plus | level=4 | identity/generation=4/67 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Plus | all five button centers share the white rim Y=-742
+Apple iPhone 14 Plus | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 14 Plus | level=5 | identity/generation=5/68 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Plus | all five button centers share the white rim Y=-742
+Apple iPhone 14 Plus | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 14 Plus | level=6 | identity/generation=6/69 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Plus | all five button centers share the white rim Y=-742
+Apple iPhone 14 Plus | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 14 Plus | level=7 | identity/generation=7/70 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Plus | all five button centers share the white rim Y=-742
+Apple iPhone 14 Plus | barHeight=100.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=-35.75 | safeCenterMarginPixels=61.75 | minPhysicalMarginUnits=37.203 | safeHitFraction=0.8166667 | trayGapPixels=25.99994
+Apple iPhone 14 Pro | level=1 | identity/generation=1/71 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro | all five button centers share the white rim Y=-741.9999
+Apple iPhone 14 Pro | barHeight=107.8815 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=-32.11147 | safeCenterMarginPixels=55.46545 | minPhysicalMarginUnits=42.68005 | safeHitFraction=0.8166671 | trayGapPixels=23.35393
+Apple iPhone 14 Pro | level=2 | identity/generation=2/72 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro | all five button centers share the white rim Y=-741.9999
+Apple iPhone 14 Pro | barHeight=107.8814 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.11147 | safeCenterMarginPixels=55.46545 | minPhysicalMarginUnits=42.68005 | safeHitFraction=0.8166671 | trayGapPixels=23.35393
+Apple iPhone 14 Pro | level=3 | identity/generation=3/73 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro | all five button centers share the white rim Y=-741.9999
+Apple iPhone 14 Pro | barHeight=107.8814 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.11147 | safeCenterMarginPixels=55.46545 | minPhysicalMarginUnits=42.68005 | safeHitFraction=0.8166671 | trayGapPixels=23.35393
+Apple iPhone 14 Pro | level=4 | identity/generation=4/74 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro | all five button centers share the white rim Y=-741.9999
+Apple iPhone 14 Pro | barHeight=107.8814 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.11147 | safeCenterMarginPixels=55.46545 | minPhysicalMarginUnits=42.68005 | safeHitFraction=0.8166671 | trayGapPixels=23.35393
+Apple iPhone 14 Pro | level=5 | identity/generation=5/75 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro | all five button centers share the white rim Y=-741.9999
+Apple iPhone 14 Pro | barHeight=107.8814 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.11147 | safeCenterMarginPixels=55.46545 | minPhysicalMarginUnits=42.68005 | safeHitFraction=0.8166671 | trayGapPixels=23.35393
+Apple iPhone 14 Pro | level=6 | identity/generation=6/76 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro | all five button centers share the white rim Y=-741.9999
+Apple iPhone 14 Pro | barHeight=107.8814 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.11147 | safeCenterMarginPixels=55.46545 | minPhysicalMarginUnits=42.68005 | safeHitFraction=0.8166671 | trayGapPixels=23.35393
+Apple iPhone 14 Pro | level=7 | identity/generation=7/77 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro | all five button centers share the white rim Y=-741.9999
+Apple iPhone 14 Pro | barHeight=107.8814 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=-32.11147 | safeCenterMarginPixels=55.46545 | minPhysicalMarginUnits=42.68005 | safeHitFraction=0.8166671 | trayGapPixels=23.35393
+Apple iPhone 14 Pro Max | level=1 | identity/generation=1/78 | all 24 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro Max | all five button centers share the white rim Y=-742.0002
+Apple iPhone 14 Pro Max | barHeight=101.2182 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | bottomGapUnits=-0.0001220703 | minButtonSafeMarginPixels=-35.49641 | safeCenterMarginPixels=61.31128 | minPhysicalMarginUnits=37.11829 | safeHitFraction=0.8166654 | trayGapPixels=25.81543
+Apple iPhone 14 Pro Max | level=2 | identity/generation=2/79 | all 80 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro Max | all five button centers share the white rim Y=-742.0002
+Apple iPhone 14 Pro Max | barHeight=101.2181 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=-35.49641 | safeCenterMarginPixels=61.31128 | minPhysicalMarginUnits=37.11829 | safeHitFraction=0.8166654 | trayGapPixels=25.81543
+Apple iPhone 14 Pro Max | level=3 | identity/generation=3/80 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro Max | all five button centers share the white rim Y=-742.0002
+Apple iPhone 14 Pro Max | barHeight=101.2181 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=-35.49641 | safeCenterMarginPixels=61.31128 | minPhysicalMarginUnits=37.11829 | safeHitFraction=0.8166654 | trayGapPixels=25.81543
+Apple iPhone 14 Pro Max | level=4 | identity/generation=4/81 | all 203 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro Max | all five button centers share the white rim Y=-742.0002
+Apple iPhone 14 Pro Max | barHeight=101.2181 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=-35.49641 | safeCenterMarginPixels=61.31128 | minPhysicalMarginUnits=37.11829 | safeHitFraction=0.8166654 | trayGapPixels=25.81543
+Apple iPhone 14 Pro Max | level=5 | identity/generation=5/82 | all 200 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro Max | all five button centers share the white rim Y=-742.0002
+Apple iPhone 14 Pro Max | barHeight=101.2181 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=-35.49641 | safeCenterMarginPixels=61.31128 | minPhysicalMarginUnits=37.11829 | safeHitFraction=0.8166654 | trayGapPixels=25.81543
+Apple iPhone 14 Pro Max | level=6 | identity/generation=6/83 | all 191 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro Max | all five button centers share the white rim Y=-742.0002
+Apple iPhone 14 Pro Max | barHeight=101.2181 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=-35.49641 | safeCenterMarginPixels=61.31128 | minPhysicalMarginUnits=37.11829 | safeHitFraction=0.8166654 | trayGapPixels=25.81543
+Apple iPhone 14 Pro Max | level=7 | identity/generation=7/84 | all 170 item alpha outlines reachable after occlusion removal and allowed pan
+Apple iPhone 14 Pro Max | all five button centers share the white rim Y=-742.0002
+Apple iPhone 14 Pro Max | barHeight=101.2181 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=-35.49641 | safeCenterMarginPixels=61.31128 | minPhysicalMarginUnits=37.11829 | safeHitFraction=0.8166654 | trayGapPixels=25.81543

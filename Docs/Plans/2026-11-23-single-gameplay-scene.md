@@ -68,6 +68,6 @@
 
 - [x] Migrate fixture setup and fake gateways, preserving real button/command flow assertions.
 - [x] Run complete EditMode/PlayMode suites at portrait 720x1560; investigate all failures without weakening assertions.
-- [ ] Verify seven presentations, source hashes, three build scenes and native runtime 12 iPhone 12/13/14 profiles; record Editor resource lifecycle/performance measurements.
-- [ ] Run project validator, compiler/console audit and fresh-context whole-branch review; fix substantive findings with regression tests.
-- [ ] Update verified evidence, retain rollback files, commit final changes and restore a clean usable Editor scene.
+- [x] Verify seven presentations, source hashes, three build scenes and native runtime 12 iPhone 12/13/14 profiles; record Editor resource lifecycle/performance measurements.
+- [x] Run project validator, compiler/console audit and fresh-context whole-branch review; fix substantive findings with regression tests.
+- [x] Update verified evidence, retain rollback files, commit final changes and restore a clean usable Editor scene.
