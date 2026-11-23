@@ -65,7 +65,7 @@ namespace ClutterHunt
             source.gameObject.SetActive(false);
 
             var check = matching ? PickupCheck(from + Vector2.up * 18, 1f) : null;
-            const float liftDuration = 0.14f;
+            var liftDuration = matching ? 0.05f : 0.14f;
             var lifted = from + Vector2.up * 20f;
             for (var elapsed = 0f; elapsed < liftDuration; elapsed += Time.unscaledDeltaTime)
             {
@@ -79,7 +79,9 @@ namespace ClutterHunt
             if (check != null)
                 Destroy(check.gameObject);
 
-            var duration = Mathf.Clamp(Vector2.Distance(lifted, destination) / 2300f, 0.20f, 0.44f);
+            var distance = Vector2.Distance(lifted, destination);
+            var duration = matching ? Mathf.Clamp(distance / 3400f, 0.12f, 0.28f) :
+                Mathf.Clamp(distance / 2300f, 0.20f, 0.44f);
             var absoluteSize = new Vector2(source.sizeDelta.x * Mathf.Abs(originalScale.x),
                 source.sizeDelta.y * Mathf.Abs(originalScale.y));
             var fit = (matching ? 34f : 59f) / Mathf.Max(absoluteSize.x, absoluteSize.y);
@@ -99,7 +101,7 @@ namespace ClutterHunt
             {
                 orderCounts[pickup.Destination].text = $"{pickup.Order.target}/{pickup.Order.target}";
                 var complete = PickupCheck(Vector2.down * 30f, 1.2f, orderBoxes[pickup.Destination]);
-                yield return new WaitForSecondsRealtime(0.22f);
+                yield return new WaitForSecondsRealtime(0.10f);
                 Destroy(complete.gameObject);
             }
             FinishPickup(pickup);
