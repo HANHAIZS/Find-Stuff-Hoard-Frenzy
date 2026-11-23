@@ -1,7 +1,7 @@
 using QFramework;
 namespace ClutterHunt
 {
-    public sealed class ProgressSystem : AbstractSystem
+    public sealed partial class ProgressSystem : AbstractSystem
     {
         private ProgressModel model;
         private bool pending;

@@ -22,7 +22,7 @@ namespace ClutterHunt
         }
     }
 
-    public sealed class LevelModel : AbstractModel
+    public sealed partial class LevelModel : AbstractModel
     {
         public const int OpenOrders = 2;
         public const int StashCapacity = 5;

@@ -3,7 +3,7 @@ using GameFoundation.Core;
 using QFramework;
 namespace ClutterHunt
 {
-    public sealed class WalletSystem : AbstractSystem
+    public sealed partial class WalletSystem : AbstractSystem
     {
         public const int MaxEnergy=5;
         public const int CoinAddition=1600;
@@ -31,6 +31,9 @@ namespace ClutterHunt
         }
         internal void Add(WalletCurrency currency)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(DeveloperInputBlocked)return;
+#endif
             if(menu.Loading.Value||menu.SettingsOpen.Value||menu.ShopPurchaseOpen.Value||menu.LevelQuitOpen.Value||menu.EnergyShortageOpen.Value)return;
             var now=clock.UtcNow.UtcDateTime.Ticks;
             pending|=RecoverAt(now);
@@ -47,6 +50,9 @@ namespace ClutterHunt
         }
         internal bool TrySpendEnergy()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(DeveloperInputBlocked)return false;
+#endif
             if(menu.Loading.Value||menu.SettingsOpen.Value||menu.ShopPurchaseOpen.Value||menu.LevelQuitOpen.Value||menu.EnergyShortageOpen.Value)return false;
             var now=clock.UtcNow.UtcDateTime.Ticks;
             pending|=RecoverAt(now);
@@ -64,6 +70,9 @@ namespace ClutterHunt
         }
         internal bool TrySpendCoins(int amount)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(DeveloperInputBlocked)return false;
+#endif
             if (amount <= 0 || menu.Loading.Value || menu.SettingsOpen.Value || menu.ShopPurchaseOpen.Value ||
                 menu.LevelQuitOpen.Value || menu.EnergyShortageOpen.Value || model.Coins.Value < amount) return false;
             model.Coins.Value -= amount;
@@ -74,6 +83,9 @@ namespace ClutterHunt
 
         internal bool BuyEnergy()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(DeveloperInputBlocked)return false;
+#endif
             if (!menu.EnergyShortageOpen.Value || menu.Loading.Value || menu.SettingsOpen.Value ||
                 menu.ShopPurchaseOpen.Value || menu.LevelQuitOpen.Value) return false;
             pending |= RecoverAt(clock.UtcNow.UtcDateTime.Ticks);

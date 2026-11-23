@@ -23,11 +23,15 @@ namespace ClutterHunt
         }
         private void ApplyMenuInput()
         {
-            var open=model.SettingsOpen.Value||model.ShopPurchaseOpen.Value||model.EnergyShortageOpen.Value;var loading=model.Loading.Value;
+            var developmentBlocked=false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            developmentBlocked=model.DeveloperPanelOpen.Value||model.DeveloperBusy.Value;
+#endif
+            var open=model.SettingsOpen.Value||model.ShopPurchaseOpen.Value||model.EnergyShortageOpen.Value||developmentBlocked;var loading=model.Loading.Value;
             pageInput.interactable=pageInput.blocksRaycasts=!loading&&!open;
             if(popupHost!=null)
             {
-                popupInput.interactable=popupInput.blocksRaycasts=!loading;
+                popupInput.interactable=popupInput.blocksRaycasts=!loading&&!developmentBlocked;
             }
         }
         private void ShowSettings()

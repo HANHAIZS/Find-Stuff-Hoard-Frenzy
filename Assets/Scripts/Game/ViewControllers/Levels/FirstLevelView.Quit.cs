@@ -24,10 +24,14 @@ namespace ClutterHunt
             if (pageInput == null || navigation == null) return;
             SetPageInput(!GameplayModalOpen);
             victorySettlement?.RefreshInteraction();
+            var developerBlocked=false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            developerBlocked=navigation.DeveloperPanelOpen.Value||navigation.DeveloperBusy.Value;
+#endif
             if (popupInput != null)
-                popupInput.interactable = !navigation.Loading.Value;
+                popupInput.interactable = !navigation.Loading.Value&&!developerBlocked;
             if (resultInput != null)
-                resultInput.interactable = resultInput.blocksRaycasts = !navigation.Loading.Value && !navigation.EnergyShortageOpen.Value;
+                resultInput.interactable = resultInput.blocksRaycasts = !navigation.Loading.Value && !navigation.EnergyShortageOpen.Value&&!developerBlocked;
         }
 
         private void OpenLevelQuit()

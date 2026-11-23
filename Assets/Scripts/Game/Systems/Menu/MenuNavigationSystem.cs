@@ -4,7 +4,7 @@ using UnityEngine;
 namespace ClutterHunt
 {
     // One transaction owns resource preparation, scene activation, view readiness and energy reservation.
-    public sealed class MenuNavigationSystem : AbstractSystem
+    public sealed partial class MenuNavigationSystem : AbstractSystem
     {
         private const float SweepSeconds=.85f,FullHoldSeconds=.12f;
         public float ForegroundTimeoutSeconds { get; set; }=30f;
@@ -30,7 +30,11 @@ namespace ClutterHunt
             wallet=this.GetSystem<WalletSystem>();gateway=this.GetUtility<ISceneLoadingGateway>();
             provider=this.GetUtility<ILevelPresentationProvider>();
         }
-        private bool Blocked=>recovering||request!=null||menu.Loading.Value||menu.SettingsOpen.Value||menu.ShopPurchaseOpen.Value||menu.LevelQuitOpen.Value||menu.EnergyShortageOpen.Value;
+        private bool Blocked=>recovering||request!=null||menu.Loading.Value||menu.SettingsOpen.Value||menu.ShopPurchaseOpen.Value||menu.LevelQuitOpen.Value||menu.EnergyShortageOpen.Value
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            ||menu.DeveloperPanelOpen.Value||menu.DeveloperBusy.Value
+#endif
+            ;
         internal bool Open(int level,MenuTab menuTab=MenuTab.Home)
         {
             if(Blocked)return false;

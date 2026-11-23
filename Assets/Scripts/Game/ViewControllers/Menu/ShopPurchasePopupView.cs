@@ -35,6 +35,9 @@ namespace ClutterHunt
         }
         private void CloseFromInput()
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(menu!=null&&menu.DeveloperKeyboardBlocked)return;
+#endif
             if(initialized&&IsOpen&&menu.ShopPurchaseOpen.Value&&!menu.Loading.Value)Close();
         }
         public void Open(object arguments)

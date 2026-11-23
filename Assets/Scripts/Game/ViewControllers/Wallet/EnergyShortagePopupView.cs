@@ -39,7 +39,11 @@ namespace ClutterHunt
             initialized = true;
         }
         private bool CanAct => initialized && IsOpen && isActiveAndEnabled &&
-            menu.EnergyShortageOpen.Value && !menu.Loading.Value;
+            menu.EnergyShortageOpen.Value && !menu.Loading.Value
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            && !menu.DeveloperKeyboardBlocked
+#endif
+            ;
         private void CloseFromInput() { if (CanAct) Close(); }
         private void BuyFromInput()
         {

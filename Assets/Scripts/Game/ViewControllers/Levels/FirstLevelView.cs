@@ -111,7 +111,11 @@ namespace ClutterHunt
                 BuildLayers();
                 foreach(var sprite in itemSprites)sprites.Add(sprite.name,sprite);
                 InitializeCategoryNames();BuildBoard();BuildHomeNavigation();BuildLevelSettings();
-                InitializeStorageFullFailure();Restart();
+                InitializeStorageFullFailure();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                InitializeDeveloperPresentation();
+#endif
+                Restart();
                 IsReady=true;
                 this.SendCommand(new GameplayReadyCommand(gameplayGeneration));
                 RefreshLevelInput();
@@ -141,6 +145,9 @@ namespace ClutterHunt
                 this.SendCommand(new AdvanceSceneTransitionCommand(Time.unscaledDeltaTime,!applicationPaused&&(Application.isEditor||applicationFocused)));
             if(!IsReady)return;
             TickLevelClock(true);
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(navigation.DeveloperKeyboardBlocked)return;
+#endif
             if (Input.GetKeyDown(KeyCode.Escape))
             {
                 if (StorageFullFailureVisible) OpenStorageFullMenu(MenuTab.Home);

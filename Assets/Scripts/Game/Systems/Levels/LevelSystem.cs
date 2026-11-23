@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ClutterHunt
 {
-    public sealed class LevelSystem : AbstractSystem
+    public sealed partial class LevelSystem : AbstractSystem
     {
         private LevelModel model;
         private BoardGeometry board;
@@ -46,6 +46,9 @@ namespace ClutterHunt
 
         internal Pickup Pick(Vector2 position)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(menu.DeveloperPanelOpen.Value||menu.DeveloperBusy.Value)return new Pickup(PickupStatus.Ignored);
+#endif
             if (board == null || model.Status != LevelStatus.Playing)
                 return new Pickup(PickupStatus.Ignored);
 
@@ -121,7 +124,11 @@ namespace ClutterHunt
                 model.ElapsedSeconds += System.Math.Max(0, now - clockCheckpoint);
             clockCheckpoint = now;
             clockRunning = active && model.Definition != null && model.Status == LevelStatus.Playing &&
-                !menu.SettingsOpen.Value && !menu.LevelQuitOpen.Value && !menu.EnergyShortageOpen.Value && !menu.Loading.Value;
+                !menu.SettingsOpen.Value && !menu.LevelQuitOpen.Value && !menu.EnergyShortageOpen.Value && !menu.Loading.Value
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                && !menu.DeveloperPanelOpen.Value && !menu.DeveloperBusy.Value
+#endif
+                ;
         }
 
         private void CheckVictory()

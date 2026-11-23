@@ -33,6 +33,9 @@ namespace ClutterHunt
             RegisterSystem(new ProgressSystem());
             RegisterSystem(new MenuNavigationSystem());
             RegisterSystem(new LevelSystem());
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            RegisterSystem(new DeveloperToolsSystem());
+#endif
         }
     }
 }

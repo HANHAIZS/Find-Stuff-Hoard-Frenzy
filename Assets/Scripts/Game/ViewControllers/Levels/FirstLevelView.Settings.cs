@@ -15,6 +15,9 @@ namespace ClutterHunt
         private RectTransform levelSettingsGear;
 
         private bool GameplayModalOpen =>
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            (navigation!=null&&navigation.DeveloperPanelOpen.Value)||
+#endif
             VictoryVisible || StorageFullFailureVisible ||
             (modal != null && modal.gameObject.activeSelf) ||
             (levelSettings != null && levelSettings.IsOpen) ||
@@ -121,6 +124,9 @@ namespace ClutterHunt
         private void OnDestroy()
         {
             IsReady=false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            DisposeDeveloperPresentation();
+#endif
             if(sceneNavigation!=null&&gameplayGeneration!=0)this.SendCommand(new ReleaseGameplayViewCommand(gameplayGeneration));
             sprites.Clear();itemSprites=null;study=null;backgroundExtension=null;
             DisposeVictory();

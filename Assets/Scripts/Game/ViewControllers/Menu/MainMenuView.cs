@@ -93,6 +93,9 @@ namespace ClutterHunt
             BindSettings();
             BindEnergyShortage();
             BindSceneTransition();
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            BindDeveloperPresentation();
+#endif
             BindShop();
             BindRank();
             BindTeam();
@@ -151,7 +154,11 @@ namespace ClutterHunt
         private void Update()
         {
             if (!initialized) return;
-            if(model.SettingsOpen.Value&&Input.GetKeyDown(KeyCode.Escape)&&settingsPopup!=null)settingsPopup.Close();
+            if(model.SettingsOpen.Value
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                &&!model.DeveloperKeyboardBlocked
+#endif
+                &&Input.GetKeyDown(KeyCode.Escape)&&settingsPopup!=null)settingsPopup.Close();
             TickWallet();
             TickShopHeader(Time.unscaledDeltaTime);
             TickSceneTransition();

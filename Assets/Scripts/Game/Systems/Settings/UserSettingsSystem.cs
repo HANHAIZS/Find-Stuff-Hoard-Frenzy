@@ -1,7 +1,7 @@
 using QFramework;
 namespace ClutterHunt
 {
-    public sealed class UserSettingsSystem : AbstractSystem
+    public sealed partial class UserSettingsSystem : AbstractSystem
     {
         private UserSettingsModel model;private MenuModel menu;private bool pending;
         protected override void OnInit()
@@ -10,6 +10,9 @@ namespace ClutterHunt
         }
         internal void Toggle(UserSetting setting)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            if(menu.DeveloperPanelOpen.Value||menu.DeveloperBusy.Value)return;
+#endif
             if(!menu.SettingsOpen.Value||menu.Loading.Value||menu.LevelQuitOpen.Value||menu.EnergyShortageOpen.Value)return;
             switch(setting)
             {
