@@ -89,6 +89,7 @@ namespace ClutterHunt
             var destination = matching ? OrderPosition(pickup.Destination) + Vector2.up * 53f :
                 StashPosition(pickup.Destination);
             var ghost = Picture("Collecting", effects, boardItems[pickup.Item].sprite, from, source.sizeDelta, Color.white);
+            collectionGhost=ghost;
             var fly = ghost.rectTransform;
             var originalScale = ScaleInEffects(source);
             var originalRotation = source.localRotation;
@@ -97,6 +98,7 @@ namespace ClutterHunt
             source.gameObject.SetActive(false);
 
             var check = matching ? PickupCheck(from + Vector2.up * 18, 1f) : null;
+            collectionMark=check;
             var liftDuration = matching ? 0.05f : 0.14f;
             var lifted = from + Vector2.up * 20f;
             for (var elapsed = 0f; elapsed < liftDuration; elapsed += Time.unscaledDeltaTime)
@@ -110,6 +112,7 @@ namespace ClutterHunt
             }
             if (check != null)
                 Destroy(check.gameObject);
+            collectionMark=null;
 
             var distance = Vector2.Distance(lifted, destination);
             var duration = matching ? Mathf.Clamp(distance / 3400f, 0.12f, 0.28f) :
@@ -133,9 +136,12 @@ namespace ClutterHunt
             {
                 orderCounts[pickup.Destination].text = $"{pickup.Order.target}/{pickup.Order.target}";
                 var complete = PickupCheck(Vector2.down * 30f, 1.2f, orderBoxes[pickup.Destination]);
+                collectionMark=complete;
                 yield return new WaitForSecondsRealtime(0.10f);
                 Destroy(complete.gameObject);
+                collectionMark=null;
             }
+            yield return AnimateStashTransfers();
             FinishPickup(pickup);
             if (feedbackVersion == categoryFeedbackVersion) ShowStashCategory(pickup);
         }
@@ -143,6 +149,7 @@ namespace ClutterHunt
         private void FinishPickupFlight(Pickup pickup, Image ghost)
         {
             Destroy(ghost.gameObject);
+            collectionGhost=null;
             if (pickup.Status == PickupStatus.Order)
             {
                 var index = pickup.Destination;

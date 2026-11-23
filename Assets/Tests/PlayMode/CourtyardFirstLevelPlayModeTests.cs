@@ -84,6 +84,70 @@ public sealed class CourtyardFirstLevelPlayModeTests
         }
         return -1;
     }
+    private int[] returnedItems;
+    private IEnumerator TriggerStashReturn()
+    {
+        yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.8f);
+        for(var i=0;i<2;i++){Assert.That(Pick(View,5,false),Is.GreaterThanOrEqualTo(0));yield return Idle(View);}
+        Assert.That(Model.Stash.Count,Is.EqualTo(2));
+        for(var attempt=0;attempt<24;attempt++)
+        {
+            var before=Model.Stash.ToArray();Assert.That(Pick(View,null,true),Is.GreaterThanOrEqualTo(0));
+            returnedItems=before.Where(item=>!Model.Stash.Contains(item)).ToArray();
+            if(returnedItems.Length>0)yield break;
+            yield return Idle(View);
+        }
+        Assert.Fail("Expected a replacement order to collect the two waiting cans.");
+    }
+    [UnityTest] public IEnumerator WaitingItemsVisiblyFlyFromStashToReplacementBasketExactlyOnce()
+    {
+        yield return TriggerStashReturn();Assert.That(returnedItems,Has.Length.EqualTo(2));
+        var view=View;var effects=view.transform.Find("Safe Area/Layers/Effects");
+        var icons=(Image[])typeof(FirstLevelView).GetField("stashIcons",Private).GetValue(view);
+        Assert.That(icons.Count(icon=>icon.gameObject.activeSelf),Is.EqualTo(2),"Keep source icons until their flights launch.");
+        var seen=new HashSet<int>();var travel=new Dictionary<int,Vector2>();var movement=0f;var deadline=Time.realtimeSinceStartup+3f;
+        while((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(view)&&Time.realtimeSinceStartup<deadline)
+        {
+            var ghost=effects.Find("Stash To Basket");
+            if(ghost!=null)
+            {
+                var image=ghost.GetComponent<Image>();Assert.That(image.raycastTarget,Is.False);
+                var id=ghost.GetInstanceID();var point=((RectTransform)ghost).anchoredPosition;seen.Add(id);
+                if(travel.ContainsKey(id))movement=Mathf.Max(movement,Vector2.Distance(point,travel[id]));else travel[id]=point;
+                Assert.That(view.GetComponentsInChildren<VictorySettlementPopupView>(),Is.Empty,"Result must wait for visual transfers.");
+            }
+            yield return null;
+        }
+        Assert.That(seen.Count,Is.EqualTo(2),"Every consumed stash item needs its own flight.");Assert.That(movement,Is.GreaterThan(50f));
+        Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(view),Is.False);
+        Assert.That(Model.Stash,Is.Empty);Assert.That(icons.All(icon=>!icon.gameObject.activeSelf),Is.True);
+        yield return null;Assert.That(effects.Find("Stash To Basket"),Is.Null);
+    }
+    [UnityTest] public IEnumerator ReceivingBasketIsRevealedBeforeItsFirstStashFlight()
+    {
+        yield return TriggerStashReturn();var view=View;
+        var transfers=(IEnumerable<StashToOrderEvent>)typeof(FirstLevelView).GetField("stashTransfers",Private).GetValue(view);
+        var transfer=transfers.First();var boxes=(RectTransform[])typeof(FirstLevelView).GetField("orderBoxes",Private).GetValue(view);
+        var basket=boxes[transfer.Destination];basket.gameObject.SetActive(false);
+        var locked=new GameObject("Previously locked basket",typeof(RectTransform),typeof(Image)).GetComponent<Image>();locked.transform.SetParent(view.transform,false);
+        typeof(FirstLevelView).GetField("lockedOrder",Private).SetValue(view,locked);
+        var effects=view.transform.Find("Safe Area/Layers/Effects");var deadline=Time.realtimeSinceStartup+3f;
+        while(effects.Find("Stash To Basket")==null&&(bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(view)&&Time.realtimeSinceStartup<deadline)yield return null;
+        Assert.That(effects.Find("Stash To Basket"),Is.Not.Null);
+        Assert.That(basket.gameObject.activeInHierarchy,Is.True,"An unlocked receiving basket must be visible while the item is flying.");
+        Assert.That(locked.gameObject.activeSelf,Is.False,"The old lock surface must retire before arrival.");
+    }
+    [UnityTest] public IEnumerator DisablingOrReplayingDuringStashTransferLeavesNoGhostsOrDuplicateItems()
+    {
+        yield return TriggerStashReturn();var view=View;var effects=view.transform.Find("Safe Area/Layers/Effects");var deadline=Time.realtimeSinceStartup+3f;
+        while(effects.Find("Stash To Basket")==null&&(bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(view)&&Time.realtimeSinceStartup<deadline)yield return null;
+        Assert.That(effects.Find("Stash To Basket"),Is.Not.Null,"Need a live stash flight to exercise cancellation.");
+        var count=Model.RemainingCount;view.gameObject.SetActive(false);yield return new WaitForSecondsRealtime(.3f);
+        Assert.That(effects.Find("Stash To Basket"),Is.Null);Assert.That(Model.RemainingCount,Is.EqualTo(count));Assert.That(Model.Stash,Is.Empty);
+        view.gameObject.SetActive(true);Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(view),Is.False);typeof(FirstLevelView).GetMethod("Restart",Private).Invoke(view,null);yield return new WaitForSecondsRealtime(.3f);
+        Assert.That(Model.RemainingCount,Is.EqualTo(24));Assert.That(Model.Stash,Is.Empty);Assert.That(effects.Find("Stash To Basket"),Is.Null);
+        Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(view),Is.False);
+    }
     [UnityTest] public IEnumerator CourtyardItemsRemainVisibleAndPlayThroughStashWinReplayAndContinue()
     {
         yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.8f);

@@ -167,8 +167,10 @@ namespace ClutterHunt
                     index++;
                     continue;
                 }
+                var item=stash[index];
                 stash.RemoveAt(index);
                 model.AddToOrder(slot);
+                this.SendEvent(new StashToOrderEvent(item,slot,order,model.CollectedAt(slot)));
             }
         }
 

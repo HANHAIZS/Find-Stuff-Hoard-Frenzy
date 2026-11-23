@@ -112,6 +112,7 @@ namespace ClutterHunt
         {
             TickLevelClock(false);
             CancelBlockedShake();
+            CancelCollectionFeedback();
             CancelCategoryFeedback();
             SuspendVictory();
             storageFullFailure?.Close();
@@ -125,6 +126,7 @@ namespace ClutterHunt
         private void OnDestroy()
         {
             IsReady=false;
+            stashTransferSubscription?.UnRegister();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             DisposeDeveloperPresentation();
 #endif

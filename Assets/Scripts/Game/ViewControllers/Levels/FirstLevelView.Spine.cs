@@ -30,7 +30,7 @@ namespace ClutterHunt
             var basket = spineBaskets[pickup.Destination];
             if (basket == null) return false;
             var current = model.OrderAt(pickup.Destination);
-            basket.Receive(current != pickup.Order, current != null);
+            basket.Receive(current != pickup.Order, current != null || HasStashTransfersFor(pickup.Destination));
             return true;
         }
     }

@@ -112,6 +112,7 @@ namespace ClutterHunt
                 foreach(var sprite in itemSprites)sprites.Add(sprite.name,sprite);
                 InitializeCategoryNames();BuildBoard();BuildHomeNavigation();BuildLevelSettings();
                 InitializeStorageFullFailure();
+                InitializeStashTransfers();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                 InitializeDeveloperPresentation();
 #endif
@@ -303,9 +304,12 @@ namespace ClutterHunt
             if (!this.SendCommand(new UnlockLevelStorageCommand(stashSlot)))
                 return;
 
-            RenderState();
-            if (model.Status != LevelStatus.Playing)
-                ShowResult();
+            if(stashTransfers.Count>0)collectionRoutine=StartCoroutine(AnimateUnlockedStashTransfers());
+            else
+            {
+                RenderState();
+                if(model.Status!=LevelStatus.Playing)ShowResult();
+            }
         }
 
         public void OnPointerClick(PointerEventData eventData)
@@ -328,13 +332,14 @@ namespace ClutterHunt
                 case PickupStatus.Order:
                 case PickupStatus.Stash:
                     CancelBlockedShake();
-                    StartCoroutine(AnimatePickup(pickup));
+                    collectionRoutine=StartCoroutine(AnimatePickup(pickup));
                     break;
             }
         }
 
         private void FinishPickup(Pickup pickup)
         {
+            collectionRoutine=null;
             busy = false;
             RenderState();
             if (model.Status != LevelStatus.Playing)
@@ -365,6 +370,7 @@ namespace ClutterHunt
                     continue;
 
                 var item = model.StashedItemAt(i);
+                displayedStashItems[i]=item;
                 icon.gameObject.SetActive(item >= 0);
                 if (item >= 0)
                     icon.sprite = boardItems[item].sprite;
@@ -391,6 +397,7 @@ namespace ClutterHunt
                 if (orderBoxes[i] != null)
                     ResetOrderLanding(i);
             CancelBlockedShake();
+            CancelCollectionFeedback();
             CancelCategoryFeedback();
             victorySettlement?.ResetRound(); victoryConfetti?.Stop();
             this.SendCommand(new StartLevelCommand(definition,levelNumber));
