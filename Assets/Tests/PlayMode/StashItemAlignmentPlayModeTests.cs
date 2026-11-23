@@ -80,7 +80,7 @@ public sealed class StashItemAlignmentPlayModeTests
             {
                 for (var level = 1; level <= 7; level++)
                 {
-                    yield return SceneManager.LoadSceneAsync("Level" + level.ToString("00")); for (var f = 0; f < 10; f++) yield return null;
+                    yield return GameplayTestSupport.LoadLevel(level); for (var f = 0; f < 10; f++) yield return null;
                     var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>(); var type = typeof(FirstLevelView);
                     var tray = (RectTransform)type.GetField("storageTray", Private).GetValue(view);
                     var effects = (RectTransform)type.GetField("effects", Private).GetValue(view);

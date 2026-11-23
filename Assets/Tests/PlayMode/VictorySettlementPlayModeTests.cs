@@ -33,7 +33,7 @@ public sealed class VictorySettlementPlayModeTests
         typeof(LevelModel).GetProperty("ElapsedSeconds").SetValue(model,seconds);
         typeof(LevelModel).GetProperty("VictoryStars").SetValue(model,stars);
         typeof(LevelModel).GetProperty("Status").SetValue(model,LevelStatus.Won);
-        app.GetModel<ProgressModel>().CompletedThrough.Value=LevelCatalog.Number(view.gameObject.scene.name);
+        app.GetModel<ProgressModel>().CompletedThrough.Value=model.CurrentLevel;
         typeof(FirstLevelView).GetMethod("ShowResult",Private).Invoke(view,null);
     }
     private static Transform Popup(FirstLevelView v)=>v.transform.Find("Safe Area/Layers/Popups/Victory Settlement Popup");
@@ -47,7 +47,7 @@ public sealed class VictorySettlementPlayModeTests
     private static Transform Continue(Transform p)=>p.Find("PopupContent/Settlement/Continue");
     [UnityTest] public IEnumerator TwoStagesAnimateWithOriginalArtAndConfettiWithoutClickThrough()
     {
-        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Assert.That(Popup(v),Is.Null);
         Time.timeScale=0;Win(v);yield return null;var p=Popup(v);Assert.That(p,Is.Not.Null,"Two-stage victory popup is missing.");
         Assert.That(p.GetComponentsInChildren<Canvas>(true),Is.Empty);
@@ -70,31 +70,31 @@ public sealed class VictorySettlementPlayModeTests
     }
     [UnityTest] public IEnumerator InsufficientEnergyKeepsSettlementThenContinueLoadsNextOnlyOnce()
     {
-        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;var w=app.GetModel<WalletModel>();w.Energy.Value=0;
         Win(v);yield return null;var p=Popup(v);Assert.That(p,Is.Not.Null,"Two-stage victory popup is missing.");Click(p.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
         Click(Continue(p));yield return new WaitForSecondsRealtime(.3f);
         Assert.That(app.GetModel<MenuModel>().EnergyShortageOpen.Value,Is.True);Assert.That(p.gameObject.activeSelf,Is.True);
         var shortage=v.GetComponentsInChildren<EnergyShortagePopupView>(true).Single().transform;
         var close=shortage.GetComponentsInChildren<Button>(true).First(x=>x.name=="Close");Click(close.transform);yield return new WaitForSecondsRealtime(.25f);
-        w.Energy.Value=3;Click(Continue(p));Continue(p).GetComponent<Button>().onClick.Invoke();Assert.That(w.Energy.Value,Is.EqualTo(2));
-        for(var i=0;i<240&&SceneManager.GetActiveScene().name!="Level04";i++)yield return null;
-        Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("Level04"));Assert.That(w.Energy.Value,Is.EqualTo(2));
+        var beforeContinue=app.GetModel<LevelModel>().ReadyGeneration;w.Energy.Value=3;Click(Continue(p));Continue(p).GetComponent<Button>().onClick.Invoke();Assert.That(w.Energy.Value,Is.EqualTo(2));
+        yield return GameplayTestSupport.WaitForLevelReady(4,beforeContinue);
+        Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(4));Assert.That(w.Energy.Value,Is.EqualTo(2));
     }
     [UnityTest] public IEnumerator FinalAvailableLevelReturnsHomeWithoutSpendingEnergy()
     {
-        yield return SceneManager.LoadSceneAsync("Level07");for(var i=0;i<12;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(7);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var w=ClutterHuntApp.Interface.GetModel<WalletModel>();var energy=w.Energy.Value;
         Win(v,901,1);yield return null;var p=Popup(v);Assert.That(p,Is.Not.Null,"Two-stage victory popup is missing.");Click(p.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
         Assert.That(p.Find("PopupContent/Settlement/StarLeft").gameObject.activeSelf,Is.True);
         Assert.That(p.Find("PopupContent/Settlement/StarCenter").gameObject.activeSelf,Is.False);
         Assert.That(p.Find("PopupContent/Settlement/StarRight").gameObject.activeSelf,Is.False);
-        Click(Continue(p));for(var i=0;i<240&&SceneManager.GetActiveScene().name!="MainMenu";i++)yield return null;
+        Click(Continue(p));yield return GameplayTestSupport.WaitForMenuReady();
         Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("MainMenu"));Assert.That(w.Energy.Value,Is.EqualTo(energy));
     }
     [UnityTest] public IEnumerator BackgroundAndOwnerDisableExcludeWaitingFromTheRealRound()
     {
-        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var model=ClutterHuntApp.Interface.GetModel<LevelModel>();
         typeof(FirstLevelView).GetMethod("OnApplicationFocus",Private).Invoke(v,new object[]{true});
         typeof(FirstLevelView).GetMethod("OnApplicationPause",Private).Invoke(v,new object[]{true});var before=model.ElapsedSeconds;
@@ -106,7 +106,7 @@ public sealed class VictorySettlementPlayModeTests
     }
     [UnityTest] public IEnumerator FocusAndPauseCallbacksExcludeBackgroundInEitherOrder()
     {
-        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var model=ClutterHuntApp.Interface.GetModel<LevelModel>();
         var focus=typeof(FirstLevelView).GetMethod("OnApplicationFocus",Private);var pause=typeof(FirstLevelView).GetMethod("OnApplicationPause",Private);
         Assert.That(focus,Is.Not.Null,"Desktop focus loss must suspend the round with runInBackground enabled.");
@@ -131,7 +131,7 @@ public sealed class VictorySettlementPlayModeTests
             try
             {
                 gameType.GetProperty("selectedSizeIndex").SetValue(window,index,null);window.Repaint();
-                yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+                yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
                 var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(v);yield return new WaitForSecondsRealtime(.72f);var popup=Popup(v);Assert.That(popup,Is.Not.Null);
                 System.IO.Directory.CreateDirectory("/private/tmp/victory-implementation/captures");
                 var logo="/private/tmp/victory-implementation/captures/Logo-"+viewport.x+"x"+viewport.y+"-"+Guid.NewGuid().ToString("N")+".png";
@@ -162,7 +162,7 @@ public sealed class VictorySettlementPlayModeTests
     }
     [UnityTest] public IEnumerator DecorativeStarRaysProduceVisiblePixels()
     {
-        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(v);yield return null;var popup=Popup(v);Click(popup.Find("DimBackground"));
         yield return new WaitForSecondsRealtime(3f);var stage=popup.Find("PopupContent/Settlement");
         foreach(Transform child in stage)if(child.name!="StarRays")child.gameObject.SetActive(false);
@@ -179,7 +179,7 @@ public sealed class VictorySettlementPlayModeTests
     }
     [UnityTest] public IEnumerator GoldStarContoursFitInsideTheirOwnFrameSockets()
     {
-        yield return SceneManager.LoadSceneAsync("Level03");yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);yield return null;
         var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Prefabs/UI/Popups/VictorySettlementPopup.prefab");
         var stage=prefab.transform.Find("PopupContent/Settlement");var plate=stage.Find("StarBase").GetComponent<Image>();
         int width,height;var pixels=ReadSourcePixels(plate.sprite,out width,out height);var plateRect=DrawnRect(plate);
@@ -232,7 +232,7 @@ public sealed class VictorySettlementPlayModeTests
     }
     [UnityTest] public IEnumerator MissingPresentationUsesTheExistingResultFallback()
     {
-        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var field=typeof(FirstLevelView).GetField("victorySettlementResource",Private);
         Assert.That(field,Is.Not.Null,"Victory resource configuration is missing.");field.SetValue(v,"MissingVictoryPopup");
         LogAssert.Expect(LogType.Warning,"Missing or invalid victory popup: MissingVictoryPopup");Win(v);yield return null;

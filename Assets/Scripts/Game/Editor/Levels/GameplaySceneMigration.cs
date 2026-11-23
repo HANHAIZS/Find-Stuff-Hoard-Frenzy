@@ -17,6 +17,8 @@ namespace ClutterHunt.Editor
         public static void Export()
         {
             RequireSavedEditor();
+            if(typeof(FirstLevelView).GetField("encryptedLevel",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)==null)
+            {ValidateExport();return;}
             var setup=EditorSceneManager.GetSceneManagerSetup();
             var staged=new List<LevelPresentation>();
             try
@@ -62,6 +64,24 @@ namespace ClutterHunt.Editor
                 foreach(var asset in staged)if(asset!=null)UnityEngine.Object.DestroyImmediate(asset);
                 EditorSceneManager.RestoreSceneManagerSetup(setup);
             }
+        }
+        [MenuItem("Clutter Hunt/Levels/Install Shared Gameplay Scene")]
+        public static void InstallSharedScene()
+        {
+            RequireSavedEditor();ValidateExport();
+            var setup=EditorSceneManager.GetSceneManagerSetup();
+            try
+            {
+                if(AssetDatabase.LoadAssetAtPath<SceneAsset>(GameplayPath)==null&&!AssetDatabase.CopyAsset("Assets/Scenes/Level01.unity",GameplayPath))
+                    throw new InvalidOperationException("Unable to copy shared scene shell.");
+                var scene=EditorSceneManager.OpenScene(GameplayPath,OpenSceneMode.Single);
+                var view=scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<FirstLevelView>(true)).Single();
+                // Native serialization drops retired per-level fields; shared Inspector bindings remain.
+                EditorUtility.SetDirty(view);EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+                EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Scenes/Startup.unity",true),new EditorBuildSettingsScene("Assets/Scenes/MainMenu.unity",true),new EditorBuildSettingsScene(GameplayPath,true)};
+                AssetDatabase.SaveAssets();
+            }
+            finally{EditorSceneManager.RestoreSceneManagerSetup(setup);}
         }
         public static string ValidateExport()
         {

@@ -31,7 +31,7 @@ public sealed class ExtraStoragePlayModeTests
     {
         for(var level=1;level<=7;level++)
         {
-            yield return SceneManager.LoadSceneAsync("Level"+level.ToString("00"));for(var i=0;i<8;i++)yield return null;
+            yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<8;i++)yield return null;
             var view=Object.FindObjectOfType<FirstLevelView>();var hud=view.transform.Find("Safe Area/Layers/HUD");
             foreach(var button in view.GetComponentsInChildren<Button>(true))if(button.name!="DimBackground"&&button.name!="Backdrop")Assert.That(button.GetComponent<UiButtonPress>(),Is.Not.Null,button.name);
             var m=ClutterHuntApp.Interface.GetModel<LevelModel>();Assert.That(m.OrderSlotCount,Is.EqualTo(3));Assert.That(m.CurrentStashCapacity,Is.EqualTo(7));
@@ -88,7 +88,7 @@ public sealed class ExtraStoragePlayModeTests
             {
                 foreach(var level in new[]{1,3,7})
                 {
-                    yield return SceneManager.LoadSceneAsync("Level"+level.ToString("00"));for(var i=0;i<12;i++)yield return null;
+                    yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<12;i++)yield return null;
                     var view=Object.FindObjectOfType<FirstLevelView>();var hud=view.transform.Find("Safe Area/Layers/HUD");Canvas.ForceUpdateCanvases();
                     foreach(var name in new[]{"Stash Tray","Tool Navigation/Tool 1","Tool Navigation/Tool 4","Level Settings","Order 1","Order 3"})
                     {

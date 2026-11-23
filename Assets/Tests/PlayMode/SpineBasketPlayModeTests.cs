@@ -34,7 +34,7 @@ public sealed class SpineBasketPlayModeTests
     {
         for (var level = 1; level <= 7; level++)
         {
-            yield return SceneManager.LoadSceneAsync("Level" + level.ToString("00"));
+            yield return GameplayTestSupport.LoadLevel(level);
             yield return new WaitForSecondsRealtime(.6f);
             var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>();
             var hud = view.transform.Find("Safe Area/Layers/HUD");
@@ -95,7 +95,7 @@ public sealed class SpineBasketPlayModeTests
 
     [UnityTest] public IEnumerator MissingOrInvalidTemplateLeavesStaticHudUsable()
     {
-        yield return SceneManager.LoadSceneAsync("Level01"); yield return null;
+        yield return GameplayTestSupport.LoadLevel(1); yield return null;
         var method = typeof(FirstLevelView).Assembly.GetType("ClutterHunt.SpineOrderBasket").GetMethod("TryMount", BindingFlags.Public | BindingFlags.Static);
         var parent = new GameObject("Fallback basket", typeof(RectTransform), typeof(Image));
         var invalid = new GameObject("Invalid template", typeof(RectTransform), typeof(SkeletonGraphic));
@@ -124,7 +124,7 @@ public sealed class SpineBasketPlayModeTests
             gameType.GetProperty("selectedSizeIndex").SetValue(window, index, null); window.Repaint();
             try
             {
-                yield return SceneManager.LoadSceneAsync("Level01"); yield return new WaitForSecondsRealtime(.7f);
+                yield return GameplayTestSupport.LoadLevel(1); yield return new WaitForSecondsRealtime(.7f);
                 ScreenCapture.CaptureScreenshot(folder + "/Level1-" + vp.x + "x" + vp.y + ".png"); for (var f = 0; f < 12; f++) yield return null;
                 var graphics = UnityEngine.Object.FindObjectsOfType<SkeletonGraphic>();
                 foreach (var graphic in graphics) { graphic.freeze = true; graphic.Skeleton.SetToSetupPose(); graphic.AnimationState.SetAnimation(0, "wupin", false); graphic.Update(0); }

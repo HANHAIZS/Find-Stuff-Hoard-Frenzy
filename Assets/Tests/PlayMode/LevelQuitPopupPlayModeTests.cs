@@ -49,7 +49,7 @@ public sealed class LevelQuitPopupPlayModeTests
             gameType.GetProperty("selectedSizeIndex").SetValue(window,index,null);window.Repaint();
             try
             {
-                yield return SceneManager.LoadSceneAsync("Level03");for(var f=0;f<12;f++)yield return null;
+                yield return GameplayTestSupport.LoadLevel(3);for(var f=0;f<12;f++)yield return null;
                 var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var flags=BindingFlags.Instance|BindingFlags.NonPublic;
                 var board=(RectTransform)typeof(FirstLevelView).GetField("board",flags).GetValue(view);
                 var portrait=typeof(FirstLevelView).GetField("portraitScale",flags).GetValue(view);

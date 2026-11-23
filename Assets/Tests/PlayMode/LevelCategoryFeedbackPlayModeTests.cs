@@ -38,7 +38,7 @@ public sealed class LevelCategoryFeedbackPlayModeTests
     }
     private IEnumerator Load(string name = "Level03")
     {
-        yield return SceneManager.LoadSceneAsync(name); loaded = SceneManager.GetActiveScene();
+        yield return GameplayTestSupport.LoadLevel(LevelCatalog.Number(name)); loaded = SceneManager.GetActiveScene();
         yield return new WaitForSecondsRealtime(.78f);
     }
     private static FirstLevelView View => UnityEngine.Object.FindObjectOfType<FirstLevelView>();

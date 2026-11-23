@@ -91,7 +91,7 @@ public sealed class EnergyShortagePopupPlayModeTests
         view.enabled=false;yield return null;Assert.That(popup.IsOpen,Is.False);Assert.That(Menu.EnergyShortageOpen.Value,Is.False);
         Assert.That(App.GetUtility<UiPopupRouter>().ActiveView,Is.Null);view.enabled=true;
         Click(Control("PageContent/HomeContent/PlayButton"));yield return null;Assert.That(Popup,Is.SameAs(popup));
-        yield return SceneManager.LoadSceneAsync("Level01");yield return null;
+        yield return GameplayTestSupport.LoadLevel(1);yield return null;
         Assert.That(Menu.EnergyShortageOpen.Value,Is.False);Assert.That(popup==null,Is.True);Assert.That(App.GetUtility<UiPopupRouter>().ActiveView,Is.Null);
     }
     [UnityTest] public IEnumerator InsufficientCoinsKeepPopupAndFailedReplayRestoresResult()
@@ -102,7 +102,7 @@ public sealed class EnergyShortagePopupPlayModeTests
         Assert.That(App.SendCommand<bool>(new SpendEnergyCommand()),Is.True);Click(Control("PageContent/HomeContent/PlayButton"));yield return null;
         Click(Popup.transform.Find("PopupContent/Buy"));yield return new WaitForSecondsRealtime(.18f);Assert.That(Popup.IsOpen,Is.True);
         Assert.That(Wallet.Coins.Value,Is.EqualTo(700));Assert.That(Wallet.Energy.Value,Is.Zero);Assert.That(Menu.Notice.Value,Is.EqualTo("Not enough coins."));
-        Click(Popup.transform.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(.18f);yield return SceneManager.LoadSceneAsync("Level01");for(var i=0;i<8;i++)yield return null;
+        Click(Popup.transform.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(.18f);yield return GameplayTestSupport.LoadLevel(1);for(var i=0;i<8;i++)yield return null;
         var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var model=App.GetModel<LevelModel>();var definition=model.Definition;
         typeof(LevelModel).GetProperty("Status").SetValue(model,LevelStatus.Failed);
         typeof(FirstLevelView).GetMethod("ShowResult",Flags).Invoke(view,null);yield return null;
@@ -131,7 +131,7 @@ public sealed class EnergyShortagePopupPlayModeTests
             {
                 foreach(var scene in new[]{"MainMenu","Level03"})
                 {
-                    yield return SceneManager.LoadSceneAsync(scene);for(var i=0;i<12;i++)yield return null;EmptyEnergy();
+                    yield return GameplayTestSupport.LoadSceneOrLevel(scene);for(var i=0;i<12;i++)yield return null;EmptyEnergy();
                     Transform result=null;
                     if(scene=="MainMenu")Click(Control("PageContent/HomeContent/PlayButton"));
                     else

@@ -73,12 +73,13 @@ public sealed class MainMenuPlayModeTests
     }
     [UnityTest] public IEnumerator StartOpensLabelledLevelAndReturningHomeKeepsProgress()
     {
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         Assert.That(Control("PageContent/HomeContent/PlayButton/ProgressLabel").GetComponent<Text>().text,Is.EqualTo("Level 1"));
         Click(Control("PageContent/HomeContent/PlayButton"));
         Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Loading.Value,Is.True);
         Assert.That(ClutterHuntApp.Interface.SendCommand<bool>(new OpenGameSceneCommand()),Is.False);
-        yield return WaitForScene("Level01");yield return null;
+        yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);yield return null;
         var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
         Assert.That(view,Is.Not.Null);
         Assert.That(view.transform.Find("Safe Area/Layers/HUD/Header"), Is.Null);
@@ -89,6 +90,7 @@ public sealed class MainMenuPlayModeTests
     }
     [UnityTest] public IEnumerator ProgressLabelAndUnlockedButtonsFollowRealVictory()
     {
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         var app=ClutterHuntApp.Interface;
         var definition=new LevelDefinition{
@@ -100,12 +102,13 @@ public sealed class MainMenuPlayModeTests
         Click(Control("Navigation/LevelsTab"));yield return new WaitForSecondsRealtime(0.25f);
         Assert.That(Control("PageContent/LevelsContent/Level02").GetComponent<Button>().interactable,Is.True);
         Assert.That(Control("PageContent/LevelsContent/Level03").GetComponent<Button>().interactable,Is.False);
-        Click(Control("PageContent/LevelsContent/Level02"));yield return WaitForScene("Level02");yield return null;
+        Click(Control("PageContent/LevelsContent/Level02"));yield return GameplayTestSupport.WaitForLevelReady(2,beforeNavigation);yield return null;
         Assert.That(UnityEngine.Object.FindObjectOfType<FirstLevelView>(),Is.Not.Null);
     }
     [UnityTest] public IEnumerator ExistingNextLevelButtonAcceptsItsAuthoredScenePath()
     {
-        yield return SceneManager.LoadSceneAsync("Level01"); yield return null;
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
+        yield return GameplayTestSupport.LoadLevel(1); yield return null;
         var app=ClutterHuntApp.Interface;
         var definition=new LevelDefinition{
             title="Test",shapes=new[]{new LevelShape {category=1,outline=new[]{new Vector2(-20,-20),new Vector2(20,-20),new Vector2(20,20),new Vector2(-20,20)}}},
@@ -119,7 +122,7 @@ public sealed class MainMenuPlayModeTests
         Assert.That(popup,Is.Not.Null);Click(popup.Find("DimBackground"));yield return null;
         var next=popup.Find("PopupContent/Settlement/Continue");
         Assert.That(next.Find("Caption").GetComponent<Text>().text,Is.EqualTo("Continue"));
-        Click(next);yield return WaitForScene("Level02");yield return null;
+        beforeNavigation=app.GetModel<LevelModel>().ReadyGeneration;Click(next);yield return GameplayTestSupport.WaitForLevelReady(2,beforeNavigation);yield return null;
         Assert.That(UnityEngine.Object.FindObjectOfType<FirstLevelView>(),Is.Not.Null);
     }
     [UnityTest] public IEnumerator SingleOpaqueSelectionGlidesAndKeepsVelocityWhenRetargeted()
@@ -201,7 +204,7 @@ public sealed class MainMenuPlayModeTests
         Canvas.ForceUpdateCanvases();
         var homeCaption=Control("Navigation/HomeTab/CaptionGroup/Caption").GetComponent<Text>();
         Assert.That(homeCaption.cachedTextGenerator.vertexCount,Is.GreaterThan(4),"The MikadoBlack caption must fit its line box.");
-        yield return SceneManager.LoadSceneAsync("Level01");yield return null;
+        yield return GameplayTestSupport.LoadLevel(1);yield return null;
         var level=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
         foreach(var label in level.GetComponentsInChildren<Text>(true))
         {
@@ -214,6 +217,7 @@ public sealed class MainMenuPlayModeTests
     }
     [UnityTest] public IEnumerator WalletHudAddsExactlyOnceAndPersistsAcrossTabsAndScenes()
     {
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         var app=ClutterHuntApp.Interface;var wallet=app.GetModel<WalletModel>();
         Assert.That(Control("WalletHud/Coins/AmountPanel/Balance").GetComponent<Text>().text,Is.EqualTo("1600"));
@@ -221,7 +225,7 @@ public sealed class MainMenuPlayModeTests
         for(var i=0;i<3;i++)Click(Control("WalletHud/Coins/Add"));
         Assert.That(wallet.Coins.Value,Is.EqualTo(6400));
         Click(Control("WalletHud/Energy/Add"));Assert.That(wallet.Energy.Value,Is.EqualTo(5));
-        Click(Control("PageContent/HomeContent/PlayButton"));yield return WaitForScene("Level01");yield return null;
+        Click(Control("PageContent/HomeContent/PlayButton"));yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);yield return null;
         Assert.That(wallet.Energy.Value,Is.EqualTo(4),"Entry must be charged once, not again during level Start.");
         Assert.That(app.SendCommand<bool>(new OpenGameSceneCommand(0)), Is.True);
         yield return WaitForScene("MainMenu");yield return null;
@@ -239,6 +243,7 @@ public sealed class MainMenuPlayModeTests
     }
     [UnityTest] public IEnumerator ZeroEnergyBlocksStartAndOneAddedPointAllowsOneEntry()
     {
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         var app=ClutterHuntApp.Interface;var wallet=app.GetModel<WalletModel>();
         for(var i=0;i<5;i++)Assert.That(app.SendCommand<bool>(new SpendEnergyCommand()),Is.True);
@@ -249,14 +254,15 @@ public sealed class MainMenuPlayModeTests
         var shortage=UnityEngine.Object.FindObjectOfType<EnergyShortagePopupView>();
         Assert.That(shortage,Is.Not.Null);Click(shortage.transform.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(.18f);yield return null;
         Click(Control("WalletHud/Energy/Add"));Assert.That(wallet.Energy.Value,Is.EqualTo(1));
-        Click(Control("PageContent/HomeContent/PlayButton"));yield return WaitForScene("Level01");yield return null;
+        Click(Control("PageContent/HomeContent/PlayButton"));yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);yield return null;
         Assert.That(wallet.Energy.Value,Is.Zero);
     }
     [UnityTest] public IEnumerator RestartCostsOneAndInsufficientEnergyPreservesTheCurrentRound()
     {
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         var app=ClutterHuntApp.Interface;Click(Control("PageContent/HomeContent/PlayButton"));
-        yield return WaitForScene("Level01");yield return null;
+        yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);yield return null;
         var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var wallet=app.GetModel<WalletModel>();
         typeof(LevelModel).GetProperty("Status").SetValue(app.GetModel<LevelModel>(), LevelStatus.Failed);
         typeof(FirstLevelView).GetMethod("ShowResult", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(view, null);
@@ -342,7 +348,7 @@ public sealed class MainMenuPlayModeTests
         var point=RectTransformUtility.WorldToScreenPoint(null,((RectTransform)Control("WalletHud/Coins/Add")).TransformPoint(((RectTransform)Control("WalletHud/Coins/Add")).rect.center));
         var data=new PointerEventData(EventSystem.current){position=point};var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);
         Assert.That(hits[0].gameObject.transform.IsChildOf(popup.transform),Is.True);
-        yield return SceneManager.LoadSceneAsync("Level01");yield return null;
+        yield return GameplayTestSupport.LoadLevel(1);yield return null;
         Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().SettingsOpen.Value,Is.False);
         Assert.That(ClutterHuntApp.Interface.GetUtility<GameFoundation.UI.UiPopupRouter>().ActiveView,Is.Null);
         Assert.That(UnityEngine.Object.FindObjectsOfType<SettingsPopupView>(true),Is.Empty);
@@ -360,6 +366,7 @@ public sealed class MainMenuPlayModeTests
     }
     [UnityTest] public IEnumerator MenuEntryShowsTransitionUntilReadyAndChargesOnce()
     {
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         // ScreenCapture needs the rendered GameView, unlike the logic-only scene tests.
         var gameView=UnityEditor.EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));gameView.Repaint();
         yield return SceneManager.LoadSceneAsync("MainMenu");for(var i=0;i<8;i++)yield return null;
@@ -385,7 +392,7 @@ public sealed class MainMenuPlayModeTests
         }
         Assert.That(fullAt,Is.GreaterThan(0),"Real entry must render 100% before activation.");
         Assert.That(Time.realtimeSinceStartup-fullAt,Is.GreaterThanOrEqualTo(0.10f),"The full state should remain visible briefly.");
-        yield return WaitForScene("Level01");yield return null;
+        yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);yield return null;
         var writeDeadline=Time.realtimeSinceStartup+5;
         while(!System.IO.File.Exists(capture)&&Time.realtimeSinceStartup<writeDeadline)yield return null;
         Assert.That(System.IO.File.Exists(capture),Is.True);
@@ -398,11 +405,12 @@ public sealed class MainMenuPlayModeTests
     }
     [UnityTest] public IEnumerator DestroyingMenuOwnerReleasesRealHeldActivation()
     {
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         var app=ClutterHuntApp.Interface;Click(Control("PageContent/HomeContent/PlayButton"));
         Assert.That(app.GetModel<MenuModel>().Loading.Value,Is.True);
         UnityEngine.Object.Destroy(Root.gameObject);yield return null;
-        yield return WaitForScene("Level01");yield return null;
+        yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);yield return null;
         Assert.That(app.GetModel<MenuModel>().Loading.Value,Is.False);
         Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(4));
     }
@@ -414,7 +422,7 @@ public sealed class MainMenuPlayModeTests
             typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView"));
         gameView.Repaint();
 #endif
-        yield return SceneManager.LoadSceneAsync("Level01");
+        yield return GameplayTestSupport.LoadLevel(1);
         for (var i = 0; i < 8; i++)
             yield return null;
         var app = ClutterHuntApp.Interface;
@@ -489,7 +497,7 @@ public sealed class MainMenuPlayModeTests
     [UnityTest]
     public IEnumerator QuitConfirmationCancelKeepsRoundAndConfirmedQuitReturnsHomeFree()
     {
-        yield return SceneManager.LoadSceneAsync("Level01");for(var i=0;i<10;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(1);for(var i=0;i<10;i++)yield return null;
         var app=ClutterHuntApp.Interface;var wallet=app.GetModel<WalletModel>();wallet.Energy.Value=3;
         var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var model=app.GetModel<LevelModel>();
         var remaining=model.RemainingCount;var stash=model.Stash.Count;
@@ -515,7 +523,7 @@ public sealed class MainMenuPlayModeTests
     [UnityTest]
     public IEnumerator QuitResourceFailurePreservesRailAndRetryReusesPopupAndComposesLoading()
     {
-        yield return SceneManager.LoadSceneAsync("Level03");for(var f=0;f<10;f++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);for(var f=0;f<10;f++)yield return null;
         var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;
         var menu=app.GetModel<MenuModel>();var model=app.GetModel<LevelModel>();var remaining=model.RemainingCount;
         var layers=view.transform.Find("Safe Area/Layers");var key=typeof(FirstLevelView).GetField("levelQuitResource",BindingFlags.Instance|BindingFlags.NonPublic);
@@ -564,7 +572,7 @@ public sealed class MainMenuPlayModeTests
 #endif
         foreach (var level in new[] { 1, 2, 3, 4, 5, 6, 7 })
         {
-            yield return SceneManager.LoadSceneAsync(LevelCatalog.SceneName(level));
+            yield return GameplayTestSupport.LoadLevel(level);
             for (var frame = 0; frame < 8; frame++)
                 yield return null;
             var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>();
@@ -602,9 +610,8 @@ public sealed class MainMenuPlayModeTests
     }
     private static IEnumerator WaitForScene(string scene)
     {
-        var deadline=Time.realtimeSinceStartup+15;
-        while(SceneManager.GetActiveScene().name!=scene&&Time.realtimeSinceStartup<deadline)yield return null;
-        Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo(scene));
+        Assert.That(scene,Is.EqualTo("MainMenu"),"Level navigation waits must use explicit generation/identity.");
+        yield return GameplayTestSupport.WaitForMenuReady();
     }
     [UnityTest] public IEnumerator CurrencyGroupsFollowTabsAndRestoreCurrentValuesWithoutDuplicateControls()
     {

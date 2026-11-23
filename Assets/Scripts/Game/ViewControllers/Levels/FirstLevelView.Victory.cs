@@ -73,7 +73,7 @@ namespace ClutterHunt
             victoryActionInProgress = true;
             try
             {
-                var target = !string.IsNullOrEmpty(nextScene) && Application.CanStreamedLevelBeLoaded(nextScene) ? LevelCatalog.Number(nextScene) : 0;
+                var target=nextLevel;
                 if (!this.SendCommand<bool>(new OpenGameSceneCommand(target)))
                 {
                     if (target > 0 && storageFullWallet.Energy.Value <= 0) OpenEnergyShortage();

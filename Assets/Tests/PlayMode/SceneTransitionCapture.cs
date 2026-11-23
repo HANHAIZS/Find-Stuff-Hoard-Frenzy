@@ -46,7 +46,8 @@ public sealed class SceneTransitionCapture
                 var menu=UnityEngine.Object.FindObjectOfType<MainMenuView>();var app=ClutterHuntApp.Interface;var model=app.GetModel<MenuModel>();
                 menu.transform.Find("Content/Layers/Pages/SafeArea/PageContent/HomeContent/PlayButton").GetComponent<Button>().onClick.Invoke();
                 var root=menu.transform.Find("Content/Layers/Blockers/Transition");var frame=(RectTransform)root.Find("ProgressFrame");
-                gateway.Operation.Progress=0.75f;
+                var preparedUntil=Time.realtimeSinceStartup+10;while(ClutterHuntApp.Interface.GetSystem<MenuNavigationSystem>().PreparedContent==null&&Time.realtimeSinceStartup<preparedUntil)yield return null;
+                Assert.That(gateway.Operation,Is.Not.Null);gateway.Operation.Progress=0.75f;
                 if(viewport.x==720)
                 {
                     for(var i=0;i<16;i++){ScreenCapture.CaptureScreenshot(Path.Combine(frames,"frame-"+i.ToString("000")+".png"));yield return new WaitForSecondsRealtime(0.05f);}
@@ -70,7 +71,10 @@ public sealed class SceneTransitionCapture
                 ScreenCapture.CaptureScreenshot(Path.Combine(folder,"Loading-Full-"+viewport.x+"x"+viewport.y+".png"));for(var i=0;i<8;i++)yield return null;
                 Assert.That(frame.Find("Percent").GetComponent<Text>().text,Is.EqualTo("100%"));
                 Assert.That(fill.rect.width,Is.EqualTo(((RectTransform)fill.parent).rect.width).Within(0.1f));
-                gateway.ActiveSceneName="Level01";gateway.Operation.Finish();Assert.That(model.Loading.Value,Is.False);
+                gateway.ActiveSceneName="Gameplay";gateway.Operation.Finish();
+                var nav=app.GetSystem<MenuNavigationSystem>();var content=nav.PreparedContent;
+                app.SendCommand(new StartLevelCommand(content.Definition,1));app.SendCommand(new GameplayReadyCommand(nav.PendingGeneration));
+                var cleanupUntil=Time.realtimeSinceStartup+10;while(model.Loading.Value&&Time.realtimeSinceStartup<cleanupUntil)yield return null;Assert.That(model.Loading.Value,Is.False);
             }
             finally
             {

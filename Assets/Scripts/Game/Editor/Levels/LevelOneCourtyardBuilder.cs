@@ -16,7 +16,6 @@ namespace ClutterHunt.Editor
         public const string BackgroundPath = "Assets/Sprites/Level01/Courtyard.png";
         public const string CushionPath = "Assets/Sprites/Level01/CourtyardItems/CourtyardCushion.png";
         private const string LevelPath = "Assets/Levels/Level01.bytes";
-        private const string ScenePath = "Assets/Scenes/Level01.unity";
         private struct Item
         {
             public int category; public string path; public float u, v, width, angle;
@@ -108,18 +107,14 @@ namespace ClutterHunt.Editor
             var verified = EncryptedLevelReader.Read(bytes);
             if (verified.placements.Length != 24 || verified.orders.Length != 6 || verified.orders.Any(order=>order.target!=4))
                 throw new InvalidOperationException("Invalid courtyard counts.");
-            File.WriteAllBytes(LevelPath,bytes);
+            if(!File.Exists(LevelPath)||JsonUtility.ToJson(EncryptedLevelReader.Read(File.ReadAllBytes(LevelPath)))!=JsonUtility.ToJson(verified))
+                File.WriteAllBytes(LevelPath,bytes);
             AssetDatabase.ImportAsset(LevelPath,ImportAssetOptions.ForceSynchronousImport);
-            var scene=EditorSceneManager.OpenScene(ScenePath);
-            var view=scene.GetRootGameObjects().SelectMany(root=>root.GetComponentsInChildren<FirstLevelView>(true)).Single();
-            var serialized=new SerializedObject(view);
-            serialized.FindProperty("study").objectReferenceValue=background;
-            serialized.FindProperty("horizontalRoom").boolValue=false;
-            serialized.FindProperty("encryptedLevel").objectReferenceValue=AssetDatabase.LoadAssetAtPath<TextAsset>(LevelPath);
-            var references=serialized.FindProperty("itemSprites");references.arraySize=sprites.Length;
-            for(var i=0;i<sprites.Length;i++)references.GetArrayElementAtIndex(i).objectReferenceValue=sprites[i];
-            serialized.ApplyModifiedPropertiesWithoutUndo();
-            EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
+            var presentation=AssetDatabase.LoadAssetAtPath<LevelPresentation>(GameplaySceneMigration.PresentationPath(1));
+            if(presentation==null)throw new InvalidOperationException("Export level presentations before rebuilding the courtyard.");
+            presentation.levelId=1;presentation.background=background;presentation.horizontalRoom=false;presentation.nextLevel=2;
+            presentation.encryptedLevel=AssetDatabase.LoadAssetAtPath<TextAsset>(LevelPath);presentation.itemSprites=sprites;
+            presentation.Validate(1);EditorUtility.SetDirty(presentation);
             AssetDatabase.SaveAssets();
             Debug.Log("COURTYARD_LEVEL01_BUILT items=24 categories=6 opening=Paper Cups,Hats,Balls");
         }

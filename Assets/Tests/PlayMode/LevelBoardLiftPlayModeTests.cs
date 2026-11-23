@@ -46,7 +46,7 @@ public sealed class LevelBoardLiftPlayModeTests
             {
                 for(var level=1;level<=7;level++)
                 {
-                    yield return SceneManager.LoadSceneAsync("Level"+level.ToString("00"));for(var i=0;i<10;i++)yield return null;Canvas.ForceUpdateCanvases();
+                    yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<10;i++)yield return null;Canvas.ForceUpdateCanvases();
                     var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var board=Board(view);var room=(RectTransform)board.parent;
                     var originalLift=room.anchoredPosition.y;var layout=Layout(view);var type=layout.GetType();
                     var additional=type.GetField("additionalRoomLift",Private);var invalidation=type.GetField("lastPixels",Private);var refresh=type.GetMethod("Refresh",Private);
@@ -73,7 +73,7 @@ public sealed class LevelBoardLiftPlayModeTests
     {
         foreach(var level in new[]{2,7})
         {
-            yield return SceneManager.LoadSceneAsync("Level"+level.ToString("00"));for(var i=0;i<10;i++)yield return null;
+            yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<10;i++)yield return null;
             var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var board=Board(view);var app=ClutterHuntApp.Interface;var model=app.GetModel<LevelModel>();
             var system=app.GetSystem<LevelSystem>();var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(system);
             var remaining=typeof(LevelModel).GetProperty("RemainingItems",Private).GetValue(model,null);var canUse=typeof(FirstLevelView).GetMethod("CanUseBoard",Private);

@@ -26,9 +26,10 @@ public sealed class StartupTransitionPlayModeTests
         var r=(RectTransform)t;var p=new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,r.TransformPoint(r.rect.center)),button=PointerEventData.InputButton.Left};
         var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(p,hits);Assert.That(hits,Is.Not.Empty,"Expected an actual UI hit: "+t.name);ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,p,ExecuteEvents.pointerClickHandler);
     }
-    private static IEnumerator WaitScene(string name){var until=Time.realtimeSinceStartup+15;while(SceneManager.GetActiveScene().name!=name&&Time.realtimeSinceStartup<until)yield return null;Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo(name));yield return null;}
+    private static IEnumerator WaitScene(string name){Assert.That(name,Is.EqualTo("MainMenu"));yield return GameplayTestSupport.WaitForMenuReady();}
     [UnityTest]public IEnumerator RealStartupLoadsMenuWithoutChargeAndHomeDoesNotReplayIt()
     {
+        var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         EditorWindow.GetWindow(typeof(Editor).Assembly.GetType("UnityEditor.GameView")).Repaint();
         yield return SceneManager.LoadSceneAsync("Startup");
         var app=ClutterHuntApp.Interface;var menu=app.GetModel<MenuModel>();var wallet=app.GetModel<WalletModel>();
@@ -44,7 +45,7 @@ public sealed class StartupTransitionPlayModeTests
         Assert.That(wallet.Energy.Value,Is.EqualTo(5));Assert.That(UnityEngine.Object.FindObjectOfType<MainMenuView>(),Is.Not.Null);
         var root=UnityEngine.Object.FindObjectOfType<MainMenuView>().transform;Click(root.Find("Content/Layers/Pages/SafeArea/PageContent/HomeContent/PlayButton"));
         Assert.That(root.Find("Content/Layers/Blockers/Transition/Background").GetComponent<Image>().sprite.name,Is.EqualTo("LevelBackground"));
-        yield return WaitScene("Level01");Assert.That(wallet.Energy.Value,Is.EqualTo(4));
+        yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);Assert.That(wallet.Energy.Value,Is.EqualTo(4));
         Assert.That(app.SendCommand<bool>(new OpenGameSceneCommand(0)),Is.True);yield return WaitScene("MainMenu");
         Assert.That(UnityEngine.Object.FindObjectOfType<StartupView>(),Is.Null);Assert.That(menu.Loading.Value||menu.TransitionVisible.Value,Is.False);Assert.That(wallet.Energy.Value,Is.EqualTo(4));
     }
@@ -77,11 +78,15 @@ public sealed class StartupTransitionPlayModeTests
                 yield return Capture("Startup-"+viewport.x+"x"+viewport.y+".png");
                 gateway.Op.Progress=.9f;until=Time.realtimeSinceStartup+5;while(model.LoadingProgress.Value<1&&Time.realtimeSinceStartup<until)yield return null;Assert.That(model.LoadingProgress.Value,Is.EqualTo(1));
                 gateway.ActiveSceneName="MainMenu";gateway.Op.Finish();yield return SceneManager.LoadSceneAsync("MainMenu");for(var i=0;i<8;i++)yield return null;
-                var menu=UnityEngine.Object.FindObjectOfType<MainMenuView>();Click(menu.transform.Find("Content/Layers/Pages/SafeArea/PageContent/HomeContent/PlayButton"));
+                var previousOperation=gateway.Op;var menu=UnityEngine.Object.FindObjectOfType<MainMenuView>();Click(menu.transform.Find("Content/Layers/Pages/SafeArea/PageContent/HomeContent/PlayButton"));
+                until=Time.realtimeSinceStartup+5;while(ReferenceEquals(gateway.Op,previousOperation)&&Time.realtimeSinceStartup<until)yield return null;Assert.That(gateway.Op,Is.Not.SameAs(previousOperation));
                 root=menu.transform.Find("Content/Layers/Blockers/Transition");Assert.That(root.gameObject.activeInHierarchy,Is.True);gateway.Op.Progress=.65f;
                 until=Time.realtimeSinceStartup+5;while(model.LoadingProgress.Value<.65f&&Time.realtimeSinceStartup<until)yield return null;yield return null;Canvas.ForceUpdateCanvases();CheckLayout(root,"LevelBackground");
                 yield return Capture("LevelEntry-"+viewport.x+"x"+viewport.y+".png");
-                gateway.ActiveSceneName="Level01";gateway.Op.Finish();Assert.That(model.Loading.Value,Is.False);
+                gateway.ActiveSceneName="Gameplay";gateway.Op.Finish();
+                var nav=ClutterHuntApp.Interface.GetSystem<MenuNavigationSystem>();var content=nav.PreparedContent;
+                ClutterHuntApp.Interface.SendCommand(new StartLevelCommand(content.Definition,1));ClutterHuntApp.Interface.SendCommand(new GameplayReadyCommand(nav.PendingGeneration));
+                var cleanupUntil=Time.realtimeSinceStartup+10;while(model.Loading.Value&&Time.realtimeSinceStartup<cleanupUntil)yield return null;Assert.That(model.Loading.Value,Is.False);
             }
             finally{gameType.GetProperty("selectedSizeIndex").SetValue(window,original,null);group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{index});}
         }

@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using QFramework;
 using UnityEngine;
@@ -12,11 +13,17 @@ namespace ClutterHunt
     public sealed partial class FirstLevelView : ClutterHuntController, IPointerClickHandler,
         IBeginDragHandler, IDragHandler, IEndDragHandler
     {
-        [SerializeField] private TextAsset encryptedLevel;
-        [SerializeField] private string nextScene;
-        [SerializeField] private bool horizontalRoom;
-        [SerializeField] private Sprite[] itemSprites;
-        [SerializeField] private Sprite study;
+        private bool horizontalRoom;
+        private Sprite[] itemSprites;
+        private Sprite study;
+        private Material backgroundExtension;
+        private int levelNumber,nextLevel;
+        private long gameplayGeneration;
+        private MenuNavigationSystem sceneNavigation;
+        public bool IsReady { get; private set; }
+#if UNITY_EDITOR
+        public static int EditorPreviewLevel { get; set; }=1;
+#endif
         [SerializeField] private Sprite header;
         [SerializeField] private Sprite slotBar;
         [SerializeField] private Sprite orderBox;
@@ -73,44 +80,66 @@ namespace ClutterHunt
         private bool busy;
         private float noticeUntil;
 
-        private void Start()
+        private IEnumerator Start()
         {
-            font = interfaceFont;
-            if (font == null)
-                font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-
-            var levelNumber = LevelCatalog.Number(gameObject.scene.name);
-            useCompactHud = levelNumber >= 1 && levelNumber <= 7;
-            BuildLayers();
+            font=interfaceFont!=null?interfaceFont:Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            model=this.GetModel<LevelModel>();navigation=this.GetModel<MenuModel>();
+            sceneNavigation=this.GetSystem<MenuNavigationSystem>();
+            if(gameObject.scene.name!=LevelCatalog.GameplayScene)
+            {
+                BootstrapFailure("Open the shared Gameplay scene to preview a level.");
+                this.SendCommand(new InvalidGameplayContextCommand());yield break;
+            }
+#if UNITY_EDITOR
+            if(sceneNavigation.PendingGeneration==0)this.SendCommand<bool>(new PreviewGameplayCommand(EditorPreviewLevel));
+#endif
+            gameplayGeneration=sceneNavigation.PendingGeneration;
+            while(gameplayGeneration!=0&&sceneNavigation.PendingGeneration==gameplayGeneration&&sceneNavigation.PreparedContent==null)yield return null;
+            var prepared=sceneNavigation.PreparedContent;
+            if(gameplayGeneration==0||sceneNavigation.PendingGeneration!=gameplayGeneration||prepared==null)
+            {
+                BootstrapFailure("Unable to prepare this level. Please return home and try again.");
+                this.SendCommand(new InvalidGameplayContextCommand());yield break;
+            }
             try
             {
-                definition = EncryptedLevelReader.Read(encryptedLevel == null ? null : encryptedLevel.bytes);
-                foreach (var sprite in itemSprites)
-                    if (sprite != null)
-                        sprites.Add(sprite.name, sprite);
-
-                foreach (var shape in definition.shapes)
-                    if (!sprites.ContainsKey(shape.sprite))
-                        throw new InvalidOperationException("Missing item sprite " + shape.sprite);
-
-                model = this.GetModel<LevelModel>();
-                InitializeCategoryNames();
-                BuildBoard();
-                BuildHomeNavigation();
-                BuildLevelSettings();
-                InitializeStorageFullFailure();
-                Restart();
+                var presentation=prepared.Presentation;
+                levelNumber=presentation.levelId;nextLevel=presentation.nextLevel;
+                horizontalRoom=presentation.horizontalRoom;study=presentation.background;
+                itemSprites=presentation.itemSprites;backgroundExtension=presentation.backgroundExtension;
+                definition=prepared.Definition;useCompactHud=true;
+                BuildLayers();
+                foreach(var sprite in itemSprites)sprites.Add(sprite.name,sprite);
+                InitializeCategoryNames();BuildBoard();BuildHomeNavigation();BuildLevelSettings();
+                InitializeStorageFullFailure();Restart();
+                IsReady=true;
+                this.SendCommand(new GameplayReadyCommand(gameplayGeneration));
+                RefreshLevelInput();
             }
-            catch (Exception error)
+            catch(Exception error)
             {
-                Debug.LogError($"Could not load {gameObject.scene.name}: {error.Message}", this);
-                ShowNotice("关卡资源加载失败，请检查关卡配置。");
-                noticeUntil = float.PositiveInfinity;
+                Debug.LogWarning("Could not initialize Gameplay level "+levelNumber+": "+error.Message,this);
+                BootstrapFailure("Unable to open this level. Please return home and try again.");
+                this.SendCommand(new GameplayFailedCommand(gameplayGeneration));
             }
+        }
+        private void BootstrapFailure(string message)
+        {
+            IsReady=false;
+            var overlay=Picture("Gameplay Load Failure",transform,null,Vector2.zero,DesignSize,new Color32(245,233,213,255));
+            overlay.rectTransform.anchorMin=Vector2.zero;overlay.rectTransform.anchorMax=Vector2.one;overlay.rectTransform.sizeDelta=Vector2.zero;
+            overlay.raycastTarget=true;
+            Label("Message",overlay.transform,message,new Vector2(0,80),new Vector2(590,180),30,Ink);
+            var home=Picture("Return Home",overlay.transform,null,new Vector2(0,-80),new Vector2(300,85),new Color32(0,92,224,255));
+            Label("Caption",home.transform,"Return Home",Vector2.zero,new Vector2(300,85),30,Color.white);
+            ButtonOn(home,()=>this.SendCommand<bool>(new OpenGameSceneCommand(0)));
         }
 
         private void Update()
         {
+            if(navigation!=null&&navigation.Loading.Value)
+                this.SendCommand(new AdvanceSceneTransitionCommand(Time.unscaledDeltaTime,!applicationPaused&&(Application.isEditor||applicationFocused)));
+            if(!IsReady)return;
             TickLevelClock(true);
             if (Input.GetKeyDown(KeyCode.Escape))
             {
@@ -352,7 +381,7 @@ namespace ClutterHunt
                     ResetOrderLanding(i);
             CancelCategoryFeedback();
             victorySettlement?.ResetRound(); victoryConfetti?.Stop();
-            this.SendCommand(new StartLevelCommand(definition, LevelCatalog.Number(gameObject.scene.name)));
+            this.SendCommand(new StartLevelCommand(definition,levelNumber));
             foreach (var basket in spineBaskets) basket?.Enter();
             CloseModal();
             RenderState();
@@ -370,7 +399,7 @@ namespace ClutterHunt
             if (TryOpenStorageFullFailure()) return;
             var won = model.Status == LevelStatus.Won;
             ShowModal(won ? "所有订单已完成" : "暂存槽满了", "再玩一次", won ? victory : failure);
-            if (won && !string.IsNullOrEmpty(nextScene) && Application.CanStreamedLevelBeLoaded(nextScene))
+            if (won && nextLevel>0)
             {
                 confirmText.text = "下一关";
                 cancelText.text = "再玩一次";
@@ -428,12 +457,11 @@ namespace ClutterHunt
         private void ConfirmModal()
         {
             if (navigation.Loading.Value || navigation.EnergyShortageOpen.Value || (resultMotion!=null && resultMotion.IsClosing)) return;
-            if (model.Status == LevelStatus.Won && !string.IsNullOrEmpty(nextScene) &&
-                Application.CanStreamedLevelBeLoaded(nextScene))
+            if (model.Status == LevelStatus.Won && nextLevel>0)
             {
                 confirm.interactable = false;
                 cancel.interactable = false;
-                if (!this.SendCommand<bool>(new OpenGameSceneCommand(LevelCatalog.Number(nextScene))))
+                if (!this.SendCommand<bool>(new OpenGameSceneCommand(nextLevel)))
                 {
                     confirm.interactable = true;
                     cancel.interactable = true;
@@ -472,7 +500,8 @@ namespace ClutterHunt
         private bool CanUseBoard(Vector2 position, Camera camera)
         {
             const float hudBottom = 394.5f;
-            return RectTransformUtility.RectangleContainsScreenPoint(boardInput, position, camera) &&
+            return IsReady && model.CurrentLevel==levelNumber && model.ReadyGeneration==gameplayGeneration && !navigation.Loading.Value &&
+                   RectTransformUtility.RectangleContainsScreenPoint(boardInput, position, camera) &&
                    RectTransformUtility.ScreenPointToLocalPointInRectangle(hud, position, camera, out var point) &&
                    point.y <= (modernStorage ? OrderHudInputBottom() : hudBottom + StorageHudOffset) &&
                    (!modernStorage || point.y > hud.InverseTransformPoint(storageTray.TransformPoint(new Vector2(storageTray.rect.center.x, storageTray.rect.yMax))).y);

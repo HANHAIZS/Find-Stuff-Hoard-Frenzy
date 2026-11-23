@@ -39,7 +39,7 @@ public sealed class SettingsRailRefinementCapture
             gameType.GetProperty("selectedSizeIndex").SetValue(window,index,null);window.Repaint();
             try
             {
-                yield return SceneManager.LoadSceneAsync("Level01");yield return new WaitForSecondsRealtime(.7f);
+                yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.7f);
                 var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var hud=view.transform.Find("Safe Area/Layers/HUD");
                 var originalGear=hud.Find("Level Settings");var menu=ClutterHuntApp.Interface.GetModel<MenuModel>();
                 originalGear.GetComponent<Button>().onClick.Invoke();

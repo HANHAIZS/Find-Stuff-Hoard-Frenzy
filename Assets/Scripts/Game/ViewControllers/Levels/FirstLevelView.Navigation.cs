@@ -15,7 +15,6 @@ namespace ClutterHunt
         }
         private void BuildHomeNavigation()
         {
-            navigation = this.GetModel<MenuModel>();
             if (useCompactHud || homeNavigationIcon == null) return;
             var home = Picture("Home", hud.Find("Header"), homeNavigationIcon,
                 new Vector2(-235, 0), new Vector2(55, 55), Color.white);

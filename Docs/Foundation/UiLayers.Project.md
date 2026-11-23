@@ -128,3 +128,8 @@ MainMenuView keeps five tab hitboxes/icons/captions inside SafeArea with bottom 
 ## Fixed-height main-menu correction
 
 The latest user reference supersedes the preceding inset-expanded navigation policy. MainMenuView keeps a144design-unit normal bar and184unit selected crest at physical bottom; safe-area height is never added to either. Touch rectangles reserve the actual gesture inset, while noninteractive icons/text are arranged proportionally inside the fixed visual surfaces. HOME keeps its authored21unit gap above the crest. Existing Pages host, backdrop/underlay, popup/loading gates and selected motion are retained. First verification scope is the twelve iPhone12/13/14 portrait model configurations; see Docs/Features/main-menu.md and Evidence/main-menu/fixed-height-iphone12-14.
+
+
+## Shared Gameplay loading (2026-11-23)
+
+All seven levels now use one Gameplay scene. FirstLevelView builds the existing Pages/room and Safe Area layer hierarchy from one validated per-level presentation before reporting a matching navigation generation ready. MenuModel.Loading gates Pages/HUD/Popups through preparation, activation and controlled UnusedAssets cleanup. Existing popup keys, Replace/Stack ownership and fonts/art remain. Scene completion alone does not enable input; CurrentLevel and ReadyGeneration commit only after matching view initialization. Resource failures before activation keep the original board; activated initialization failures refund the reserved energy once and recover MainMenu. A scene-local visible return-home fallback handles missing bootstrap context. Preview is Editor-only and uses the same provider validation. No additional Canvas or permanent scene host is introduced.

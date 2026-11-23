@@ -48,8 +48,8 @@ namespace ClutterHunt
         }
         private void Update()
         {
-            if(model.Loading.Value&&model.TransitionVisible.Value)
-                this.SendCommand(new AdvanceSceneTransitionCommand(Time.unscaledDeltaTime));
+            if(model.Loading.Value)
+                this.SendCommand(new AdvanceSceneTransitionCommand(Time.unscaledDeltaTime,Application.isEditor||Application.isFocused));
         }
         private void LateUpdate(){RefreshLayout(false);}
         private void RefreshLayout(bool force)

@@ -30,7 +30,7 @@ public sealed class BottomHudSafeAreaPlayModeTests
     }
     private IEnumerator Load(int level)
     {
-        yield return SceneManager.LoadSceneAsync("Level" + level.ToString("00")); loaded = SceneManager.GetActiveScene();
+        yield return GameplayTestSupport.LoadLevel(level); loaded = SceneManager.GetActiveScene();
         yield return new WaitForSecondsRealtime(.78f); Canvas.ForceUpdateCanvases();
     }
     private static Rect In(RectTransform target, RectTransform space)

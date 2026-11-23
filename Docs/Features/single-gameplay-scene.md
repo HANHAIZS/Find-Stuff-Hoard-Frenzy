@@ -1,15 +1,15 @@
 ---
 id: single-gameplay-scene
 title: 七关共用 Gameplay 场景
-status: Implementing
+status: Verifying
 owner: Project
 created: 2026-11-23
 updated: 2026-11-23
 ---
 
-# 七关共用 Gameplay 场景——设计评审稿
+# 七关共用 Gameplay 场景
 
-本稿方案已获用户确认，实施中。输入为用户要求、当前Git基线62ae597和升级包的静态审阅；包内提示词不是执行授权。用户确认方案后，再制定实施步骤并进入代码迁移。
+本方案已获用户确认，核心迁移已实现，正在完成原生机型验证和独立审阅。输入为用户要求、当前Git基线62ae597和升级包的静态审阅；包内提示词不是执行授权。用户确认方案后，再制定实施步骤并进入代码迁移。
 
 ## Goal
 
@@ -67,7 +67,7 @@ Assets/Levels/Level01.bytes … Level07.bytes # 原路径及加密内容保持
 Assets/Sprites/...                         # 原路径及成品引用保持
 ```
 
-目录key为`Levels/LevelPresentationCatalog`；每关key为`Levels/Presentations/Level01`等。每关配置包含levelId、encryptedLevel、background、itemSprites、horizontalRoom、nextLevel。目录只保存编号和字符串key；不得再由共享场景或目录直接引用全部七关配置。
+目录key为`Levels/LevelPresentationCatalog`；每关key为`Levels/Presentations/Level01`等。每关配置包含levelId、encryptedLevel、background、itemSprites、horizontalRoom、nextLevel和第2～7关的backgroundExtension材质引用。目录只保存编号和字符串key；不得再由共享场景或目录直接引用全部七关配置。
 
 LevelCatalog.Count保持7。唯一性、1～7完整性、配置自报levelId与请求匹配、背景/引用非空、Sprite名唯一、加密验签、所有shape都有Sprite及订单总数一致均须校验。Editor全量审计七关；运行时校验当次配置。nextLevel从原nextScene迁移，验证1→2→…→7→0，不默默修正错误来源。
 
@@ -174,3 +174,15 @@ WaitForLevelReady(level, afterGeneration)必须同时检查Gameplay、实际Curr
 - 推荐轻目录＋每关独立Resources配置；保留既有加密数据、Sprite路径和QFramework架构。
 - 采用每次切关重载共享场景，当前身份与待加载目标分离，失败资金/资源按事务恢复。
 - 旧场景先退出构建并保留文件；禁止按升级包示例把“等待跳转”替换为“主动加载”。
+
+## Implementation evidence (2026-11-23)
+
+- Native export/readback: seven presentations preserve every Sprite slot, background, encrypted reference and horizontal setting; slots24/65/126/112/103/131/104; placements24/80/200/203/200/191/170; next1→2→3→4→5→6→7→0.
+- Gameplay native shell has18 dependencies and no per-level references; catalog has no PNG dependency. Build Settings exactlyStartup/MainMenu/Gameplay. Old seven scene files retained unchanged.
+- Hash audit:578 protected source PNG/encrypted/old-scene files unchanged, including all seven.bytes.
+- EditMode107/107 (75a3b67206054a47b16d2fd2042a48c4); PlayMode97/97 (28a33b572e184ecfacd574020bbbdc82). Added both readiness orderings, stale callbacks, duplicate/reentrant entry, resource failure, background-excluded timeout, activated recovery, destroyed-owner timeout, real async leases and two actual1→2→7→menu cycles.
+- Native tools repeated twice: export validation, shared scene installation, courtyard build and shared-font setup preserve nine configuration/scene GUIDs and all seven encrypted byte files. Font maintenance updates fonts only, avoiding a navigation-art rebuild.
+- Scene-local tick drives normal loading; a temporary onBeforeRender callback covers destroyed loading owners, checks the last advanced frame, and unsubscribes on completion/abandonment. No permanent GameObject or Canvas added.
+- Resource sample lives in Docs/Evidence/single-gameplay-scene/resource-lifecycle-editor.json once final evidence is collected. Two cycles show one live presentation/lease in Gameplay and zero on menu, and the retired configuration object is actually unloaded. Editor texture sums include Editor-wide resources; no device savings claim.
+- Existing replay energy charge is preserved; draft claim of free replay corrected from source audit.
+- Pending:84 native Simulator combinations (seven levels × twelve iPhone12/13/14 profiles), fresh-context branch review and final restored Editor state.

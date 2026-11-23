@@ -66,7 +66,7 @@ public sealed class LevelBackgroundExtensionPlayModeTests
     {
         for(var level=1;level<=7;level++)
         {
-            yield return SceneManager.LoadSceneAsync("Level"+level.ToString("00"));yield return new WaitForSecondsRealtime(.75f);
+            yield return GameplayTestSupport.LoadLevel(level);yield return new WaitForSecondsRealtime(.75f);
             var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var background=view.transform.Find("Study Background").GetComponent<RawImage>();
             var source=(Sprite)typeof(FirstLevelView).GetField("study",Private).GetValue(view);Assert.That(background.texture,Is.SameAs(source.texture));
             if(level==1){Assert.That(background.material.shader.name,Is.EqualTo("UI/Default"));continue;}
@@ -79,17 +79,24 @@ public sealed class LevelBackgroundExtensionPlayModeTests
             ScreenCapture.CaptureScreenshot(file);for(var i=0;i<120&&!System.IO.File.Exists(file);i++)yield return null;Assert.That(System.IO.File.Exists(file),Is.True);
         }
     }
-    [UnityTest] public IEnumerator MissingOrInvalidExtensionKeepsTheOriginalBackgroundAndCanRecover()
+    [UnityTest] public IEnumerator MissingOrInvalidExtensionIsRejectedBeforeReplacingAPlayableBoard()
     {
-        yield return SceneManager.LoadSceneAsync("Level02");yield return null;var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
-        var background=view.transform.Find("Study Background").GetComponent<RawImage>();var source=background.texture;
-        var root=typeof(FirstLevelView).GetField("backgroundExtensionsResourceRoot",Private);var bind=typeof(FirstLevelView).GetMethod("ApplyBackgroundExtension",Private);
-        Assert.That(root,Is.Not.Null,"Missing configurable background continuation resource path.");Assert.That(bind,Is.Not.Null);
-        var original=(string)root.GetValue(view);root.SetValue(view,"MissingBackgroundExtensions");background.material=null;
-        LogAssert.Expect(LogType.Warning,"Missing or invalid background extension: MissingBackgroundExtensions/Level02BottomExtension");bind.Invoke(view,new object[]{background});
-        Assert.That(background.texture,Is.SameAs(source));Assert.That(background.material.shader.name,Is.EqualTo("UI/Default"));
-        root.SetValue(view,original);bind.Invoke(view,new object[]{background});Assert.That(background.material.shader.name,Is.EqualTo("ClutterHunt/ExtendedLevelBackground"));
-        Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().Status,Is.EqualTo(LevelStatus.Playing));
+        yield return GameplayTestSupport.LoadLevel(2);
+        var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+        var background=view.transform.Find("Study Background").GetComponent<RawImage>();var original=background.material;
+        var source=Resources.Load<LevelPresentation>("Levels/Presentations/Level02");var invalid=UnityEngine.Object.Instantiate(source);
+        try
+        {
+            invalid.backgroundExtension=null;
+            Assert.Throws<System.IO.InvalidDataException>(()=>invalid.Validate(2));
+            invalid.backgroundExtension=new Material(Shader.Find("UI/Default"));
+            Assert.Throws<System.IO.InvalidDataException>(()=>invalid.Validate(2));
+            UnityEngine.Object.Destroy(invalid.backgroundExtension);invalid.backgroundExtension=source.backgroundExtension;
+            Assert.That(invalid.Validate(2),Is.Not.Null);Assert.That(background.material,Is.SameAs(original));
+            Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(2));
+            Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().Status,Is.EqualTo(LevelStatus.Playing));
+        }
+        finally{UnityEngine.Object.Destroy(invalid);}
     }
 }
 #endif

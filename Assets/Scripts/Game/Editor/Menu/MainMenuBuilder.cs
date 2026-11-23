@@ -196,17 +196,10 @@ namespace ClutterHunt.Editor
             EditorSceneManager.SaveScene(scene,"Assets/Scenes/MainMenu.unity");
             EditorBuildSettings.scenes=new[]{new EditorBuildSettingsScene("Assets/Scenes/MainMenu.unity",true)}
                 .Concat(EditorBuildSettings.scenes.Where(x=>x.path!="Assets/Scenes/MainMenu.unity")).ToArray();
-            for(var i=1;i<=LevelCatalog.Count;i++)
-            {
-                var levelScene=EditorSceneManager.OpenScene("Assets/Scenes/"+LevelCatalog.SceneName(i)+".unity");
-                var levelView=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
-                var levelSerialized=new SerializedObject(levelView);
-                levelSerialized.FindProperty("homeNavigationIcon").objectReferenceValue=Art("Home");
-                levelSerialized.FindProperty("interfaceFont").objectReferenceValue=font;
-                levelSerialized.ApplyModifiedPropertiesWithoutUndo();EditorSceneManager.SaveScene(levelScene);
-            }
+            MainMenuFontSetup.ApplyGameplayBindings(font,Art("Home"));
             EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
             AssetDatabase.SaveAssets();
+            GameplaySceneMigration.InstallSharedScene();
             MainMenuPolish.Apply();
             MainMenuWalletBuilder.Apply();
             MainMenuSettingsBuilder.Apply();

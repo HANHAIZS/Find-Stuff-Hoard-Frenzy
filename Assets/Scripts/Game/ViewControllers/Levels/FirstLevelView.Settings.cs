@@ -120,6 +120,9 @@ namespace ClutterHunt
 
         private void OnDestroy()
         {
+            IsReady=false;
+            if(sceneNavigation!=null&&gameplayGeneration!=0)this.SendCommand(new ReleaseGameplayViewCommand(gameplayGeneration));
+            sprites.Clear();itemSprites=null;study=null;backgroundExtension=null;
             DisposeVictory();
             DisposeStorageFullFailure();
             energyShortage?.Dispose();

@@ -33,10 +33,10 @@
 
 **Interfaces:** Produces LevelPresentation.Validate(int) -> LevelDefinition; LevelPresentationCatalog.KeyFor(int) -> string. Export reuses all source references and validates every level before writing.
 
-- [ ] Write asset-contract tests for seven IDs, exact sprite counts, authenticated definitions, next-level chain and missing/mismatched/duplicate resources.
-- [ ] Run LevelPresentationTests and observe missing-assets failure.
-- [ ] Implement models and native export, run export, read back all fields and compare source hashes.
-- [ ] Run asset tests green and commit.
+- [x] Write asset-contract tests for seven IDs, exact sprite counts, authenticated definitions, next-level chain and missing/mismatched/duplicate resources.
+- [x] Run LevelPresentationTests and observe missing-assets failure.
+- [x] Implement models and native export, run export, read back all fields and compare source hashes.
+- [x] Run asset tests green and commit.
 
 ### Task 2: Implement resource leases and navigation handshake
 
@@ -44,10 +44,10 @@
 
 **Interfaces:** ILevelPresentationProvider.Prepare(int) -> ILevelPreparation; preparation exposes completion/content/error and disposable lease; navigation exposes PendingGeneration/PreparedContent, ReportReady/ReportFailure and Tick. CurrentLevel + ReadyGeneration commit only together.
 
-- [ ] Write transaction tests for preparation failure/refund, both ready orderings, stale generation, duplicate requests, timeout/background pause and post-activation recovery.
-- [ ] Observe RED, then implement provider/transaction and refcounted ownership.
-- [ ] Drive timeouts from existing scene views; release old leases during controlled asynchronous transition cleanup.
-- [ ] Verify transaction/provider tests and existing menu/startup tests; commit.
+- [x] Write transaction tests for preparation failure/refund, both ready orderings, stale generation, duplicate requests, timeout/background pause and post-activation recovery.
+- [x] Observe RED, then implement provider/transaction and refcounted ownership.
+- [x] Drive timeouts from existing scene views; release old leases during controlled asynchronous transition cleanup.
+- [x] Verify transaction/provider tests and existing menu/startup tests; commit.
 
 ### Task 3: Bind shared Gameplay and adapt authoring tools
 
@@ -55,10 +55,10 @@
 
 **Interfaces:** View consumes validated prepared presentation + generation, sends Ready/Failure commands. Explicit cached levelId and nextLevel replace scene-name identity. Editor preview defaults to 1.
 
-- [ ] Write PlayMode fixture entering real shared Gameplay and checking level 1 and horizontal level 2 resources and readiness.
-- [ ] Observe RED, implement bootstrap before BuildLayers and explicit identity in background/layout/victory/restart.
-- [ ] Copy audited shared shell natively, remove per-level hard references, adapt builders to config/shared scene and converge Build Settings to three scenes.
-- [ ] Run targeted real pickup/victory/reload and authoring idempotence checks; commit.
+- [x] Write PlayMode fixture entering real shared Gameplay and checking level 1 and horizontal level 2 resources and readiness.
+- [x] Observe RED, implement bootstrap before BuildLayers and explicit identity in background/layout/victory/restart.
+- [x] Copy audited shared shell natively, remove per-level hard references, adapt builders to config/shared scene and converge Build Settings to three scenes.
+- [x] Run targeted real pickup/victory/reload and authoring idempotence checks; commit.
 
 ### Task 4: Migrate regressions and verify all seven levels
 
@@ -66,8 +66,8 @@
 
 **Interfaces:** GameplayTestSupport.LoadLevel(n) is fixture setup only; WaitForLevelReady(level, afterGeneration) observes scene + identity + new generation + ready view + no Loading.
 
-- [ ] Migrate fixture setup and fake gateways, preserving real button/command flow assertions.
-- [ ] Run complete EditMode/PlayMode suites at portrait 720x1560; investigate all failures without weakening assertions.
+- [x] Migrate fixture setup and fake gateways, preserving real button/command flow assertions.
+- [x] Run complete EditMode/PlayMode suites at portrait 720x1560; investigate all failures without weakening assertions.
 - [ ] Verify seven presentations, source hashes, three build scenes and native runtime 12 iPhone 12/13/14 profiles; record Editor resource lifecycle/performance measurements.
 - [ ] Run project validator, compiler/console audit and fresh-context whole-branch review; fix substantive findings with regression tests.
 - [ ] Update verified evidence, retain rollback files, commit final changes and restore a clean usable Editor scene.

@@ -72,7 +72,7 @@ namespace ClutterHunt
                 }
                 lowestTop=Mathf.Min(lowestTop,top);highestBottom=Mathf.Max(highestBottom,bottom);
             }
-            portraitScale.SetStorageLayout(bar.rectTransform,storageTray,lowestTop,highestBottom,LevelCatalog.Number(gameObject.scene.name));
+            portraitScale.SetStorageLayout(bar.rectTransform,storageTray,lowestTop,highestBottom,levelNumber);
             return true;
         }
     }

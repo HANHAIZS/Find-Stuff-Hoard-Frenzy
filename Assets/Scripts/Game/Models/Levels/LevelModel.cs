@@ -36,6 +36,8 @@ namespace ClutterHunt
         private bool[] remaining;
 
         public LevelDefinition Definition { get; private set; }
+        public int CurrentLevel { get; internal set; }
+        public long ReadyGeneration { get; internal set; }
         public LevelStatus Status { get; internal set; }
         public int RemainingCount { get; private set; }
         public double ElapsedSeconds { get; internal set; }

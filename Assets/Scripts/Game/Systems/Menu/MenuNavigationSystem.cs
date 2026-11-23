@@ -3,125 +3,240 @@ using QFramework;
 using UnityEngine;
 namespace ClutterHunt
 {
+    // One transaction owns resource preparation, scene activation, view readiness and energy reservation.
     public sealed class MenuNavigationSystem : AbstractSystem
     {
-        private const float SweepSeconds=0.85f;
-        private const float FullHoldSeconds=0.12f;
-        private MenuModel menu;
-        private ProgressModel progress;
-        private WalletSystem wallet;
-        private ISceneLoadingGateway gateway;
-        private ISceneLoadingOperation pending;
-        private Action completion;
-        private float fullHold;
-        private bool fullBarRendered;
-        private bool charged;
-        private int targetLevel;
-        private string targetScene;
-        private MenuTab targetMenuTab;
+        private const float SweepSeconds=.85f,FullHoldSeconds=.12f;
+        public float ForegroundTimeoutSeconds { get; set; }=30f;
+        private MenuModel menu;private ProgressModel progress;private LevelModel levelModel;
+        private WalletSystem wallet;private ISceneLoadingGateway gateway;private ILevelPresentationProvider provider;
+        private Request request;private long generation,activeGeneration;private bool recovering;private int lastAdvancedFrame=-1;
+        private ILevelPreparation activeContent;private bool releasedContent;
+        public long PendingGeneration=>request!=null&&!request.Abandoned?request.Generation:0;
+        public PreparedLevel PreparedContent=>request!=null&&!request.Abandoned?request.Content?.Content:null;
+        private sealed class Request
+        {
+            public long Generation;public int Level;public string Scene;public MenuTab Tab;
+            public bool Charged,SceneDone,ViewReady,Preview,Abandoned,CleanupStarted,OwnerReleased;
+            public float Elapsed,FullHold;public bool FullBarRendered;
+            public ILevelPreparation Content;public Action Prepared;
+            public ISceneLoadingOperation Operation;public Action SceneCompleted;
+            public ILevelResourceOperation Cleanup;public Action Cleaned;
+            public UnityEngine.Events.UnityAction OwnerlessTick;
+        }
         protected override void OnInit()
         {
-            menu=this.GetModel<MenuModel>();progress=this.GetModel<ProgressModel>();
+            menu=this.GetModel<MenuModel>();progress=this.GetModel<ProgressModel>();levelModel=this.GetModel<LevelModel>();
             wallet=this.GetSystem<WalletSystem>();gateway=this.GetUtility<ISceneLoadingGateway>();
+            provider=this.GetUtility<ILevelPresentationProvider>();
         }
-        internal bool Open(int level, MenuTab menuTab = MenuTab.Home)
+        private bool Blocked=>recovering||request!=null||menu.Loading.Value||menu.SettingsOpen.Value||menu.ShopPurchaseOpen.Value||menu.LevelQuitOpen.Value||menu.EnergyShortageOpen.Value;
+        internal bool Open(int level,MenuTab menuTab=MenuTab.Home)
         {
-            if(menu.Loading.Value||menu.SettingsOpen.Value||menu.ShopPurchaseOpen.Value||menu.LevelQuitOpen.Value||menu.EnergyShortageOpen.Value)return false;
-            if (level == 0 && (menuTab < MenuTab.Shop || menuTab > MenuTab.Levels)) return false;
+            if(Blocked)return false;
+            if(level==0&&(menuTab<MenuTab.Shop||menuTab>MenuTab.Levels))return false;
             if(level<0)level=progress.PlayableLevel;
-            var scene=level==0?"MainMenu":LevelCatalog.SceneName(level);
-            if(scene==null||level>progress.PlayableLevel||!gateway.CanLoad(scene))
-            {
-                menu.Notice.Value="This level is not available yet.";return false;
-            }
-            if(level>0&&!wallet.TrySpendEnergy())
-            {
-                menu.Notice.Value="Not enough energy.";return false;
-            }
-            return BeginLoad(scene,level,level>0,level>0&&gateway.ActiveSceneName=="MainMenu",menuTab);
+            var scene=level==0?"MainMenu":LevelCatalog.GameplayScene;
+            if(level<0||level>LevelCatalog.Count||level>progress.PlayableLevel||!gateway.CanLoad(scene)||(level>0&&!provider.Contains(level)))
+            {menu.Notice.Value="This level is not available yet.";return false;}
+            return Begin(scene,level,level>0,level>0&&gateway.ActiveSceneName=="MainMenu",menuTab,false);
         }
         internal bool StartGame()
         {
-            if(menu.Loading.Value||menu.SettingsOpen.Value||menu.ShopPurchaseOpen.Value||menu.LevelQuitOpen.Value||menu.EnergyShortageOpen.Value||gateway.ActiveSceneName!="Startup")return false;
-            if(!gateway.CanLoad("MainMenu"))
-            {
-                menu.Notice.Value="Unable to open this page. Please try again.";return false;
-            }
-            return BeginLoad("MainMenu",0,false,true);
+            if(Blocked||gateway.ActiveSceneName!="Startup")return false;
+            if(!gateway.CanLoad("MainMenu")){menu.Notice.Value="Unable to open this page. Please try again.";return false;}
+            return Begin("MainMenu",0,false,true,MenuTab.Home,false);
         }
         internal bool ConfirmLevelQuit()
         {
-            if (!menu.LevelQuitOpen.Value || menu.Loading.Value || menu.SettingsOpen.Value ||
-                menu.ShopPurchaseOpen.Value || menu.EnergyShortageOpen.Value || LevelCatalog.Number(gateway.ActiveSceneName) < 1)
-                return false;
-            if (!gateway.CanLoad("MainMenu"))
-            {
-                menu.Notice.Value = "Unable to open this page. Please try again.";
-                return false;
-            }
-            return BeginLoad("MainMenu", 0, false, false);
+            if(request!=null||!menu.LevelQuitOpen.Value||menu.Loading.Value||menu.SettingsOpen.Value||
+                menu.ShopPurchaseOpen.Value||menu.EnergyShortageOpen.Value||gateway.ActiveSceneName!=LevelCatalog.GameplayScene||levelModel.CurrentLevel<1)return false;
+            if(!gateway.CanLoad("MainMenu")){menu.Notice.Value="Unable to open this page. Please try again.";return false;}
+            return Begin("MainMenu",0,false,false,MenuTab.Home,false);
         }
-        private bool BeginLoad(string scene,int level,bool spendsEnergy,bool showTransition, MenuTab menuTab = MenuTab.Home)
+#if UNITY_EDITOR
+        internal bool Preview(int level)
         {
-            targetMenuTab = menuTab;
-            charged=spendsEnergy;targetLevel=level;targetScene=scene;fullHold=0;fullBarRendered=false;
-            menu.Notice.Value=null;menu.LoadingProgress.Value=0;
-            menu.TransitionVisible.Value=showTransition;
-            menu.Loading.Value=true;
+            if(request!=null||gateway.ActiveSceneName!=LevelCatalog.GameplayScene||!provider.Contains(level))return false;
+            return Begin(LevelCatalog.GameplayScene,level,false,false,MenuTab.Home,true);
+        }
+#endif
+        private bool Begin(string scene,int level,bool spend,bool transition,MenuTab tab,bool preview)
+        {
+            var next=new Request{Generation=++generation,Level=level,Scene=scene,Tab=tab,Preview=preview,SceneDone=preview};
+            // Reserve transaction identity before wallet observers can reenter navigation.
+            request=next;
+            if(spend&&!wallet.TrySpendEnergy()){request=null;menu.Notice.Value="Not enough energy.";return false;}
+            next.Charged=spend;
+            menu.Notice.Value=null;menu.LoadingProgress.Value=0;menu.TransitionVisible.Value=transition;menu.Loading.Value=true;
             try
             {
-                var operation=gateway.Load(scene,menu.TransitionVisible.Value);
-                if(operation==null)throw new InvalidOperationException("Missing scene operation.");
-                pending=operation;
-                completion=()=>Complete(operation);
-                operation.Completed+=completion;
-                if(operation.IsDone)Complete(operation);
-                return true;
+                if(level==0)LoadScene(next);
+                else
+                {
+                    next.Content=provider.Prepare(level);
+                    if(next.Content==null)throw new InvalidOperationException("Missing content operation.");
+                    next.Prepared=()=>OnPrepared(next);next.Content.Completed+=next.Prepared;
+                    if(next.Content.IsDone)OnPrepared(next);
+                }
+                return ReferenceEquals(request,next)?!next.Abandoned:menu.Notice.Value==null;
             }
-            catch(Exception)
+            catch(Exception){Fail(next);return false;}
+        }
+        private void OnPrepared(Request next)
+        {
+            if(!ReferenceEquals(request,next)||next.Abandoned)return;
+            if(!string.IsNullOrEmpty(next.Content.Error)||next.Content.Content==null||next.Content.Content.Presentation.levelId!=next.Level)
+            {Fail(next);return;}
+            if(!next.Preview)LoadScene(next);
+        }
+        private void LoadScene(Request next)
+        {
+            try
             {
-                Fail();return false;
+                next.Operation=gateway.Load(next.Scene,menu.TransitionVisible.Value&&!next.OwnerReleased);
+                if(next.Operation==null)throw new InvalidOperationException("Missing scene operation.");
+                next.SceneCompleted=()=>OnSceneCompleted(next);next.Operation.Completed+=next.SceneCompleted;
+                if(next.Operation.IsDone)OnSceneCompleted(next);
+            }
+            catch(Exception){Fail(next);}
+        }
+        private void OnSceneCompleted(Request next)
+        {
+            if(!ReferenceEquals(request,next)||next.SceneDone)return;
+            next.SceneDone=true;
+            if(next.Abandoned){Recover(next);return;}
+            if(gateway.ActiveSceneName!=next.Scene){Fail(next);return;}
+            TryFinish(next);
+        }
+        internal void ReportReady(long ticket)
+        {
+            var next=request;
+            if(next==null||next.Generation!=ticket||next.Abandoned||next.Level==0||next.Content?.Content==null||
+                gateway.ActiveSceneName!=LevelCatalog.GameplayScene||!ReferenceEquals(levelModel.Definition,next.Content.Content.Definition))return;
+            next.ViewReady=true;TryFinish(next);
+        }
+        internal void ReportFailure(long ticket)
+        {
+            var next=request;if(next!=null&&next.Generation==ticket)Fail(next);
+        }
+        internal void InvalidGameplayContext()
+        {
+            if(request!=null)return;
+            menu.Notice.Value="Unable to open this level. Returning home.";
+            if(gateway.CanLoad("MainMenu"))Begin("MainMenu",0,false,false,MenuTab.Home,false);
+        }
+        internal void ReleaseView(long ticket)
+        {
+            if(ticket==activeGeneration){ReleaseActive();if(request==null)levelModel.CurrentLevel=0;}
+            else if(request!=null&&ticket==request.Generation&&!request.Abandoned)Fail(request);
+        }
+        private void TryFinish(Request next)
+        {
+            if(!ReferenceEquals(request,next)||next.Abandoned||!next.SceneDone||(next.Level>0&&!next.ViewReady)||next.CleanupStarted)return;
+            ReleaseActive();
+            if(next.Level>0)
+            {
+                next.Content.Completed-=next.Prepared;
+                activeContent=next.Content;next.Content=null;activeGeneration=next.Generation;
+                levelModel.CurrentLevel=next.Level;levelModel.ReadyGeneration=next.Generation;
+            }
+            else {levelModel.CurrentLevel=0;menu.Selected.Value=next.Tab;menu.LevelQuitOpen.Value=false;}
+            next.CleanupStarted=true;
+            if(!releasedContent){Succeed(next);return;}
+            releasedContent=false;
+            try
+            {
+                next.Cleanup=provider.CollectUnused();
+                if(next.Cleanup==null)throw new InvalidOperationException("Missing resource cleanup operation.");
+                next.Cleaned=()=>{if(next.Abandoned)Recover(next);else Succeed(next);};
+                next.Cleanup.Completed+=next.Cleaned;
+                if(next.Cleanup.IsDone)next.Cleaned();
+            }
+            catch(Exception){Fail(next);}
+        }
+        private void Succeed(Request next)
+        {if(!ReferenceEquals(request,next)||next.Abandoned)return;next.Charged=false;Clear(next);}
+        private void ReleaseActive()
+        {
+            if(activeContent==null)return;
+            activeContent.Dispose();activeContent=null;activeGeneration=0;releasedContent=true;
+        }
+        private void Fail(Request next)
+        {
+            if(!ReferenceEquals(request,next)||next.Abandoned)return;
+            next.Abandoned=true;
+            if(next.Charged){next.Charged=false;wallet.RefundEnergy();}
+            menu.Notice.Value="Unable to open this page. Please try again.";
+            if(next.Operation!=null&&!next.Operation.IsDone)
+            {
+                // Unity cannot cancel a scene load. Drain it before issuing recovery loads.
+                next.Operation.AllowActivation=true;return;
+            }
+            if(next.Cleanup!=null&&!next.Cleanup.IsDone)return;
+            Recover(next);
+        }
+        private void Recover(Request next)
+        {
+            if(!ReferenceEquals(request,next))return;
+            var activated=next.Level>0&&(next.Preview||(next.Operation!=null&&next.SceneDone&&gateway.ActiveSceneName==LevelCatalog.GameplayScene));
+            var recovery=(activated||next.OwnerReleased)&&next.Scene==LevelCatalog.GameplayScene;
+            if(recovery){ReleaseActive();levelModel.CurrentLevel=0;}
+            recovering=true;
+            try
+            {
+                Clear(next);
+                if(recovery&&gateway.CanLoad("MainMenu")){Begin("MainMenu",0,false,false,MenuTab.Home,false);ReleaseTransition();}
+            }
+            finally{recovering=false;}
+        }
+        private void Clear(Request next)
+        {
+            if(!ReferenceEquals(request,next))return;
+            if(next.Content!=null){if(next.Prepared!=null)next.Content.Completed-=next.Prepared;next.Content.Dispose();next.Content=null;}
+            if(next.Operation!=null&&next.SceneCompleted!=null)next.Operation.Completed-=next.SceneCompleted;
+            if(next.Cleanup!=null&&next.Cleaned!=null)next.Cleanup.Completed-=next.Cleaned;
+            StopOwnerlessTick(next);
+            request=null;menu.TransitionVisible.Value=false;menu.Loading.Value=false;
+        }
+        internal void AdvanceTransition(float deltaTime,bool foreground=true)
+        {
+            var next=request;
+            if(next==null||!menu.Loading.Value||deltaTime<=0||float.IsNaN(deltaTime)||float.IsInfinity(deltaTime))return;
+            if(Application.isPlaying)lastAdvancedFrame=Time.frameCount;
+            if(!next.Abandoned&&foreground)
+            {
+                next.Elapsed+=deltaTime;
+                if(next.Elapsed>=ForegroundTimeoutSeconds){Fail(next);return;}
+            }
+            if(next.Abandoned||!menu.TransitionVisible.Value)return;
+            var operation=next.Operation;
+            var ready=operation!=null&&(operation.Progress>=.9f||operation.IsDone);
+            var target=ready?1f:operation!=null?Mathf.Clamp(operation.Progress,0f,.9f):.2f*Mathf.Clamp01(next.Content?.Progress??0);
+            menu.LoadingProgress.Value=Mathf.Max(menu.LoadingProgress.Value,Mathf.MoveTowards(menu.LoadingProgress.Value,target,deltaTime/SweepSeconds));
+            if(ready&&menu.LoadingProgress.Value>=1)
+            {
+                if(!next.FullBarRendered){next.FullBarRendered=true;return;}
+                next.FullHold+=deltaTime;if(next.FullHold>=FullHoldSeconds)operation.AllowActivation=true;
             }
         }
-        internal void AdvanceTransition(float deltaTime)
+        private static void StopOwnerlessTick(Request next)
         {
-            if(pending==null||!menu.Loading.Value||!menu.TransitionVisible.Value||deltaTime<=0||float.IsNaN(deltaTime)||float.IsInfinity(deltaTime))return;
-            var ready=pending.Progress>=0.9f||pending.IsDone;
-            var target=ready?1f:Mathf.Clamp(pending.Progress,0f,0.9f);
-            var next=Mathf.MoveTowards(menu.LoadingProgress.Value,target,deltaTime/SweepSeconds);
-            // Unity can report noisy/intermediate progress, but the displayed bar never goes backwards.
-            menu.LoadingProgress.Value=Mathf.Max(menu.LoadingProgress.Value,next);
-            if(ready&&menu.LoadingProgress.Value>=1f)
-            {
-                // Begin the hold on a subsequent tick so 100% is rendered even after a long frame.
-                if(!fullBarRendered){fullBarRendered=true;return;}
-                fullHold+=deltaTime;
-                if(fullHold>=FullHoldSeconds)pending.AllowActivation=true;
-            }
+            if(next.OwnerlessTick==null)return;Application.onBeforeRender-=next.OwnerlessTick;next.OwnerlessTick=null;
         }
         internal void ReleaseTransition()
         {
-            // AsyncOperation cannot be cancelled. Owner teardown must never strand held activation.
-            if(pending!=null&&menu.TransitionVisible.Value)pending.AllowActivation=true;
-        }
-        private void Complete(ISceneLoadingOperation operation)
-        {
-            if(!ReferenceEquals(pending,operation))return;
-            if(gateway.ActiveSceneName!=targetScene){Fail();return;}
-            if(targetLevel==0){menu.Selected.Value=targetMenuTab;menu.LevelQuitOpen.Value=false;}
-            Clear();
-        }
-        private void Fail()
-        {
-            if(charged){charged=false;wallet.RefundEnergy();}
-            menu.Notice.Value="Unable to open this page. Please try again.";
-            Clear();
-        }
-        private void Clear()
-        {
-            if(pending!=null&&completion!=null)pending.Completed-=completion;
-            pending=null;completion=null;charged=false;targetScene=null;fullHold=0;
-            menu.TransitionVisible.Value=false;menu.Loading.Value=false;
+            var next=request;if(next==null)return;next.OwnerReleased=true;
+            if(next.Operation!=null&&!next.Operation.IsDone)next.Operation.AllowActivation=true;
+            if(!Application.isPlaying||next.OwnerlessTick!=null)return;
+            // Scene-local Update disappears with its owner. Keep foreground deadlines alive
+            // through that gap without another GameObject, Canvas or Architecture lookup.
+            next.OwnerlessTick=()=>
+            {
+                if(!ReferenceEquals(request,next)||next.Abandoned||!Application.isPlaying){StopOwnerlessTick(next);return;}
+                if(lastAdvancedFrame!=Time.frameCount)AdvanceTransition(Time.unscaledDeltaTime,Application.isEditor||Application.isFocused);
+            };
+            Application.onBeforeRender+=next.OwnerlessTick;
         }
     }
 }

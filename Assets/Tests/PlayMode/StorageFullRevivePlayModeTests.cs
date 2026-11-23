@@ -53,7 +53,7 @@ public sealed class StorageFullRevivePlayModeTests
     private static Transform Popup(FirstLevelView view) => view.transform.Find("Safe Area/Layers/Popups/Storage Full Failure Popup");
     [UnityTest] public IEnumerator ClearButtonRestoresOriginalItemsContinuesAndReusesThePopup()
     {
-        yield return SceneManager.LoadSceneAsync("Level03"); for (var i = 0; i < 12; i++) yield return null;
+        yield return GameplayTestSupport.LoadLevel(3); for (var i = 0; i < 12; i++) yield return null;
         var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>();
         Assert.That(Popup(view), Is.Null, "Popup must load on first failure, not startup.");
         var app = ClutterHuntApp.Interface; var model = app.GetModel<LevelModel>(); var wallet = app.GetModel<WalletModel>();
@@ -93,33 +93,33 @@ public sealed class StorageFullRevivePlayModeTests
     }
     [UnityTest] public IEnumerator InsufficientBalanceOpensShopWithoutSpendingOrReviving()
     {
-        yield return SceneManager.LoadSceneAsync("Level03"); for (var i = 0; i < 12; i++) yield return null;
+        yield return GameplayTestSupport.LoadLevel(3); for (var i = 0; i < 12; i++) yield return null;
         var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>(); var app = ClutterHuntApp.Interface;
         var model = app.GetModel<LevelModel>(); var wallet = app.GetModel<WalletModel>(); wallet.Coins.Value = 899;
         var ids = Fail(view); yield return new WaitForSecondsRealtime(.3f); var popup = Popup(view);
         Assert.That(popup, Is.Not.Null, "Full storage must show the imported failure popup.");
         var energy = wallet.Energy.Value; var definition = model.Definition;
         Click(popup.Find("PopupContent/Clear"));
-        for (var i = 0; i < 300 && SceneManager.GetActiveScene().name != "MainMenu"; i++) yield return null;
+        yield return GameplayTestSupport.WaitForMenuReady();
         Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainMenu")); Assert.That(app.GetModel<MenuModel>().Selected.Value, Is.EqualTo(MenuTab.Shop)); Assert.That(model.Status, Is.EqualTo(LevelStatus.Failed));
         Assert.That(model.Definition, Is.SameAs(definition)); Assert.That(wallet.Coins.Value, Is.EqualTo(899)); Assert.That(wallet.Energy.Value, Is.EqualTo(energy));
     }
     [UnityTest] public IEnumerator CloseReturnsHomeKeepingTheFailureAndCoins()
     {
-        yield return SceneManager.LoadSceneAsync("Level03"); for (var i = 0; i < 12; i++) yield return null;
+        yield return GameplayTestSupport.LoadLevel(3); for (var i = 0; i < 12; i++) yield return null;
         var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>(); var app = ClutterHuntApp.Interface;
         var model = app.GetModel<LevelModel>(); var wallet = app.GetModel<WalletModel>(); wallet.Coins.Value = 899;
         Fail(view); yield return new WaitForSecondsRealtime(.3f); var popup = Popup(view);
         Assert.That(popup, Is.Not.Null, "Full storage must show the imported failure popup.");
         Click(popup.Find("PopupContent/Close"));
-        for (var i = 0; i < 300 && SceneManager.GetActiveScene().name != "MainMenu"; i++) yield return null;
+        yield return GameplayTestSupport.WaitForMenuReady();
         Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainMenu")); Assert.That(app.GetModel<MenuModel>().Selected.Value, Is.EqualTo(MenuTab.Home));
         Assert.That(model.Status, Is.EqualTo(LevelStatus.Failed)); Assert.That(wallet.Coins.Value, Is.EqualTo(899));
     }
 
     [UnityTest] public IEnumerator MissingPrefabFallbackCanRecoverWithoutLeavingGameplayBlocked()
     {
-        yield return SceneManager.LoadSceneAsync("Level03"); for (var i = 0; i < 12; i++) yield return null;
+        yield return GameplayTestSupport.LoadLevel(3); for (var i = 0; i < 12; i++) yield return null;
         var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>();
         var field = typeof(FirstLevelView).GetField("storageFullFailureResource", Private);
         Assert.That(field, Is.Not.Null); field.SetValue(view, "MissingStorageFullPopup");
@@ -147,7 +147,7 @@ public sealed class StorageFullRevivePlayModeTests
             gameType.GetProperty("selectedSizeIndex").SetValue(window, index, null); window.Repaint();
             try
             {
-                yield return SceneManager.LoadSceneAsync("Level03"); for (var i = 0; i < 12; i++) yield return null;
+                yield return GameplayTestSupport.LoadLevel(3); for (var i = 0; i < 12; i++) yield return null;
                 var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>(); Fail(view); yield return new WaitForSecondsRealtime(.3f); Canvas.ForceUpdateCanvases();
                 var popup = Popup(view); Assert.That(popup, Is.Not.Null);
                 foreach (var control in new[] { popup.Find("PopupContent"), popup.Find("PopupContent/Clear"), popup.Find("PopupContent/Close") })
@@ -159,7 +159,7 @@ public sealed class StorageFullRevivePlayModeTests
                 Assert.That(hits, Is.Not.Empty); Assert.That(hits[0].gameObject, Is.SameAs(popup.Find("DimBackground").gameObject));
                 var app = ClutterHuntApp.Interface; var wallet = app.GetModel<WalletModel>(); var coins = wallet.Coins.Value; var menu = app.GetModel<MenuModel>();
                 menu.Loading.Value = true; popup.Find("PopupContent/Clear").GetComponent<Button>().onClick.Invoke(); popup.Find("PopupContent/Close").GetComponent<Button>().onClick.Invoke();
-                Assert.That(wallet.Coins.Value, Is.EqualTo(coins)); Assert.That(app.GetModel<LevelModel>().Status, Is.EqualTo(LevelStatus.Failed)); Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Level03")); menu.Loading.Value = false;
+                Assert.That(wallet.Coins.Value, Is.EqualTo(coins)); Assert.That(app.GetModel<LevelModel>().Status, Is.EqualTo(LevelStatus.Failed)); Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(3)); menu.Loading.Value = false;
                 System.IO.Directory.CreateDirectory("/private/tmp/storage-full-revive/captures"); var file = "/private/tmp/storage-full-revive/captures/StorageFull-" + viewport.x + "x" + viewport.y + "-" + Guid.NewGuid().ToString("N") + ".png";
                 ScreenCapture.CaptureScreenshot(file); for (var i = 0; i < 120 && !System.IO.File.Exists(file); i++) yield return null; Assert.That(System.IO.File.Exists(file), Is.True);
             }
@@ -169,7 +169,7 @@ public sealed class StorageFullRevivePlayModeTests
 
     [UnityTest] public IEnumerator CoinNotificationCannotReenterPurchaseOrNavigateAway()
     {
-        yield return SceneManager.LoadSceneAsync("Level03"); for (var i = 0; i < 12; i++) yield return null;
+        yield return GameplayTestSupport.LoadLevel(3); for (var i = 0; i < 12; i++) yield return null;
         var view = UnityEngine.Object.FindObjectOfType<FirstLevelView>(); var app = ClutterHuntApp.Interface;
         var wallet = app.GetModel<WalletModel>(); wallet.Coins.Value = 900;
         Fail(view); yield return new WaitForSecondsRealtime(.3f); var popup = Popup(view);
@@ -177,7 +177,7 @@ public sealed class StorageFullRevivePlayModeTests
         var subscription = wallet.Coins.Register(_ => { clear.onClick.Invoke(); close.onClick.Invoke(); });
         try { Click(clear.transform); } finally { subscription.UnRegister(); }
         for (var i = 0; i < 15; i++) yield return null;
-        Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Level03"), "The synchronous coin callback cannot redirect a successful revival.");
+        Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(3), "The synchronous coin callback cannot redirect a successful revival.");
         Assert.That(wallet.Coins.Value, Is.Zero); Assert.That(app.GetModel<LevelModel>().Status, Is.EqualTo(LevelStatus.Playing));
         Assert.That(app.GetModel<MenuModel>().Loading.Value, Is.False);
     }

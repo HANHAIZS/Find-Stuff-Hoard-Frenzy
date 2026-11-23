@@ -1,0 +1,104 @@
+{
+    "environment": "Unity Editor 2022.3 macOS; diagnostics only, not device memory savings",
+    "samples": [
+        {
+            "stage": "startup-menu",
+            "level": 0,
+            "leases": 0,
+            "loadedPresentations": 0,
+            "nativeBytes": 331640307,
+            "textureBytes": 1098706315,
+            "managedBytes": 664674304,
+            "transitionPeakNativeBytes": 0,
+            "seconds": 0.2688140869140625
+        },
+        {
+            "stage": "cycle1-level1",
+            "level": 1,
+            "leases": 1,
+            "loadedPresentations": 1,
+            "nativeBytes": 271030386,
+            "textureBytes": 1036120669,
+            "managedBytes": 664379392,
+            "transitionPeakNativeBytes": 0,
+            "seconds": 0.0
+        },
+        {
+            "stage": "cycle1-1-to-2",
+            "level": 2,
+            "leases": 1,
+            "loadedPresentations": 1,
+            "nativeBytes": 278135692,
+            "textureBytes": 1060823829,
+            "managedBytes": 665645056,
+            "transitionPeakNativeBytes": 296436825,
+            "seconds": 0.331329345703125
+        },
+        {
+            "stage": "cycle1-2-to-7",
+            "level": 7,
+            "leases": 1,
+            "loadedPresentations": 1,
+            "nativeBytes": 289500853,
+            "textureBytes": 1077149067,
+            "managedBytes": 666767360,
+            "transitionPeakNativeBytes": 315479440,
+            "seconds": 0.4654083251953125
+        },
+        {
+            "stage": "cycle1-7-to-menu",
+            "level": 0,
+            "leases": 0,
+            "loadedPresentations": 0,
+            "nativeBytes": 316883368,
+            "textureBytes": 1140069547,
+            "managedBytes": 664944640,
+            "transitionPeakNativeBytes": 362754629,
+            "seconds": 0.2387237548828125
+        },
+        {
+            "stage": "cycle2-level1",
+            "level": 1,
+            "leases": 1,
+            "loadedPresentations": 1,
+            "nativeBytes": 271027026,
+            "textureBytes": 1036120669,
+            "managedBytes": 665214976,
+            "transitionPeakNativeBytes": 0,
+            "seconds": 0.0
+        },
+        {
+            "stage": "cycle2-1-to-2",
+            "level": 2,
+            "leases": 1,
+            "loadedPresentations": 1,
+            "nativeBytes": 276779124,
+            "textureBytes": 1060823829,
+            "managedBytes": 665640960,
+            "transitionPeakNativeBytes": 294428659,
+            "seconds": 0.2942352294921875
+        },
+        {
+            "stage": "cycle2-2-to-7",
+            "level": 7,
+            "leases": 1,
+            "loadedPresentations": 1,
+            "nativeBytes": 288266829,
+            "textureBytes": 1077149067,
+            "managedBytes": 666763264,
+            "transitionPeakNativeBytes": 313470878,
+            "seconds": 0.380462646484375
+        },
+        {
+            "stage": "cycle2-7-to-menu",
+            "level": 0,
+            "leases": 0,
+            "loadedPresentations": 0,
+            "nativeBytes": 316886120,
+            "textureBytes": 1140069547,
+            "managedBytes": 664944640,
+            "transitionPeakNativeBytes": 363428729,
+            "seconds": 0.22503662109375
+        }
+    ]
+}

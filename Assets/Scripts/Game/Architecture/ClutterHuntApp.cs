@@ -21,6 +21,7 @@ namespace ClutterHunt
             FoundationUiModule.Register(this);
 
             RegisterUtility<ISceneLoadingGateway>(new SceneLoadingGateway());
+            RegisterUtility<ILevelPresentationProvider>(new ResourcesLevelPresentationProvider());
 
             RegisterModel(new LevelModel());
             RegisterModel(new ProgressModel());

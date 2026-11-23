@@ -1,0 +1,39 @@
+{
+  "editMode": {
+    "total": 107,
+    "passed": 107,
+    "job": "7fed57f55f2745f28a7c45f5e7fa8abd"
+  },
+  "playMode": {
+    "total": 97,
+    "passed": 97,
+    "job": "28a33b572e184ecfacd574020bbbdc82"
+  },
+  "protectedFilesUnchanged": 578,
+  "spriteSlots": [
+    24,
+    65,
+    126,
+    112,
+    103,
+    131,
+    104
+  ],
+  "placements": [
+    24,
+    80,
+    200,
+    203,
+    200,
+    191,
+    170
+  ],
+  "buildScenes": [
+    "Startup",
+    "MainMenu",
+    "Gameplay"
+  ],
+  "nativeToolsRepeatedTwice": true,
+  "deviceSimulator": "pending",
+  "independentReview": "pending"
+}
