@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65e10874746584dc4abc7597d4315d89, type: 3}
+  m_Name: LevelPresentationCatalog
+  m_EditorClassIdentifier: 
+  entries:
+  - levelId: 1
+    resourceKey: Levels/Presentations/Level01
+  - levelId: 2
+    resourceKey: Levels/Presentations/Level02
+  - levelId: 3
+    resourceKey: Levels/Presentations/Level03
+  - levelId: 4
+    resourceKey: Levels/Presentations/Level04
+  - levelId: 5
+    resourceKey: Levels/Presentations/Level05
+  - levelId: 6
+    resourceKey: Levels/Presentations/Level06
+  - levelId: 7
+    resourceKey: Levels/Presentations/Level07
