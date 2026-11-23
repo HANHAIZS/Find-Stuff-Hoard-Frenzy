@@ -4,7 +4,7 @@ title: Shop awning and wallet transition
 status: Verified
 owner: Project
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-11-23
 ---
 
 # Shop awning and wallet transition
@@ -15,7 +15,7 @@ Add the user-supplied blue striped awning to SHOP with centered Shop title, and 
 
 ## User-visible behavior
 
-SHOP shows full-width awning at the top, Shop in white MikadoBlack with dark blue outline at the center. Coins and energy keep current order and natural appearance, smoothly move to left/right sides for SHOP and return to authored positions on other pages. Retarget quickly without snapping. Title fades in only after central space clears. Six existing COINS offers retain quantities/prices/buttons and geometry. Settings remains HOME-only.
+SHOP shows full-width awning at the top, Shop in white MikadoBlack with dark blue outline at the center. Coins and energy keep current order and natural appearance, smoothly move to left/right sides for SHOP and return to authored positions on other pages. Retarget quickly without snapping. Title appears synchronously with the Shop page; coins move outward more slowly on entry while keeping the existing return cadence. Six existing COINS offers retain quantities/prices/buttons and geometry. Settings remains HOME-only.
 
 ## Out of scope
 
@@ -51,7 +51,7 @@ One Sprite, cached refs, one damped scalar while moving, constant transform upda
 ## Acceptance criteria
 
 - [x] Supplied awning and centered Shop title match reference while existing coin cards remain.
-- [x] Currency groups move continuously apart, title stays clear, fast reversals do not snap and leaving SHOP restores original endpoints.
+- [x] Currency groups move continuously apart to clear the title, title appears with the Shop page, fast reversals do not snap and leaving SHOP restores original endpoints.
 - [x] Both portrait viewports fit wallet/art/title and preserve actual wallet/card pointer input.
 - [x] HOME-only settings and modal/loading gates retained; reentry reuses art/content.
 - [x] Compile, full regressions, conventions, asset readback/scope audit and guarded install pass.
@@ -85,3 +85,9 @@ Initial focused test failed because currencies did not move on SHOP entry. Full 
 ## Installation and live checks
 
 Installed14 files with baseline conflict guards and exact-byte verification. Backup: /Users/zhangshuai/Documents/ChatGPT/Hunt/ClutterHunt-Shop棚檐和钱包动画接入前备份.zip. Live Unity refreshed/compiled; readback confirmed Awning Sprite path,234-unit header, Shop/MikadoBlack title at(0,-132), cached currency refs retaining authored positions(-114,0)/(114,0). UiPrefabValidator returned Valid=True/Issues=0. Error console returned0 entries; live project validator0 warnings. Installed files hash-match tested source/assets. Full regression53 EditMode and31 PlayMode passed. No scene, save, level-data or Foundation edits; existing six offers and other-page authored properties preserved. Isolated runtime screenshots use the exact installed sources; physical-device rendering unverified.
+
+## Synchronous title and slower Shop entry (2026-11-23)
+
+User requests Shop title to appear in the same tab-switch frame as the Shop page, with slower leftward coin-panel avoidance. Remove the title's wallet-blend delay; set heading alpha from page selection immediately in RetargetShopHeader. Enter-Shop SmoothDamp time0.06→0.12s, preserving the current0.06sreturn motion, responsive endpoints, continuous reversal and all currency behavior. No scene/prefab/art changes or new animation owner.
+
+Verified2026-11-23: existing header regression first failed with heading alpha0in the tab-switch frame (job62866a953e1c40eea085c54b067537c5). Final3/3focused PlayMode tests passed (jobf552e05b2dba467ab0d5d02efd4016f5,17.95s): header geometry/motion/reversal and same-frame title from HOME/Rank/Team/Levels at both portrait sizes; wallet persistence/input; Shop purchase modal/menu restoration. Compile check0errors; project validator passed with its existing nested Request ownership warning; diff check passed. Runtime change limited to MainMenuView.ShopHeader.cs: synchronous selection-owned title alpha,0.12sShop-entry damping and unchanged0.06sreturn. Authored endpoints, asset references, page/wallet rules and prefab/scene files unchanged; no new runtime lookup/allocation or device sweep.

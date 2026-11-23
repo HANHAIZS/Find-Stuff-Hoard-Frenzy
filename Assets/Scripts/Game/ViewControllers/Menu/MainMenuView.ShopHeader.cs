@@ -29,13 +29,15 @@ namespace ClutterHunt
         private void RetargetShopHeader()
         {
             shopAwning.gameObject.SetActive(selected==(int)MenuTab.Shop);
+            shopHeading.alpha=selected==(int)MenuTab.Shop?1f:0f;
             shopWalletAnimating=true;
         }
         private void TickShopHeader(float deltaTime)
         {
             if(!shopWalletAnimating||deltaTime<=0)return;
             var target=selected==(int)MenuTab.Shop?1f:0f;
-            shopWalletBlend=Mathf.SmoothDamp(shopWalletBlend,target,ref shopWalletVelocity,.06f,Mathf.Infinity,deltaTime);
+            var smoothTime=target>0f?.12f:.06f;
+            shopWalletBlend=Mathf.SmoothDamp(shopWalletBlend,target,ref shopWalletVelocity,smoothTime,Mathf.Infinity,deltaTime);
             if(Mathf.Abs(shopWalletBlend-target)<.0001f)
             {
                 shopWalletBlend=target;shopWalletVelocity=0;shopWalletAnimating=false;
@@ -51,8 +53,6 @@ namespace ClutterHunt
             var energyTarget=new Vector2(side-center,energyAuthoredPosition.y);
             walletCoins.anchoredPosition=Vector2.Lerp(coinsAuthoredPosition,coinsTarget,shopWalletBlend);
             walletEnergy.anchoredPosition=Vector2.Lerp(energyAuthoredPosition,energyTarget,shopWalletBlend);
-            // Reveal the centered heading only after the currency panels clear its rectangle.
-            shopHeading.alpha=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.82f,1f,shopWalletBlend));
         }
         private void RefreshShopHeaderLayout(Vector2 viewport,Vector2 safeMax)
         {

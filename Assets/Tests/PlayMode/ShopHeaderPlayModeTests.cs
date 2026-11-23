@@ -60,6 +60,7 @@ public sealed class ShopHeaderPlayModeTests
                 Click(Control("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.5f);
                 var coins=(RectTransform)Control("WalletHud/Coins");var energy=(RectTransform)Control("WalletHud/Energy");var originalCoins=coins.anchoredPosition;var originalEnergy=energy.anchoredPosition;
                 Click(Control("Navigation/ShopTab"));
+                Assert.That(Control("PageContent/ShopContent/Heading").GetComponent<CanvasGroup>().alpha,Is.EqualTo(1f),"Shop title must appear in the same frame as its page.");
                 Assert.That(coins.anchoredPosition,Is.EqualTo(originalCoins),"Tab click must not snap wallet endpoints.");
                 yield return new WaitForSecondsRealtime(.05f);
                 Assert.That(coins.anchoredPosition.x,Is.LessThan(originalCoins.x),"Coins must move outward for SHOP.");
@@ -84,7 +85,12 @@ public sealed class ShopHeaderPlayModeTests
                 {
                     Click(Control("Navigation/"+name+"Tab"));yield return new WaitForSecondsRealtime(.5f);
                     Assert.That(header.gameObject.activeSelf,Is.False);Assert.That(Vector2.Distance(coins.anchoredPosition,originalCoins),Is.LessThan(.01f));Assert.That(Vector2.Distance(energy.anchoredPosition,originalEnergy),Is.LessThan(.01f));
+                    Click(Control("Navigation/ShopTab"));
+                    Assert.That(heading.gameObject.activeInHierarchy,Is.True);
+                    Assert.That(heading.GetComponent<CanvasGroup>().alpha,Is.EqualTo(1f),name+" to Shop must reveal the title synchronously.");
+                    yield return new WaitForSecondsRealtime(.5f);
                 }
+                Click(Control("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.5f);
                 Assert.That(Control("SettingsButton").gameObject.activeInHierarchy,Is.True);
                 Click(Control("SettingsButton"));yield return null;Click(Control("Navigation/ShopTab"));Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Selected.Value,Is.EqualTo(MenuTab.Home));UnityEngine.Object.FindObjectOfType<SettingsPopupView>().Close();yield return null;
                 Click(Control("Navigation/ShopTab"));yield return new WaitForSecondsRealtime(.5f);Assert.That(Root.Find("Content/Layers/Pages/Background/ShopAwning").GetInstanceID(),Is.EqualTo(id));
