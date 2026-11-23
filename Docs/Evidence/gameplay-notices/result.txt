@@ -1,0 +1,1 @@
+Covered target=185; remaining=200 unchanged; font=MikadoBlack size=32; panel=(660.00, 96.00); text=(630.00, 86.00); preferredHeight=42.65625; all5English notices fit; noRaycasts=true; expiresAfter2.7UnscaledSeconds=true

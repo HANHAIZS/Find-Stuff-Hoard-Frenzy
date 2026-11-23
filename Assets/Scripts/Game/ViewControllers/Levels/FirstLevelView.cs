@@ -200,9 +200,11 @@ namespace ClutterHunt
             portraitScale = gameObject.AddComponent<PortraitScale>();
             portraitScale.Initialize(canvas, background, safeRoot, layerRoot, board, horizontalRoom);
 
-            var toast = Picture("Hint", toasts, null, new Vector2(0, 300), new Vector2(590, 52),
+            var toast = Picture("Hint", toasts, null, new Vector2(0, 300), new Vector2(660, 96),
                 new Color32(78, 51, 34, 222));
-            notice = Label("Hint Text", toast.transform, "", Vector2.zero, toast.rectTransform.sizeDelta, 25, Cream);
+            notice = Label("Hint Text", toast.transform, "", Vector2.zero, new Vector2(630, 86), 32, Cream);
+            notice.horizontalOverflow = HorizontalWrapMode.Wrap;
+            notice.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         private void BuildBoard()
@@ -313,7 +315,7 @@ namespace ClutterHunt
             switch (pickup.Status)
             {
                 case PickupStatus.Covered:
-                    ShowNotice("被挡住了，先收走上面的物品。");
+                    ShowNotice("Blocked! Clear the items on top first.");
                     break;
                 case PickupStatus.Order:
                 case PickupStatus.Stash:
@@ -329,7 +331,7 @@ namespace ClutterHunt
             if (model.Status != LevelStatus.Playing)
                 ShowResult();
             else if (pickup.Status == PickupStatus.Stash && model.Stash.Count == model.CurrentStashCapacity - 1)
-                ShowNotice("暂存只剩一个空位。");
+                ShowNotice("You have one space left!");
         }
 
         private void RenderState()
@@ -390,7 +392,7 @@ namespace ClutterHunt
                 dragPointer = null;
                 portraitScale.PanTo(0);
             }
-            ShowNotice(horizontalRoom ? "左右拖动查看房间，点选物品收进箱子。" : "点选物品，按订单收进对应的箱子。");
+            ShowNotice(horizontalRoom ? "Swipe to explore. Tap items to fill the boxes." : "Tap items to fill the boxes.");
         }
 
         private void ShowResult()
@@ -527,7 +529,7 @@ namespace ClutterHunt
             return new Vector3(Mathf.Sign(source.localScale.x) * x, Mathf.Sign(source.localScale.y) * y, 1f);
         }
 
-        private void OfflineAd() => ShowNotice("当前离线，广告解锁暂不可用。");
+        private void OfflineAd() => ShowNotice("Ads aren't available offline.");
 
         private void ShowNotice(string text)
         {

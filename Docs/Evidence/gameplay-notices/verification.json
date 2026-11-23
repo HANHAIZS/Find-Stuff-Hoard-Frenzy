@@ -1,0 +1,15 @@
+{
+  "focusedPlayMode": {
+    "passed": 2,
+    "total": 2,
+    "job": "b48e9bfe005c40eea9f52950135c8d8c"
+  },
+  "noticeText": "Blocked! Clear the items on top first.",
+  "font": "MikadoBlack",
+  "fontSizeBefore": 25,
+  "fontSizeAfter": 32,
+  "coveredItemUnchanged": true,
+  "allFiveEnglishNoticesFit": true,
+  "noRaycasts": true,
+  "original2_7SecondExpiry": true
+}
