@@ -4,7 +4,7 @@ title: Two-stage victory celebration and timed star settlement
 status: Verified
 owner: Project
 created: 2026-11-22
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 
 # Two-stage victory celebration and timed star settlement
@@ -110,3 +110,12 @@ The initial fills were positioned approximately and rendered about5–6% larger 
 | StarRight |106.81200 ×105.03180 |(129.43145,136.10954) |
 
 Changed only these RectTransforms in VictorySettlementPopup.prefab and corresponding builder arguments. The original four PNG hashes, Image preserveAspect, all other authored popup properties, mask and gameplay logic remain unchanged. A source-pixel contour test checks both overflow onto the white border and exposed-blue gaps (each below2.5% allowance for edge shading/antialiasing); it failed on the old geometry and passed with this correction. Nine focused victory tests passed, including refreshed720×1560/1080×1920 captures and1/2/3 star states. Final regression passed:73/73 PlayMode and84/84 EditMode, convention0 warnings, popup validator0 issues, console0 errors. [Alignment evidence](Evidence/victory-settlement/star-alignment/README.md).
+
+## Sequential elastic stars (2026-11-23)
+
+User requests earned stars to appear one at a time with elastic pop motion. Keep original star PNGs, socket transforms and rating/navigation rules. On first entering settlement, start earned fills at zero scale, then reveal left→center→right with0.22s stagger, each scaling0→1.20→0.90→1.04→1over0.48s after a short0.12s entrance lead-in. Use unscaled presentation time. Unearned sockets remain empty. Continue stays usable under its existing guard during the visual sequence. Disable/hide/reset cancels the sequence and restores authored scales; reopening an existing settlement shows its completed awarded stars. No additional Canvas, Resources loads, save state, art or Inspector changes.
+
+- [x] Verify earned1/2/3star order, elastic overshoot/rebound and exact final scale with timeScale0.
+- [x] Verify interrupted owner hide/reopen, existing victory interactions and socket alignment.
+
+Verification: two focused regressions first failed on the old immediate scale1stars (PlayMode job7af7a096375b4f0c8b3d48e18e1df3a1); after implementation,12/12related PlayMode tests passed (job191a8a15adaa4099baaeb70b900ee984), including complete victory suite and developer forced-win/Continue integration. New tests cover1/2/3earned stars, stagger, overshoot/rebound, timeScale0, exact endpoints and mid-sequence owner disable/reopen. Unity console0errors; project validator passed with its preexisting nested Request ownership warning. Changed runtime file:VictorySettlementPopupView.cs; no prefab/scene/art changes or new resource loads. No device sweep or Player rebuild was needed for this local presentation change.

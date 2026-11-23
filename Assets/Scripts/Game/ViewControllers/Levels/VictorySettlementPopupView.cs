@@ -17,7 +17,10 @@ namespace ClutterHunt
         private CanvasGroup input;
         private Action continueAction;
         private Func<bool> canAct;
-        private Coroutine entrance;
+        private Coroutine entrance, starEntrance;
+        private Vector3[] starScales;
+        private int earnedStars;
+        private const float StarLeadIn=.12f, StarStagger=.22f, StarDuration=.48f;
         private int phase, settlementFrame;
         private bool initialized;
         private Rect lastPixels, lastSafe;
@@ -40,6 +43,8 @@ namespace ClutterHunt
             advance.onClick.AddListener(Advance);
             continueButton.onClick.AddListener(Continue);
             UiMotion.BindButton(continueButton);
+            starScales = new Vector3[stars.Length];
+            for (var i=0;i<stars.Length;i++) starScales[i]=stars[i].rectTransform.localScale;
             initialized = true;
         }
         internal void Show(double seconds, int count)
@@ -47,12 +52,16 @@ namespace ClutterHunt
             if (!initialized) throw new InvalidOperationException("Initialize victory popup before opening.");
             var whole = (long)Math.Floor(Math.Max(0, seconds));
             time.text = (whole / 60).ToString() + ":" + (whole % 60).ToString("00");
-            for (var i = 0; i < stars.Length; i++) stars[i].gameObject.SetActive(i < count);
+            CancelStarEntrance();
+            earnedStars=Mathf.Clamp(count,0,stars.Length);
+            for (var i = 0; i < stars.Length; i++) stars[i].gameObject.SetActive(i < earnedStars);
             var first = phase == 0;
             if (first) phase = 1;
             gameObject.SetActive(true); transform.SetAsLastSibling(); Fit(true);
             celebration.gameObject.SetActive(phase == 1); settlement.gameObject.SetActive(phase == 2);
             CancelEntrance();
+            if (phase==1)
+                for (var i=0;i<earnedStars;i++) stars[i].rectTransform.localScale=Vector3.zero;
             if (first) entrance = StartCoroutine(Pop(celebration, true));
             RefreshInteraction();
         }
@@ -62,7 +71,8 @@ namespace ClutterHunt
             if (!CanAct || phase != 1) return;
             CancelEntrance(); phase = 2; settlementFrame = Time.frameCount;
             celebration.gameObject.SetActive(false); settlement.gameObject.SetActive(true);
-            entrance = StartCoroutine(Pop(settlement, false)); RefreshInteraction();
+            entrance = StartCoroutine(Pop(settlement, false));
+            starEntrance = StartCoroutine(RevealStars()); RefreshInteraction();
         }
         private void Continue()
         {
@@ -102,6 +112,35 @@ namespace ClutterHunt
             }
             target.localScale = Vector3.one; entrance = null;
         }
+        private IEnumerator RevealStars()
+        {
+            var elapsed=0f;
+            var duration=StarLeadIn+Mathf.Max(0,earnedStars-1)*StarStagger+StarDuration;
+            while(elapsed<duration)
+            {
+                for(var i=0;i<earnedStars;i++)
+                {
+                    var t=Mathf.Clamp01((elapsed-StarLeadIn-i*StarStagger)/StarDuration);
+                    var factor=t<.5f?Mathf.Lerp(0,1.2f,Smooth(t/.5f)):
+                        t<.72f?Mathf.Lerp(1.2f,.9f,Smooth((t-.5f)/.22f)):
+                        t<.88f?Mathf.Lerp(.9f,1.04f,Smooth((t-.72f)/.16f)):
+                        Mathf.Lerp(1.04f,1,Smooth((t-.88f)/.12f));
+                    stars[i].rectTransform.localScale=starScales[i]*factor;
+                }
+                yield return null;
+                elapsed+=Time.unscaledDeltaTime;
+            }
+            RestoreStarScales();starEntrance=null;
+        }
+        private void RestoreStarScales()
+        {
+            for(var i=0;i<stars.Length;i++) stars[i].rectTransform.localScale=starScales[i];
+        }
+        private void CancelStarEntrance()
+        {
+            if(starEntrance!=null)StopCoroutine(starEntrance);
+            starEntrance=null;RestoreStarScales();
+        }
         private static float Smooth(float t) { t = Mathf.Clamp01(t); return t * t * (3 - 2 * t); }
         private void Fit(bool force)
         {
@@ -126,7 +165,7 @@ namespace ClutterHunt
             content.localScale = Vector3.one * Mathf.Min(available.x / 498f, available.y / 1080f);
             content.anchoredPosition = (lower + upper) * .5f;
         }
-        private void OnDisable() { if (initialized) CancelEntrance(); }
+        private void OnDisable() { if (initialized) { CancelEntrance(); CancelStarEntrance(); } }
         private void OnDestroy() { continueAction = null; canAct = null; }
     }
 }

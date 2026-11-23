@@ -45,6 +45,42 @@ public sealed class VictorySettlementPlayModeTests
         Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler),Is.EqualTo(target.gameObject));
     }
     private static Transform Continue(Transform p)=>p.Find("PopupContent/Settlement/Continue");
+    [UnityTest] public IEnumerator EarnedStarsAppearInOrderAndBounceAtPausedTimeScale()
+    {
+        foreach(var count in new[]{3,2,1})
+        {
+            yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Time.timeScale=0;
+            Win(view,71,count);yield return null;var popup=Popup(view);Click(popup.Find("DimBackground"));
+            var stars=new[]{"StarLeft","StarCenter","StarRight"}.Select(n=>popup.Find("PopupContent/Settlement/"+n)).ToArray();
+            for(var i=0;i<count;i++)Assert.That(stars[i].localScale.x,Is.Zero,"Stars must begin empty, then grow in order.");
+            var onsets=new[]{-1f,-1f,-1f};var peaks=new float[3];var rebounds=new[]{2f,2f,2f};var elapsed=0f;
+            while(elapsed<1.35f)
+            {
+                yield return null;elapsed+=Time.unscaledDeltaTime;
+                for(var i=0;i<count;i++)
+                {
+                    var scale=stars[i].localScale.x;if(onsets[i]<0&&scale>.02f)onsets[i]=elapsed;
+                    peaks[i]=Mathf.Max(peaks[i],scale);if(peaks[i]>1.1f)rebounds[i]=Mathf.Min(rebounds[i],scale);
+                }
+            }
+            for(var i=0;i<3;i++)
+            {
+                Assert.That(stars[i].gameObject.activeSelf,Is.EqualTo(i<count));Assert.That(stars[i].localScale,Is.EqualTo(Vector3.one));
+                if(i>=count)continue;Assert.That(onsets[i],Is.GreaterThan(0));Assert.That(peaks[i],Is.GreaterThan(1.1f));Assert.That(rebounds[i],Is.LessThan(.98f));
+                if(i>0)Assert.That(onsets[i]-onsets[i-1],Is.GreaterThan(.1f));
+            }
+        }
+    }
+    [UnityTest] public IEnumerator InterruptedStarSequenceReopensAtAuthoredScaleWithoutReplaying()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(view);yield return null;
+        var popup=Popup(view);Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.2f);
+        var right=popup.Find("PopupContent/Settlement/StarRight");Assert.That(right.localScale.x,Is.Zero);
+        view.enabled=false;yield return null;view.enabled=true;yield return null;
+        Assert.That(popup.gameObject.activeSelf,Is.True);Assert.That(popup.Find("PopupContent/Settlement").gameObject.activeSelf,Is.True);
+        foreach(var name in new[]{"StarLeft","StarCenter","StarRight"})Assert.That(popup.Find("PopupContent/Settlement/"+name).localScale,Is.EqualTo(Vector3.one));
+        yield return new WaitForSecondsRealtime(.6f);Assert.That(right.localScale,Is.EqualTo(Vector3.one));
+    }
     [UnityTest] public IEnumerator TwoStagesAnimateWithOriginalArtAndConfettiWithoutClickThrough()
     {
         yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
