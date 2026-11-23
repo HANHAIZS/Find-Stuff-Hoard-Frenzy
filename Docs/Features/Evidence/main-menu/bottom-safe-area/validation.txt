@@ -1,0 +1,5 @@
+FullPlayMode90/90; fullEditMode96/96; focused3/3.
+NativePagePrefabValid=True,Issues=0.
+Four actual Simulator profiles checked; all source PNG hashes unchanged.
+MainMenu/iPhone12Pro Play Mode and production FileSaveStore restored.
+Final console0errors; project conventions0warnings.

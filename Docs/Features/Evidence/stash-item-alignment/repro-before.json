@@ -1,0 +1,79 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"passed\":false,\"maxLocalError\":21.733902,\"sourceWidth\":1258,\"sourceHeight\":233,\"renderedWidth\":604.703857,\"renderedHeight\":112.0,\"slots\":[{\"slot\":1,\"sourcePixelCenterX\":123.5,\"expectedLocalX\":-242.987122,\"actualLocalX\":-264.0,\"offset\":-21.0128784},{\"slot\":2,\"sourcePixelCenterX\":292.5,\"expectedLocalX\":-161.751068,\"actualLocalX\":-176.0,\"offset\":-14.2489319},{\"slot\":3,\"sourcePixelCenterX\":460.5,\"expectedLocalX\":-80.9957047,\"actualLocalX\":-88.0,\"offset\":-7.00429535},{\"slot\":4,\"sourcePixelCenterX\":628.5,\"expectedLocalX\":-0.240343347,\"actualLocalX\":0.0,\"offset\":0.240343347},{\"slot\":5,\"sourcePixelCenterX\":796.0,\"expectedLocalX\":80.27468,\"actualLocalX\":88.0,\"offset\":7.725319},{\"slot\":6,\"sourcePixelCenterX\":964.0,\"expectedLocalX\":161.030045,\"actualLocalX\":176.0,\"offset\":14.9699554},{\"slot\":7,\"sourcePixelCenterX\":1133.0,\"expectedLocalX\":242.2661,\"actualLocalX\":264.0,\"offset\":21.733902}]},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "passed": false,
+          "maxLocalError": 21.733902,
+          "sourceWidth": 1258,
+          "sourceHeight": 233,
+          "renderedWidth": 604.703857,
+          "renderedHeight": 112.0,
+          "slots": [
+            {
+              "slot": 1,
+              "sourcePixelCenterX": 123.5,
+              "expectedLocalX": -242.987122,
+              "actualLocalX": -264.0,
+              "offset": -21.0128784
+            },
+            {
+              "slot": 2,
+              "sourcePixelCenterX": 292.5,
+              "expectedLocalX": -161.751068,
+              "actualLocalX": -176.0,
+              "offset": -14.2489319
+            },
+            {
+              "slot": 3,
+              "sourcePixelCenterX": 460.5,
+              "expectedLocalX": -80.9957047,
+              "actualLocalX": -88.0,
+              "offset": -7.00429535
+            },
+            {
+              "slot": 4,
+              "sourcePixelCenterX": 628.5,
+              "expectedLocalX": -0.240343347,
+              "actualLocalX": 0.0,
+              "offset": 0.240343347
+            },
+            {
+              "slot": 5,
+              "sourcePixelCenterX": 796.0,
+              "expectedLocalX": 80.27468,
+              "actualLocalX": 88.0,
+              "offset": 7.725319
+            },
+            {
+              "slot": 6,
+              "sourcePixelCenterX": 964.0,
+              "expectedLocalX": 161.030045,
+              "actualLocalX": 176.0,
+              "offset": 14.9699554
+            },
+            {
+              "slot": 7,
+              "sourcePixelCenterX": 1133.0,
+              "expectedLocalX": 242.2661,
+              "actualLocalX": 264.0,
+              "offset": 21.733902
+            }
+          ]
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

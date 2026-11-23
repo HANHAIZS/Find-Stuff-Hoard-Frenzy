@@ -1,0 +1,1 @@
+Four actual Device Simulator profiles: rendered dimensions, safe controls, no gaps and real stash pointer picks passed.

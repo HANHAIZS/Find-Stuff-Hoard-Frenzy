@@ -1,0 +1,1 @@
+Twelve iPhone12/13/14 Device Simulator profiles: rendered dimensions, safe button centers and majority hit regions, no physical cropping or gaps and shared white rim/button center alignment passed.

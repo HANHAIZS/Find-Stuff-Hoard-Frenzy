@@ -1,0 +1,53 @@
+{
+  "job_id": "1808e936d2dd47daab0149ea6a84a5e9",
+  "status": "failed",
+  "mode": "PlayMode",
+  "started_unix_ms": 1795339950957,
+  "finished_unix_ms": 1795339953735,
+  "last_update_unix_ms": 1795339953735,
+  "progress": {
+    "completed": 1,
+    "total": 1,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": null,
+    "last_finished_test_full_name": "BottomHudSafeAreaPlayModeTests.ToolbarPaintCoversBottomPixelsDespiteTransparentSpritePadding",
+    "last_finished_unix_ms": 1795339953677,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "run_in_background": false,
+    "focus_nudge_attempts": null,
+    "focus_nudge_limit": null,
+    "focus_nudge_status": null,
+    "blocked_reason": null,
+    "failures_so_far": [
+      {
+        "full_name": "BottomHudSafeAreaPlayModeTests.ToolbarPaintCoversBottomPixelsDespiteTransparentSpritePadding",
+        "message": "  The physical bottom must be blue, not scene background showing through transparent art padding: RGBA(0.988, 0.812, 0.612, 1.000)\n  Expected: True\n  But was:  False\n"
+      }
+    ],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "PlayMode",
+    "summary": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "durationSeconds": 1.3552777,
+      "resultState": "Failed(Child)"
+    },
+    "results": [
+      {
+        "name": "ToolbarPaintCoversBottomPixelsDespiteTransparentSpritePadding",
+        "fullName": "BottomHudSafeAreaPlayModeTests.ToolbarPaintCoversBottomPixelsDespiteTransparentSpritePadding",
+        "state": "Failed",
+        "durationSeconds": 1.3003102,
+        "message": "  The physical bottom must be blue, not scene background showing through transparent art padding: RGBA(0.988, 0.812, 0.612, 1.000)\n  Expected: True\n  But was:  False\n",
+        "stackTrace": "at BottomHudSafeAreaPlayModeTests+<ToolbarPaintCoversBottomPixelsDespiteTransparentSpritePadding>d__13.MoveNext () [0x001c4] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/PlayMode/BottomHudSafeAreaPlayModeTests.cs:100\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:46\n",
+        "output": ""
+      }
+    ]
+  }
+}

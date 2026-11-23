@@ -1,0 +1,47 @@
+# Detect binary files automatically; normalize source text in the repository.
+* text=auto
+
+*.cs text eol=lf
+*.shader text eol=lf
+*.cginc text eol=lf
+*.compute text eol=lf
+*.json text eol=lf
+*.asmdef text eol=lf
+*.asmref text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+
+# Use native Unity Smart Merge for serialized Unity content.
+# Keep auto text detection for .asset files, which may also contain binary assets.
+*.unity merge=unityyamlmerge
+*.prefab merge=unityyamlmerge
+*.asset merge=unityyamlmerge
+*.mat merge=unityyamlmerge
+*.meta text eol=lf
+
+# Binary art, fonts, authenticated level envelopes and package archives.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.psd binary
+*.tga binary
+*.exr binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.bytes binary
+*.skel binary
+*.atlas text eol=lf
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.mp4 binary
+*.mov binary
+*.dll binary
+*.fbx binary
+*.zip binary
+*.tgz binary
+*.unitypackage binary

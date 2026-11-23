@@ -1,0 +1,32 @@
+[
+  {
+    "level": 2,
+    "path": "Assets/Sprites/Level02/BedroomWide.png",
+    "sha256": "9823fc87bcc8ef6cfac129658c7f07ce46e44324e9f7afe81ae900aa05e3fc88"
+  },
+  {
+    "level": 3,
+    "path": "Assets/Sprites/Level03/BedroomWide.jpg",
+    "sha256": "f99f1cb86c26d473ca02a408825ceea30b64c07a3d795681d21ad708b512b7b6"
+  },
+  {
+    "level": 4,
+    "path": "Assets/Sprites/Level04/Terrace.png",
+    "sha256": "d80749d99f5729bdd0f5fea30eaa90a74c3745e6388974cf2d9b965982c2e9af"
+  },
+  {
+    "level": 5,
+    "path": "Assets/Sprites/Level05/Bakery.png",
+    "sha256": "85e541f31995b4696f6a7c4fc0beb376cdbc6b43a3c2edfbde78550cfd8fb0a4"
+  },
+  {
+    "level": 6,
+    "path": "Assets/Sprites/Level06/FitnessStudio.png",
+    "sha256": "0d2882f2bd1ab1a06ffd3a887fd0386d5671b00b8b7fc0bd3d1d9e6b0a37cae5"
+  },
+  {
+    "level": 7,
+    "path": "Assets/Sprites/Level07/PetCorner.png",
+    "sha256": "c508d79b3175dd41ce93c6b28a21366f88a99c6b5c8557d3c7c55b4d46de7638"
+  }
+]

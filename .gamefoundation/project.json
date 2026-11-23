@@ -1,0 +1,15 @@
+{
+    "schemaVersion": 1,
+    "generatedByVersion": "0.7.0",
+    "projectName": "ClutterHunt",
+    "rootNamespace": "ClutterHunt",
+    "codeRoot": "Assets/Scripts/Game",
+    "architectureFile": "Assets/Scripts/Game/Architecture/ClutterHuntApp.cs",
+    "integrationMode": "generated",
+    "architectureType": "ClutterHunt.ClutterHuntApp",
+    "controllerFile": "Assets/Scripts/Game/Architecture/ClutterHuntController.cs",
+    "controllerType": "ClutterHunt.ClutterHuntController",
+    "uiConventionProfile": "Assets/Settings/GameFoundation/ClutterHuntUiPrefabConvention.asset",
+    "contentPackageName": "DefaultPackage",
+    "contentRoot": "Assets/GameContent"
+}

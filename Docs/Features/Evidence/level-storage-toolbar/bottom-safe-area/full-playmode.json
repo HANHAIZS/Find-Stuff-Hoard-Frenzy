@@ -1,0 +1,38 @@
+{
+  "job_id": "4d5c5fa85a6a4a0eb13c69b24698def1",
+  "status": "succeeded",
+  "mode": "PlayMode",
+  "started_unix_ms": 1795341057258,
+  "finished_unix_ms": 1795341290920,
+  "last_update_unix_ms": 1795341290920,
+  "progress": {
+    "completed": 87,
+    "total": 87,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": null,
+    "last_finished_test_full_name": "VictorySettlementPlayModeTests.TwoStagesAnimateWithOriginalArtAndConfettiWithoutClickThrough",
+    "last_finished_unix_ms": 1795341290852,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "run_in_background": false,
+    "focus_nudge_attempts": null,
+    "focus_nudge_limit": null,
+    "focus_nudge_status": null,
+    "blocked_reason": null,
+    "failures_so_far": [],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "PlayMode",
+    "summary": {
+      "total": 87,
+      "passed": 87,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 232.2450264,
+      "resultState": "Passed"
+    },
+    "results": []
+  }
+}

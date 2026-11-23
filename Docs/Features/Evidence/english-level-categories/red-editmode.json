@@ -1,0 +1,196 @@
+{
+  "job_id": "532e26e3c3854f539137e7b871a854d8",
+  "status": "failed",
+  "mode": "EditMode",
+  "started_unix_ms": 1795336910044,
+  "finished_unix_ms": 1795336913408,
+  "last_update_unix_ms": 1795336913408,
+  "progress": {
+    "completed": 12,
+    "total": 12,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": null,
+    "last_finished_test_full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(null,\"Items\")",
+    "last_finished_unix_ms": 1795336913229,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "run_in_background": false,
+    "focus_nudge_attempts": null,
+    "focus_nudge_limit": null,
+    "focus_nudge_status": null,
+    "blocked_reason": null,
+    "failures_so_far": [
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.EveryAuthoredCategoryInAllSevenLevelsIsTranslatedWithoutFallback",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"交通玩具\",\"Toy Vehicles\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"短柄清洁器\",\"Dustpans\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"水壶\",\"Water Bottles\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"餐具\",\"Tableware\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"包装袋\",\"Shopping Bags\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"裙装与短裤\",\"Skirts & Shorts\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"揉皱物\",\"Crumpled Paper\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"长柄拖把\",\"Mops\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"Target\",\"Target\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"未分类新物品\",\"Items\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      },
+      {
+        "full_name": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(null,\"Items\")",
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n"
+      }
+    ],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "EditMode",
+    "summary": {
+      "total": 12,
+      "passed": 0,
+      "failed": 12,
+      "skipped": 0,
+      "durationSeconds": 0.6199339,
+      "resultState": "Failed(Child)"
+    },
+    "results": [
+      {
+        "name": "EveryAuthoredCategoryInAllSevenLevelsIsTranslatedWithoutFallback",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.EveryAuthoredCategoryInAllSevenLevelsIsTranslatedWithoutFallback",
+        "state": "Failed",
+        "durationSeconds": 0.0321582,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.EveryAuthoredCategoryInAllSevenLevelsIsTranslatedWithoutFallback () [0x00042] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:39\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"交通玩具\",\"Toy Vehicles\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"交通玩具\",\"Toy Vehicles\")",
+        "state": "Failed",
+        "durationSeconds": 0.0004712,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"短柄清洁器\",\"Dustpans\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"短柄清洁器\",\"Dustpans\")",
+        "state": "Failed",
+        "durationSeconds": 0.0001362,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"水壶\",\"Water Bottles\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"水壶\",\"Water Bottles\")",
+        "state": "Failed",
+        "durationSeconds": 0.0001182,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"餐具\",\"Tableware\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"餐具\",\"Tableware\")",
+        "state": "Failed",
+        "durationSeconds": 0.0001071,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"包装袋\",\"Shopping Bags\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"包装袋\",\"Shopping Bags\")",
+        "state": "Failed",
+        "durationSeconds": 0.0001009,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"裙装与短裤\",\"Skirts & Shorts\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"裙装与短裤\",\"Skirts & Shorts\")",
+        "state": "Failed",
+        "durationSeconds": 0.0000973,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"揉皱物\",\"Crumpled Paper\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"揉皱物\",\"Crumpled Paper\")",
+        "state": "Failed",
+        "durationSeconds": 0.000143,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"长柄拖把\",\"Mops\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"长柄拖把\",\"Mops\")",
+        "state": "Failed",
+        "durationSeconds": 0.000099,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"Target\",\"Target\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"Target\",\"Target\")",
+        "state": "Failed",
+        "durationSeconds": 0.0001111,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(\"未分类新物品\",\"Items\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(\"未分类新物品\",\"Items\")",
+        "state": "Failed",
+        "durationSeconds": 0.0001027,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      },
+      {
+        "name": "UsesEverydayObjectNamesAndSafeFallback(null,\"Items\")",
+        "fullName": "ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback(null,\"Items\")",
+        "state": "Failed",
+        "durationSeconds": 0.0000995,
+        "message": "  Category names need a presentation localization catalog.\n  Expected: not null\n  But was:  null\n",
+        "stackTrace": "at ClutterHunt.Tests.LevelCategoryNamesTests.English (System.String source) [0x00019] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:14\nat ClutterHunt.Tests.LevelCategoryNamesTests.UsesEverydayObjectNamesAndSafeFallback (System.String source, System.String expected) [0x00000] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/LevelCategoryNamesTests.cs:30\n",
+        "output": ""
+      }
+    ]
+  }
+}

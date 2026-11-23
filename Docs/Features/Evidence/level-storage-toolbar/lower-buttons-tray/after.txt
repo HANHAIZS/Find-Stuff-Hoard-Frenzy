@@ -1,0 +1,1 @@
+canvas=(x:0.00, y:0.00, width:1284.00, height:2778.00) barHeight=98.76923 barY=-793.3846 buttonY=-718.0001 trayY=-578.4617 store=FileSaveStore

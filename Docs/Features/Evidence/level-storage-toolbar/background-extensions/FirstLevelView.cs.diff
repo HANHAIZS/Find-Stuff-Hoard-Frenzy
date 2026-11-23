@@ -1,0 +1,13 @@
+--- before
+
++++ after
+
+@@ -138,6 +138,7 @@
+
+             background.rectTransform.anchorMax = Vector2.one;
+             background.rectTransform.sizeDelta = Vector2.zero;
+             background.texture = study == null ? null : study.texture;
++            ApplyBackgroundExtension(background);
+             background.raycastTarget = false;
+ 
+             pages = Layer("Pages", transform, true);

@@ -1,0 +1,4 @@
+Prefab=Assets/Prefabs/UI/MainMenuPage.prefab
+Kind=Page
+Valid=True
+Issues=0

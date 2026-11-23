@@ -1,0 +1,4 @@
+Apple iPhone 12 Pro | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0.0001220703 | minButtonSafeMarginPixels=11.7386 | trayGapPixels=23.47699
+Apple iPhone 8 | pixels=(x:0.00, y:0.00, width:750.00, height:1334.00) | safe=(x:0.00, y:0.00, width:750.00, height:1334.00) | bottomGapUnits=6.103516E-05 | minButtonSafeMarginPixels=6.84103 | trayGapPixels=13.68208
+Google Pixel 5 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:0.00, width:1080.00, height:2204.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=11.30258 | trayGapPixels=22.60512
+Apple iPad Air (4th generation) | pixels=(x:0.00, y:0.00, width:1640.00, height:2360.00) | safe=(x:0.00, y:40.00, width:1640.00, height:2272.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=11.65124 | trayGapPixels=23.30254

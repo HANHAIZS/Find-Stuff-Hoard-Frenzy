@@ -1,0 +1,24 @@
+Apple iPhone 12 | all five button centers share the white rim Y=-717.9999
+Apple iPhone 12 | barHeight=131.515 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0.0001220703 | minButtonSafeMarginPixels=2.934677 | trayGapPixels=23.47696
+Apple iPhone 12 mini | all five button centers share the white rim Y=-717.9997
+Apple iPhone 12 mini | barHeight=134.1946 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | bottomGapUnits=0.0001831055 | minButtonSafeMarginPixels=2.687416 | trayGapPixels=21.49741
+Apple iPhone 12 Pro | all five button centers share the white rim Y=-717.9999
+Apple iPhone 12 Pro | barHeight=131.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=2.934677 | trayGapPixels=23.47696
+Apple iPhone 12 Pro Max | all five button centers share the white rim Y=-718
+Apple iPhone 12 Pro Max | barHeight=124.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=3.25 | trayGapPixels=25.99994
+Apple iPhone 13 | all five button centers share the white rim Y=-717.9999
+Apple iPhone 13 | barHeight=131.515 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0.0001220703 | minButtonSafeMarginPixels=2.934677 | trayGapPixels=23.47696
+Apple iPhone 13 mini | all five button centers share the white rim Y=-718.0002
+Apple iPhone 13 mini | barHeight=134.8694 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=2.68959 | trayGapPixels=21.51807
+Apple iPhone 13 Pro | all five button centers share the white rim Y=-717.9999
+Apple iPhone 13 Pro | barHeight=131.5151 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=2.934677 | trayGapPixels=23.47696
+Apple iPhone 13 Pro Max | all five button centers share the white rim Y=-718
+Apple iPhone 13 Pro Max | barHeight=124.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=3.25 | trayGapPixels=25.99994
+Apple iPhone 14 | all five button centers share the white rim Y=-717.9999
+Apple iPhone 14 | barHeight=131.515 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | bottomGapUnits=0.0001220703 | minButtonSafeMarginPixels=2.934677 | trayGapPixels=23.47696
+Apple iPhone 14 Plus | all five button centers share the white rim Y=-718
+Apple iPhone 14 Plus | barHeight=124.7692 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | bottomGapUnits=0 | minButtonSafeMarginPixels=3.25 | trayGapPixels=25.99994
+Apple iPhone 14 Pro | all five button centers share the white rim Y=-717.9998
+Apple iPhone 14 Pro | barHeight=131.8815 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=2.919418 | trayGapPixels=23.35391
+Apple iPhone 14 Pro Max | all five button centers share the white rim Y=-718.0001
+Apple iPhone 14 Pro Max | barHeight=125.2182 | tools=120 settings=108 | pixels=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | bottomGapUnits=-6.103516E-05 | minButtonSafeMarginPixels=3.226852 | trayGapPixels=25.81531

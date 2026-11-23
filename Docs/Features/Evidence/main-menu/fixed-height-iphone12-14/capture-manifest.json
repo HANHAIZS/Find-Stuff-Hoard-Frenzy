@@ -1,0 +1,107 @@
+{
+  "iPhone14Pro-preview.png": {
+    "dimensions": [
+      507,
+      1100
+    ],
+    "sha256": "8ba5461bd285c1eca6df81a0b4b71b313fe29fb335a49f1b7d7c29bb7c566001"
+  },
+  "iPhone12Pro.png": {
+    "dimensions": [
+      1170,
+      2532
+    ],
+    "sha256": "097f9f663d6a822a59b8629a0b3cad207edec4235ad03343140c91a63ba5f763"
+  },
+  "iPhone14Pro.png": {
+    "dimensions": [
+      1179,
+      2556
+    ],
+    "sha256": "bde001eb7503c88240c6d5d37fe170d0abd5d2387460ebc395cacaadc98f029b"
+  },
+  "iPhone14ProMax.png": {
+    "dimensions": [
+      1290,
+      2796
+    ],
+    "sha256": "8df34ece7fd9ab80d4f9c782c7e6b36b9543e9760c6972b0aafa1889cc88f1fb"
+  },
+  "user-fixed-height-reference.png": {
+    "dimensions": [
+      498,
+      1078
+    ],
+    "sha256": "fdfb63db92b919f7d3012cdd674ef14f16cf6e59610f407306b7babe1c7080c4"
+  },
+  "iPhone13Pro.png": {
+    "dimensions": [
+      1170,
+      2532
+    ],
+    "sha256": "549f1564d79e20b4b52d16d6fdafa8c139774432deaf8840aa8f95e6d93ef75a"
+  },
+  "iPhone12ProMax.png": {
+    "dimensions": [
+      1284,
+      2778
+    ],
+    "sha256": "6f3fc51dbcc3db9a8c93df262cd7e0e31975167e5063b882fcbd86572df441c6"
+  },
+  "iPhone12mini.png": {
+    "dimensions": [
+      1080,
+      2338
+    ],
+    "sha256": "a04c7f7b8a9d74bcc62597698b84266c8ad33ebb411e621282be79f06ec5a52a"
+  },
+  "iPhone13ProMax-preview.png": {
+    "dimensions": [
+      508,
+      1100
+    ],
+    "sha256": "1c90992ab6c328677e7775e01f607ac019c08be2be68e03e3578020f9900b8dd"
+  },
+  "iPhone13.png": {
+    "dimensions": [
+      1170,
+      2532
+    ],
+    "sha256": "0ccb52cf73c0aa27334ddf62fe0f266b88602eb7888ece36e3ab4d3d271fed5e"
+  },
+  "iPhone14Plus.png": {
+    "dimensions": [
+      1284,
+      2778
+    ],
+    "sha256": "6f3fc51dbcc3db9a8c93df262cd7e0e31975167e5063b882fcbd86572df441c6"
+  },
+  "iPhone12.png": {
+    "dimensions": [
+      1170,
+      2532
+    ],
+    "sha256": "67bd3d6de131df8f2ae1df738e8daeeffb9ba74ba27f311f721e1c0226e496dc"
+  },
+  "iPhone13ProMax.png": {
+    "dimensions": [
+      1284,
+      2778
+    ],
+    "sha256": "6f3fc51dbcc3db9a8c93df262cd7e0e31975167e5063b882fcbd86572df441c6"
+  },
+  "iPhone13mini.png": {
+    "dimensions": [
+      1080,
+      2340
+    ],
+    "sha256": "6c7a46cbc987437a7ccd46cc128a230f754b4fd8f0b88b3a2107143dae5722c4"
+  },
+  "iPhone14.png": {
+    "dimensions": [
+      1170,
+      2532
+    ],
+    "sha256": "0ccb52cf73c0aa27334ddf62fe0f266b88602eb7888ece36e3ab4d3d271fed5e"
+  }
+}

@@ -1,0 +1,1 @@
+Twelve iPhone12/13/14 Simulator profiles passed: fixed128/168heights, safe hits, wired five-tab rapid switching, constant21HOMEgap and bottom pixels.

@@ -1,0 +1,1 @@
+Background lower-edge and seam pixels verified across twelve iPhone12/13/14 Simulator profiles: fixed128/168heights, safe hits, wired five-tab rapid switching, constant21HOMEgap and bottom pixels.

@@ -1,0 +1,174 @@
+using QFramework;
+using GameFoundation.Core;
+using UnityEngine;
+
+namespace ClutterHunt
+{
+    public sealed class LevelSystem : AbstractSystem
+    {
+        private LevelModel model;
+        private BoardGeometry board;
+        private ProgressSystem progress;
+        private int levelNumber;
+        private WalletSystem wallet;
+        private bool reviving;
+        private IFoundationClock clock;
+        private MenuModel menu;
+        private double clockCheckpoint;
+        private bool clockRunning;
+        public const int StorageFullReviveCost = 900;
+        internal bool CanReviveFromStorageFull => !reviving && model.Definition != null &&
+            model.Status == LevelStatus.Failed && model.Stash.Count == model.CurrentStashCapacity && model.Stash.Count >= 3;
+
+        protected override void OnInit()
+        {
+            model = this.GetModel<LevelModel>();
+            progress = this.GetSystem<ProgressSystem>();
+            wallet = this.GetSystem<WalletSystem>();
+            clock = this.GetUtility<IFoundationClock>();
+            menu = this.GetModel<MenuModel>();
+        }
+
+        internal void Start(LevelDefinition definition, int levelNumber = 0)
+        {
+            if (model.Definition != definition)
+                board = new BoardGeometry(definition);
+            this.levelNumber = levelNumber;
+            model.Reset(definition);
+            clockCheckpoint = clock.RealtimeSinceStartup;
+            clockRunning = true;
+            if (levelNumber >= 1 && levelNumber <= 7)
+            {
+                model.OpenExtraOrderBox();
+                model.OpenExtraStashSlot(5);model.OpenExtraStashSlot(6);
+            }
+        }
+
+        internal Pickup Pick(Vector2 position)
+        {
+            if (board == null || model.Status != LevelStatus.Playing)
+                return new Pickup(PickupStatus.Ignored);
+
+            UpdateClock(clockRunning);
+            var item = board.Hit(position, model.RemainingItems);
+            if (item < 0)
+                return new Pickup(PickupStatus.Ignored);
+            if (board.IsCovered(item, model.RemainingItems))
+                return new Pickup(PickupStatus.Covered, item);
+
+            model.RemoveItem(item);
+            for (var slot = 0; slot < model.OrderSlotCount; slot++)
+            {
+                var order = model.OrderAt(slot);
+                if (order?.category != Category(item))
+                    continue;
+
+                model.AddToOrder(slot);
+                Refill(slot);
+                CheckVictory();
+                return new Pickup(PickupStatus.Order, item, slot, order);
+            }
+
+            var stash = model.MutableStash;
+            var destination = model.StashSlotAt(stash.Count);
+            stash.Add(item);
+            if (stash.Count == model.CurrentStashCapacity)
+                model.Status = LevelStatus.Failed;
+            return new Pickup(PickupStatus.Stash, item, destination);
+        }
+
+        internal bool ReviveFromStorageFull()
+        {
+            if (!CanReviveFromStorageFull) return false;
+            // Coins publish synchronously; observers must not reenter another revival.
+            reviving = true;
+            try
+            {
+                if (!wallet.TrySpendCoins(StorageFullReviveCost)) return false;
+                var stash = model.MutableStash;
+                for (var i = 0; i < 3; i++) model.RestoreItem(stash[i]);
+                stash.RemoveRange(0, 3);
+                model.Status = LevelStatus.Playing;
+                clockCheckpoint = clock.RealtimeSinceStartup;
+                clockRunning = false; // Resume only when the failure popup has released its gate.
+                return true;
+            }
+            finally { reviving = false; }
+        }
+
+        internal bool UnlockStorage(int? stashSlot)
+        {
+            if (levelNumber >= 1 && levelNumber <= 7) return false;
+            if (model.Definition?.tapToUnlockExtras != true || model.Status != LevelStatus.Playing)
+                return false;
+
+            if (stashSlot.HasValue)
+                return model.OpenExtraStashSlot(stashSlot.Value);
+            if (!model.OpenExtraOrderBox())
+                return false;
+
+            var slot = model.OrderSlotCount - 1;
+            FillFromStash(slot);
+            Refill(slot);
+            CheckVictory();
+            return true;
+        }
+
+        internal void UpdateClock(bool active)
+        {
+            var now = (double)clock.RealtimeSinceStartup;
+            if (clockRunning && model.Definition != null && model.Status == LevelStatus.Playing)
+                model.ElapsedSeconds += System.Math.Max(0, now - clockCheckpoint);
+            clockCheckpoint = now;
+            clockRunning = active && model.Definition != null && model.Status == LevelStatus.Playing &&
+                !menu.SettingsOpen.Value && !menu.LevelQuitOpen.Value && !menu.EnergyShortageOpen.Value && !menu.Loading.Value;
+        }
+
+        private void CheckVictory()
+        {
+            for (var slot = 0; slot < model.OrderSlotCount; slot++)
+                if (model.OrderAt(slot) != null)
+                    return;
+
+            UpdateClock(clockRunning);
+            model.VictoryStars = model.ElapsedSeconds <= 300 ? 3 : model.ElapsedSeconds <= 900 ? 2 : 1;
+            model.Status = LevelStatus.Won;
+            clockRunning = false;
+            progress.RecordVictory(levelNumber);
+        }
+
+        private void Refill(int slot)
+        {
+            while (model.OrderAt(slot) != null && model.CollectedAt(slot) == model.OrderAt(slot).target)
+            {
+                model.Advance(slot);
+                FillFromStash(slot);
+            }
+        }
+
+        private void FillFromStash(int slot)
+        {
+            var order = model.OrderAt(slot);
+            if (order == null)
+                return;
+
+            var stash = model.MutableStash;
+            for (var index = 0; index < stash.Count && model.CollectedAt(slot) < order.target;)
+            {
+                if (Category(stash[index]) != order.category)
+                {
+                    index++;
+                    continue;
+                }
+                stash.RemoveAt(index);
+                model.AddToOrder(slot);
+            }
+        }
+
+        private int Category(int item)
+        {
+            var definition = model.Definition;
+            return definition.shapes[definition.placements[item].shape].category;
+        }
+    }
+}

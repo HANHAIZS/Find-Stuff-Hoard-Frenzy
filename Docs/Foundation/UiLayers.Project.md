@@ -1,0 +1,130 @@
+# ClutterHunt UI layer adoption
+
+## Shared popup and button motion (2026-11-20)
+
+UiPopupMotion runs in each existing popup root and scales only PopupContent (or the level-settings rail) relative to its fit scale; separate CanvasGroups fade panel and backdrop without changing layer sorting, Image tint or authored prefabs. The0.25s opening curve is85%→103%→100%; ordinary close is0.15s. View actions become invalid on close request, while root raycasts and existing Command-owned gates persist until completion. A Replace open completes pending sibling retirement first; owner disable/destruction completes cancellation and releases callbacks. Loading's parent gates remain higher priority. Result Modal uses the same motion and preserves its input gate until hidden.
+
+UiButtonPress is bound once to visible authored and runtime Buttons by scene/popup owners, excluding backdrop click shields. It provides unscaled pointer down/up/exit and submit feedback, restores the existing scale on disable, adds no action listeners and does not intercept ScrollRect drag handlers. No global discovery loop or independent Canvas is introduced. Resource lifetime, popup caching and the six existing popup paths remain in their original owners. Evidence: Docs/Features/ui-motion.md.
+
+## Level storage and tool navigation revision (2026-11-20)
+
+Levels 1–7 share the existing FirstLevelView HUD domain. Three supplied order-basket bodies and a static mechanical-arm crop replace the old order art; the supplied seven-cell Stash Tray is above the bottom Tool Navigation. Four placeholder Buttons absorb pointer hits without gameplay callbacks. The existing settings gear keeps its HUD parent, command paths and popup host, positioned in the fifth column. PortraitScale fits the bar to safe width and anchors its background below the button centers; a small button-bottom crop is intentional per the user's final reference. Tray and settings rail follow safe-area geometry. The board and background share a computed upward translation based on item outlines to keep a clickable part of each item above the tray; horizontal panning and its geometry remain synchronized.
+
+FirstLevelView loads Prefabs/UI/LevelStorageHud once during HUD construction as an art-reference template, caching the used Sprites in scene UI. It creates no extra Canvas, popup stack, subscription or per-frame asset lookup. Input remains owned by existing HUD/Pages/modal/loading gates; the new bar and tray intercept raycasts and board-start handlers exclude their covered band. LevelSystem.Start owns the 3-order/7-stash policy for level numbers 1–7, while legacy generic definitions retain their previous policy. Missing art template warns and uses legacy presentation with all three order slots and seven usable stash slots. Existing MainMenu and popup authored assets are untouched. See Docs/Features/level-storage-toolbar.md for runtime evidence and the deferred Spine editor export.
+
+Adopt the contract in [UiLayers.md](UiLayers.md) when creating production UI. This file is project-owned and preserved by default during Setup repair. Setup installs guidance; it does not create or validate production UI hosts.
+
+Record the following before the first UI implementation:
+
+- UI domain, root asset/scene and lifetime owner.
+- Actual hosts for Pages / Panels / Popups / Guides / Effects / Toasts / Blockers; default orders 0 / 100 / 200 / 300 / 400 / 500 / 600, or the centrally configured ordered equivalent.
+- Layer mounting and Canvas/sorting owner; camera/rendering-domain choices, Safe Area and page scalers.
+- Popup loader/cache owner, Replace/Stack interfaces and unsupported modes; top-window close/back behavior.
+- Owner-scoped uGUI gates, release paths and routing for keyboard/gamepad/back/world input.
+- Project Commands/Systems that decide gameplay pause/resume and navigation cleanup.
+- Exact layer/asset/runtime verification entry points and recorded evidence.
+
+Do not claim these bindings or runtime checks are complete until the project implements and verifies them. Keep product-specific buttons, prices, page geometry and business state out of the portable contract.
+
+## 首关「我的书房」
+
+`Assets/Scenes/Level01.unity` 的 First Level Canvas 拥有场景内唯一屏幕 UI 域。视图用 720 × 1560 的居中版面适配安全区。Layers 按 Pages、Panels、Popups、Guides、Effects、Toasts、Blockers 的固定子层顺序绘制，共用一个 GraphicRaycaster。棋盘和 HUD 位于 Pages，拾取动画位于 Effects，短消息位于 Toasts。装饰和动画不拦截射线。
+
+结算与重试确认使用 Popups 下的同一个按需创建的视图，按 Replace 更新。场景直接绑定背景、物品与界面 Sprite。模态激活时暂停页面和面板输入，继续按钮关闭确认框，重玩按钮通过 QFramework 命令重置关卡。实例随场景销毁。验证通过 Unity Play Mode 的指针输入和关卡状态读回。
+
+## 第三关「周末整理卧室」
+
+第三关由 `Assets/Scenes/Level03.unity` 的 FirstLevelView 管理。Pages 中棋盘与背景同步横移，HUD 固定。Effects 在屏幕 UI 坐标中显示勾和飞行物品，Toasts 显示操作提示，均不拦截射线。弹窗继续按 Replace 管理。重玩释放拖动并复位镜头，实例与输入门控随场景销毁。
+
+
+## Main menu
+
+Assets/Scenes/MainMenu.unity instantiates Assets/Prefabs/UI/MainMenuPage.prefab. MainMenuView owns one screen-space overlay Canvas and sibling Content/Layers hosts Pages, Panels, Popups, Guides, Effects, Toasts, Blockers. Pages owns the SafeArea and five-tab page replacement. Effects/Toasts have no input; loading activates a full-screen Blockers shield and gates Pages. No popup stack or new pause behavior is introduced. Loading failure keeps the selected page and releases the gate. Navigation calls project Commands/Systems; subscribers and the scene-local prefab are destroyed on scene exit. Serialized sprite bindings and tab geometry are owned by this feature; existing level UI fields remain protected. Verification evidence is recorded in Docs/Features/main-menu.md.
+
+
+## Main-menu wallet HUD
+
+Content/Layers/Pages/SafeArea/WalletHud is shared page chrome owned by MainMenuView.Wallet. Coins/energy plus buttons use the existing Pages gate; decoration and numeric labels do not raycast. Scene loading closes Pages input and WalletSystem also rejects direct additions/spend while loading. Wallet views subscribe once and unregister with the menu scene; recovery uses one unscaled-time poll per second while the menu exists, backed by persisted UTC deadlines. The in-level insufficient-energy Home action lives inside the existing Replace result modal, so it never pierces popup gates. Details/evidence: Docs/Features/main-menu-wallet.md.
+
+
+## Main-menu settings popup
+
+MainMenuView.Settings owns first-use Resources loading of Prefabs/UI/Popups/SettingsPopup, initialization, UiPopupRouter Replace registration, same-instance reuse and teardown. The prefab has no Canvas and mounts under Content/Layers/Popups; DimBackground blocks outside input. MainMenuView composes SettingsOpen and Loading gates, disabling Pages while either is active and popup input while Blockers is active. Closing settings never releases a loading gate. Commands also reject wallet/tab/level actions while settings is open; passive recovery continues. Close/Back hides the owned view; scene destruction unregisters and destroys it and releases all subscriptions. Missing keys or bad prefabs leave the existing page and gate unchanged, with a Toast and retry. Settings preferences persist independently; details in Docs/Features/main-menu-settings.md.
+
+
+## Main-menu game-entry transition
+
+MainMenuView.Loading owns the supplied full-screen Transition under the existing Content/Layers/Blockers host. It has no independent Canvas/sorting and blocks the full screen using the covered background and existing shield. MenuNavigationSystem owns Loading, TransitionVisible, readiness and progress via project Commands; Pages and Popups remain gated until completion/failure. The async adapter holds activation only for MainMenu-to-game entry, releases after a smooth bar and visible full state, and owner teardown releases any remaining hold. Return-home/replay keep their existing immediate loading behavior. All four Sprite assets are direct dependencies of MainMenuPage; subscriptions and transition content die with the menu. No Stack/Replace popup changes or gameplay pause are introduced. Details/evidence: Docs/Features/menu-scene-transition.md.
+
+## Level settings
+
+The shared level HUD owns the bottom-right gear. FirstLevelView loads LevelSettingsPopup on first open and mounts it in the existing Popups layer using Replace. The gear and rail use the same safe-area alignment and the backdrop covers the canvas. The same gate disables board, HUD and Panels while open; result presentation and view teardown close the settings rail. Preferences use the shared settings commands and save slot. See Docs/Features/level-settings.md.
+
+## In-level quit confirmation
+
+The existing Level Settings rail's red Exit control is the only entry point. FirstLevelView lazily loads and reuses LevelQuitPopup under the same Popups host; UiPopupRouter Replace closes the rail while the dedicated LevelQuitOpen command gate remains active. Close/Escape cancel without changing round, stash, pan, progress, energy or preferences. Quit uses a guarded project command for a free return to MainMenu; loading disables popup actions and scene-owner teardown releases registrations and the transient gate. Missing resources leave the rail open and retryable. Details: Docs/Features/level-quit-confirmation.md.
+
+
+## Shop Starter Bundle
+
+MainMenuView.Shop owns ShopScroll under Content/Layers/Pages/SafeArea/PageContent/ShopContent. Its masked viewport scrolls StarterBundle then the original CoinOffers while the existing awning/wallet and navigation remain fixed. No extra Canvas/sorting owner or popup mode is added. New purchase input uses the same tab/settings/loading eligibility checks and existing Pages gate as coin buttons; no reward or payment mutation. Direct Sprites and children belong to the existing menu prefab and scene lifetime. Reopening reuses the same instances and listeners. Dual portrait, real pointer, gate, reuse and scroll readback evidence is in Docs/Features/shop-starter-bundle.md.
+
+
+## Shop purchase popup
+
+MainMenuView.ShopPurchase owns first-use Resources loading of Prefabs/UI/Popups/ShopPurchasePopup, registration with the existing UiPopupRouter in Replace mode, same-instance reuse and teardown. It mounts under Content/Layers/Popups and has no Canvas or independent sorting owner. Only the Starter Bundle and six coin purchase buttons trigger it. DimBackground intercepts outside pointer input. MenuModel.ShopPurchaseOpen is a transient project Command-owned gate composed with SettingsOpen and Loading; Pages, navigation, settings entry and wallet mutations reject underlying/stale actions. Loading also blocks popup input. Continue, red close and the Back/Escape handler share the guarded close path; physical Back/Escape remains a manual check. Closing releases only the purchase gate and preserves Shop scroll. No gameplay pause, payment, network or save policy is added. Missing/invalid resources or a missing host produce the existing nonblocking Toast without changing modal/page state and allow retry; owner destruction unregisters, destroys the cached instance and releases its own state/subscriptions. Feature checks and the separate full-suite Level05/Level06 failures are recorded in Docs/Features/shop-purchase-popup.md.
+
+
+## Startup opening and level-entry artwork (2026-11-20)
+
+Startup.unity is the first enabled build scene and instantiates Assets/Prefabs/UI/StartupPage.prefab. StartupView owns one scene-local overlay Canvas, the seven ordered semantic hosts and its Blockers/Transition content. It reuses the original illustrated background, logo and progress art while MenuNavigationSystem loads MainMenu without energy charge through StartGameCommand. It has no underlying gameplay/UI domain, persistent root or popup preload. Retry appears on unavailable/load failure, remains inside Blockers and starts the same guarded project Command. Subscriptions and scene UI die with Startup; teardown releases any held activation. Menu-to-level remains in the existing MainMenu Blockers domain and uses LevelBackground.png with the original progress, charge/refund and input rules. Returning Home bypasses Startup. Background-only raycasts, one Canvas per domain, actual routing/teardown, dual portrait captures and known full-suite failures are documented in Docs/Features/startup-and-level-transition.md. Original Background.png remains shared with Team; no global resource unload is introduced.
+
+
+## Main-menu per-tab wallet visibility (2026-11-20)
+
+MainMenuView renders the existing Pages/SafeArea/WalletHud Coins and Energy group visibility during initial page render and tab changes: both on Home, Coins only on Shop, neither on Rank/Team/Levels. Inactive descendants cannot raycast; UI callbacks also reject inactive controls. Existing model subscriptions/recovery and higher modal/loading gates remain unchanged. No hierarchy, Canvas, sorting, resource or lifecycle changes. Verification: Docs/Features/menu-wallet-tab-visibility.md.
+
+## Zero-energy restriction and refill (2026-11-20)
+
+MainMenuView and FirstLevelView own scene-local EnergyShortagePopupHost helpers. Home Play, unlocked Levels entries and in-level replay/Next show Prefabs/UI/Popups/EnergyShortagePopup only after energy entry fails. The helper lazily loads, validates, registers and reuses one instance under the existing Popups host with UiPopupRouter Replace; there is no extra Canvas or sorting owner. The existing result modal stays visible underneath with its own CanvasGroup input gated until cancel/refill. A full-canvas dim blocks outside input while content fits the safe area in either menu or scaled level coordinates.
+
+MenuModel.EnergyShortageOpen is Command-owned, composed with existing modal and Loading gates in navigation, wallet and settings paths. Close/Escape, natural recovery, owner disable and destruction release only the shortage gate. Loading blocks popup input independently. Missing/wrong resources or host failures leave the original page/result usable with a Toast and allow retry. BuyEnergyCommand spends 900 coins for one point through WalletSystem and closes without automatic entry; passive recovery uses fifteen-minute intervals while the popup deliberately shows fixed 15:00. Resource keys are configurable on both owners. Source art, prefab/readback, real pointer tests, four portrait captures and regression results: Docs/Features/zero-energy-popup.md.
+
+## Single-gear quick settings and navigation exemption (2026-11-20)
+Main-menu bottom navigation Buttons are excluded from UiButtonPress while retaining their existing selection animation. In-level quick settings hides only the HUD gear after successful popup opening, aligns the popup gear to its exact safe-area origin, and restores HUD visibility after root dismissal. Following unity-settings-popup.zip, UiSettingsRailMotion animates cached Exit/Music/Haptics/Sound rows bottom-up with65ms stagger and0.52s per row, falling26 units from above their own endpoints with72% initial scale and cubic-bezier(.2,1.5,.4,1) overshoot. Top-down close uses45ms stagger and0.34s per row. Each row enables input after its entrance. Gear position stays fixed, with-90° rotation/90% scale over0.45s; dim uses0.26s. UiPopupMotion has instance durations0.715/0.475s only for this rail, panel motion disabled; normal popups retain0.25/0.15s. Root raycasts and SettingsOpen block gameplay until complete dismissal. Replacement/teardown cleanup uses the existing motion owner; no prefab, extra Canvas or routing mode changes. See Docs/Features/level-settings-sequence.md.
+
+## Compatible Spine order baskets (2026-11-20)
+The supplied 2021-11-10 runtime supersedes the earlier incompatible runtime probe and deferred re-export for basket playback. FirstLevelView loads Prefabs/UI/SpineOrderBaskets once during existing HUD construction. Three decorative SkeletonGraphics mount below the existing labels/counts with raycasts disabled; the transparent order parents retain their existing input boundary. Each helper owns a filtered blue skin, keeping imported SkeletonData immutable. Static basket/arm art stays available as a missing/invalid-resource fallback. Entrance/replay uses luo, arrival uses wupin and completed orders use qi followed by luo when a replacement exists. Scene teardown releases the instances; no new Canvas, modal, gate or gameplay mutation is introduced. Native data/material references and original textures live under Assets/Art/Spine/OrderBaskets. See Docs/Features/spine-order-baskets.md.
+
+## Home avatar (2026-11-21)
+MainMenuPage has AvatarButton under Content/Layers/Pages/SafeArea, directly referencing Assets/Sprites/UI/MainMenu/Home/Avatar.png. MainMenuView renders HOME-only visibility from its cached serialized Button; the existing UiMotion binding supplies press/rebound and Pages CanvasGroup owns modal/loading input eligibility. The124×124 avatar sits left of Coins at safe-left94/top132 without changing wallet/settings layout. It has no profile action, additional Canvas, popup or runtime resource lookup. Scene lifetime owns the instance. See Docs/Features/home-avatar.md for actual interaction and dual-portrait verification.
+
+
+## Storage-full failure continuation (2026-11-21)
+FirstLevelView.StorageFullFailure loads Prefabs/UI/Popups/StorageFullFailurePopup on first actual full-stash failure, registers it with the existing Popups UiPopupRouter using Replace, reuses it for later full failures and unregisters/destroys it on owner teardown. It has no Canvas and uses the imported cover with aligned transparent Button hit areas. Page/HUD/Panel input remains gated through the close animation; loading and other existing modal gates reject stale actions. Safe-area fitting covers the viewport with DimBackground and keeps the authored aspect and hotspots inside portrait screens.
+
+ReviveFromStorageFullCommand delegates to LevelSystem with a reentrancy guard and cached WalletSystem. A 900-coin spend restores exactly the first three stash IDs to their original board flags and removes only those entries, retaining orders, energy, placement transforms and pan. Insufficient balance invokes the existing scene navigation Command with Shop as the requested menu destination; Close/Escape requests Home. Both navigation paths retain Failed and never spend or restore items. Missing resources preserve the generic failure fallback and do not charge; recovery retires that fallback before gameplay input resumes. Verified: EditMode 74/74 and PlayMode 63/63, including 900/899 boundary, same-item restoration, Shop/Home routing, owner re-enable, shared UI action reentrancy guard, resource recovery and dual-portrait hit tests. See Docs/Features/storage-full-revive.md for evidence.
+
+
+## Stash cell alignment correction (2026-11-21)
+The existing seven-slot tray uses its original1258x233 Sprite and authored Preserve Aspect. Slot/item centers now follow the painted inner-cell pixel centers mapped through the fitted draw rect, rather than a fixed88-unit pitch. Stored-item RectTransforms are the single source of pickup destinations via world-to-Effects conversion; the active flight follows viewport changes without asset/dependency lookup. Capacities, stash order, input layers, coin revival and board state remain unchanged. Seven scenes at both portrait sizes and all138 project tests passed; evidence is in Docs/Features/level-storage-toolbar.md.
+
+
+## In-level category feedback
+
+FirstLevelView owns first-use Resources loading of Prefabs/UI/Toasts/LevelCategoryToast and reuses one scene-owned instance under existing Safe Area/Layers/Toasts. Each stash landing replaces the previous category and resets a two-unscaled-second deadline. This small tag follows the incoming stash icon’s horizontal center above the tray, using actual Safe Area bounds for edge text fitting. No Canvas, raycast target, popup routing, gameplay pause or input gate is added. Disable/replay invalidates pending animation feedback and hides the tag; scene teardown destroys it. Missing art/prefab uses a noninteractive pale-blue fallback without changing gameplay. Details and evidence: Docs/Features/english-level-categories.md.
+
+
+## Adaptive level bottom HUD
+
+PortraitScale positions the existing HUD toolbar against physical viewport bounds and its interactive row/tray against Safe Area bounds. One noninteractive opaque fill Image sits under Tool Navigation in the same HUD to cover the original Sprite's transparent padding; no extra Canvas or sorting owner is added. Settings gear/rail use the fifth responsive column. FirstLevelView derives board input bounds from live order badges/tray, while optional room lift is limited to playable space. Existing HUD/Pages modal gates and scene-owned teardown remain unchanged. Evidence: Docs/Features/level-storage-toolbar.md, adaptive bottom layout verification.
+
+
+## Adaptive main-menu navigation
+
+MainMenuView keeps five tab hitboxes/icons/captions inside SafeArea with bottom clearance; one existing BottomBar and noninteractive NavigationUnderlay in Pages cover physical viewport bottom. The redundant GlossBackground is disabled. The noninteractive selected surface extends below the safe row with a preserved sliced crest; dividers follow the same bottom bound. Existing selection motion, page replacement, popup/loading gates and scene-owned cleanup remain intact. Direct-reference prefab/art configuration and verification: Docs/Features/main-menu.md, adaptive bottom navigation.
+
+
+## Fixed-height main-menu correction
+
+The latest user reference supersedes the preceding inset-expanded navigation policy. MainMenuView keeps a144design-unit normal bar and184unit selected crest at physical bottom; safe-area height is never added to either. Touch rectangles reserve the actual gesture inset, while noninteractive icons/text are arranged proportionally inside the fixed visual surfaces. HOME keeps its authored21unit gap above the crest. Existing Pages host, backdrop/underlay, popup/loading gates and selected motion are retained. First verification scope is the twelve iPhone12/13/14 portrait model configurations; see Docs/Features/main-menu.md and Evidence/main-menu/fixed-height-iphone12-14.

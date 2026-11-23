@@ -1,0 +1,1 @@
+scene=Level01 playing=True paused=False device=Apple iPhone 13 Pro Max canvas=(x:0.00, y:0.00, width:1284.00, height:2778.00) background=Courtyard items=24 sprites=24 orders=Paper Cups,Hats,Balls save=FileSaveStore runInBackground=False

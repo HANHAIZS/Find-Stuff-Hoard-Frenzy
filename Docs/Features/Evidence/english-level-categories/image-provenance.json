@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-11-22",
+  "selectedSource": "/Users/zhangshuai/.codex/generated_images/01a1fdfa-e30e-7b71-98af-7054d5ebc951/exec-776a3cd0-e719-4e30-806f-5b88a6bebec2.png",
+  "projectAsset": "Assets/Sprites/UI/LevelStorage/CategoryToastPanel.png",
+  "reference": "Assets/Sprites/UI/LevelStorage/Tray.png (style only; unchanged)",
+  "selectedPrompt": "Use case: stylized-concept. Create one EMPTY SMALL mobile-game category tag sprite, not a long tray/banner. Shape is a compact rounded rectangle, width about 2.7 times its height, like a small badge for one short word. Reference image1 supplies only glossy soft blue game UI styling. Thin rounded pale sky-blue molded bevel (at most10percent of tag height), soft white top highlight, very pale icy-blue opaque flat central face. Friendly polished casual hidden-object game. Front view symmetric. Fill image bounds closely with minimal outer padding. Transparent background outside the small tag, no white backdrop. No text, objects, icon, cells, dividers, buttons, arrow, speech tail or watermark. One compact little empty name badge with enough interior room for a category name.",
+  "discardedPrompt": "Use case: stylized-concept. Asset type: a production mobile game UI sprite for a temporary category-name label. Input Image 1 is STYLE REFERENCE ONLY: match its polished rounded glossy molded blue frame, soft bevel and white/cyan edge highlights. Create a NEW SINGLE empty horizontal rounded rectangle label frame, wide 4:1 shape (approximately1600x400). Pale light sky blue glossy rim with a luminous white-blue top highlight, very pale icy blue fully opaque clean center for dark navy text. Front view, symmetric, generous unbroken flat interior. No cells, dividers, text, icons, buttons, arrows, speech bubble tail, objects, or watermark. This is one pale blue nameplate, not a seven-cell tray. Minimal transparent padding, subtle compact shadow. Genuine transparent background outside the nameplate. Entire sprite visible with clean antialiasing.",
+  "discardedSource": "exec-29d7e16e-07b8-485b-affa-0dd68f146d4d.png",
+  "selectionReason": "User requested a compact one-category tag rather than the initial long banner.",
+  "nativeImport": "Unity TextureImporter uses one tight Sprite rect and nine-slice borders; original generated PNG preserved without pixel edits.",
+  "runtimeSize": "112–240x52 canvas units, reduced if necessary to keep the exact item center and fit actual Safe Area; font18–24.",
+  "runtimePosition": "CenterX follows the cached incoming stash icon; lower edge12units above tray top; real SafeArea corners converted to host coordinates."
+}

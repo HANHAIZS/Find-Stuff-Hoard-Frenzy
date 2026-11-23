@@ -1,0 +1,243 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using ClutterHunt;
+using GameFoundation.Save;
+using NUnit.Framework;
+using QFramework;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+public sealed class VictorySettlementPlayModeTests
+{
+    private object previous;
+    private Action<ClutterHuntApp> patch;
+    private static readonly BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    private static FieldInfo App => typeof(Architecture<ClutterHuntApp>).GetField("mArchitecture",BindingFlags.Static|BindingFlags.NonPublic);
+    [SetUp] public void Setup(){previous=App.GetValue(null);patch=ClutterHuntApp.OnRegisterPatch;App.SetValue(null,null);ClutterHuntApp.OnRegisterPatch=a=>a.RegisterUtility<ISaveStore>(new MemorySaveStore());}
+    [UnityTearDown] public IEnumerator Cleanup()
+    {
+        Time.timeScale=1;var scene=SceneManager.GetActiveScene();var temp=SceneManager.CreateScene("VictoryCleanup");SceneManager.SetActiveScene(temp);
+        if(scene.IsValid()&&scene.isLoaded)yield return SceneManager.UnloadSceneAsync(scene);
+        App.SetValue(null,previous);ClutterHuntApp.OnRegisterPatch=patch;
+    }
+    private static void Win(FirstLevelView view,double seconds=71,int stars=3)
+    {
+        var app=ClutterHuntApp.Interface;var model=app.GetModel<LevelModel>();
+        typeof(LevelModel).GetProperty("ElapsedSeconds").SetValue(model,seconds);
+        typeof(LevelModel).GetProperty("VictoryStars").SetValue(model,stars);
+        typeof(LevelModel).GetProperty("Status").SetValue(model,LevelStatus.Won);
+        app.GetModel<ProgressModel>().CompletedThrough.Value=LevelCatalog.Number(view.gameObject.scene.name);
+        typeof(FirstLevelView).GetMethod("ShowResult",Private).Invoke(view,null);
+    }
+    private static Transform Popup(FirstLevelView v)=>v.transform.Find("Safe Area/Layers/Popups/Victory Settlement Popup");
+    private static void Click(Transform target,Vector2? point=null)
+    {
+        Canvas.ForceUpdateCanvases();Assert.That(target,Is.Not.Null);var rect=(RectTransform)target;
+        var data=new PointerEventData(EventSystem.current){position=point??RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center)),button=PointerEventData.InputButton.Left};
+        var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);Assert.That(hits,Is.Not.Empty);
+        Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler),Is.EqualTo(target.gameObject));
+    }
+    private static Transform Continue(Transform p)=>p.Find("PopupContent/Settlement/Continue");
+    [UnityTest] public IEnumerator TwoStagesAnimateWithOriginalArtAndConfettiWithoutClickThrough()
+    {
+        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Assert.That(Popup(v),Is.Null);
+        Time.timeScale=0;Win(v);yield return null;var p=Popup(v);Assert.That(p,Is.Not.Null,"Two-stage victory popup is missing.");
+        Assert.That(p.GetComponentsInChildren<Canvas>(true),Is.Empty);
+        var effects=v.transform.Find("Safe Area/Layers/Effects");var confetti=effects.GetComponentsInChildren<Image>(true);
+        Assert.That(confetti.Length,Is.EqualTo(160));Assert.That(confetti.All(x=>!x.raycastTarget),Is.True);
+        var elapsed=0f;var peak=0f;var shrink=2f;
+        while(elapsed<.75f){yield return null;elapsed+=Time.unscaledDeltaTime;var factor=p.Find("PopupContent/Celebration").localScale.x;peak=Mathf.Max(peak,factor);if(elapsed>.35f)shrink=Mathf.Min(shrink,factor);}
+        Assert.That(peak,Is.GreaterThan(1.1f));Assert.That(shrink,Is.LessThan(.99f));
+        Assert.That(p.Find("PopupContent/Celebration").localScale,Is.EqualTo(Vector3.one));
+        Assert.That(confetti.Any(x=>x.gameObject.activeSelf&&x.color.a>0),Is.True);
+        Click(p.Find("DimBackground"),new Vector2(20,Screen.height-20));
+        Assert.That(p.Find("PopupContent/Settlement").gameObject.activeSelf,Is.True);
+        Assert.That(p.Find("PopupContent/Celebration").gameObject.activeSelf,Is.False);
+        Continue(p).GetComponent<Button>().onClick.Invoke();Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Loading.Value,Is.False,"Advancing tap must not trigger Continue in the same frame.");
+        yield return new WaitForSecondsRealtime(.35f);
+        Assert.That(p.Find("PopupContent/Settlement").localScale,Is.EqualTo(Vector3.one));
+        Assert.That(p.Find("PopupContent/Settlement/Timer/Time").GetComponent<Text>().text,Is.EqualTo("1:11"));
+        var id=p.GetInstanceID();v.enabled=false;yield return null;Assert.That(p.gameObject.activeSelf,Is.False);
+        v.enabled=true;yield return null;Assert.That(Popup(v).GetInstanceID(),Is.EqualTo(id));Assert.That(p.Find("PopupContent/Settlement").gameObject.activeSelf,Is.True);
+    }
+    [UnityTest] public IEnumerator InsufficientEnergyKeepsSettlementThenContinueLoadsNextOnlyOnce()
+    {
+        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;var w=app.GetModel<WalletModel>();w.Energy.Value=0;
+        Win(v);yield return null;var p=Popup(v);Assert.That(p,Is.Not.Null,"Two-stage victory popup is missing.");Click(p.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
+        Click(Continue(p));yield return new WaitForSecondsRealtime(.3f);
+        Assert.That(app.GetModel<MenuModel>().EnergyShortageOpen.Value,Is.True);Assert.That(p.gameObject.activeSelf,Is.True);
+        var shortage=v.GetComponentsInChildren<EnergyShortagePopupView>(true).Single().transform;
+        var close=shortage.GetComponentsInChildren<Button>(true).First(x=>x.name=="Close");Click(close.transform);yield return new WaitForSecondsRealtime(.25f);
+        w.Energy.Value=3;Click(Continue(p));Continue(p).GetComponent<Button>().onClick.Invoke();Assert.That(w.Energy.Value,Is.EqualTo(2));
+        for(var i=0;i<240&&SceneManager.GetActiveScene().name!="Level04";i++)yield return null;
+        Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("Level04"));Assert.That(w.Energy.Value,Is.EqualTo(2));
+    }
+    [UnityTest] public IEnumerator FinalAvailableLevelReturnsHomeWithoutSpendingEnergy()
+    {
+        yield return SceneManager.LoadSceneAsync("Level07");for(var i=0;i<12;i++)yield return null;
+        var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var w=ClutterHuntApp.Interface.GetModel<WalletModel>();var energy=w.Energy.Value;
+        Win(v,901,1);yield return null;var p=Popup(v);Assert.That(p,Is.Not.Null,"Two-stage victory popup is missing.");Click(p.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
+        Assert.That(p.Find("PopupContent/Settlement/StarLeft").gameObject.activeSelf,Is.True);
+        Assert.That(p.Find("PopupContent/Settlement/StarCenter").gameObject.activeSelf,Is.False);
+        Assert.That(p.Find("PopupContent/Settlement/StarRight").gameObject.activeSelf,Is.False);
+        Click(Continue(p));for(var i=0;i<240&&SceneManager.GetActiveScene().name!="MainMenu";i++)yield return null;
+        Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("MainMenu"));Assert.That(w.Energy.Value,Is.EqualTo(energy));
+    }
+    [UnityTest] public IEnumerator BackgroundAndOwnerDisableExcludeWaitingFromTheRealRound()
+    {
+        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var model=ClutterHuntApp.Interface.GetModel<LevelModel>();
+        typeof(FirstLevelView).GetMethod("OnApplicationFocus",Private).Invoke(v,new object[]{true});
+        typeof(FirstLevelView).GetMethod("OnApplicationPause",Private).Invoke(v,new object[]{true});var before=model.ElapsedSeconds;
+        yield return new WaitForSecondsRealtime(.2f);Assert.That(model.ElapsedSeconds,Is.EqualTo(before));
+        typeof(FirstLevelView).GetMethod("OnApplicationPause",Private).Invoke(v,new object[]{false});
+        yield return new WaitForSecondsRealtime(.1f);Assert.That(model.ElapsedSeconds-before,Is.InRange(.05,.18));
+        v.enabled=false;before=model.ElapsedSeconds;yield return new WaitForSecondsRealtime(.2f);v.enabled=true;yield return null;
+        Assert.That(model.ElapsedSeconds-before,Is.LessThan(.08));
+    }
+    [UnityTest] public IEnumerator FocusAndPauseCallbacksExcludeBackgroundInEitherOrder()
+    {
+        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var model=ClutterHuntApp.Interface.GetModel<LevelModel>();
+        var focus=typeof(FirstLevelView).GetMethod("OnApplicationFocus",Private);var pause=typeof(FirstLevelView).GetMethod("OnApplicationPause",Private);
+        Assert.That(focus,Is.Not.Null,"Desktop focus loss must suspend the round with runInBackground enabled.");
+        focus.Invoke(v,new object[]{true});yield return new WaitForSecondsRealtime(.05f);focus.Invoke(v,new object[]{false});var before=model.ElapsedSeconds;
+        pause.Invoke(v,new object[]{true});yield return new WaitForSecondsRealtime(.15f);focus.Invoke(v,new object[]{true});yield return new WaitForSecondsRealtime(.15f);
+        Assert.That(model.ElapsedSeconds,Is.EqualTo(before),"Focus gain must not resume an application that is still paused.");
+        pause.Invoke(v,new object[]{false});yield return new WaitForSecondsRealtime(.1f);Assert.That(model.ElapsedSeconds-before,Is.InRange(.05,.18));
+        focus.Invoke(v,new object[]{false});before=model.ElapsedSeconds;pause.Invoke(v,new object[]{true});pause.Invoke(v,new object[]{false});yield return new WaitForSecondsRealtime(.15f);
+        Assert.That(model.ElapsedSeconds,Is.EqualTo(before),"Resume must not accrue time while focus is still absent.");
+        focus.Invoke(v,new object[]{true});yield return new WaitForSecondsRealtime(.1f);Assert.That(model.ElapsedSeconds-before,Is.InRange(.05,.18));
+    }
+    [UnityTest] public IEnumerator PortraitLayoutsShowAllThreeRatingsAndCaptureOriginalSprites()
+    {
+        var asm=typeof(UnityEditor.Editor).Assembly;var sizesType=asm.GetType("UnityEditor.GameViewSizes");
+        var sizes=typeof(UnityEditor.ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null,null);
+        var group=sizesType.GetProperty("currentGroup").GetValue(sizes,null);var gameType=asm.GetType("UnityEditor.GameView");
+        var window=UnityEditor.EditorWindow.GetWindow(gameType);var original=(int)gameType.GetProperty("selectedSizeIndex").GetValue(window,null);
+        foreach(var viewport in new[]{new Vector2Int(720,1560),new Vector2Int(1080,1920)})
+        {
+            var size=Activator.CreateInstance(asm.GetType("UnityEditor.GameViewSize"),Enum.Parse(asm.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),viewport.x,viewport.y,"Victory verification");
+            group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{size});var index=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null)-1;
+            try
+            {
+                gameType.GetProperty("selectedSizeIndex").SetValue(window,index,null);window.Repaint();
+                yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+                var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(v);yield return new WaitForSecondsRealtime(.72f);var popup=Popup(v);Assert.That(popup,Is.Not.Null);
+                System.IO.Directory.CreateDirectory("/private/tmp/victory-implementation/captures");
+                var logo="/private/tmp/victory-implementation/captures/Logo-"+viewport.x+"x"+viewport.y+"-"+Guid.NewGuid().ToString("N")+".png";
+                ScreenCapture.CaptureScreenshot(logo);for(var i=0;i<120&&!System.IO.File.Exists(logo);i++)yield return null;Assert.That(System.IO.File.Exists(logo),Is.True);
+                var background=new Texture2D(2,2);ImageConversion.LoadImage(background,System.IO.File.ReadAllBytes(logo));var corner=background.GetPixel(5,5);UnityEngine.Object.Destroy(background);
+                Assert.That(Mathf.Max(corner.r,Mathf.Max(corner.g,corner.b)),Is.InRange(.02f,.6f),"Victory uses a translucent dim: the underlying level remains visible.");
+                Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(2.5f);
+                foreach(var count in new[]{3,2,1})
+                {
+                    var model=ClutterHuntApp.Interface.GetModel<LevelModel>();typeof(LevelModel).GetProperty("VictoryStars").SetValue(model,count);
+                    var controller=popup.GetComponent(popup.GetComponents<MonoBehaviour>().Single(x=>x.GetType().Name=="VictorySettlementPopupView").GetType());
+                    controller.GetType().GetMethod("Show",Private).Invoke(controller,new object[]{count==3?71d:count==2?611d:901d,count});yield return null;
+                    foreach(var element in new[]{"StarBase","StarLeft","StarCenter","StarRight","Continue","Timer"})
+                    {
+                        var r=(RectTransform)popup.Find("PopupContent/Settlement/"+element);var corners=new Vector3[4];r.GetWorldCorners(corners);
+                        foreach(var c in corners){var pt=RectTransformUtility.WorldToScreenPoint(null,c);Assert.That(pt.x,Is.InRange(-1f,Screen.width+1f),element);Assert.That(pt.y,Is.InRange(-1f,Screen.height+1f),element);}
+                    }
+                    foreach(var name in new[]{"StarBase","StarLeft","StarCenter","StarRight"})
+                        Assert.That(UnityEditor.AssetDatabase.GetAssetPath(popup.Find("PopupContent/Settlement/"+name).GetComponent<Image>().sprite),Is.EqualTo("Assets/Sprites/UI/Victory/"+name+".png"));
+                    Assert.That(popup.Find("PopupContent/Settlement/StarCenter").gameObject.activeSelf,Is.EqualTo(count>=2));
+                    Assert.That(popup.Find("PopupContent/Settlement/StarRight").gameObject.activeSelf,Is.EqualTo(count==3));
+                    var file="/private/tmp/victory-implementation/captures/Settlement-"+count+"-"+viewport.x+"x"+viewport.y+"-"+Guid.NewGuid().ToString("N")+".png";
+                    ScreenCapture.CaptureScreenshot(file);for(var i=0;i<120&&!System.IO.File.Exists(file);i++)yield return null;Assert.That(System.IO.File.Exists(file),Is.True);
+                }
+            }
+            finally{gameType.GetProperty("selectedSizeIndex").SetValue(window,original,null);group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{index});}
+        }
+    }
+    [UnityTest] public IEnumerator DecorativeStarRaysProduceVisiblePixels()
+    {
+        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(v);yield return null;var popup=Popup(v);Click(popup.Find("DimBackground"));
+        yield return new WaitForSecondsRealtime(3f);var stage=popup.Find("PopupContent/Settlement");
+        foreach(Transform child in stage)if(child.name!="StarRays")child.gameObject.SetActive(false);
+        var ray=stage.Find("StarRays");ray.gameObject.SetActive(false);Canvas.ForceUpdateCanvases();yield return null;
+        var baselineFile="/private/tmp/victory-implementation/rays-baseline-"+Guid.NewGuid().ToString("N")+".png";
+        ScreenCapture.CaptureScreenshot(baselineFile);for(var i=0;i<120&&!System.IO.File.Exists(baselineFile);i++)yield return null;
+        Assert.That(System.IO.File.Exists(baselineFile),Is.True);var baseline=new Texture2D(2,2);ImageConversion.LoadImage(baseline,System.IO.File.ReadAllBytes(baselineFile));var before=baseline.GetPixels32();UnityEngine.Object.Destroy(baseline);
+        ray.gameObject.SetActive(true);Canvas.ForceUpdateCanvases();yield return null;
+        var file="/private/tmp/victory-implementation/rays-"+Guid.NewGuid().ToString("N")+".png";
+        ScreenCapture.CaptureScreenshot(file);for(var i=0;i<120&&!System.IO.File.Exists(file);i++)yield return null;Assert.That(System.IO.File.Exists(file),Is.True);
+        var image=new Texture2D(2,2);ImageConversion.LoadImage(image,System.IO.File.ReadAllBytes(file));var after=image.GetPixels32();UnityEngine.Object.Destroy(image);
+        var visible=Enumerable.Range(0,before.Length).Count(i=>after[i].r-before[i].r>20||after[i].g-before[i].g>20);
+        Assert.That(visible,Is.GreaterThan(100),"Victory rays must visibly change the rendered pixels over the dimmed level.");
+    }
+    [UnityTest] public IEnumerator GoldStarContoursFitInsideTheirOwnFrameSockets()
+    {
+        yield return SceneManager.LoadSceneAsync("Level03");yield return null;
+        var prefab=UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Resources/Prefabs/UI/Popups/VictorySettlementPopup.prefab");
+        var stage=prefab.transform.Find("PopupContent/Settlement");var plate=stage.Find("StarBase").GetComponent<Image>();
+        int width,height;var pixels=ReadSourcePixels(plate.sprite,out width,out height);var plateRect=DrawnRect(plate);
+        var seeds=new[]{new Vector2Int(212,253),new Vector2Int(548,318),new Vector2Int(885,251)};
+        var names=new[]{"StarLeft","StarCenter","StarRight"};
+        for(var slot=0;slot<3;slot++)
+        {
+            var hole=new bool[width*height];var queue=new Queue<int>();var seed=seeds[slot].y*width+seeds[slot].x;
+            hole[seed]=true;queue.Enqueue(seed);var holeCount=0;
+            while(queue.Count>0)
+            {
+                var index=queue.Dequeue();holeCount++;
+                foreach(var next in new[]{index-1,index+1,index-width,index+width})
+                {
+                    if(next<0||next>=hole.Length||hole[next])continue;var c=pixels[next];
+                    if(c.a<=200||c.r>=60||c.g>=100||c.b<=70||c.b<=c.g*1.5f)continue;
+                    hole[next]=true;queue.Enqueue(next);
+                }
+            }
+            Assert.That(holeCount,Is.GreaterThan(40000),"Independent source-art socket mask must be complete.");
+            var star=stage.Find(names[slot]).GetComponent<Image>();int sw,sh;var gold=ReadSourcePixels(star.sprite,out sw,out sh);var rect=DrawnRect(star);
+            var a=(Vector2)plate.rectTransform.InverseTransformPoint(star.rectTransform.TransformPoint(rect.min));
+            var b=(Vector2)plate.rectTransform.InverseTransformPoint(star.rectTransform.TransformPoint(rect.max));
+            var left=Mathf.FloorToInt((a.x-plateRect.xMin)/plateRect.width*width)-1;var right=Mathf.CeilToInt((b.x-plateRect.xMin)/plateRect.width*width)+1;
+            var bottom=Mathf.FloorToInt((a.y-plateRect.yMin)/plateRect.height*height)-1;var top=Mathf.CeilToInt((b.y-plateRect.yMin)/plateRect.height*height)+1;
+            var fill=0;var overlap=0;
+            for(var y=bottom;y<=top;y++)for(var x=left;x<=right;x++)
+            {
+                var local=new Vector2(plateRect.xMin+(x+.5f)/width*plateRect.width,plateRect.yMin+(y+.5f)/height*plateRect.height);
+                var point=(Vector2)star.rectTransform.InverseTransformPoint(plate.rectTransform.TransformPoint(local));
+                var sx=Mathf.FloorToInt((point.x-rect.xMin)/rect.width*sw);var sy=Mathf.FloorToInt((point.y-rect.yMin)/rect.height*sh);
+                if(sx<0||sy<0||sx>=sw||sy>=sh||gold[sy*sw+sx].a<128)continue;
+                fill++;if(x>=0&&x<width&&y>=0&&y<height&&hole[y*width+x])overlap++;
+            }
+            Assert.That(fill,Is.GreaterThan(40000),names[slot]);
+            Assert.That((fill-overlap)/(float)fill,Is.LessThan(.025f),names[slot]+" spills over the white frame.");
+            Assert.That((holeCount-overlap)/(float)holeCount,Is.LessThan(.025f),names[slot]+" leaves a visible blue gap in its socket.");
+        }
+    }
+    private static Rect DrawnRect(Image image)
+    {
+        var rect=image.rectTransform.rect;if(!image.preserveAspect)return rect;var native=image.sprite.rect.size;
+        var scale=Mathf.Min(rect.width/native.x,rect.height/native.y);var size=native*scale;
+        return new Rect(rect.center-size*.5f,size);
+    }
+    private static Color32[] ReadSourcePixels(Sprite sprite,out int width,out int height)
+    {
+        var texture=new Texture2D(2,2);ImageConversion.LoadImage(texture,System.IO.File.ReadAllBytes(UnityEditor.AssetDatabase.GetAssetPath(sprite)));
+        width=texture.width;height=texture.height;var pixels=texture.GetPixels32();UnityEngine.Object.DestroyImmediate(texture);return pixels;
+    }
+    [UnityTest] public IEnumerator MissingPresentationUsesTheExistingResultFallback()
+    {
+        yield return SceneManager.LoadSceneAsync("Level03");for(var i=0;i<12;i++)yield return null;
+        var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var field=typeof(FirstLevelView).GetField("victorySettlementResource",Private);
+        Assert.That(field,Is.Not.Null,"Victory resource configuration is missing.");field.SetValue(v,"MissingVictoryPopup");
+        LogAssert.Expect(LogType.Warning,"Missing or invalid victory popup: MissingVictoryPopup");Win(v);yield return null;
+        Assert.That(v.transform.Find("Safe Area/Layers/Popups/Result Modal").gameObject.activeSelf,Is.True);
+        Assert.That(v.transform.Find("Pages").GetComponent<CanvasGroup>().blocksRaycasts,Is.False);
+    }
+}
+#endif

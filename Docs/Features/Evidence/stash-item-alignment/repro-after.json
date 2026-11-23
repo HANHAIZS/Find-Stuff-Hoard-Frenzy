@@ -1,0 +1,79 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Code executed successfully.\",\"data\":{\"result\":{\"passed\":true,\"maxLocalError\":0.0,\"sourceWidth\":1258,\"sourceHeight\":233,\"renderedWidth\":604.703857,\"renderedHeight\":112.0,\"slots\":[{\"slot\":1,\"sourcePixelCenterX\":123.5,\"expectedLocalX\":-242.987122,\"actualLocalX\":-242.987122,\"offset\":0.0},{\"slot\":2,\"sourcePixelCenterX\":292.5,\"expectedLocalX\":-161.751068,\"actualLocalX\":-161.751068,\"offset\":0.0},{\"slot\":3,\"sourcePixelCenterX\":460.5,\"expectedLocalX\":-80.9957047,\"actualLocalX\":-80.9957047,\"offset\":0.0},{\"slot\":4,\"sourcePixelCenterX\":628.5,\"expectedLocalX\":-0.240343347,\"actualLocalX\":-0.240343347,\"offset\":0.0},{\"slot\":5,\"sourcePixelCenterX\":796.0,\"expectedLocalX\":80.27468,\"actualLocalX\":80.27468,\"offset\":0.0},{\"slot\":6,\"sourcePixelCenterX\":964.0,\"expectedLocalX\":161.030045,\"actualLocalX\":161.030045,\"offset\":0.0},{\"slot\":7,\"sourcePixelCenterX\":1133.0,\"expectedLocalX\":242.2661,\"actualLocalX\":242.2661,\"offset\":0.0}]},\"compiler\":\"codedom\"}}"
+      }
+    ],
+    "structuredContent": {
+      "success": true,
+      "message": "Code executed successfully.",
+      "data": {
+        "result": {
+          "passed": true,
+          "maxLocalError": 0.0,
+          "sourceWidth": 1258,
+          "sourceHeight": 233,
+          "renderedWidth": 604.703857,
+          "renderedHeight": 112.0,
+          "slots": [
+            {
+              "slot": 1,
+              "sourcePixelCenterX": 123.5,
+              "expectedLocalX": -242.987122,
+              "actualLocalX": -242.987122,
+              "offset": 0.0
+            },
+            {
+              "slot": 2,
+              "sourcePixelCenterX": 292.5,
+              "expectedLocalX": -161.751068,
+              "actualLocalX": -161.751068,
+              "offset": 0.0
+            },
+            {
+              "slot": 3,
+              "sourcePixelCenterX": 460.5,
+              "expectedLocalX": -80.9957047,
+              "actualLocalX": -80.9957047,
+              "offset": 0.0
+            },
+            {
+              "slot": 4,
+              "sourcePixelCenterX": 628.5,
+              "expectedLocalX": -0.240343347,
+              "actualLocalX": -0.240343347,
+              "offset": 0.0
+            },
+            {
+              "slot": 5,
+              "sourcePixelCenterX": 796.0,
+              "expectedLocalX": 80.27468,
+              "actualLocalX": 80.27468,
+              "offset": 0.0
+            },
+            {
+              "slot": 6,
+              "sourcePixelCenterX": 964.0,
+              "expectedLocalX": 161.030045,
+              "actualLocalX": 161.030045,
+              "offset": 0.0
+            },
+            {
+              "slot": 7,
+              "sourcePixelCenterX": 1133.0,
+              "expectedLocalX": 242.2661,
+              "actualLocalX": 242.2661,
+              "offset": 0.0
+            }
+          ]
+        },
+        "compiler": "codedom"
+      }
+    },
+    "isError": false
+  }
+}

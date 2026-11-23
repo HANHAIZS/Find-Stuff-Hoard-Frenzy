@@ -1,0 +1,53 @@
+{
+  "job_id": "97ef9fc673e64fed8857e6f561bd2f60",
+  "status": "failed",
+  "mode": "EditMode",
+  "started_unix_ms": 1795402082977,
+  "finished_unix_ms": 1795402087065,
+  "last_update_unix_ms": 1795402087065,
+  "progress": {
+    "completed": 1,
+    "total": 1,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": null,
+    "last_finished_test_full_name": "ClutterHunt.Tests.FirstLevelTests.AuthenticLevelContainsExpectedBoardAndRejectsTamperedCiphertext",
+    "last_finished_unix_ms": 1795402086753,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "run_in_background": false,
+    "focus_nudge_attempts": null,
+    "focus_nudge_limit": null,
+    "focus_nudge_status": null,
+    "blocked_reason": null,
+    "failures_so_far": [
+      {
+        "full_name": "ClutterHunt.Tests.FirstLevelTests.AuthenticLevelContainsExpectedBoardAndRejectsTamperedCiphertext",
+        "message": "  Expected string length 17 but was 4. Strings differ at index 0.\n  Expected: \"Courtyard Cleanup\"\n  But was:  \"我的书房\"\n  -----------^\n"
+      }
+    ],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "EditMode",
+    "summary": {
+      "total": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "durationSeconds": 0.7320622,
+      "resultState": "Failed(Child)"
+    },
+    "results": [
+      {
+        "name": "AuthenticLevelContainsExpectedBoardAndRejectsTamperedCiphertext",
+        "fullName": "ClutterHunt.Tests.FirstLevelTests.AuthenticLevelContainsExpectedBoardAndRejectsTamperedCiphertext",
+        "state": "Failed",
+        "durationSeconds": 0.1501641,
+        "message": "  Expected string length 17 but was 4. Strings differ at index 0.\n  Expected: \"Courtyard Cleanup\"\n  But was:  \"我的书房\"\n  -----------^\n",
+        "stackTrace": "at ClutterHunt.Tests.FirstLevelTests.AuthenticLevelContainsExpectedBoardAndRejectsTamperedCiphertext () [0x0002c] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/EditMode/FirstLevelTests.cs:18\n",
+        "output": ""
+      }
+    ]
+  }
+}

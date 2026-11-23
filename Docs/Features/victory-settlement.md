@@ -1,0 +1,112 @@
+---
+id: victory-settlement
+title: Two-stage victory celebration and timed star settlement
+status: Verified
+owner: Project
+created: 2026-11-22
+updated: 2026-11-22
+---
+
+# Two-stage victory celebration and timed star settlement
+
+## Goal
+
+Replace the existing generic victory result with the user's two reference screens: logo plus supplied confetti, then an interactive timed-star settlement and Continue navigation. The user approved this design with “实行”; implementation is in progress.
+
+## User-visible behavior
+
+- Winning freezes the round's gameplay elapsed time and displays FIND STUFF matching reference one, with the supplied dual-emitter confetti starting simultaneously.
+- Logo entrance: 85% → 115% → 95% → 100%, about 0.65 seconds, using unscaled presentation time. A tap anywhere advances to settlement exactly once, including during the entrance; that tap cannot also press Continue.
+- Settlement matches reference two, has an entrance pop, shows a dynamic m:ss time, three independently controlled stars and the Continue button.
+- Confirmed by user: time ≤300 seconds earns3 stars; >300 and ≤900 seconds earns2; >900 seconds earns1. The 10–15 minute interval explicitly remains2 stars.
+- Confirmed timing semantics: actual active gameplay only; setting/quit modals, storage-full failure waiting and application pause or focus-loss time are excluded. A paid storage revival retains accumulated time; replay starts a fresh timer. Victory and celebration do not keep increasing it.
+- Continue uses the existing next-level/energy navigation. Repeated clicks cannot trigger multiple loads or spend energy twice. Insufficient energy retains settlement and uses the existing energy-shortage popup. With no installed next level, Continue returns to Home instead of loading an absent scene.
+- Coin pile is reference artwork only; no new coin reward amount was specified or granted.
+
+## Out of scope
+
+New levels, leaderboards, best-score/star persistence, economy rewards, store pricing, failure-popup redesign, new music/audio and Blender.
+
+## Ownership and architecture
+
+LevelModel owns current-round timing and immutable win result. LevelSystem computes active timing/star rules through project Commands; state mutation stays outside view callbacks. Existing QFramework Architecture remains the only owner. A focused FirstLevelView victory partial owns lazy popup/effect creation, same-instance reuse, transitions, next navigation and teardown. Dedicated presentation controllers manage layout and animation, with cached model/system dependencies. No Foundation package edits.
+
+## State and persistence
+
+No save schema changes. Existing victory/progression persistence remains exactly once in LevelSystem. Settlement stars/time are per-round presentation state. Timer lifecycle resets on StartLevelCommand and freezes on Won, continuing from prior active time after successful storage revival.
+
+## UI, prefab, scene, and Inspector impact
+
+- First-use resource: Assets/Resources/Prefabs/UI/Popups/VictorySettlementPopup.prefab, key Prefabs/UI/Popups/VictorySettlementPopup; one cached instance per scene owner.
+- Confetti resource: Assets/Resources/Prefabs/UI/Effects/VictoryConfetti.prefab, key Prefabs/UI/Effects/VictoryConfetti; texture under Assets/Sprites/UI/Victory, source documentation under Assets/Art/DesignImports/VictoryConfetti.
+- Existing Popups hosts the input-blocking two-stage presentation. As with the previous Result Modal, FirstLevelView owns this terminal-result domain outside the Replace router: the existing routed energy popup can overlay settlement without retiring it. Existing Effects hosts confetti with raycasts/interactions disabled. No new Canvas or independent sorting authority.
+- The source zip contains a prefab, texture and Arrowfall.VictoryConfettiEffect script:160 pooled UI pieces,4 bursts from both lower corners,5 colors. Preserve visual motion and reuse; adapt project ownership/namespace and unscaled timing if necessary. Do not follow bundled install instructions blindly or overwrite matching GUIDs without checking existing ownership.
+- Existing logo and Continue art should be reused where visually matching. The victory cover itself has no exports; original matching slices are available on `切图2` (84974c68-8161-4137-9d0c-6f3128f3622b): base2217 and independent stars2220/2223/2226. Use those downloaded PNG bytes directly, no generated replacement. Preserve source references and authored aspect without claiming whole-image controls are independently editable.
+- Production popup invariant: DimBackground/PopupContent (required0.97 translucent black dim; the level remains visible underneath, per the user’s latest direction), no root Canvas, first-use load/reuse/owner teardown, protected unrelated Inspector values. Existing scenes/prefabs and storage-full flow remain intact.
+
+## Integrations and failure behavior
+
+Offline victory presentation uses local assets; no Lanhu account request at runtime. Missing/bad presentation assets keep the existing generic victory fallback and never block level completion/navigation. Missing optional confetti does not suppress settlement. Scene loading gates both stages; teardown cancels animation and stops confetti. No coin reward, grant or energy spend before the accepted Continue action.
+
+## Performance considerations
+
+Reuse the supplied160 confetti pieces and cached popup; no per-frame resource loads, scene searches or QFramework dependency lookup. No eager startup load. Runtime timing uses a monotonic source and explicit active-state gates, not a save timestamp susceptible to wall-clock changes.
+
+## Acceptance criteria
+
+- [x] The concrete interaction/timing/animation design is reviewed before implementation, per the brainstorming workflow.
+- [x] Tests pin300/900 second boundaries, pause/background exclusions, revival accumulation, replay reset and freeze at win.
+- [x] Real pointer tests cover logo anywhere-tap → settlement without click-through, Continue next-level, duplicate prevention, insufficient energy and final-level Home.
+- [x] Confetti is visible, pooled, non-interactive and cleaned up; stage animations use unscaled time and restore correct final scale.
+- [x] Dynamic1/2/3 stars and actual time match the two reference screens at representative portrait resolutions.
+- [x] Missing resources and owner disable/re-enable/destruction are handled; existing failure and menu behavior stays correct.
+
+## Verification matrix
+
+| Boundary | Required evidence | Result |
+| --- | --- | --- |
+| Source inspection | Zip contents/source and actual Lanhu metadata | Original Lanhu4 PNGs verified byte-for-byte; supplied confetti imported with preserved GUIDs |
+| Timing/ratings | EditMode tests and monotonic clock fixtures | 84/84 EditMode passed; see Evidence/victory-settlement/editmode-84.json |
+| Interaction/lifecycle | PlayMode real pointer and navigation checks | 73/73 full PlayMode passed; see Evidence/victory-settlement/playmode-73.json |
+| Visual | Two portrait captures and source reference comparison | Eight fresh captures reviewed at720×1560 and1080×1920; mask retained |
+| Project | Conventions, compile, relevant regression suites and review | Conventions0 warnings; popup0 issues; compile0 errors; fresh review findings fixed |
+
+## Definition of Done
+
+Accepted design implemented. Exact assets/resource owners are recorded;84 EditMode and73 PlayMode tests pass; representative screenshots were reviewed. Existing authored assets remain intact. Physical-device runs and GPU profiling were not performed. Final records: [Evidence](Evidence/victory-settlement/README.md).
+
+## Implementation details
+
+- Original Lanhu PNGs: `Assets/Sprites/UI/Victory/StarBase.png`, `StarLeft.png`, `StarCenter.png`, `StarRight.png`; all four match downloaded bytes, recorded in `Evidence/victory-settlement/original-slices.json`. Logo, green button, amount-panel timer, clock, coin pile and Mikado font reuse existing direct references. Unearned stars leave the original empty blue sockets visible. No AI-generated artwork is used.
+- Popup authoring: `Assets/Scripts/Game/Editor/Levels/VictorySettlementPopupBuilder.cs`; runtime `VictorySettlementPopupView`, `VictoryRaysGraphic`, `FirstLevelView.Victory.cs`. Prefab authored and patched only through Editor APIs. Both ray graphics explicitly require CanvasRenderer. No existing scene or production prefab was edited.
+- Timing: LevelSystem caches the Foundation monotonic clock and MenuModel. Two reusable scene-owned UpdateLevelClockCommand instances cache LevelSystem on first execution; the frame loop has no recurring dependency lookup or resource load. Independent focus/pause gates prevent interleaved resume callbacks from counting background time. Paid revival retains active elapsed time and excludes failed waiting.
+- Confetti: user prefab imported through AssetDatabase.ImportPackage after GUID-collision audit, then moved with AssetDatabase.MoveAsset. Source controller keeps original160 pieces, palette and motion; namespace/base and time access adapt to ClutterHuntController/unscaled time. Confetti root CanvasGroup and every Image reject raycasts. Lifetime belongs to FirstLevelView; disable stops playback and hides presentation, re-enable retains settlement stage, destruction releases instances.
+- Continue accepts an authored scene path through LevelCatalog.Number, falls back to Home only when there is no installed successor, preserves the existing energy popup and navigation failure handling, and uses a synchronous action guard plus the existing loading gate.
+
+## Decision log
+
+- 2026-11-22: User requests two-stage win UI and provided confetti zip and two images.
+- 2026-11-22: User confirmed10–15 minutes earns2 stars; ≤5 minutes3, ≤15 minutes2, over15 minutes1.
+- 2026-11-22: Read-only source checks confirm supplied confetti mechanics and Lanhu victory-page lack of individual exported slices. No game scripts, assets or scenes changed during this design inspection.
+
+- 2026-11-22: Corrected the initial Lanhu inspection after the user pointed out the slice sheets. Original blue base and gold star fills were found on 切图2 and downloaded unchanged.
+- 2026-11-22: User approved implementation. Initial timing tests9/9 failed as expected, then full EditMode passed84/84 including revival continuity. Initial UI tests4/4 failed before implementation; six focused presentation/navigation tests passed.
+- 2026-11-22: Visual pixel regression reproduced scene showing behind the dim (0.176 corner value); opaque backing fixed the reference black background. Final review identified independent desktop focus gating and missing ray rendering; targeted regressions were observed failing before correction.
+
+- 2026-11-22: Latest user correction: both victory stages must use a translucent mask, not a solid black background. Remove the temporary opaque backing; keep the project-profile0.97 black dim and verify the underlying game remains visible.
+
+- 2026-11-22: Final mask version verified:84/84 EditMode,72/72 PlayMode,0 compilation errors,0 convention warnings,0 popup-validator issues. Final screenshots reviewed and source hashes archived under Evidence/victory-settlement.
+
+- 2026-11-22: User reports star fills misaligned with their frames. Reopened for a focused transform correction; fit source gold alpha contours to each original blue socket without changing PNGs, mask, timing, ratings or navigation.
+
+## Star socket alignment correction (2026-11-22)
+
+The initial fills were positioned approximately and rendered about5–6% larger than the dark-blue interiors. The left fill covered14.16% beyond its socket in the independent source-contour regression. Original gold-alpha contours were registered against the three blue socket masks, yielding the following authored transforms in Settlement coordinates:
+
+| Image | Size | Position |
+| --- | --- | --- |
+| StarLeft |106.00583 ×103.52409 |(-130.28618,136.86113) |
+| StarCenter |126.30463 ×116.31443 |(-0.45314,165.08540) |
+| StarRight |106.81200 ×105.03180 |(129.43145,136.10954) |
+
+Changed only these RectTransforms in VictorySettlementPopup.prefab and corresponding builder arguments. The original four PNG hashes, Image preserveAspect, all other authored popup properties, mask and gameplay logic remain unchanged. A source-pixel contour test checks both overflow onto the white border and exposed-blue gaps (each below2.5% allowance for edge shading/antialiasing); it failed on the old geometry and passed with this correction. Nine focused victory tests passed, including refreshed720×1560/1080×1920 captures and1/2/3 star states. Final regression passed:73/73 PlayMode and84/84 EditMode, convention0 warnings, popup validator0 issues, console0 errors. [Alignment evidence](Evidence/victory-settlement/star-alignment/README.md).

@@ -1,0 +1,1 @@
+Fresh read-only review: no substantive bugs found in original image center mapping, effects coordinate conversion, viewport updates or legacy HUD fallback. Existing tray rect stays640x112; viewport fitting scales/translates the parent. Additional per-frame Transform conversions are negligible. Reviewer did not run Unity; runtime evidence recorded separately.

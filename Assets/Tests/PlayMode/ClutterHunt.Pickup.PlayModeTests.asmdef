@@ -1,0 +1,16 @@
+{
+  "name": "ClutterHunt.Pickup.PlayModeTests",
+  "references": [
+    "ClutterHunt.Game",
+    "Unity.ugui",
+    "QFramework",
+    "GameFoundation.Save",
+    "GameFoundation.UI",
+    "GameFoundation.Core",
+    "spine-unity"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
+}

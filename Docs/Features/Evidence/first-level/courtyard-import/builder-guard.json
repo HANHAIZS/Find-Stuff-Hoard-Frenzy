@@ -1,0 +1,8 @@
+{
+  "success": true,
+  "message": "Code executed successfully.",
+  "data": {
+    "result": "Dirty scene rejected before content writes; Level01 envelope unchanged",
+    "compiler": "codedom"
+  }
+}

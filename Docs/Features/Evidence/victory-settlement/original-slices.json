@@ -1,0 +1,30 @@
+[
+  {
+    "file": "Assets/Sprites/UI/Victory/StarBase.png",
+    "source": "Lanhu 切图2",
+    "pageId": "84974c68-8161-4137-9d0c-6f3128f3622b",
+    "nodeId": "2217",
+    "sha256": "7b93435258a41384171a5939cfea01630c8f27fea5f8e8ac6664291e342029f8"
+  },
+  {
+    "file": "Assets/Sprites/UI/Victory/StarLeft.png",
+    "source": "Lanhu 切图2",
+    "pageId": "84974c68-8161-4137-9d0c-6f3128f3622b",
+    "nodeId": "2220",
+    "sha256": "ee632455775ea0cf1148d10621a219dc0e4dbfc265b2e3f8aa10413c7a96b34b"
+  },
+  {
+    "file": "Assets/Sprites/UI/Victory/StarCenter.png",
+    "source": "Lanhu 切图2",
+    "pageId": "84974c68-8161-4137-9d0c-6f3128f3622b",
+    "nodeId": "2223",
+    "sha256": "9b39194679ef9770251352a61c96ce0df511ad8ff2fc622f54c1af387dbd8843"
+  },
+  {
+    "file": "Assets/Sprites/UI/Victory/StarRight.png",
+    "source": "Lanhu 切图2",
+    "pageId": "84974c68-8161-4137-9d0c-6f3128f3622b",
+    "nodeId": "2226",
+    "sha256": "d6196b77dda2b6e32766a2fb65da687de2fbc69a130c06a43e559d9d9464d739"
+  }
+]

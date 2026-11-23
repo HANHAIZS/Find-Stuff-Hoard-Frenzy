@@ -1,0 +1,15 @@
+{
+  "name": "ClutterHunt.Game",
+  "rootNamespace": "ClutterHunt",
+  "references": [
+    "QFramework",
+    "UnityEngine.UI",
+    "GameFoundation.Core",
+    "GameFoundation.Save",
+    "GameFoundation.HotUpdate",
+    "GameFoundation.Sdk",
+    "GameFoundation.UI",
+    "spine-unity"
+  ],
+  "autoReferenced": true
+}

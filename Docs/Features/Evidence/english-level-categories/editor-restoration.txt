@@ -1,0 +1,1 @@
+Restored Level03 Play Mode; production FileSaveStore; no MemorySaveStore. Categories: Boxes@(0.00, -25.00), Backpacks@(0.00, -25.00), Books@(0.00, -25.00)

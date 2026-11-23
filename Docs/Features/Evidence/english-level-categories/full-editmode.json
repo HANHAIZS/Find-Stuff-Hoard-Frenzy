@@ -1,0 +1,38 @@
+{
+  "job_id": "5f9a918e02f7477db4d2e1cd6e5d07dd",
+  "status": "succeeded",
+  "mode": "EditMode",
+  "started_unix_ms": 1795338393343,
+  "finished_unix_ms": 1795338399058,
+  "last_update_unix_ms": 1795338399058,
+  "progress": {
+    "completed": 96,
+    "total": 96,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": null,
+    "last_finished_test_full_name": "VictoryTimingTests.WinningFreezesTheConfirmedStarBoundaries(900.1f,1)",
+    "last_finished_unix_ms": 1795338398881,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "run_in_background": false,
+    "focus_nudge_attempts": null,
+    "focus_nudge_limit": null,
+    "focus_nudge_status": null,
+    "blocked_reason": null,
+    "failures_so_far": [],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "EditMode",
+    "summary": {
+      "total": 96,
+      "passed": 96,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 3.0072766,
+      "resultState": "Passed"
+    },
+    "results": []
+  }
+}

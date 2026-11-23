@@ -1,0 +1,53 @@
+{
+  "job_id": "468dc7597d444ca3b95742ac7717cf44",
+  "status": "failed",
+  "mode": "PlayMode",
+  "started_unix_ms": 1795351205872,
+  "finished_unix_ms": 1795351209622,
+  "last_update_unix_ms": 1795351209622,
+  "progress": {
+    "completed": 3,
+    "total": 3,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": null,
+    "last_finished_test_full_name": "MainMenuBottomNavigationPlayModeTests.SelectedCrestKeepsItsMeshHeightWhenTheBottomInsetChanges",
+    "last_finished_unix_ms": 1795351209564,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "run_in_background": false,
+    "focus_nudge_attempts": null,
+    "focus_nudge_limit": null,
+    "focus_nudge_status": null,
+    "blocked_reason": null,
+    "failures_so_far": [
+      {
+        "full_name": "MainMenuBottomNavigationPlayModeTests.ChangingInsetsKeepsBarHeightFixedAndAllFiveTabsClickable",
+        "message": "  The normal bar height is fixed; safe-area insets must not make it taller.\n  Expected: 144.0f +/- 0.100000001f\n  But was:  214.399963f\n"
+      }
+    ],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "PlayMode",
+    "summary": {
+      "total": 3,
+      "passed": 2,
+      "failed": 1,
+      "skipped": 0,
+      "durationSeconds": 2.263431,
+      "resultState": "Failed(Child)"
+    },
+    "results": [
+      {
+        "name": "ChangingInsetsKeepsBarHeightFixedAndAllFiveTabsClickable",
+        "fullName": "MainMenuBottomNavigationPlayModeTests.ChangingInsetsKeepsBarHeightFixedAndAllFiveTabsClickable",
+        "state": "Failed",
+        "durationSeconds": 0.9580255,
+        "message": "  The normal bar height is fixed; safe-area insets must not make it taller.\n  Expected: 144.0f +/- 0.100000001f\n  But was:  214.399963f\n",
+        "stackTrace": "at MainMenuBottomNavigationPlayModeTests.Check (ClutterHunt.MainMenuView view) [0x000e6] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/PlayMode/MainMenuBottomNavigationPlayModeTests.cs:40\nat MainMenuBottomNavigationPlayModeTests+<ChangingInsetsKeepsBarHeightFixedAndAllFiveTabsClickable>d__14.MoveNext () [0x0016c] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/PlayMode/MainMenuBottomNavigationPlayModeTests.cs:66\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:46\n",
+        "output": ""
+      }
+    ]
+  }
+}

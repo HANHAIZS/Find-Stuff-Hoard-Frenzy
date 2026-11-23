@@ -1,0 +1,79 @@
+{
+  "job_id": "518658e748314dcaba0c89161eb0ae1a",
+  "status": "failed",
+  "mode": "PlayMode",
+  "started_unix_ms": 1795337801230,
+  "finished_unix_ms": 1795337815128,
+  "last_update_unix_ms": 1795337815128,
+  "progress": {
+    "completed": 4,
+    "total": 4,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": null,
+    "last_finished_test_full_name": "LevelCategoryFeedbackPlayModeTests.RealLandingsShowLatestCategoryForTwoUnscaledSecondsWithoutBlockingInput",
+    "last_finished_unix_ms": 1795337815069,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "run_in_background": false,
+    "focus_nudge_attempts": null,
+    "focus_nudge_limit": null,
+    "focus_nudge_status": null,
+    "blocked_reason": null,
+    "failures_so_far": [
+      {
+        "full_name": "LevelCategoryFeedbackPlayModeTests.DisablingDuringFlightCannotOpenAStaleCategoryTag",
+        "message": "  Disabling then re-enabling during flight must not reopen old feedback.\n  Expected: True\n  But was:  False\n"
+      },
+      {
+        "full_name": "LevelCategoryFeedbackPlayModeTests.EveryLevelUsesEnglishNavyMikadoAndLongNamesStayInsideTheHeader",
+        "message": "  Category must be below the yellow rim.\n  Expected: less than or equal to -6.0f\n  But was:  25.0f\n"
+      },
+      {
+        "full_name": "LevelCategoryFeedbackPlayModeTests.RealLandingsShowLatestCategoryForTwoUnscaledSecondsWithoutBlockingInput",
+        "message": "  Tag must be directly over the incoming item.\n  Expected: less than 0.200000003f\n  But was:  380.134644f\n"
+      }
+    ],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "PlayMode",
+    "summary": {
+      "total": 4,
+      "passed": 1,
+      "failed": 3,
+      "skipped": 0,
+      "durationSeconds": 12.6337854,
+      "resultState": "Failed(Child)"
+    },
+    "results": [
+      {
+        "name": "DisablingDuringFlightCannotOpenAStaleCategoryTag",
+        "fullName": "LevelCategoryFeedbackPlayModeTests.DisablingDuringFlightCannotOpenAStaleCategoryTag",
+        "state": "Failed",
+        "durationSeconds": 1.9401912,
+        "message": "  Disabling then re-enabling during flight must not reopen old feedback.\n  Expected: True\n  But was:  False\n",
+        "stackTrace": "at LevelCategoryFeedbackPlayModeTests+<DisablingDuringFlightCannotOpenAStaleCategoryTag>d__20.MoveNext () [0x000bf] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/PlayMode/LevelCategoryFeedbackPlayModeTests.cs:186\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:46\n",
+        "output": ""
+      },
+      {
+        "name": "EveryLevelUsesEnglishNavyMikadoAndLongNamesStayInsideTheHeader",
+        "fullName": "LevelCategoryFeedbackPlayModeTests.EveryLevelUsesEnglishNavyMikadoAndLongNamesStayInsideTheHeader",
+        "state": "Failed",
+        "durationSeconds": 0.9692354,
+        "message": "  Category must be below the yellow rim.\n  Expected: less than or equal to -6.0f\n  But was:  25.0f\n",
+        "stackTrace": "at LevelCategoryFeedbackPlayModeTests+<EveryLevelUsesEnglishNavyMikadoAndLongNamesStayInsideTheHeader>d__18.MoveNext () [0x0031d] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/PlayMode/LevelCategoryFeedbackPlayModeTests.cs:109\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:46\n",
+        "output": ""
+      },
+      {
+        "name": "RealLandingsShowLatestCategoryForTwoUnscaledSecondsWithoutBlockingInput",
+        "fullName": "LevelCategoryFeedbackPlayModeTests.RealLandingsShowLatestCategoryForTwoUnscaledSecondsWithoutBlockingInput",
+        "state": "Failed",
+        "durationSeconds": 1.6637473,
+        "message": "  Tag must be directly over the incoming item.\n  Expected: less than 0.200000003f\n  But was:  380.134644f\n",
+        "stackTrace": "at LevelCategoryFeedbackPlayModeTests+<RealLandingsShowLatestCategoryForTwoUnscaledSecondsWithoutBlockingInput>d__19.MoveNext () [0x00258] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/PlayMode/LevelCategoryFeedbackPlayModeTests.cs:161\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:46\n",
+        "output": ""
+      }
+    ]
+  }
+}

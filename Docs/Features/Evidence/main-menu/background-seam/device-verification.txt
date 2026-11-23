@@ -1,0 +1,24 @@
+Apple iPhone 12 | canvas=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | barHeight=128 | selectedHeight=168 | playGap=20.99994 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=6.49231 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.246155, floor pixels above rim verified
+Apple iPhone 12 mini | canvas=(x:0.00, y:0.00, width:1080.00, height:2338.00) | safe=(x:0.00, y:97.00, width:1080.00, height:2096.00) | barHeight=128 | selectedHeight=168 | playGap=21 | selectedBottomGapUnits=0.0001220703 | minHitSafeMarginPixels=5.994995 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=2.997543, floor pixels above rim verified
+Apple iPhone 12 Pro | canvas=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | barHeight=128 | selectedHeight=168 | playGap=20.99994 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=6.49231 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.246155, floor pixels above rim verified
+Apple iPhone 12 Pro Max | canvas=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | barHeight=128 | selectedHeight=168 | playGap=21.00006 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=7.123047 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.561539, floor pixels above rim verified
+Apple iPhone 13 | canvas=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | barHeight=128 | selectedHeight=168 | playGap=20.99994 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=6.49231 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.246155, floor pixels above rim verified
+Apple iPhone 13 mini | canvas=(x:0.00, y:0.00, width:1080.00, height:2340.00) | safe=(x:0.00, y:98.00, width:1080.00, height:2098.00) | barHeight=128 | selectedHeight=168 | playGap=21 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=6 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3, floor pixels above rim verified
+Apple iPhone 13 Pro | canvas=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | barHeight=128 | selectedHeight=168 | playGap=20.99994 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=6.49231 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.246155, floor pixels above rim verified
+Apple iPhone 13 Pro Max | canvas=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | barHeight=128 | selectedHeight=168 | playGap=21.00006 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=7.123047 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.561539, floor pixels above rim verified
+Apple iPhone 14 | canvas=(x:0.00, y:0.00, width:1170.00, height:2532.00) | safe=(x:0.00, y:102.00, width:1170.00, height:2289.00) | barHeight=128 | selectedHeight=168 | playGap=20.99994 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=6.49231 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.246155, floor pixels above rim verified
+Apple iPhone 14 Plus | canvas=(x:0.00, y:0.00, width:1284.00, height:2778.00) | safe=(x:0.00, y:102.00, width:1284.00, height:2535.00) | barHeight=128 | selectedHeight=168 | playGap=21.00006 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=7.123047 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.561539, floor pixels above rim verified
+Apple iPhone 14 Pro | canvas=(x:0.00, y:0.00, width:1179.00, height:2556.00) | safe=(x:0.00, y:102.00, width:1179.00, height:2277.00) | barHeight=128 | selectedHeight=168 | playGap=21 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=6.550049 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.275024, floor pixels above rim verified
+Apple iPhone 14 Pro Max | canvas=(x:0.00, y:0.00, width:1290.00, height:2796.00) | safe=(x:0.00, y:102.00, width:1290.00, height:2517.00) | barHeight=128 | selectedHeight=168 | playGap=21 | selectedBottomGapUnits=0 | minHitSafeMarginPixels=7.166626 | five wired tab callbacks and rapid retarget passed
+Background seam covered: hostBottom=126, overlapPixels=3.583298, floor pixels above rim verified

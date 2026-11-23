@@ -1,0 +1,14 @@
+--- before
+
++++ after
+
+@@ -65,7 +65,7 @@
+
+                     top=Mathf.Max(top,placement.position.y+(Quaternion.Euler(0,0,placement.angle)*(Vector3)Vector2.Scale(vertex,placement.scale)).y);
+                 lowestTop=Mathf.Min(lowestTop,top);
+             }
+-            portraitScale.SetStorageLayout(bar.rectTransform,storageTray,lowestTop);
++            portraitScale.SetStorageLayout(bar.rectTransform,storageTray,lowestTop,LevelCatalog.Number(gameObject.scene.name));
+             return true;
+         }
+     }

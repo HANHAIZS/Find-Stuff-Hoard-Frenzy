@@ -1,0 +1,79 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "_meta": {
+      "fastmcp": {
+        "wrap_result": true
+      }
+    },
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"success\":true,\"message\":\"Test job status retrieved.\",\"error\":null,\"data\":{\"job_id\":\"057ef369f4544ad49cb890ecf9e33874\",\"status\":\"failed\",\"mode\":\"PlayMode\",\"started_unix_ms\":1795267785903,\"finished_unix_ms\":1795267787863,\"last_update_unix_ms\":1795267787863,\"progress\":{\"completed\":1,\"total\":1,\"current_test_full_name\":null,\"current_test_started_unix_ms\":null,\"last_finished_test_full_name\":\"StashItemAlignmentPlayModeTests.SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait\",\"last_finished_unix_ms\":1795267787783,\"stuck_suspected\":false,\"editor_is_focused\":false,\"run_in_background\":false,\"focus_nudge_attempts\":null,\"focus_nudge_limit\":null,\"focus_nudge_status\":null,\"blocked_reason\":null,\"failures_so_far\":[{\"full_name\":\"StashItemAlignmentPlayModeTests.SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait\",\"message\":\"  Level 1 painted cell 1 at (720, 1560)\\n  Expected: less than 0.75f\\n  But was:  21.6679611f\\n\"}],\"failures_capped\":false},\"error\":null,\"result\":{\"mode\":\"PlayMode\",\"summary\":{\"total\":1,\"passed\":0,\"failed\":1,\"skipped\":0,\"durationSeconds\":0.6285986,\"resultState\":\"Failed(Child)\"},\"results\":[{\"name\":\"SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait\",\"fullName\":\"StashItemAlignmentPlayModeTests.SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait\",\"state\":\"Failed\",\"durationSeconds\":0.5948889,\"message\":\"  Level 1 painted cell 1 at (720, 1560)\\n  Expected: less than 0.75f\\n  But was:  21.6679611f\\n\",\"stackTrace\":\"at StashItemAlignmentPlayModeTests+<SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait>d__9.MoveNext () [0x00492] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/PlayMode/StashItemAlignmentPlayModeTests.cs:95\\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:46\\n\",\"output\":\"\"}]}},\"hint\":null}"
+      }
+    ],
+    "structuredContent": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "057ef369f4544ad49cb890ecf9e33874",
+          "status": "failed",
+          "mode": "PlayMode",
+          "started_unix_ms": 1795267785903,
+          "finished_unix_ms": 1795267787863,
+          "last_update_unix_ms": 1795267787863,
+          "progress": {
+            "completed": 1,
+            "total": 1,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": null,
+            "last_finished_test_full_name": "StashItemAlignmentPlayModeTests.SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait",
+            "last_finished_unix_ms": 1795267787783,
+            "stuck_suspected": false,
+            "editor_is_focused": false,
+            "run_in_background": false,
+            "focus_nudge_attempts": null,
+            "focus_nudge_limit": null,
+            "focus_nudge_status": null,
+            "blocked_reason": null,
+            "failures_so_far": [
+              {
+                "full_name": "StashItemAlignmentPlayModeTests.SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait",
+                "message": "  Level 1 painted cell 1 at (720, 1560)\n  Expected: less than 0.75f\n  But was:  21.6679611f\n"
+              }
+            ],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "PlayMode",
+            "summary": {
+              "total": 1,
+              "passed": 0,
+              "failed": 1,
+              "skipped": 0,
+              "durationSeconds": 0.6285986,
+              "resultState": "Failed(Child)"
+            },
+            "results": [
+              {
+                "name": "SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait",
+                "fullName": "StashItemAlignmentPlayModeTests.SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait",
+                "state": "Failed",
+                "durationSeconds": 0.5948889,
+                "message": "  Level 1 painted cell 1 at (720, 1560)\n  Expected: less than 0.75f\n  But was:  21.6679611f\n",
+                "stackTrace": "at StashItemAlignmentPlayModeTests+<SevenPaintedCellsAndPickupDestinationsAgreeInEveryLevelAndPortrait>d__9.MoveNext () [0x00492] in /Users/zhangshuai/Clutter Hunt/Assets/Tests/PlayMode/StashItemAlignmentPlayModeTests.cs:95\nat UnityEngine.TestTools.TestEnumerator+<Execute>d__7.MoveNext () [0x0003a] in ./Library/PackageCache/com.unity.test-framework@1.1.33/UnityEngine.TestRunner/NUnitExtensions/Attributes/TestEnumerator.cs:46\n",
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "isError": false
+  }
+}

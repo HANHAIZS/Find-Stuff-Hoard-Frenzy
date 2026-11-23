@@ -1,0 +1,1 @@
+All original MainMenu PNG SHA256 hashes match. SelectedTab Sprite identity retained; only native importer borders changed. Noninteractive selection Image uses Sliced and PPU358/184. Button Image types, fitting, captions and bindings preserved. Native builder run twice confirmed underlay precedes original bar.

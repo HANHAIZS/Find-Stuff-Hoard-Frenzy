@@ -1,0 +1,37 @@
+{
+  "iPhone12Pro-preview.png": {
+    "dimensions": [
+      462,
+      1000
+    ],
+    "sha256": "aa40efb956737e57a9c65b1aefabfdd4e821fc710f6671cc418975ac41e4d789"
+  },
+  "iPhone8.png": {
+    "dimensions": [
+      750,
+      1334
+    ],
+    "sha256": "8e81777e32667bb50efa7a0e4367cd3f8d89414c7fc7e32878927c29599df80e"
+  },
+  "iPhone12Pro.png": {
+    "dimensions": [
+      1170,
+      2532
+    ],
+    "sha256": "3d37c1a8af55cc70546f9f498fc14a4c61c04215205ec467dc90160d353daa3d"
+  },
+  "iPadAir4.png": {
+    "dimensions": [
+      1640,
+      2360
+    ],
+    "sha256": "6dba3bfe82406ad0f9932f894537b2e4d0b3c1371184c04afb4a6ae4234db394"
+  },
+  "Pixel5.png": {
+    "dimensions": [
+      1080,
+      2340
+    ],
+    "sha256": "96a56c1694352f14be83835c694ef99f5f4b3fb70ed4296d567ffda337f3638d"
+  }
+}

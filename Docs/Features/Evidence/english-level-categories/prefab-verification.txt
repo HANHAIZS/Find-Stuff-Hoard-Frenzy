@@ -1,0 +1,1 @@
+Prefab contract passed: inactive root; no Canvas/raycasts; CanvasGroup input disabled; MikadoBlack navy#123B78; 9-slice Assets/Sprites/UI/LevelStorage/CategoryToastPanel.png; spriteRect=(x:0.00, y:59.00, width:2061.00, height:649.00); border=(180.00, 180.00, 180.00, 180.00); PPU multiplier=12.48077

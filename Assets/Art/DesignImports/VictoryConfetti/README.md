@@ -1,0 +1,1 @@
+Source: user-supplied 胜利结算彩带特效.zip. Original prefab, script and PNG imported with unchanged GUIDs using AssetDatabase.ImportPackage; moved using AssetDatabase.MoveAsset. Script adapted to ClutterHuntController and unscaled time; original pooled 160 UI pieces and visual parameters retained. Original archive remains outside Assets.

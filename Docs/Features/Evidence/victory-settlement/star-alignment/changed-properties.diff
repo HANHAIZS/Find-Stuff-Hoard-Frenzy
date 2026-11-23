@@ -1,0 +1,34 @@
+--- before
+
++++ after
+
+@@ -573,6 +573,6 @@
+
+   m_AnchorMin: {x: 0.5, y: 0.5}
+   m_AnchorMax: {x: 0.5, y: 0.5}
+-  m_AnchoredPosition: {x: 130, y: 132}
+-  m_SizeDelta: {x: 112.91, y: 111.03}
++  m_AnchoredPosition: {x: 129.43146, y: 136.10954}
++  m_SizeDelta: {x: 106.812, y: 105.0318}
+   m_Pivot: {x: 0.5, y: 0.5}
+ --- !u!222 &5662808104172185392
+@@ -1150,6 +1150,6 @@
+
+   m_AnchorMin: {x: 0.5, y: 0.5}
+   m_AnchorMax: {x: 0.5, y: 0.5}
+-  m_AnchoredPosition: {x: 0, y: 163}
+-  m_SizeDelta: {x: 133.23, y: 122.7}
++  m_AnchoredPosition: {x: -0.45314, y: 165.0854}
++  m_SizeDelta: {x: 126.30463, y: 116.31443}
+   m_Pivot: {x: 0.5, y: 0.5}
+ --- !u!222 &814378466363969309
+@@ -1300,6 +1300,6 @@
+
+   m_AnchorMin: {x: 0.5, y: 0.5}
+   m_AnchorMax: {x: 0.5, y: 0.5}
+-  m_AnchoredPosition: {x: -130, y: 132}
+-  m_SizeDelta: {x: 112.53, y: 109.9}
++  m_AnchoredPosition: {x: -130.28618, y: 136.86113}
++  m_SizeDelta: {x: 106.00583, y: 103.52409}
+   m_Pivot: {x: 0.5, y: 0.5}
+ --- !u!222 &8260454322640980732

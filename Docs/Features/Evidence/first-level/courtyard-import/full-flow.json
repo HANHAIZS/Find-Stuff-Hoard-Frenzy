@@ -1,0 +1,38 @@
+{
+  "job_id": "436b7028c2b64f548983b2cf1deba3de",
+  "status": "succeeded",
+  "mode": "PlayMode",
+  "started_unix_ms": 1795406856031,
+  "finished_unix_ms": 1795406874003,
+  "last_update_unix_ms": 1795406874003,
+  "progress": {
+    "completed": 1,
+    "total": 1,
+    "current_test_full_name": null,
+    "current_test_started_unix_ms": null,
+    "last_finished_test_full_name": "CourtyardFirstLevelPlayModeTests.CourtyardItemsRemainVisibleAndPlayThroughStashWinReplayAndContinue",
+    "last_finished_unix_ms": 1795406873931,
+    "stuck_suspected": false,
+    "editor_is_focused": false,
+    "run_in_background": false,
+    "focus_nudge_attempts": null,
+    "focus_nudge_limit": null,
+    "focus_nudge_status": null,
+    "blocked_reason": null,
+    "failures_so_far": [],
+    "failures_capped": false
+  },
+  "error": null,
+  "result": {
+    "mode": "PlayMode",
+    "summary": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 16.0028559,
+      "resultState": "Passed"
+    },
+    "results": []
+  }
+}

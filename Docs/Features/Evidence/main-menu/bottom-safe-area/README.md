@@ -1,0 +1,9 @@
+# MainMenu adaptive navigation evidence —2026-11-22
+
+Background, selected surface and dividers continue to physical screen bottom. Navigation hit areas/icons/captions remain8canvas units inside the safe bottom. The original selected crest is preserved by native nine-slice borders rather than stretching its top curve. Redundant GlossBackground is inactive, leaving a single full-bleed gradient plus noninteractive opaque padding fill. Source art PNG hashes remain identical.
+
+Actual Simulator PNG sizes: iPhone12Pro1170x2532; iPhone8 750x1334; Pixel5 1080x2340; iPadAir4 1640x2360. Captured from the Simulator render texture with verified matching Canvas size and Metal top-origin readback normalization. The same menu stays loaded while device/safe-area dimensions change. Device reports check physical selected/background bottoms, full safe-area hit bounds, five wired tab callbacks/rapid retarget settling, Home Play-button clearance, and bottom pixel colors. Runtime tests separately exercise EventSystem pointer clicks and native sliced crest meshes across inset changes.
+
+Native Editor builder authoring is scoped to the existing direct-reference MainMenuPage.prefab, SelectedTab border metadata and reproducible MainMenuPolish hook. A repeated-authoring ordering issue was caught and corrected before final verification; two reapplications preserve fill behind the original gradient. No new Resources loader, business model/save mutation or Canvas.
+
+See full test JSON reports, focused-green.json, red.json, device-verification.txt, capture-manifest.json, art-verification.txt, prefab-verification.txt and review.md. MemorySaveStore isolates tests/QA; original MainMenu/iPhone12Pro Play Mode and production save wiring restored at finish. Physical-device testing was outside this desktop task.

@@ -1,0 +1,174 @@
+
+zuo.png
+size: 1888,246
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+紫/ChatGPT 图像 2026年11月17日 20_44_26 拷贝 2
+  rotate: false
+  xy: 364, 4
+  size: 355, 238
+  orig: 357, 336
+  offset: 1, 42
+  index: -1
+紫/ChatGPT 图像 2026年11月19日 20_34_15
+  rotate: true
+  xy: 1442, 25
+  size: 161, 260
+  orig: 222, 303
+  offset: 41, 2
+  index: -1
+红/ChatGPT 图像 2026年11月19日 20_34_15
+  rotate: true
+  xy: 1442, 25
+  size: 161, 260
+  orig: 222, 303
+  offset: 41, 2
+  index: -1
+蓝/ChatGPT 图像 2026年11月19日 20_34_15
+  rotate: true
+  xy: 1442, 25
+  size: 161, 260
+  orig: 222, 303
+  offset: 41, 2
+  index: -1
+黄/ChatGPT 图像 2026年11月19日 20_34_15
+  rotate: true
+  xy: 1442, 25
+  size: 161, 260
+  orig: 222, 303
+  offset: 41, 2
+  index: -1
+紫/图层 1
+  rotate: false
+  xy: 1706, 103
+  size: 102, 83
+  orig: 104, 85
+  offset: 1, 1
+  index: -1
+红/图层 1
+  rotate: false
+  xy: 1706, 103
+  size: 102, 83
+  orig: 104, 85
+  offset: 1, 1
+  index: -1
+蓝/图层 1
+  rotate: false
+  xy: 1706, 103
+  size: 102, 83
+  orig: 104, 85
+  offset: 1, 1
+  index: -1
+黄/图层 1
+  rotate: false
+  xy: 1706, 103
+  size: 102, 83
+  orig: 104, 85
+  offset: 1, 1
+  index: -1
+紫/图层 2
+  rotate: false
+  xy: 1442, 190
+  size: 374, 52
+  orig: 377, 54
+  offset: 1, 1
+  index: -1
+红/图层 2
+  rotate: false
+  xy: 1442, 190
+  size: 374, 52
+  orig: 377, 54
+  offset: 1, 1
+  index: -1
+蓝/图层 2
+  rotate: false
+  xy: 1442, 190
+  size: 374, 52
+  orig: 377, 54
+  offset: 1, 1
+  index: -1
+黄/图层 2
+  rotate: false
+  xy: 1442, 190
+  size: 374, 52
+  orig: 377, 54
+  offset: 1, 1
+  index: -1
+紫/图层 3
+  rotate: false
+  xy: 1820, 7
+  size: 64, 235
+  orig: 111, 242
+  offset: 24, 1
+  index: -1
+红/图层 3
+  rotate: false
+  xy: 1820, 7
+  size: 64, 235
+  orig: 111, 242
+  offset: 24, 1
+  index: -1
+蓝/图层 3
+  rotate: false
+  xy: 1820, 7
+  size: 64, 235
+  orig: 111, 242
+  offset: 24, 1
+  index: -1
+黄/图层 3
+  rotate: false
+  xy: 1820, 7
+  size: 64, 235
+  orig: 111, 242
+  offset: 24, 1
+  index: -1
+紫/图层 883 拷贝
+  rotate: false
+  xy: 1706, 16
+  size: 102, 83
+  orig: 104, 85
+  offset: 1, 1
+  index: -1
+红/图层 883 拷贝
+  rotate: false
+  xy: 1706, 16
+  size: 102, 83
+  orig: 104, 85
+  offset: 1, 1
+  index: -1
+蓝/图层 883 拷贝
+  rotate: false
+  xy: 1706, 16
+  size: 102, 83
+  orig: 104, 85
+  offset: 1, 1
+  index: -1
+黄/图层 883 拷贝
+  rotate: false
+  xy: 1706, 16
+  size: 102, 83
+  orig: 104, 85
+  offset: 1, 1
+  index: -1
+红/ChatGPT 图像 2026年11月17日 20_44_26 拷贝 2
+  rotate: false
+  xy: 723, 5
+  size: 356, 237
+  orig: 364, 326
+  offset: 1, 33
+  index: -1
+蓝/ChatGPT 图像 2026年11月17日 20_44_26 拷贝 2
+  rotate: false
+  xy: 4, 4
+  size: 356, 238
+  orig: 356, 326
+  offset: 0, 35
+  index: -1
+黄/ChatGPT 图像 2026年11月17日 20_44_26 拷贝 2
+  rotate: false
+  xy: 1083, 5
+  size: 355, 237
+  orig: 364, 314
+  offset: 1, 24
+  index: -1

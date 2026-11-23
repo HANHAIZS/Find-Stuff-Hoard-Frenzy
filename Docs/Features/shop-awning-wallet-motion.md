@@ -1,0 +1,87 @@
+---
+id: shop-awning-wallet-motion
+title: Shop awning and wallet transition
+status: Verified
+owner: Project
+created: 2026-11-19
+updated: 2026-11-19
+---
+
+# Shop awning and wallet transition
+
+## Goal
+
+Add the user-supplied blue striped awning to SHOP with centered Shop title, and animate the shared currency groups apart when entering SHOP so they do not cover the title. Follow the supplied video pattern of center-to-sides movement and smooth return.
+
+## User-visible behavior
+
+SHOP shows full-width awning at the top, Shop in white MikadoBlack with dark blue outline at the center. Coins and energy keep current order and natural appearance, smoothly move to left/right sides for SHOP and return to authored positions on other pages. Retarget quickly without snapping. Title fades in only after central space clears. Six existing COINS offers retain quantities/prices/buttons and geometry. Settings remains HOME-only.
+
+## Out of scope
+
+Special offers/bundles pictured in the layout reference, IAP, new wallet rules, currency reorder, other-page layout redesign, saves or settings changes.
+
+## Ownership and architecture
+
+| Responsibility | Owner | Path | Notes |
+| --- | --- | --- | --- |
+| Unity presentation | ViewController | MainMenuView.ShopHeader.cs | Cached transforms, viewport geometry and damped motion |
+| Asset authoring | Editor | MainMenuShopHeaderBuilder.cs | Scoped prefab edit and one new Sprite import |
+| State mutation/model/system | Existing project roles | Unchanged | UI motion is presentation only |
+| Event/Utility/Foundation | None | Unchanged | No new dependencies |
+
+## State and persistence
+
+Existing MenuModel selected tab drives animation; no new business state, commands, schema/version/migrations. Wallet subscriptions/value changes unchanged.
+
+## UI, prefab, scene, and Inspector impact
+
+Direct prefab Assets/Prefabs/UI/MainMenuPage.prefab keeps one Canvas, seven layer hosts and existing gates. New ShopAwning Image is under Pages/Background; header decorative only and extends top notch. Existing ShopContent/Heading becomes the centered title at safe top y=-132, rect220x90, font64 with blue outline; host gets CanvasGroup for visibility without raycasts. Other-page headings/properties protected. Existing wallet currency transforms are direct serialized references, caching authored endpoints before animation; no runtime hierarchy scans or recapture during animation. Safe width determines side destinations. Only Shop chrome, focused bind/render/update/layout hooks and rebuild hook may change; other authored fields/sprites/control geometry preserved.
+
+New Sprite: Assets/Sprites/UI/MainMenu/Shop/Awning.png, exact copy of supplied 商城界面之顶部栏.png, direct reference owned by MainMenuPage. Imported Sprite Single, alpha, no mipmaps, no compression, max2048. No Resources keys/loaders or new popup/Canvas/material. Scene-owned children and cached refs die with menu; repeat visits reuse. Existing settings Replace first-use popup and loading/Pages gates unchanged. Decoration does not raycast; moving buttons retain existing commands and gates.
+
+## Integrations and failure behavior
+
+Offline; no SDK/consent/hot-update or network. Missing header/wallet refs fail binding explicitly; builder validates required assets/hosts before saving. Scene teardown stops animation with owner. Fast reverse preserves current blend/velocity. Viewport changes reapply from cached authored endpoints at current blend. Existing callback eligibility remains.
+
+## Performance considerations
+
+One Sprite, cached refs, one damped scalar while moving, constant transform updates only during motion or viewport changes. No per-frame searches/subscriptions/dependency resolution/texture processing. Standard Text/Outline/CanvasGroup.
+
+## Acceptance criteria
+
+- [x] Supplied awning and centered Shop title match reference while existing coin cards remain.
+- [x] Currency groups move continuously apart, title stays clear, fast reversals do not snap and leaving SHOP restores original endpoints.
+- [x] Both portrait viewports fit wallet/art/title and preserve actual wallet/card pointer input.
+- [x] HOME-only settings and modal/loading gates retained; reentry reuses art/content.
+- [x] Compile, full regressions, conventions, asset readback/scope audit and guarded install pass.
+
+## Verification matrix
+
+| Boundary | Evidence required | Result |
+| --- | --- | --- |
+| Runtime | Pointer tabs, continuous motion/reverse/restoration, currency/card input | Passed; evidence below |
+| Layout | 720x1560 and1080x1920 screenshots, nonoverlap bounds | Passed; evidence below |
+| Regression | Full PlayMode/EditMode | Passed; evidence below |
+| Assets/conventions | Scoped Unity builder/readback and Python validator | Passed; evidence below |
+| Lifecycle/performance/scope | Cached ref review, document/hash audit, backup/install | Passed; evidence below |
+
+## Definition of Done
+
+- [x] Scope and roles match implementation.
+- [x] Acceptance criteria verified with evidence.
+- [x] Compile, regressions and conventions pass.
+- [x] Guarded install and live checks complete.
+- [x] Physical-device rendering remains explicitly unverified.
+
+## Decision log
+
+2026-11-19: Bounded change to existing SHOP/menu flow. Video inspected with timestamped frames: HOME currency groups centered; Journey page separates them horizontally to clear center title. Apply this transition to SHOP and restore on other tabs, preserving current coin/energy order. Reference promotional products are not requested as new features; existing six coin cards stay.
+
+## Verification evidence
+
+Initial focused test failed because currencies did not move on SHOP entry. Full final PlayMode regression passed31/31, covering smooth outward movement, rapid reversal without snap, returned authored endpoints across all four other tabs, wallet pointer add, HOME-only settings/modal gates and same-instance reentry at720x1560 and1080x1920. The viewport fixture explicitly returns HOME before measuring initial endpoints; the first run revealed second-viewport state remained SHOP, corrected only in test setup. Both final Shop-Awning screenshots were inspected. Full EditMode passed53/53. Scoped prefab audit changes six existing documents: Shop heading transform/component list/Text/Outline, Background children and MainMenuView new refs. No original documents removed; wallet authored transforms, cards and other pages byte-identical. Awning PNG byte-identical to supplied image. Independent read-only review found no material findings. Cached transforms, one damped scalar during motion and viewport-only layout updates introduce no searches or subscriptions. Evidence directory: /Users/zhangshuai/Documents/ChatGPT/Hunt/ShopHeaderUI/evidence. Physical-device rendering remains unverified.
+
+## Installation and live checks
+
+Installed14 files with baseline conflict guards and exact-byte verification. Backup: /Users/zhangshuai/Documents/ChatGPT/Hunt/ClutterHunt-Shop棚檐和钱包动画接入前备份.zip. Live Unity refreshed/compiled; readback confirmed Awning Sprite path,234-unit header, Shop/MikadoBlack title at(0,-132), cached currency refs retaining authored positions(-114,0)/(114,0). UiPrefabValidator returned Valid=True/Issues=0. Error console returned0 entries; live project validator0 warnings. Installed files hash-match tested source/assets. Full regression53 EditMode and31 PlayMode passed. No scene, save, level-data or Foundation edits; existing six offers and other-page authored properties preserved. Isolated runtime screenshots use the exact installed sources; physical-device rendering unverified.

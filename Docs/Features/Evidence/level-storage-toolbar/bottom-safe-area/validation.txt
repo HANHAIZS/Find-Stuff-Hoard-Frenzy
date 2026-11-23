@@ -1,0 +1,4 @@
+Final fullPlayMode87/87; fullEditMode96/96; focused8/8.
+Four actual Device Simulator profiles passed and PNG dimensions checked.
+Restored Level03/iPhone12Pro Play Mode with production FileSaveStore.
+Unity console0errors; foundation convention0warnings.

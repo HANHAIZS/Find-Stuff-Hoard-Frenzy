@@ -1,0 +1,15 @@
+{
+  "name": "ClutterHunt.Editor",
+  "references": [
+    "ClutterHunt.Game",
+    "QFramework",
+    "Unity.ugui",
+    "GameFoundation.UI",
+    "GameFoundation.UI.Editor",
+    "spine-unity"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "autoReferenced": true
+}
