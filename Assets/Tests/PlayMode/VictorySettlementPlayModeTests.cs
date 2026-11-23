@@ -241,18 +241,27 @@ public sealed class VictorySettlementPlayModeTests
             var b=(Vector2)plate.rectTransform.InverseTransformPoint(star.rectTransform.TransformPoint(rect.max));
             var left=Mathf.FloorToInt((a.x-plateRect.xMin)/plateRect.width*width)-1;var right=Mathf.CeilToInt((b.x-plateRect.xMin)/plateRect.width*width)+1;
             var bottom=Mathf.FloorToInt((a.y-plateRect.yMin)/plateRect.height*height)-1;var top=Mathf.CeilToInt((b.y-plateRect.yMin)/plateRect.height*height)+1;
-            var fill=0;var overlap=0;
+            // The reference gold reaches through the dark inner shadow to the white wall.
+            var allowed=(bool[])hole.Clone();
+            for(var y=8;y<height-8;y++)for(var x=8;x<width-8;x++)
+            {
+                if(!hole[y*width+x])continue;
+                for(var dy=-8;dy<=8;dy++)for(var dx=-8;dx<=8;dx++)
+                    if(dx*dx+dy*dy<=64)allowed[(y+dy)*width+x+dx]=true;
+            }
+            var fill=0;var overlap=0;var insideWall=0;
             for(var y=bottom;y<=top;y++)for(var x=left;x<=right;x++)
             {
                 var local=new Vector2(plateRect.xMin+(x+.5f)/width*plateRect.width,plateRect.yMin+(y+.5f)/height*plateRect.height);
                 var point=(Vector2)star.rectTransform.InverseTransformPoint(plate.rectTransform.TransformPoint(local));
                 var sx=Mathf.FloorToInt((point.x-rect.xMin)/rect.width*sw);var sy=Mathf.FloorToInt((point.y-rect.yMin)/rect.height*sh);
                 if(sx<0||sy<0||sx>=sw||sy>=sh||gold[sy*sw+sx].a<128)continue;
-                fill++;if(x>=0&&x<width&&y>=0&&y<height&&hole[y*width+x])overlap++;
+                fill++;if(x>=0&&x<width&&y>=0&&y<height)
+                {if(hole[y*width+x])overlap++;if(allowed[y*width+x])insideWall++;}
             }
             Assert.That(fill,Is.GreaterThan(40000),names[slot]);
-            Assert.That((fill-overlap)/(float)fill,Is.LessThan(.025f),names[slot]+" spills over the white frame.");
-            Assert.That((holeCount-overlap)/(float)holeCount,Is.LessThan(.025f),names[slot]+" leaves a visible blue gap in its socket.");
+            Assert.That((fill-insideWall)/(float)fill,Is.LessThan(.025f),names[slot]+" spills over the white frame.");
+            Assert.That((holeCount-overlap)/(float)holeCount,Is.LessThan(.003f),names[slot]+" leaves a visible blue gap in its socket.");
         }
     }
     private static Rect DrawnRect(Image image)

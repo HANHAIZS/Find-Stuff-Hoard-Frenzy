@@ -62,10 +62,10 @@ namespace ClutterHunt.Editor
                 var settlement = Rect("Settlement", content, new Vector2(498,1080), Vector2.zero);
                 Rays("StarRays",settlement,new Vector2(360,360),new Vector2(0,155),new Color(1,.84f,.12f,.55f),true);
                 Picture("StarBase",settlement,"Assets/Sprites/UI/Victory/StarBase.png",new Vector2(414,207.38f),new Vector2(0,144));
-                // Source-alpha contours registered to the three blue socket interiors; preserve PNGs and aspect.
-                var left = Picture("StarLeft",settlement,"Assets/Sprites/UI/Victory/StarLeft.png",new Vector2(106.00583f,103.52409f),new Vector2(-130.28618f,136.86113f));
-                var center = Picture("StarCenter",settlement,"Assets/Sprites/UI/Victory/StarCenter.png",new Vector2(126.30463f,116.31443f),new Vector2(-0.45314f,165.08540f));
-                var right = Picture("StarRight",settlement,"Assets/Sprites/UI/Victory/StarRight.png",new Vector2(106.81200f,105.03180f),new Vector2(129.43145f,136.10954f));
+                // Reference-matched fills reach the white inner wall; preserve original PNGs and aspect.
+                var left = Picture("StarLeft",settlement,"Assets/Sprites/UI/Victory/StarLeft.png",new Vector2(112.23412f,109.60656f),new Vector2(-131.03724f,136.53476f));
+                var center = Picture("StarCenter",settlement,"Assets/Sprites/UI/Victory/StarCenter.png",new Vector2(132.72951f,122.23113f),new Vector2(-0.69075f,165.27876f));
+                var right = Picture("StarRight",settlement,"Assets/Sprites/UI/Victory/StarRight.png",new Vector2(112.32024f,110.44824f),new Vector2(129.94107f,136.08463f));
                 var timer = Picture("Timer",settlement,"Assets/Sprites/UI/MainMenu/Wallet/AmountPanel.png",new Vector2(106,45),new Vector2(0,43));
                 timer.color = Color.white;
                 Picture("Clock",timer.transform,"Assets/Sprites/UI/EnergyShortage/Clock.png",new Vector2(35,42),new Vector2(-42,2));
