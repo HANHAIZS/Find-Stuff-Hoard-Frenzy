@@ -322,10 +322,12 @@ namespace ClutterHunt
             switch (pickup.Status)
             {
                 case PickupStatus.Covered:
+                    ShakeBlockedItem(pickup.Item);
                     ShowNotice("Blocked! Clear the items on top first.");
                     break;
                 case PickupStatus.Order:
                 case PickupStatus.Stash:
+                    CancelBlockedShake();
                     StartCoroutine(AnimatePickup(pickup));
                     break;
             }
@@ -388,6 +390,7 @@ namespace ClutterHunt
             for (var i = 0; i < orderBoxes.Length; i++)
                 if (orderBoxes[i] != null)
                     ResetOrderLanding(i);
+            CancelBlockedShake();
             CancelCategoryFeedback();
             victorySettlement?.ResetRound(); victoryConfetti?.Stop();
             this.SendCommand(new StartLevelCommand(definition,levelNumber));

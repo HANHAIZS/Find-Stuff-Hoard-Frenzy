@@ -10,6 +10,38 @@ namespace ClutterHunt
         private int? dragPointer;
         private float dragStartX;
         private float roomStartX;
+        private Coroutine blockedShake;
+        private RectTransform blockedShakeTarget;
+        private Vector2 blockedShakeOrigin;
+
+        private void ShakeBlockedItem(int item)
+        {
+            CancelBlockedShake();
+            if(boardItems==null||item<0||item>=boardItems.Length||boardItems[item]==null||!model.HasItem(item))return;
+            blockedShakeTarget=boardItems[item].rectTransform;
+            blockedShakeOrigin=blockedShakeTarget.anchoredPosition;
+            blockedShake=StartCoroutine(AnimateBlockedShake());
+        }
+        private IEnumerator AnimateBlockedShake()
+        {
+            const float duration=.24f;
+            for(var elapsed=0f;elapsed<duration;elapsed+=Time.unscaledDeltaTime)
+            {
+                if(blockedShakeTarget==null||!blockedShakeTarget.gameObject.activeSelf||GameplayModalOpen)break;
+                var t=elapsed/duration;
+                var offset=Mathf.Sin(t*Mathf.PI*8f)*6f*(1f-t);
+                blockedShakeTarget.anchoredPosition=blockedShakeOrigin+Vector2.right*offset;
+                yield return null;
+            }
+            if(blockedShakeTarget!=null)blockedShakeTarget.anchoredPosition=blockedShakeOrigin;
+            blockedShakeTarget=null;blockedShake=null;
+        }
+        private void CancelBlockedShake()
+        {
+            if(blockedShake!=null)StopCoroutine(blockedShake);
+            if(blockedShakeTarget!=null)blockedShakeTarget.anchoredPosition=blockedShakeOrigin;
+            blockedShake=null;blockedShakeTarget=null;
+        }
 
         public void OnBeginDrag(PointerEventData eventData)
         {

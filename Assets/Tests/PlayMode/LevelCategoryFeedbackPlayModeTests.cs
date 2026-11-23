@@ -78,6 +78,47 @@ public sealed class LevelCategoryFeedbackPlayModeTests
         }
         Assert.Fail("Fixture needs an uncovered visible " + (stash ? "stash" : "order") + " item."); return -1;
     }
+    [UnityTest] public IEnumerator CoveredItemShakesWithoutCollectionAndRestoresAfterRepeatDisableAndReplay()
+    {
+        yield return Load();var view=View;var model=Model;
+        var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(ClutterHuntApp.Interface.GetSystem<LevelSystem>());
+        var remaining=typeof(LevelModel).GetProperty("RemainingItems",Private).GetValue(model,null);
+        var bounds=(Rect[])geometry.GetType().GetField("bounds",Private).GetValue(geometry);
+        var board=(RectTransform)typeof(FirstLevelView).GetField("board",Private).GetValue(view);
+        var items=(Image[])typeof(FirstLevelView).GetField("boardItems",Private).GetValue(view);
+        var selected=-1;var screen=Vector2.zero;
+        for(var i=0;i<bounds.Length&&selected<0;i++)
+        {
+            if(!(bool)geometry.GetType().GetMethod("IsCovered").Invoke(geometry,new object[]{i,remaining}))continue;
+            for(var y=1;y<8&&selected<0;y++)for(var x=1;x<8&&selected<0;x++)
+            {
+                var point=bounds[i].min+Vector2.Scale(bounds[i].size,new Vector2(x/8f,y/8f));
+                if((int)geometry.GetType().GetMethod("Hit").Invoke(geometry,new object[]{point,remaining})!=i)continue;
+                var candidate=RectTransformUtility.WorldToScreenPoint(null,board.TransformPoint(point));
+                if(candidate.x<4||candidate.x>Screen.width-4||candidate.y<4||candidate.y>Screen.height-4)continue;
+                if(!(bool)typeof(FirstLevelView).GetMethod("CanUseBoard",Private).Invoke(view,new object[]{candidate,null}))continue;
+                selected=i;screen=candidate;
+            }
+        }
+        Assert.That(selected,Is.GreaterThanOrEqualTo(0),"Need a visible portion of a covered fixture item.");
+        Action click=()=>{
+            var data=new PointerEventData(EventSystem.current){position=screen,pressPosition=screen,button=PointerEventData.InputButton.Left};
+            var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);Assert.That(hits,Is.Not.Empty);
+            Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler),Is.EqualTo(view.gameObject));
+        };
+        var target=items[selected].rectTransform;var origin=target.anchoredPosition;
+        var count=model.RemainingCount;var stash=model.Stash.Count;var collected=Enumerable.Range(0,model.OrderSlotCount).Select(model.CollectedAt).ToArray();
+        Time.timeScale=0;click();var elapsed=0f;var movement=0f;
+        while(elapsed<.12f){yield return null;elapsed+=Time.unscaledDeltaTime;movement=Mathf.Max(movement,Vector2.Distance(target.anchoredPosition,origin));}
+        Assert.That(movement,Is.GreaterThan(.5f),"Blocked click needs visible shake feedback.");
+        click();yield return new WaitForSecondsRealtime(.35f);Assert.That(target.anchoredPosition,Is.EqualTo(origin));
+        Assert.That(model.RemainingCount,Is.EqualTo(count));Assert.That(model.Stash.Count,Is.EqualTo(stash));Assert.That(model.HasItem(selected),Is.True);
+        Assert.That(Enumerable.Range(0,model.OrderSlotCount).Select(model.CollectedAt),Is.EqualTo(collected));
+        Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(view),Is.False);
+        click();yield return null;view.enabled=false;Assert.That(target.anchoredPosition,Is.EqualTo(origin));view.enabled=true;
+        click();yield return null;Invoke(view,"Restart");Assert.That(target.anchoredPosition,Is.EqualTo(origin));
+        yield return new WaitForSecondsRealtime(.3f);Assert.That(target.anchoredPosition,Is.EqualTo(origin));
+    }
     private static string ItemEnglish(int item)
     {
         var d = Model.Definition; var c = d.shapes[d.placements[item].shape].category;

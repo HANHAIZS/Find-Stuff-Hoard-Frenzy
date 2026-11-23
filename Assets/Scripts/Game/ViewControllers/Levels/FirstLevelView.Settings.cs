@@ -111,6 +111,7 @@ namespace ClutterHunt
         private void OnDisable()
         {
             TickLevelClock(false);
+            CancelBlockedShake();
             CancelCategoryFeedback();
             SuspendVictory();
             storageFullFailure?.Close();
