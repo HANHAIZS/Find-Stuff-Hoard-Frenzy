@@ -51,7 +51,7 @@ namespace ClutterHunt
             var source=(Vector2)coinEffects.InverseTransformPoint(coinPile.TransformPoint(coinPile.rect.center));
             for(var i=0;i<count;i++)
             {
-                var rect=new GameObject("Reward Coin",typeof(RectTransform)).GetComponent<RectTransform>();rect.SetParent(coinEffects,false);rect.sizeDelta=Vector2.one*(36+i%3*3);
+                var rect=new GameObject("Reward Coin",typeof(RectTransform)).GetComponent<RectTransform>();rect.SetParent(coinEffects,false);rect.sizeDelta=Vector2.one*(54+i%3*4.5f);
                 var image=rect.gameObject.AddComponent<Image>();image.sprite=coinIcon.sprite;image.preserveAspect=true;image.raycastTarget=false;
                 rect.anchoredPosition=source;rect.localScale=Vector3.one*.45f;images[i]=image;rewardGhosts.Add(rect.gameObject);
             }

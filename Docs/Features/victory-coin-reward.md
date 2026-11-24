@@ -70,3 +70,10 @@ User supplied /Users/zhangshuai/Movies/箭头37关超完整演示.mov, specifica
 - Visually inspected pop, flight and arrival Game View captures at 1080×1920. Arrival glints render over the wallet through the existing noninteractive effects root, which moves to the last sibling during collection; there are no Canvas or prefab changes. See [pop](../Evidence/victory-coin-refinement/pop.png) and [arrival](../Evidence/victory-coin-refinement/arrival.png).
 - Original pile/30 caption fades into the flying coins and stays consumed on retry or interrupted collection; a new round restores its visibility. Six temporary Images plus one procedural seven-glint Graphic are destroyed on completion/disable. Duration is approximately 1.365 seconds, using unscaled time. No per-frame resource loads, hierarchy searches or QFramework dependency resolution. Economy and navigation production code are unchanged.
 - Unity compiled with no new console errors; project validator passed with its existing MenuNavigationSystem.Request ownership warning. QA used isolated MemorySaveStore; no actual-user wallet changes. No hardware or Player-build verification performed.
+
+
+### Larger flying coins (2026-11-24)
+
+User found the collection coins too small. Increase their authored dimensions by 50%, from 36/39/42 to 54/58.5/63 design units, keeping the existing six-coin spread, flip, timing, arrival effect and reward logic. Verify the existing real-pointer collection, reference movement and interrupted collection tests, plus rendered pop/arrival captures.
+
+Verification: focused PlayMode 3/3 passed (job 3c762da6e25a48a3b5d1b11f0117b82f), including collection/navigation, compact pop/flip/sparkles and interrupted/reopened reward safety. Inspected updated 1080×1920 pop and arrival captures. Unity reported no compile errors; foundation validator passed with its preexisting Request ownership warning. Only flying Image dimensions changed; no prefab or source art edits.
