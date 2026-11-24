@@ -1,0 +1,19 @@
+{
+  "unchanged_asset_files": 1867,
+  "only_changed_assets": [
+    "Assets/Sprites/Level02/Items/11-4.png",
+    "Assets/Levels/Level01.bytes"
+  ],
+  "changed_shapes": [
+    22
+  ],
+  "changed_placement_scales": [
+    22
+  ],
+  "other_definition_fields_unchanged": true,
+  "old_png_hash_remaining_under_assets": [],
+  "approved_source_sha256": "8ff23f260a581d3501145ea5e672fee6b2b1fe2f7bac11269c6332021f6de5ed",
+  "new_png_sha256": "b0d12bd9507d202493058d16890b0f3d4c42bb9acc0be7e1b86112d26114e914",
+  "visible_width_design_units_before": 146.0000004172325,
+  "visible_width_design_units_after": 146.00001150369644
+}

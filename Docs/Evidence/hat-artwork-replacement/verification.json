@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-24",
+  "baseline": "e1eca53",
+  "approved_source": "/Users/zhangshuai/Documents/ChatGPT/Hunt/HatReplacement/11-4-approved-source.png",
+  "backup": "/Users/zhangshuai/Documents/ChatGPT/Hunt/HatReplacement/before-replacement.zip",
+  "asset_path": "Assets/Sprites/Level02/Items/11-4.png",
+  "guid": "2e8d142ab5b94c4e9654257db53c82c0",
+  "source_size": [
+    1544,
+    1019
+  ],
+  "source_alpha_bounds_bottom_left": [
+    109,
+    90,
+    1322,
+    852
+  ],
+  "imported_size": [
+    153,
+    108
+  ],
+  "visible_alpha_width": 149,
+  "visible_width_design_units": 146,
+  "native_consumers": [
+    {
+      "level": 1,
+      "placements": 1
+    }
+  ],
+  "preserved_importer": {
+    "pixels_per_unit": 100,
+    "readable": false,
+    "type": "Sprite",
+    "alpha_is_transparency": true
+  },
+  "native_presentation_validation": "Passed",
+  "outline_vertex_count_before": 41,
+  "outline_vertex_count_after": 29,
+  "outline_iou": 0.99138836378912,
+  "other_asset_files_hash_unchanged": 1867,
+  "other_level_definition_fields_unchanged": true,
+  "compile": "No script changes; editor not compiling; zero Console errors after final runs",
+  "playmode": {
+    "job": "e78728823b6d4b4ea2b038c36a4ff9fc",
+    "test": "CourtyardFirstLevelPlayModeTests.CourtyardItemsRemainVisibleAndPlayThroughStashWinReplayAndContinue",
+    "passed": 1,
+    "failed": 0
+  },
+  "editmode": {
+    "job": "5aa0d01c7a234d5cafb738806ebfc3a1",
+    "test_class": "ClutterHunt.Tests.LevelPresentationTests",
+    "passed": 3,
+    "failed": 0
+  },
+  "project_validator": "Passed with pre-existing private MenuNavigationSystem.Request ownership advisory",
+  "new_runtime_code": "None"
+}

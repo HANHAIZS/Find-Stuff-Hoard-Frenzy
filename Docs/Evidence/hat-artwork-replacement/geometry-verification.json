@@ -1,0 +1,13 @@
+{
+  "pixel_size": [
+    153,
+    108
+  ],
+  "alpha_min": 0,
+  "alpha_max": 254,
+  "transparent_pixels": 6917,
+  "visible_pixels_at_threshold32": 9484,
+  "click_outline_iou": 0.99138836378912,
+  "contour_vertices": 29,
+  "method": "4x nearest alpha32 mask contour; quarter-pixel geometry with 1-pixel simplification; source PNG unchanged"
+}
