@@ -54,7 +54,7 @@ namespace ClutterHunt.Editor
             {
                 wallet=Rect("Wallet HUD",root.transform,new Vector2(208,76),new Vector2(-240,678));
                 Picture("AmountPanel",wallet,"Assets/Sprites/UI/MainMenu/Wallet/AmountPanel.png",new Vector2(164,64),new Vector2(18,0));
-                Picture("Icon",wallet,"Assets/Sprites/UI/MainMenu/Wallet/Coins.png",new Vector2(64,72),new Vector2(-78,0));
+                Picture("Icon",wallet,"Assets/Sprites/UI/MainMenu/Wallet/Coins.png",new Vector2(64,72),new Vector2(-54,0));
                 var balance=Rect("Balance",wallet,new Vector2(138,50),new Vector2(26,0)).gameObject.AddComponent<Text>();
                 balance.font=font;balance.fontSize=30;balance.resizeTextForBestFit=true;balance.resizeTextMinSize=18;balance.resizeTextMaxSize=30;
                 balance.text="1600";balance.color=new Color32(153,77,42,255);balance.alignment=TextAnchor.MiddleCenter;balance.raycastTarget=false;

@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-24",
+  "prefab": "Assets/Resources/Prefabs/UI/Popups/VictorySettlementPopup.prefab",
+  "transform": "Wallet HUD/Icon",
+  "baseline_x": -78,
+  "initial_adjustment_x": -64,
+  "final_x": -54,
+  "additional_user_requested_shift": 10,
+  "unchanged": {
+    "y": 0,
+    "size": [
+      64,
+      72
+    ],
+    "amount_panel_x": 18,
+    "balance_x": 26,
+    "icon_sibling": 1,
+    "panel_sibling": 0
+  },
+  "serialized_diff": "Exact comparison with pre-edit backup proves only one anchoredPosition.x field changed; all other prefab bytes identical.",
+  "builder": "VictorySettlementPopupBuilder new wallet recipe uses -54 as well.",
+  "flight_target": "Runtime samples current icon center, so no extra code change needed.",
+  "playmode_job": "a55a733b47f84ba5848619b306fdf4c1",
+  "passed": 2,
+  "failed": 0,
+  "verification": [
+    "Continue awards thirty once and flies coins before next-level navigation",
+    "Coin pop/flip/sparkles and arrival target remain functional",
+    "Rendered 1080x1920 wallet crop visually inspected"
+  ],
+  "save_scope": "MemorySaveStore regression only; no real wallet modification.",
+  "convention": "Passes with existing Request ownership advisory."
+}
