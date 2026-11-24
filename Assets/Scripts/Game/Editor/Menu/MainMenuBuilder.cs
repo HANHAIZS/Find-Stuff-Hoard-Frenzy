@@ -187,7 +187,7 @@ namespace ClutterHunt.Editor
             Directory.CreateDirectory("Assets/Prefabs/UI");
             PrefabUtility.SaveAsPrefabAsset(root,PrefabPath);UnityEngine.Object.DestroyImmediate(root);
             var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
-            var camera=new GameObject("Main Camera",typeof(Camera));camera.tag="MainCamera";
+            var camera=new GameObject("Main Camera",typeof(Camera),typeof(AudioListener));camera.tag="MainCamera";
             camera.GetComponent<Camera>().orthographic=true;camera.GetComponent<Camera>().clearFlags=CameraClearFlags.SolidColor;
             camera.GetComponent<Camera>().backgroundColor=new Color32(0,30,110,255);camera.transform.position=new Vector3(0,0,-10);
             var light=new GameObject("Main Light",typeof(Light)).GetComponent<Light>();light.type=LightType.Directional;

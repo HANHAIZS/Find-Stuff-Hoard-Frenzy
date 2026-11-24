@@ -69,6 +69,7 @@ namespace ClutterHunt
         private const float CompactHudLift = 92f;
         private bool useCompactHud;
         private float StorageHudOffset => useCompactHud ? CompactHudLift : 0f;
+        private GameAudioView gameAudio;
         private bool roundStarted;
         private LevelDefinition definition;
         private LevelModel model;
@@ -80,6 +81,7 @@ namespace ClutterHunt
             font=interfaceFont!=null?interfaceFont:Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             model=this.GetModel<LevelModel>();navigation=this.GetModel<MenuModel>();
             sceneNavigation=this.GetSystem<MenuNavigationSystem>();
+            gameAudio=GameAudioView.Ensure();
             InitializeIdleHint();
             if(gameObject.scene.name!=LevelCatalog.GameplayScene)
             {
@@ -402,6 +404,7 @@ namespace ClutterHunt
             CancelCategoryFeedback();
             victorySettlement?.ResetRound(); victoryConfetti?.Stop();timeExpiredPopup?.Close();
             this.SendCommand(new StartLevelCommand(definition,levelNumber));
+            gameAudio?.BeginRound();
             foreach (var basket in spineBaskets) basket?.Enter();
             CloseModal();
             RenderState();
@@ -415,6 +418,7 @@ namespace ClutterHunt
 
         private void ShowResult()
         {
+            if(model.Status==LevelStatus.Won)gameAudio?.PlayVictory();
             if (TryOpenVictory()) return;
             if (TryOpenTimeExpired()) return;
             if (TryOpenStorageFullFailure()) return;

@@ -1,0 +1,27 @@
+[
+  {
+    "field": "backgroundLoop",
+    "clip": "Assets/Art/Audio/BackgroundLoop.mp3",
+    "guid": "2c9d4ac3693304339b9e2b37f56c3a61"
+  },
+  {
+    "field": "victory",
+    "clip": "Assets/Art/Audio/Victory.wav",
+    "guid": "ece62afe3bb17496a9558f8040d6f135"
+  },
+  {
+    "field": "correctPickup",
+    "clip": "Assets/Art/Audio/CorrectPickup.wav",
+    "guid": "2ee8c96eeac4d4cf28a6a85108d8cd1a"
+  },
+  {
+    "field": "stashPickup",
+    "clip": "Assets/Art/Audio/StashPickup.wav",
+    "guid": "7de5636034272433c931b8b19693f8fe"
+  },
+  {
+    "field": "basketComplete",
+    "clip": "Assets/Art/Audio/BasketComplete.wav",
+    "guid": "4154e8282cd184043a8c38ce6d807800"
+  }
+]

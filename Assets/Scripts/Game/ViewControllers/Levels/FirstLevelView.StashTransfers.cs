@@ -65,6 +65,7 @@ namespace ClutterHunt
                 orderCounts[slot].text=$"{transfer.Collected}/{transfer.Order.target}";
                 ResetOrderLanding(slot);
                 var complete=transfer.Collected>=transfer.Order.target;
+                if(complete)gameAudio?.PlayBasketComplete();
                 if(spineBaskets[slot]!=null)
                     spineBaskets[slot].Receive(complete,model.OrderAt(slot)!=null||HasStashTransfersFor(slot));
                 else orderLandings[slot]=StartCoroutine(AnimateOrderLanding(slot));

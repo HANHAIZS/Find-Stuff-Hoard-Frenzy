@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-24",
+  "baseline": "bc41c3b",
+  "source_clip_count": 5,
+  "source_bytes": 2395391,
+  "source_files_unchanged": true,
+  "resources_key": "Audio/GameAudio",
+  "native_clip_imports": [
+    {
+      "name": "BackgroundLoop",
+      "seconds": 104.672653,
+      "channels": 2,
+      "frequency": 44100,
+      "load_type": "Streaming",
+      "compression": "Vorbis"
+    },
+    {
+      "name": "BasketComplete",
+      "seconds": 1.45,
+      "channels": 1,
+      "frequency": 44100,
+      "load_type": "DecompressOnLoad",
+      "compression": "PCM"
+    },
+    {
+      "name": "Victory",
+      "seconds": 4.9954195,
+      "channels": 2,
+      "frequency": 22050,
+      "load_type": "DecompressOnLoad",
+      "compression": "PCM"
+    },
+    {
+      "name": "StashPickup",
+      "seconds": 0.357333332,
+      "channels": 2,
+      "frequency": 48000,
+      "load_type": "DecompressOnLoad",
+      "compression": "PCM"
+    },
+    {
+      "name": "CorrectPickup",
+      "seconds": 0.178666666,
+      "channels": 2,
+      "frequency": 48000,
+      "load_type": "DecompressOnLoad",
+      "compression": "PCM"
+    }
+  ],
+  "listener_readback": {
+    "MainMenu": 1,
+    "Gameplay": 1
+  },
+  "loop_volume": 0.35,
+  "victory_volume": 0.65,
+  "sfx_volume": 0.8,
+  "runtime_audio_sources": 4,
+  "tdd_red": {
+    "job": "7549e24cb68447b8b71dd5bab8ff85ef",
+    "expected_failure": "MainMenu/Gameplay must install the supplied game audio player; host missing"
+  },
+  "review_regression_red": {
+    "job": "2bfbd794205549a3b6c6c8149c06814e",
+    "expected_failure": "Root SetActive false/true left stopped AudioSource silent"
+  },
+  "final_playmode": {
+    "job": "e4cd76f70f524e67b49b9e302dca9abe",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "seconds": 49.2183605
+  },
+  "final_editmode": {
+    "job": "03552fc657df424b98600d7aec3cf31d",
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "seconds": 0.5894512
+  },
+  "compile_errors": false,
+  "project_validator": "Passed with existing private MenuNavigationSystem.Request ownership advisory",
+  "independent_review": "One P2 root-reactivation issue reproduced and fixed; read-only re-review found no further actionable issue.",
+  "console_tooling_exception": {
+    "file": "com.unity.test-framework@1.1.33/UnityEditor.TestRunner/TestLaunchers/PlaymodeLauncher.cs:113",
+    "method": "PlaymodeLauncher.BackgroundWatcher.OnPlayModeStateChanged",
+    "message": "Known pre-existing NullReferenceException on leaving Play Mode after all tests passed; no game-code stack."
+  },
+  "preserved_content": "No changed existing Assets/Levels, Assets/Sprites, Assets/Art files; original scripts only eight focused hook lines added; MainMenu native scene adds AudioListener and one redundant default width override. No progression/save/economy changes.",
+  "manual_limits": "Automated tests verify actual AudioSource clip/loop/playing/sample continuity and real pointer/arrival hooks; device speaker/headphone output and subjective final mix are not certified. No device layout change or measured build-size claim.",
+  "authoring_input": "MainMenuBuilder camera factory now includes AudioListener so future scene generation retains audio output; one Editor-only type-list change."
+}

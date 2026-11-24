@@ -1,0 +1,32 @@
+[
+  {
+    "source": "/Users/zhangshuai/Documents/音乐音效素材/找物背景音乐1.mp3",
+    "target": "Assets/Art/Audio/BackgroundLoop.mp3",
+    "sha256": "a1374ae826eac479739bca56f4431af10a4566dfee4d39daf7d137f422219307",
+    "bytes": 1670919
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/音乐音效素材/找物盒子满.wav",
+    "target": "Assets/Art/Audio/BasketComplete.wav",
+    "sha256": "e3ed758181035a86e678e92c716a689f786fea69abc34fa291a0c44413323766",
+    "bytes": 127934
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/音乐音效素材/成功通关游戏音效.wav",
+    "target": "Assets/Art/Audio/Victory.wav",
+    "sha256": "ee7556e0f9f5b1392db03e8d137ec5a7ddc23720cea04bbefe1a068e52a953e3",
+    "bytes": 440970
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/音乐音效素材/采集搬运音效.wav",
+    "target": "Assets/Art/Audio/StashPickup.wav",
+    "sha256": "e8ffc9f623cd3e7152f3d7d96936969fed2acfa430656934dd24b3a5a0f56dd4",
+    "bytes": 104068
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/音乐音效素材/找物点击音效.wav",
+    "target": "Assets/Art/Audio/CorrectPickup.wav",
+    "sha256": "35848724131f88e63a91a3d1ff5876e2b12007797fa2f03011d48621a4804021",
+    "bytes": 51500
+  }
+]

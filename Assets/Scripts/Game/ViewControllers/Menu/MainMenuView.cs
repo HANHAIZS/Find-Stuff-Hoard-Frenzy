@@ -66,6 +66,7 @@ namespace ClutterHunt
             canvas = GetComponent<Canvas>();
             model = this.GetModel<MenuModel>();
             progress = this.GetModel<ProgressModel>();
+            GameAudioView.Ensure();
             if (tabs == null || tabs.Length != 5 || levelButtons == null || levelButtons.Length != LevelCatalog.Count)
                 throw new InvalidOperationException("Main menu bindings are incomplete.");
             for (var i = 0; i < tabs.Length; i++)

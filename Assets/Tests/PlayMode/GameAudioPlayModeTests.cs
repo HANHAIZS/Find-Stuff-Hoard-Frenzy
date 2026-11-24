@@ -1,0 +1,140 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using ClutterHunt;
+using GameFoundation.Save;
+using NUnit.Framework;
+using QFramework;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+public sealed class GameAudioPlayModeTests
+{
+    private const BindingFlags Private=BindingFlags.Instance|BindingFlags.NonPublic;
+    private object previous;private Action<ClutterHuntApp> patch;
+    private static FieldInfo AppField=>typeof(Architecture<ClutterHuntApp>).GetField("mArchitecture",BindingFlags.Static|BindingFlags.NonPublic);
+    private static IArchitecture App=>ClutterHuntApp.Interface;
+    private static FirstLevelView View=>UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+    private static LevelModel Model=>App.GetModel<LevelModel>();
+    private static GameObject Host {get {var host=GameObject.Find("Game Audio");Assert.That(host,Is.Not.Null,"MainMenu/Gameplay must install the supplied game audio player.");return host;}}
+    private static AudioSource Source(string name){var t=Host.transform.Find(name);Assert.That(t,Is.Not.Null,name);return t.GetComponent<AudioSource>();}
+    [SetUp]public void Setup(){previous=AppField.GetValue(null);patch=ClutterHuntApp.OnRegisterPatch;AppField.SetValue(null,null);ClutterHuntApp.OnRegisterPatch=a=>a.RegisterUtility<ISaveStore>(new MemorySaveStore());}
+    [UnityTearDown]public IEnumerator Cleanup()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu");
+        var host=GameObject.Find("Game Audio");if(host!=null)UnityEngine.Object.Destroy(host);yield return null;
+        FirstLevelView.EditorPreviewLevel=1;AppField.SetValue(null,previous);ClutterHuntApp.OnRegisterPatch=patch;
+    }
+    private static IEnumerator Load(){yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.8f);}
+    private static void Toggle(UserSetting setting)
+    {App.SendCommand(new SetSettingsOpenCommand(true));App.SendCommand(new ToggleUserSettingCommand(setting));App.SendCommand(new SetSettingsOpenCommand(false));}
+    private static IEnumerator Idle()
+    {var deadline=Time.realtimeSinceStartup+5;while((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View)&&Time.realtimeSinceStartup<deadline)yield return null;Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View),Is.False);yield return null;}
+    private static void StopEffects(){foreach(var name in new[]{"Correct Pickup","Stash Pickup","Basket Complete"})Source(name).Stop();}
+    private static int Pick(int? category=null,bool activeOnly=true)
+    {
+        var view=View;var model=Model;var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(App.GetSystem<LevelSystem>());
+        var remaining=typeof(LevelModel).GetProperty("RemainingItems",Private).GetValue(model,null);
+        var bounds=(Rect[])geometry.GetType().GetField("bounds",Private).GetValue(geometry);var board=(RectTransform)typeof(FirstLevelView).GetField("board",Private).GetValue(view);
+        var active=Enumerable.Range(0,model.OrderSlotCount).Select(i=>model.OrderAt(i)?.category??-1).ToArray();
+        for(var item=model.Definition.placements.Length-1;item>=0;item--)
+        {
+            if(!model.HasItem(item))continue;var type=model.Definition.shapes[model.Definition.placements[item].shape].category;
+            if(category.HasValue&&type!=category.Value||activeOnly&&!active.Contains(type))continue;
+            if((bool)geometry.GetType().GetMethod("IsCovered").Invoke(geometry,new object[]{item,remaining}))continue;
+            for(var y=1;y<8;y++)for(var x=1;x<8;x++)
+            {
+                var local=bounds[item].min+Vector2.Scale(bounds[item].size,new Vector2(x/8f,y/8f));
+                if((int)geometry.GetType().GetMethod("Hit").Invoke(geometry,new object[]{local,remaining})!=item)continue;
+                var point=RectTransformUtility.WorldToScreenPoint(null,board.TransformPoint(local));
+                if(point.x<1||point.x>Screen.width-1||point.y<1||point.y>Screen.height-1)continue;
+                if(!(bool)typeof(FirstLevelView).GetMethod("CanUseBoard",Private).Invoke(view,new object[]{point,null}))continue;
+                var data=new PointerEventData(EventSystem.current){position=point,pressPosition=point,button=PointerEventData.InputButton.Left};
+                var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);Assert.That(hits,Is.Not.Empty);
+                Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler),Is.EqualTo(view.gameObject));
+                Assert.That(model.HasItem(item),Is.False);return item;
+            }
+        }
+        return -1;
+    }
+    [UnityTest]public IEnumerator LoopSurvivesScenesAndMusicAndSoundAreIndependentlyControlled()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();
+        var host=Host.GetInstanceID();var music=Source("Music");Assert.That(music.clip.name,Is.EqualTo("BackgroundLoop"));Assert.That(music.loop&&music.isPlaying,Is.True);
+        yield return new WaitForSecondsRealtime(.2f);var before=music.time;
+        yield return Load();Assert.That(Host.GetInstanceID(),Is.EqualTo(host));Assert.That(Source("Music"),Is.SameAs(music));Assert.That(music.time,Is.GreaterThan(before));
+        Toggle(UserSetting.Music);Assert.That(music.isPlaying,Is.False);Assert.That(App.GetModel<UserSettingsModel>().Sound.Value,Is.True);
+        Assert.That(Pick(),Is.GreaterThanOrEqualTo(0));Assert.That(Source("Correct Pickup").isPlaying,Is.True);yield return Idle();
+        Toggle(UserSetting.Sound);Assert.That(Source("Correct Pickup").isPlaying,Is.False);
+        Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));Assert.That(Source("Stash Pickup").isPlaying,Is.False);yield return Idle();
+        Toggle(UserSetting.Music);yield return null;Assert.That(music.isPlaying,Is.True);Assert.That(App.GetModel<UserSettingsModel>().Sound.Value,Is.False);
+        yield return GameplayTestSupport.LoadLevel(2);Assert.That(Host.GetInstanceID(),Is.EqualTo(host));Assert.That(music.isPlaying,Is.True);
+        Assert.That(UnityEngine.Object.FindObjectsOfType<AudioSource>().Count(a=>a.transform.root.name=="Game Audio"),Is.EqualTo(4));
+    }
+    [UnityTest]public IEnumerator RealAcceptedPickupsChooseTheSuppliedCorrectAndStashClips()
+    {
+        yield return Load();StopEffects();
+        Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));var wrong=Source("Stash Pickup");Assert.That(wrong.clip.name,Is.EqualTo("StashPickup"));Assert.That(wrong.isPlaying,Is.True);Assert.That(Source("Correct Pickup").isPlaying,Is.False);Assert.That(Source("Basket Complete").isPlaying,Is.False);
+        yield return Idle();StopEffects();Assert.That(Pick(),Is.GreaterThanOrEqualTo(0));var correct=Source("Correct Pickup");Assert.That(correct.clip.name,Is.EqualTo("CorrectPickup"));Assert.That(correct.isPlaying,Is.True);Assert.That(wrong.isPlaying,Is.False);
+        correct.Stop();wrong.Stop();View.OnPointerClick(new PointerEventData(EventSystem.current){position=Vector2.zero,button=PointerEventData.InputButton.Left});Assert.That(correct.isPlaying||wrong.isPlaying,Is.False,"Busy/rejected clicks cannot emit a second cue.");
+        yield return Idle();
+    }
+    [UnityTest]public IEnumerator CompletingPrimaryAndAutomaticStashArrivalsEachPlayTheBoxCue()
+    {
+        yield return Load();var full=Source("Basket Complete");Assert.That(full.clip.name,Is.EqualTo("BasketComplete"));
+        for(var i=0;i<4;i++){Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));yield return Idle();}
+        Assert.That(Model.Stash.Count,Is.EqualTo(4));Assert.That(full.isPlaying,Is.False,"Filling temporary storage is not a completed receiving box.");
+        var transferred=false;
+        for(var attempt=0;attempt<12&&!transferred;attempt++)
+        {
+            full.Stop();var before=Model.Stash.Count;Assert.That(Pick(),Is.GreaterThanOrEqualTo(0));Assert.That(full.isPlaying,Is.False,"Box cue must wait for arrival.");
+            transferred=before>Model.Stash.Count;
+            if(transferred)
+            {
+                var deadline=Time.realtimeSinceStartup+4;while(!full.isPlaying&&Time.realtimeSinceStartup<deadline)yield return null;
+                Assert.That(full.isPlaying,Is.True,"Primary completing arrival needs a cue.");full.Stop();
+                while(!full.isPlaying&&(bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View)&&Time.realtimeSinceStartup<deadline)yield return null;
+                Assert.That(full.isPlaying,Is.True,"The fourth automatic can completing the replacement order needs its own cue.");
+            }
+            yield return Idle();
+        }
+        Assert.That(transferred,Is.True);
+    }
+    [UnityTest]public IEnumerator VictoryIsOneShotDoesNotReplayOnReopenAndReplayRestoresLoop()
+    {
+        yield return Load();var music=Source("Music");Assert.That(App.SendCommand<bool>(new SetDeveloperPanelOpenCommand(true)),Is.True);Assert.That(App.SendCommand<bool>(new DeveloperActionCommand(DeveloperAction.Win)),Is.True);yield return new WaitForSecondsRealtime(.15f);
+        Assert.That(Model.Status,Is.EqualTo(LevelStatus.Won));Assert.That(music.clip.name,Is.EqualTo("Victory"));Assert.That(music.loop,Is.False);Assert.That(music.isPlaying,Is.True);
+        yield return new WaitForSecondsRealtime(.3f);var time=music.time;View.enabled=false;yield return null;View.enabled=true;yield return null;
+        Assert.That(music.time,Is.GreaterThanOrEqualTo(time-.02f),"Reopening the same result must not replay the victory track.");
+        Toggle(UserSetting.Sound);Assert.That(music.isPlaying,Is.True,"Victory is music, independent of effects.");
+        typeof(FirstLevelView).GetMethod("Restart",Private).Invoke(View,null);yield return null;
+        Assert.That(Model.Status,Is.EqualTo(LevelStatus.Playing));Assert.That(music.clip.name,Is.EqualTo("BackgroundLoop"));Assert.That(music.loop&&music.isPlaying,Is.True);
+    }
+    [UnityTest]public IEnumerator DeactivatingAudioRootResumesPositionWithoutReplayingFinishedVictory()
+    {
+        yield return Load();var host=Host;var music=Source("Music");yield return new WaitForSecondsRealtime(.4f);var position=music.time;
+        host.SetActive(false);yield return null;host.SetActive(true);yield return null;
+        Assert.That(music.isPlaying,Is.True,"Reactivating the audio root must restore a stopped child AudioSource.");
+        Assert.That(music.time,Is.GreaterThanOrEqualTo(position-.06f),"Reactivation must retain the previous track position.");
+        Assert.That(App.SendCommand<bool>(new SetDeveloperPanelOpenCommand(true)),Is.True);Assert.That(App.SendCommand<bool>(new DeveloperActionCommand(DeveloperAction.Win)),Is.True);
+        var deadline=Time.realtimeSinceStartup+15f;
+        while(music.isPlaying&&Time.realtimeSinceStartup<deadline)yield return null;
+        Assert.That(music.clip.name,Is.EqualTo("Victory"));Assert.That(music.isPlaying,Is.False,"Victory must naturally finish; position="+music.time+" length="+music.clip.length);
+        host.SetActive(false);yield return null;host.SetActive(true);yield return null;
+        Assert.That(music.isPlaying,Is.False,"A finished victory must remain finished after reactivation.");
+    }
+    [UnityTest]public IEnumerator ApplicationPauseAndDisableResumeMusicWithoutStaleEffects()
+    {
+        yield return Load();Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));var wrong=Source("Stash Pickup");Assert.That(wrong.isPlaying,Is.True);
+        Host.SendMessage("OnApplicationPause",true);Assert.That(Source("Music").isPlaying||wrong.isPlaying,Is.False);
+        Host.SendMessage("OnApplicationPause",false);yield return null;Assert.That(Source("Music").isPlaying,Is.True);Assert.That(wrong.isPlaying,Is.False);
+        var component=Host.GetComponents<MonoBehaviour>().Single();component.enabled=false;Assert.That(Source("Music").isPlaying,Is.False);component.enabled=true;yield return null;Assert.That(Source("Music").isPlaying,Is.True);
+        Toggle(UserSetting.Music);Assert.That(Source("Music").isPlaying,Is.False,"Re-enable must restore exactly one settings subscription.");yield return Idle();
+    }
+}
+#endif

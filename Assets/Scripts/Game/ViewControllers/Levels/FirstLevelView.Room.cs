@@ -83,6 +83,7 @@ namespace ClutterHunt
         private IEnumerator AnimatePickup(Pickup pickup)
         {
             var feedbackVersion = categoryFeedbackVersion;
+            gameAudio?.PlayPickup(pickup.Status);
             busy = true;
             var source = boardItems[pickup.Item].rectTransform;
             var from = (Vector2)effects.InverseTransformPoint(source.position);
@@ -154,6 +155,7 @@ namespace ClutterHunt
             if (pickup.Status == PickupStatus.Order)
             {
                 var index = pickup.Destination;
+                if(pickup.Order!=null&&model.OrderAt(index)!=pickup.Order)gameAudio?.PlayBasketComplete();
                 ResetOrderLanding(index);
                 if (!PlaySpineLanding(pickup))
                     orderLandings[index] = StartCoroutine(AnimateOrderLanding(index));
