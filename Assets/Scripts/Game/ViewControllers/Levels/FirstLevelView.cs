@@ -330,7 +330,7 @@ namespace ClutterHunt
             {
                 case PickupStatus.Covered:
                     ShakeBlockedItem(pickup.Item);
-                    ShowNotice("Blocked! Clear the items on top first.");
+                    ShowNotice("Blocked! Clear the items on top first.", 1.7f);
                     break;
                 case PickupStatus.Order:
                 case PickupStatus.Stash:
@@ -553,11 +553,13 @@ namespace ClutterHunt
 
         private void OfflineAd() => ShowNotice("Ads aren't available offline.");
 
-        private void ShowNotice(string text)
+        private void ShowNotice(string text) => ShowNotice(text, 2.7f);
+
+        private void ShowNotice(string text, float duration)
         {
             notice.text = text;
             notice.transform.parent.gameObject.SetActive(true);
-            noticeUntil = Time.unscaledTime + 2.7f;
+            noticeUntil = Time.unscaledTime + duration;
         }
 
         private Vector2 OrderPosition(int index) => new Vector2((index - 1) * 220, modernStorage ? 650 : 602 + StorageHudOffset);
