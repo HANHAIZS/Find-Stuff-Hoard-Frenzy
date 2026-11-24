@@ -1,0 +1,40 @@
+{
+  "lanhu_project": "b5e1a772-e29b-44ec-8014-c9460acec678",
+  "lanhu_design": "87f48176-e27c-422f-9b80-ef46430aaccd",
+  "name": "时间到失败",
+  "individual_exported_images": 0,
+  "cover_original_size": [
+    1320,
+    2868
+  ],
+  "cover_sha256": "911ccea7fa1870d688a127774b8a6e76ff0a51f7be29c1a044fd4aefe2f63f56",
+  "alarm_native_sprite": "Assets/Sprites/UI/OutOfTime/Alarm.asset",
+  "alarm_rect_original_bottom_left": [
+    480,
+    1340,
+    390,
+    430
+  ],
+  "cover_import_maximum": 2048,
+  "hud_stopwatch_sha256": "adbc96a923cd806bb247f4d4084f3a285497bda417636d673e7b5388d3ea7b02",
+  "stopwatch_bytes_unchanged": true,
+  "timer_panel": "Assets/Sprites/UI/MoreLives/TimerSlot.png",
+  "original_panel_center_rgba": [
+    35,
+    36,
+    51,
+    140
+  ],
+  "ui_tint_rgba": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "new_resources_keys": [
+    "Prefabs/UI/GameplayCountdownHud",
+    "Prefabs/UI/Popups/OutOfTimePopup"
+  ],
+  "scene_edits": false,
+  "existing_prefab_edits": false
+}

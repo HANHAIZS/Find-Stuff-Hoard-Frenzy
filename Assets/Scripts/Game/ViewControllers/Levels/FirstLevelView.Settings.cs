@@ -18,7 +18,7 @@ namespace ClutterHunt
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             (navigation!=null&&navigation.DeveloperPanelOpen.Value)||
 #endif
-            VictoryVisible || StorageFullFailureVisible ||
+            VictoryVisible || StorageFullFailureVisible || TimeExpiredVisible ||
             (modal != null && modal.gameObject.activeSelf) ||
             (levelSettings != null && levelSettings.IsOpen) ||
             (levelQuit != null && levelQuit.IsOpen) ||
@@ -53,6 +53,7 @@ namespace ClutterHunt
                 return;
 
             TickLevelClock(false);
+            if(model.TimeExpired){ShowResult();return;}
             this.SendCommand(new SetSettingsOpenCommand(true));
             if (!levelSettingsRouter.Show(levelSettings.PopupId, UiPopupOpenMode.Replace))
             {
@@ -104,7 +105,7 @@ namespace ClutterHunt
         private void OnEnable()
         {
             if (roundStarted && model != null && navigation != null && !navigation.Loading.Value &&
-                (model.Status == LevelStatus.Won || (model.Status == LevelStatus.Failed && model.Stash.Count == model.CurrentStashCapacity)))
+                (model.Status == LevelStatus.Won || (model.Status == LevelStatus.Failed && (model.TimeExpired || model.Stash.Count == model.CurrentStashCapacity))))
                 ShowResult();
         }
 
@@ -116,7 +117,7 @@ namespace ClutterHunt
             CancelCollectionFeedback();
             CancelCategoryFeedback();
             SuspendVictory();
-            storageFullFailure?.Close();
+            storageFullFailure?.Close();timeExpiredPopup?.Close();
             energyShortage?.Close();
             levelQuit?.Close();
             if (levelSettings != null && levelSettings.IsOpen)
@@ -134,7 +135,7 @@ namespace ClutterHunt
             if(sceneNavigation!=null&&gameplayGeneration!=0)this.SendCommand(new ReleaseGameplayViewCommand(gameplayGeneration));
             sprites.Clear();itemSprites=null;study=null;backgroundExtension=null;
             DisposeVictory();
-            DisposeStorageFullFailure();
+            DisposeStorageFullFailure();DisposeCountdown();
             energyShortage?.Dispose();
             DisposeLevelQuit();
             if (!ReferenceEquals(levelSettings, null))

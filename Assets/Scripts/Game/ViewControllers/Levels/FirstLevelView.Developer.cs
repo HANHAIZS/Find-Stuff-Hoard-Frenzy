@@ -7,7 +7,7 @@ namespace ClutterHunt
     {
         public Font DeveloperFont=>interfaceFont;
         public bool DeveloperEntryAvailable=>victorySettlement==null||!victorySettlement.IsVisible||victorySettlement.IsSettlement;
-        public bool DeveloperBusy=>busy||victoryActionInProgress||!IsReady||!isActiveAndEnabled;
+        public bool DeveloperBusy=>busy||victoryActionInProgress||timeActionInProgress||!IsReady||!isActiveAndEnabled;
         private IUnRegister developerGateSubscription,developerBusySubscription,developerNavigationSubscription,developerWinSubscription;
         private void InitializeDeveloperPresentation()
         {
@@ -22,7 +22,7 @@ namespace ClutterHunt
         }
         private void DismissDeveloperBusinessPopups()
         {
-            energyShortage?.Close();levelQuit?.Close();levelSettings?.Close();storageFullFailure?.Close();
+            energyShortage?.Close();levelQuit?.Close();levelSettings?.Close();storageFullFailure?.Close();timeExpiredPopup?.Close();
             if(modal!=null&&modal.gameObject.activeSelf)resultMotion.Hide(RefreshLevelInput);
             UiMotion.FinishClosures(transform);
         }

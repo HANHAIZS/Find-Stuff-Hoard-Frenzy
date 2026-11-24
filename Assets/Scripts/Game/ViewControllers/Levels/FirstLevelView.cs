@@ -111,7 +111,7 @@ namespace ClutterHunt
                 definition=prepared.Definition;useCompactHud=true;
                 BuildLayers();
                 foreach(var sprite in itemSprites)sprites.Add(sprite.name,sprite);
-                InitializeCategoryNames();BuildBoard();BuildHomeNavigation();BuildLevelSettings();
+                InitializeCategoryNames();BuildBoard();BuildCountdownHud();BuildHomeNavigation();BuildLevelSettings();
                 InitializeStorageFullFailure();
                 InitializeStashTransfers();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -147,13 +147,15 @@ namespace ClutterHunt
                 this.SendCommand(new AdvanceSceneTransitionCommand(Time.unscaledDeltaTime,!applicationPaused&&(Application.isEditor||applicationFocused)));
             if(!IsReady)return;
             TickLevelClock(true);
+            TickCountdown();
             TickIdleHint(Time.unscaledDeltaTime);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(navigation.DeveloperKeyboardBlocked)return;
 #endif
             if (Input.GetKeyDown(KeyCode.Escape))
             {
-                if (StorageFullFailureVisible) OpenStorageFullMenu(MenuTab.Home);
+                if (TimeExpiredVisible) NavigateFromTimeExpired(MenuTab.Home);
+                else if (StorageFullFailureVisible) OpenStorageFullMenu(MenuTab.Home);
                 else if (levelQuit != null && levelQuit.IsOpen) CancelLevelQuit();
                 else if (levelSettings != null && levelSettings.IsOpen && !navigation.Loading.Value)
                     levelSettings.Close();
@@ -403,7 +405,7 @@ namespace ClutterHunt
             CancelBlockedShake();
             CancelCollectionFeedback();
             CancelCategoryFeedback();
-            victorySettlement?.ResetRound(); victoryConfetti?.Stop();
+            victorySettlement?.ResetRound(); victoryConfetti?.Stop();timeExpiredPopup?.Close();
             this.SendCommand(new StartLevelCommand(definition,levelNumber));
             foreach (var basket in spineBaskets) basket?.Enter();
             CloseModal();
@@ -419,9 +421,10 @@ namespace ClutterHunt
         private void ShowResult()
         {
             if (TryOpenVictory()) return;
+            if (TryOpenTimeExpired()) return;
             if (TryOpenStorageFullFailure()) return;
             var won = model.Status == LevelStatus.Won;
-            ShowModal(won ? "所有订单已完成" : "暂存槽满了", "再玩一次", won ? victory : failure);
+            ShowModal(model.TimeExpired ? "Time's up!" : won ? "所有订单已完成" : "暂存槽满了", model.TimeExpired ? "Try Again" : "再玩一次", won ? victory : failure);
             if (won && nextLevel>0)
             {
                 confirmText.text = "下一关";

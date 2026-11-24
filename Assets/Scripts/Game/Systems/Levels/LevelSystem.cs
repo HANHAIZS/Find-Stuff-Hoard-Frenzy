@@ -18,7 +18,7 @@ namespace ClutterHunt
         private bool clockRunning;
         public const int StorageFullReviveCost = 900;
         internal bool CanReviveFromStorageFull => !reviving && model.Definition != null &&
-            model.Status == LevelStatus.Failed && model.Stash.Count == model.CurrentStashCapacity && model.Stash.Count >= 3;
+            model.Status == LevelStatus.Failed && !model.TimeExpired && model.Stash.Count == model.CurrentStashCapacity && model.Stash.Count >= 3;
 
         protected override void OnInit()
         {
@@ -53,6 +53,7 @@ namespace ClutterHunt
                 return new Pickup(PickupStatus.Ignored);
 
             UpdateClock(clockRunning);
+            if(model.Status!=LevelStatus.Playing)return new Pickup(PickupStatus.Ignored);
             var item = board.Hit(position, model.RemainingItems);
             if (item < 0)
                 return new Pickup(PickupStatus.Ignored);
@@ -101,6 +102,7 @@ namespace ClutterHunt
 
         internal bool UnlockStorage(int? stashSlot)
         {
+            UpdateClock(clockRunning);
             if (levelNumber >= 1 && levelNumber <= 7) return false;
             if (model.Definition?.tapToUnlockExtras != true || model.Status != LevelStatus.Playing)
                 return false;
@@ -121,7 +123,11 @@ namespace ClutterHunt
         {
             var now = (double)clock.RealtimeSinceStartup;
             if (clockRunning && model.Definition != null && model.Status == LevelStatus.Playing)
-                model.ElapsedSeconds += System.Math.Max(0, now - clockCheckpoint);
+            {
+                model.ElapsedSeconds=System.Math.Min(model.TimeLimitSeconds,model.ElapsedSeconds+System.Math.Max(0,now-clockCheckpoint));
+                if(model.ElapsedSeconds>=model.TimeLimitSeconds)
+                {model.TimeExpired=true;model.Status=LevelStatus.Failed;}
+            }
             clockCheckpoint = now;
             clockRunning = active && model.Definition != null && model.Status == LevelStatus.Playing &&
                 !menu.SettingsOpen.Value && !menu.LevelQuitOpen.Value && !menu.EnergyShortageOpen.Value && !menu.Loading.Value
@@ -131,13 +137,16 @@ namespace ClutterHunt
                 ;
         }
 
-        private void CheckVictory()
+        private void CheckVictory(bool developerOverride=false)
         {
             for (var slot = 0; slot < model.OrderSlotCount; slot++)
                 if (model.OrderAt(slot) != null)
                     return;
 
-            UpdateClock(clockRunning);
+            // All callers snapshot the clock before committing board changes.
+            // A second sample here could time out an already completed pickup.
+            if(!developerOverride&&model.Status!=LevelStatus.Playing)return;
+            model.TimeExpired=false;
             model.VictoryStars = model.ElapsedSeconds <= 300 ? 3 : model.ElapsedSeconds <= 900 ? 2 : 1;
             model.Status = LevelStatus.Won;
             clockRunning = false;

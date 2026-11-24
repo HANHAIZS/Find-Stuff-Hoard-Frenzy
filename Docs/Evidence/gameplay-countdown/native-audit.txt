@@ -1,0 +1,15 @@
+HUD size=(190.00, 54.00) position=(0.00, 750.00) canvases=0
+Timer Panel Sprite=Assets/Sprites/UI/MoreLives/TimerSlot.png tint=RGBA(1.000, 1.000, 1.000, 1.000)
+Stopwatch Sprite=Assets/Sprites/UI/GameplayCountdown/Stopwatch.png tint=RGBA(1.000, 1.000, 1.000, 1.000)
+Binding content=PopupContent
+Binding backdrop=DimBackground
+Binding buy=Buy
+Binding close=Close
+Title=Out of Time!
+Message=Get 10 minutes to / keep playing!
+Price=900
+Native alarm rect=(x:342.91, y:956.88, width:278.61, height:307.06) texture=943x2048 asset memory bytes=5794464
+Prefab=Assets/Resources/Prefabs/UI/Popups/OutOfTimePopup.prefab
+Kind=Popup
+Valid=True
+Issues=0

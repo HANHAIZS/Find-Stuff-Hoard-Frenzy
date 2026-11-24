@@ -24,6 +24,7 @@ namespace ClutterHunt
 
     public sealed partial class LevelModel : AbstractModel
     {
+        public const int InitialTimeLimitSeconds = 900;
         public const int OpenOrders = 2;
         public const int StashCapacity = 5;
         public const int MaxOpenOrders = OpenOrders + 1;
@@ -41,6 +42,9 @@ namespace ClutterHunt
         public LevelStatus Status { get; internal set; }
         public int RemainingCount { get; private set; }
         public double ElapsedSeconds { get; internal set; }
+        public double TimeLimitSeconds { get; internal set; }
+        public double RemainingSeconds => System.Math.Max(0, TimeLimitSeconds-ElapsedSeconds);
+        public bool TimeExpired { get; internal set; }
         public int VictoryStars { get; internal set; }
         public bool VictoryRewardClaimed { get; internal set; }
         public int OrderSlotCount { get; private set; }
@@ -70,6 +74,8 @@ namespace ClutterHunt
             Definition = definition;
             Status = LevelStatus.Playing;
             ElapsedSeconds = 0;
+            TimeLimitSeconds = InitialTimeLimitSeconds;
+            TimeExpired = false;
             VictoryStars = 0;
             VictoryRewardClaimed=false;
             RemainingCount = definition.placements.Length;

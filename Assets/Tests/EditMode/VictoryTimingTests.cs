@@ -44,7 +44,7 @@ public sealed class VictoryTimingTests
     }
     private double Seconds => Convert.ToDouble(Property("ElapsedSeconds"));
     private object Property(string name){var p=typeof(LevelModel).GetProperty(name);Assert.That(p,Is.Not.Null,name+" is missing.");return p.GetValue(model,null);}
-    [TestCase(0f,3)] [TestCase(300f,3)] [TestCase(300.1f,2)] [TestCase(600f,2)] [TestCase(900f,2)] [TestCase(900.1f,1)]
+    [TestCase(0f,3)] [TestCase(300f,3)] [TestCase(300.1f,2)] [TestCase(600f,2)] [TestCase(899.9f,2)]
     public void WinningFreezesTheConfirmedStarBoundaries(float seconds,int stars)
     {
         clock.Now=seconds;Tick(true);app.SendCommand(new PickLevelItemCommand(Vector2.zero));

@@ -21,7 +21,7 @@ namespace ClutterHunt
         }
         private bool TryOpenStorageFullFailure()
         {
-            if (model.Status != LevelStatus.Failed || model.Stash.Count != model.CurrentStashCapacity) return false;
+            if (model.TimeExpired || model.Status != LevelStatus.Failed || model.Stash.Count != model.CurrentStashCapacity) return false;
             if (StorageFullFailureVisible) return true;
             if (storageFullFailure == null)
             {

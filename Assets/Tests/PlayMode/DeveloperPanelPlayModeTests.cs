@@ -79,7 +79,7 @@ public sealed class DeveloperPanelPlayModeTests
         Assert.That(shop.IsOpen,Is.True,"The same Escape close frame must remain consumed.");yield return null;
         typeof(ShopPurchasePopupView).GetMethod("CloseFromInput",flags).Invoke(shop,null);Assert.That(shop.IsOpen,Is.False);yield return new WaitForSecondsRealtime(.18f);
         var shortage=UnityEngine.Object.Instantiate(Resources.Load<GameObject>(EnergyShortagePopupView.ResourceKey),owner).GetComponent<EnergyShortagePopupView>();
-        typeof(EnergyShortagePopupView).GetMethod("Initialize",flags).Invoke(shortage,new object[]{(Action<EnergyShortagePopupView>)(_=>menu.EnergyShortageOpen.Value=false),(Action<string>)(_=>{})});
+        typeof(EnergyShortagePopupView).GetMethod("Initialize",flags).Invoke(shortage,new object[]{(Action<EnergyShortagePopupView>)(_=>menu.EnergyShortageOpen.Value=false),(Action)(()=>{})});
         menu.EnergyShortageOpen.Value=true;shortage.Open(null);yield return Open();
         typeof(EnergyShortagePopupView).GetMethod("CloseFromInput",flags).Invoke(shortage,null);Assert.That(shortage.IsOpen,Is.True);
         App.SendCommand<bool>(new SetDeveloperPanelOpenCommand(false));typeof(EnergyShortagePopupView).GetMethod("CloseFromInput",flags).Invoke(shortage,null);Assert.That(shortage.IsOpen,Is.True);

@@ -53,6 +53,7 @@ namespace ClutterHunt.Tests
         [Test]public void WinCompletesBoardAndOrdersRecordsActualRatingAndCannotRepeat()
         {
             Assert.That(App.SendCommand<bool>(new OpenGameSceneCommand(1)),Is.True);FinishLevel();var model=App.GetModel<LevelModel>();
+            typeof(LevelModel).GetProperty("TimeLimitSeconds").SetValue(model,1500d);
             typeof(LevelModel).GetProperty("ElapsedSeconds").SetValue(model,901d);Assert.That(Open(),Is.True);Assert.That(Act("Win"),Is.True);
             Assert.That(model.Status,Is.EqualTo(LevelStatus.Won));Assert.That(model.RemainingCount,Is.Zero);Assert.That(model.Stash,Is.Empty);Assert.That(model.VictoryStars,Is.EqualTo(1));
             for(var slot=0;slot<model.OrderSlotCount;slot++)Assert.That(model.OrderAt(slot),Is.Null);
