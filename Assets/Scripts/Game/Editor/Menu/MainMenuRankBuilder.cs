@@ -75,14 +75,14 @@ namespace ClutterHunt.Editor
                 foreach(var key in new[]{"Heading","TitlePlate","LockedContent"})
                 {var old=rank.Find(key);if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);}
                 var oldBar=background.Find("RankTopBar");if(oldBar!=null)UnityEngine.Object.DestroyImmediate(oldBar.gameObject);
-                var bar=Picture("RankTopBar",background,blue,new Vector2(0,260),Vector2.zero);
+                var bar=Picture("RankTopBar",background,blue,new Vector2(0,160),Vector2.zero);
                 var br=bar.rectTransform;br.anchorMin=new Vector2(0,1);br.anchorMax=Vector2.one;br.pivot=new Vector2(.5f,1);bar.preserveAspect=false;
                 var edge=Picture("BottomEdge",bar.transform,Art("HeaderEdge"),new Vector2(0,14),Vector2.zero);
                 edge.rectTransform.anchorMin=Vector2.zero;edge.rectTransform.anchorMax=Vector2.right;edge.preserveAspect=false;
-                var plate=Picture("TitlePlate",rank,Art("TitlePlate"),new Vector2(400,130.76f),new Vector2(0,-265));
+                var plate=Picture("TitlePlate",rank,Art("TitlePlate"),new Vector2(400,130.76f),new Vector2(0,-165));
                 plate.rectTransform.anchorMin=plate.rectTransform.anchorMax=new Vector2(.5f,1);
                 Caption("Title",plate.transform,"Leaderboard",48,new Vector2(360,76),new Vector2(0,4));
-                var body=Rect("LockedContent",rank,new Vector2(576,760),new Vector2(0,-40));
+                var body=Rect("LockedContent",rank,new Vector2(576,760),new Vector2(0,60));
                 var maskImage=Picture("ArtworkMask",body,Art("RoundedMask"),new Vector2(536,581),new Vector2(0,-310));
                 maskImage.rectTransform.anchorMin=maskImage.rectTransform.anchorMax=new Vector2(.5f,1);
                 maskImage.type=Image.Type.Sliced;maskImage.preserveAspect=false;

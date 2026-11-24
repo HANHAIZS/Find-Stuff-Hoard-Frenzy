@@ -47,18 +47,18 @@ namespace ClutterHunt.Editor
                 foreach(var key in new[]{"Heading","TitlePlate"})
                 {var old=levels.Find(key);if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);}
                 var oldBar=background.Find("LevelsTopBar");if(oldBar!=null)UnityEngine.Object.DestroyImmediate(oldBar.gameObject);
-                var bar=Picture("LevelsTopBar",background,blue,new Vector2(0,260),Vector2.zero);
+                var bar=Picture("LevelsTopBar",background,blue,new Vector2(0,160),Vector2.zero);
                 var br=bar.rectTransform;br.anchorMin=new Vector2(0,1);br.anchorMax=Vector2.one;br.pivot=new Vector2(.5f,1);bar.preserveAspect=false;
                 var edge=Picture("BottomEdge",bar.transform,Art("HeaderEdge"),new Vector2(0,14),Vector2.zero);
                 edge.rectTransform.anchorMin=Vector2.zero;edge.rectTransform.anchorMax=Vector2.right;edge.preserveAspect=false;
-                var plate=Picture("TitlePlate",levels,Art("TitlePlate"),new Vector2(400,130.76f),new Vector2(0,-265));
+                var plate=Picture("TitlePlate",levels,Art("TitlePlate"),new Vector2(400,130.76f),new Vector2(0,-165));
                 plate.rectTransform.anchorMin=plate.rectTransform.anchorMax=new Vector2(.5f,1);
                 Caption("Title",plate.transform,"Levels",48,new Vector2(360,76),new Vector2(0,4));
                 for(var i=0;i<LevelCatalog.Count;i++)
                 {
                     var button=levels.Find("Level"+(i+1).ToString("00")) as RectTransform;
                     if(button==null)throw new InvalidOperationException("Level entry button missing: "+i);
-                    button.anchoredPosition=new Vector2(button.anchoredPosition.x,-430-i/2*180);
+                    button.anchoredPosition=new Vector2(button.anchoredPosition.x,-330-i/2*180);
                 }
                 var s=new SerializedObject(root.GetComponent<MainMenuView>());
                 s.FindProperty("levelsTopBar").objectReferenceValue=br;

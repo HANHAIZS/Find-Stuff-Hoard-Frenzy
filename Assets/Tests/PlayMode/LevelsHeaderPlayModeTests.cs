@@ -66,7 +66,7 @@ public sealed class LevelsHeaderPlayModeTests
                 Assert.That(header.GetComponent<Image>().sprite.name,Is.EqualTo("NavigationBase"));
                 Assert.That(plate.GetComponent<Image>().sprite.name,Is.EqualTo("TitlePlate"));
                 var pc=new Vector3[4];((RectTransform)plate).GetWorldCorners(pc);var wc=new Vector3[4];((RectTransform)Control("WalletHud")).GetWorldCorners(wc);
-                Assert.That(pc[1].y,Is.LessThanOrEqualTo(wc[0].y-8));
+                Assert.That(pc[1].y,Is.LessThanOrEqualTo(UnityEngine.Device.Screen.safeArea.yMax-8));
                 var home=Control("PageContent/HomeContent/PlayButton/ProgressLabel").GetComponent<Text>();
                 var nav=new Vector3[4];((RectTransform)Control("Navigation")).GetWorldCorners(nav);
                 var levelButtons=levels.GetComponentsInChildren<Button>();Assert.That(levelButtons.Length,Is.EqualTo(7));

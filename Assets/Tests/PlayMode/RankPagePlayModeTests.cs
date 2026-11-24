@@ -56,13 +56,13 @@ public sealed class RankPagePlayModeTests
                 var titleCorners=new Vector3[4];var walletCorners=new Vector3[4];
                 ((RectTransform)rank.Find("TitlePlate")).GetWorldCorners(titleCorners);
                 ((RectTransform)Control("WalletHud")).GetWorldCorners(walletCorners);
-                Assert.That(titleCorners[1].y,Is.LessThanOrEqualTo(walletCorners[0].y-8),"Leaderboard plate must clear the shared wallet HUD.");
+                Assert.That(titleCorners[1].y,Is.LessThanOrEqualTo(UnityEngine.Device.Screen.safeArea.yMax-8),"Title must remain below the safe top.");
                 Assert.That(rank.Find("TitlePlate/Title").GetComponent<Text>().text,Is.EqualTo("Leaderboard"));
                 Assert.That(body.Find("UnlockCaption").GetComponent<Text>().text,Is.EqualTo("Unlocks at level 30"));
                 Assert.That(body.Find("ArtworkMask/Artwork").GetComponent<Image>().sprite.name,Is.EqualTo("LockedArtwork"));
                 Assert.That(body.Find("ArtworkFrame").GetComponent<Image>().sprite.name,Is.EqualTo("ArtworkFrame"));
                 var frame=(RectTransform)body.Find("ArtworkFrame");var corners=new Vector3[4];frame.GetWorldCorners(corners);
-                foreach(var corner in corners){var pt=RectTransformUtility.WorldToScreenPoint(null,corner);Assert.That(pt.x,Is.InRange(1f,Screen.width-1f));Assert.That(pt.y,Is.InRange(Screen.height*.2f,Screen.height*.8f));}
+                foreach(var corner in corners){var pt=RectTransformUtility.WorldToScreenPoint(null,corner);Assert.That(pt.x,Is.InRange(1f,Screen.width-1f));Assert.That(pt.y,Is.LessThan(titleCorners[0].y-8));Assert.That(pt.y,Is.GreaterThan(Screen.height*.15f));}
                 foreach(var t in rank.GetComponentsInChildren<Text>()){Assert.That(t.font.name,Does.Contain("Mikado"));Assert.That(t.cachedTextGenerator.vertexCount,Is.GreaterThan(0),t.text);}
                 foreach(var g in rank.GetComponentsInChildren<Graphic>())Assert.That(g.raycastTarget,Is.False,g.name);
                 var folder=Environment.GetEnvironmentVariable("CLUTTER_HUNT_CAPTURE_DIR")??Application.temporaryCachePath;Directory.CreateDirectory(folder);

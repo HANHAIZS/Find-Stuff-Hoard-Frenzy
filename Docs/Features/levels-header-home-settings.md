@@ -4,10 +4,13 @@ title: Levels header and HOME-only settings
 status: Verified
 owner: Project
 created: 2026-11-19
-updated: 2026-11-19
+updated: 2026-11-24
 ---
 
 # Levels header and HOME-only settings
+
+
+Current header revision (2026-11-24): blue height160, title y=-165, body/grid shifted100units upward. This supersedes the original header/grid offsets recorded below; see [compact-menu-headers.md](compact-menu-headers.md) for current geometry and verification.
 
 ## Goal
 

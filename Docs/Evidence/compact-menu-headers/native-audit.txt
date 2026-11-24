@@ -1,0 +1,16 @@
+Rank barHeight=160 titleY=-165
+bodyY=60
+Team barHeight=160 titleY=-165
+bodyY=60
+Levels barHeight=160 titleY=-165
+Level01 y=-330
+Level02 y=-330
+Level03 y=-510
+Level04 y=-510
+Level05 y=-690
+Level06 y=-690
+Level07 y=-870
+Prefab=Assets/Prefabs/UI/MainMenuPage.prefab
+Kind=Page
+Valid=True
+Issues=0
