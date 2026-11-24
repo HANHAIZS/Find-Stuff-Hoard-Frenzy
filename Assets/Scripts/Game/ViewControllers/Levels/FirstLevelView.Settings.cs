@@ -110,6 +110,7 @@ namespace ClutterHunt
 
         private void OnDisable()
         {
+            ResetIdleHint();
             TickLevelClock(false);
             CancelBlockedShake();
             CancelCollectionFeedback();

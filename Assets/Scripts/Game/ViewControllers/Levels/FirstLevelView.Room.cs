@@ -58,6 +58,7 @@ namespace ClutterHunt
             if (dragPointer.HasValue)
                 return;
 
+            SuspendIdleHint();
             dragPointer = eventData.pointerId;
             dragStartX = point.x;
             roomStartX = board.anchoredPosition.x;

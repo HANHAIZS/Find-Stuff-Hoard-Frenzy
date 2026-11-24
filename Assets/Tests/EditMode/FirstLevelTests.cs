@@ -67,6 +67,26 @@ namespace ClutterHunt.Tests
             Assert.That(Pick(-8).Item, Is.EqualTo(0));
         }
 
+        private static int Hint(params Vector2[] points)
+        {
+            var system=ClutterHuntApp.Interface.GetSystem<LevelSystem>();var method=typeof(LevelSystem).GetMethod("FindCollectableHint");
+            Assert.That(method,Is.Not.Null,"Missing read-only collectable-hint query.");
+            var result=method.Invoke(system,new object[]{points});return (int)result.GetType().GetField("Item").GetValue(result);
+        }
+        [Test] public void IdleHintChoosesOnlyActiveOrderItemsAndDoesNotCollectThem()
+        {
+            var model=Start(MakeLevel(1));var count=model.RemainingCount;
+            Assert.That(Hint(new Vector2(120,0),Vector2.zero),Is.EqualTo(0));Assert.That(Hint(new Vector2(120,0)),Is.EqualTo(-1));
+            Assert.That(model.RemainingCount,Is.EqualTo(count));Assert.That(model.Stash,Is.Empty);Assert.That(model.CollectedAt(0),Is.Zero);
+        }
+        [Test] public void IdleHintRejectsCoveredItemsThenFindsThemAfterTheBlockerIsRemoved()
+        {
+            var level=MakeLevel(1);level.placements[1].position=new Vector2(8,0);var model=Start(level);
+            Assert.That(Hint(new Vector2(-8,0)),Is.EqualTo(-1));Assert.That(Hint(new Vector2(-8,0),new Vector2(8,0)),Is.EqualTo(1));
+            Pick(8);Assert.That(Hint(new Vector2(-8,0)),Is.EqualTo(0));
+            typeof(LevelModel).GetProperty("Status").SetValue(model,LevelStatus.Failed);Assert.That(Hint(new Vector2(-8,0)),Is.EqualTo(-1));
+        }
+
         [Test]
         public void NewOrderCollectsMatchingStashAndCanCompleteTheLevel()
         {

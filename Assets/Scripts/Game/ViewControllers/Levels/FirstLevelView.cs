@@ -85,6 +85,7 @@ namespace ClutterHunt
             font=interfaceFont!=null?interfaceFont:Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             model=this.GetModel<LevelModel>();navigation=this.GetModel<MenuModel>();
             sceneNavigation=this.GetSystem<MenuNavigationSystem>();
+            InitializeIdleHint();
             if(gameObject.scene.name!=LevelCatalog.GameplayScene)
             {
                 BootstrapFailure("Open the shared Gameplay scene to preview a level.");
@@ -146,6 +147,7 @@ namespace ClutterHunt
                 this.SendCommand(new AdvanceSceneTransitionCommand(Time.unscaledDeltaTime,!applicationPaused&&(Application.isEditor||applicationFocused)));
             if(!IsReady)return;
             TickLevelClock(true);
+            TickIdleHint(Time.unscaledDeltaTime);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(navigation.DeveloperKeyboardBlocked)return;
 #endif
@@ -323,6 +325,7 @@ namespace ClutterHunt
                 return;
 
             var pickup = this.SendCommand(new PickLevelItemCommand(point));
+            if(pickup.Item>=0)ResetIdleHint();
             switch (pickup.Status)
             {
                 case PickupStatus.Covered:
@@ -392,6 +395,7 @@ namespace ClutterHunt
                 ShowEnergyShortage();
                 return;
             }
+            ResetIdleHint();
             roundStarted = true;
             for (var i = 0; i < orderBoxes.Length; i++)
                 if (orderBoxes[i] != null)

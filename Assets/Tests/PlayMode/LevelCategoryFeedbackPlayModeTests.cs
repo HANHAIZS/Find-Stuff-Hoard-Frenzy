@@ -119,6 +119,35 @@ public sealed class LevelCategoryFeedbackPlayModeTests
         click();yield return null;Invoke(view,"Restart");Assert.That(target.anchoredPosition,Is.EqualTo(origin));
         yield return new WaitForSecondsRealtime(.3f);Assert.That(target.anchoredPosition,Is.EqualTo(origin));
     }
+    private static Transform ActiveIdleHalo()=>View.GetComponentsInChildren<RectTransform>(true).FirstOrDefault(t=>t.name=="Idle Collection Hint"&&t.gameObject.activeInHierarchy);
+    private static void SetIdleElapsed(float value)
+    {
+        var field=typeof(FirstLevelView).GetField("idleHintElapsed",Private);Assert.That(field,Is.Not.Null,"Idle hint clock is missing.");field.SetValue(View,value);
+    }
+    [UnityTest] public IEnumerator IdleHintAppearsAfterFifteenActiveSecondsAndRealItemClickResetsIt()
+    {
+        yield return Load("Level01");Time.timeScale=0;var view=View;var items=(Image[])typeof(FirstLevelView).GetField("boardItems",Private).GetValue(view);
+        var positions=items.Select(i=>i.rectTransform.anchoredPosition).ToArray();var scales=items.Select(i=>i.rectTransform.localScale).ToArray();var count=Model.RemainingCount;
+        SetIdleElapsed(14);yield return new WaitForSecondsRealtime(.15f);Assert.That(ActiveIdleHalo(),Is.Null);
+        SetIdleElapsed(14.95f);yield return new WaitForSecondsRealtime(.18f);var halo=ActiveIdleHalo();Assert.That(halo,Is.Not.Null);
+        Assert.That(halo.GetComponent<Graphic>().raycastTarget,Is.False);var item=Array.FindIndex(items,i=>i.transform==halo.parent);Assert.That(item,Is.GreaterThanOrEqualTo(0));
+        var category=Model.Definition.shapes[Model.Definition.placements[item].shape].category;Assert.That(Enumerable.Range(0,Model.OrderSlotCount).Any(slot=>Model.OrderAt(slot)?.category==category),Is.True);
+        var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(ClutterHuntApp.Interface.GetSystem<LevelSystem>());var remaining=typeof(LevelModel).GetProperty("RemainingItems",Private).GetValue(Model,null);
+        Assert.That((bool)geometry.GetType().GetMethod("IsCovered").Invoke(geometry,new object[]{item,remaining}),Is.False);
+        Assert.That(items.Select(i=>i.rectTransform.anchoredPosition),Is.EqualTo(positions));Assert.That(items.Select(i=>i.rectTransform.localScale),Is.EqualTo(scales));Assert.That(Model.RemainingCount,Is.EqualTo(count));
+        var id=halo.GetInstanceID();System.IO.Directory.CreateDirectory("/private/tmp/idle-collection-hint");ScreenCapture.CaptureScreenshot("/private/tmp/idle-collection-hint/hint.png");for(var f=0;f<10;f++)yield return null;
+        ClickItem(view,false);Assert.That(ActiveIdleHalo(),Is.Null);yield return new WaitForSecondsRealtime(.7f);
+        SetIdleElapsed(15);yield return new WaitForSecondsRealtime(.1f);Assert.That(ActiveIdleHalo(),Is.Not.Null);Assert.That(ActiveIdleHalo().GetInstanceID(),Is.EqualTo(id));
+        view.enabled=false;Assert.That(ActiveIdleHalo(),Is.Null);view.enabled=true;yield return new WaitForSecondsRealtime(.1f);Assert.That(ActiveIdleHalo(),Is.Null);
+    }
+    [UnityTest] public IEnumerator IdleHintWaitsThroughModalsAndPauseAndNeverAppearsAfterWin()
+    {
+        yield return Load("Level01");var menu=ClutterHuntApp.Interface.GetModel<MenuModel>();SetIdleElapsed(14.5f);menu.SettingsOpen.Value=true;
+        yield return new WaitForSecondsRealtime(.3f);Assert.That((float)typeof(FirstLevelView).GetField("idleHintElapsed",Private).GetValue(View),Is.EqualTo(14.5f).Within(.05));Assert.That(ActiveIdleHalo(),Is.Null);
+        menu.SettingsOpen.Value=false;Invoke(View,"OnApplicationPause",true);yield return new WaitForSecondsRealtime(.3f);Assert.That(ActiveIdleHalo(),Is.Null);
+        Invoke(View,"OnApplicationPause",false);SetIdleElapsed(15);yield return new WaitForSecondsRealtime(.1f);Assert.That(ActiveIdleHalo(),Is.Not.Null);
+        typeof(LevelModel).GetProperty("Status").SetValue(Model,LevelStatus.Won);yield return null;Assert.That(ActiveIdleHalo(),Is.Null);
+    }
     private static string ItemEnglish(int item)
     {
         var d = Model.Definition; var c = d.shapes[d.placements[item].shape].category;

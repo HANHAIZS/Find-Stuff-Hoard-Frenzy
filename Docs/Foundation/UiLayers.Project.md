@@ -150,3 +150,8 @@ FirstLevelView consumes committed per-item stash-transfer notifications in the e
 ## Victory coin collection (2026-11-24)
 
 The existing VictorySettlementPopup owns a noninteractive safe-top-left coin wallet, a30quantity caption beneath the pile, and a local Coin Reward Effects decoration root above popup content. No Canvas/sorting/router owner is added. Cached WalletModel subscription renders balance; transient10coin Images fly into the icon and count up presentation only. ClaimVictoryRewardCommand/LevelSystem/WalletSystem own once-per-round credit and persistence. FirstLevelView holds Continue input until animation ends, then invokes existing navigation; owner suspend cancels effects and releases its action gate. Popup destruction unregisters the wallet listener. Resource paths/art and implementation evidence:Docs/Features/victory-coin-reward.md.
+
+
+## Idle collection hint (2026-11-24)
+
+FirstLevelView owns one reused noninteractive IdleCollectionHintGraphic under the selected board item, retaining its depth/masking in existing Pages. The soft halo pulses independently without changing the item's transform, Sprite, raycasts or geometry. A cached read-only LevelSystem query evaluates visible board points against actual hit/coverage/current orders. The view counts15unscaled active seconds without an item click; modal/loading/busy/drag/background/win gates hide it and exclude their time. Item clicks/replay/disable reset the timer. No Canvas, resource, popup or save state is added. See Docs/Features/idle-collection-hint.md for eligibility and evidence.
