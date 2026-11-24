@@ -63,14 +63,14 @@ namespace ClutterHunt.Tests
             Reset();Assert.That(Balance("Energy"),Is.EqualTo(2));
             Assert.That(ClutterHuntApp.Interface.GetSystem<WalletSystem>().SecondsUntilRecovery,Is.EqualTo(840));
         }
-        [Test] public void ZeroEnergyPurchaseCosts900AddsOneAndRejectsDuplicate()
+        [Test] public void ZeroEnergyPurchaseCosts900RefillsToFiveAndRejectsDuplicate()
         {
             for(var i=0;i<5;i++)Assert.That(Spend(),Is.True);
             Send("SetEnergyShortageOpenCommand",true);
             var bought=ClutterHuntApp.Interface.SendCommand<bool>((ICommand<bool>)Activator.CreateInstance(T("BuyEnergyCommand")));
-            Assert.That(bought,Is.True);Assert.That(Balance("Coins"),Is.EqualTo(700));Assert.That(Balance("Energy"),Is.EqualTo(1));
+            Assert.That(bought,Is.True);Assert.That(Balance("Coins"),Is.EqualTo(700));Assert.That(Balance("Energy"),Is.EqualTo(5));
             Assert.That(ClutterHuntApp.Interface.SendCommand<bool>((ICommand<bool>)Activator.CreateInstance(T("BuyEnergyCommand"))),Is.False);
-            Reset();Assert.That(Balance("Coins"),Is.EqualTo(700));Assert.That(Balance("Energy"),Is.EqualTo(1));
+            Reset();Assert.That(Balance("Coins"),Is.EqualTo(700));Assert.That(Balance("Energy"),Is.EqualTo(5));
         }
         [Test] public void InsufficientCoinsCannotBuyAndRecoveryKeepsExistingDeadline()
         {
@@ -103,18 +103,40 @@ namespace ClutterHunt.Tests
             Add("Coins");Add("Energy");Assert.That(Spend(),Is.False);
             Assert.That(Balance("Coins"),Is.EqualTo(1600));Assert.That(Balance("Energy"),Is.Zero);
             Assert.That(app.SendCommand<bool>(new BuyEnergyCommand()),Is.True);
-            Assert.That(app.GetSystem<WalletSystem>().SecondsUntilRecovery,Is.EqualTo(900));
+            Assert.That(app.GetSystem<WalletSystem>().SecondsUntilRecovery,Is.Zero);
         }
         [Test] public void FailedPurchaseSaveRetriesWholeWalletWithoutAnotherCharge()
         {
             var failing=new FailingStore{Fail=false};injectedStore=failing;Reset();
             for(var i=0;i<5;i++)Assert.That(Spend(),Is.True);Send("SetEnergyShortageOpenCommand",true);
             failing.Fail=true;Assert.That(ClutterHuntApp.Interface.SendCommand<bool>(new BuyEnergyCommand()),Is.True);
-            Assert.That(Balance("Coins"),Is.EqualTo(700));Assert.That(Balance("Energy"),Is.EqualTo(1));
+            Assert.That(Balance("Coins"),Is.EqualTo(700));Assert.That(Balance("Energy"),Is.EqualTo(5));
             Assert.That(ClutterHuntApp.Interface.SendCommand<bool>(new BuyEnergyCommand()),Is.False);
             failing.Fail=false;Send("PersistWalletCommand");Reset();
-            Assert.That(Balance("Coins"),Is.EqualTo(700));Assert.That(Balance("Energy"),Is.EqualTo(1));
-            Assert.That(ClutterHuntApp.Interface.GetSystem<WalletSystem>().SecondsUntilRecovery,Is.EqualTo(900));
+            Assert.That(Balance("Coins"),Is.EqualTo(700));Assert.That(Balance("Energy"),Is.EqualTo(5));
+            Assert.That(ClutterHuntApp.Interface.GetSystem<WalletSystem>().SecondsUntilRecovery,Is.Zero);
+        }
+        [TestCase(1)] [TestCase(3)] [TestCase(4)]
+        public void ManualRefillAcceptsPartialEnergyAndFullNeverCharges(int energy)
+        {
+            Seed(2000,energy,clock.Now.AddMinutes(7).UtcDateTime.Ticks);var app=ClutterHuntApp.Interface;
+            // Explicit manual opening supports any remaining energy, unlike zero-entry recovery.
+            Send("SetEnergyShortageOpenCommand",true,true);
+            Assert.That(app.GetModel<MenuModel>().EnergyShortageOpen.Value,Is.True);
+            Assert.That(app.SendCommand<bool>(new BuyEnergyCommand()),Is.True);
+            Assert.That(Balance("Energy"),Is.EqualTo(5));Assert.That(Balance("Coins"),Is.EqualTo(1100));
+            Assert.That(app.GetSystem<WalletSystem>().SecondsUntilRecovery,Is.Zero);
+            Assert.That(app.SendCommand<bool>(new BuyEnergyCommand()),Is.False);Reset();
+            Assert.That(Balance("Energy"),Is.EqualTo(5));Assert.That(Balance("Coins"),Is.EqualTo(1100));
+        }
+        [Test] public void FullEnergyAndReentrantObserversCannotDoubleCharge()
+        {
+            Seed(3000,4,clock.Now.AddMinutes(7).UtcDateTime.Ticks);var app=ClutterHuntApp.Interface;
+            Send("SetEnergyShortageOpenCommand",true,true);var reentered=true;
+            var subscription=app.GetModel<WalletModel>().Coins.Register(_=>reentered=app.SendCommand<bool>(new BuyEnergyCommand()));
+            Assert.That(app.SendCommand<bool>(new BuyEnergyCommand()),Is.True);subscription.UnRegister();
+            Assert.That(reentered,Is.False);Assert.That(Balance("Coins"),Is.EqualTo(2100));Assert.That(Balance("Energy"),Is.EqualTo(5));
+            Assert.That(app.SendCommand<bool>(new BuyEnergyCommand()),Is.False);Assert.That(Balance("Coins"),Is.EqualTo(2100));
         }
         [Test] public void ManualEnergyAdditionKeepsPartialRecoveryAndStopsAtFull()
         {

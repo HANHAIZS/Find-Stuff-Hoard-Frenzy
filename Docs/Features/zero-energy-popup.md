@@ -8,6 +8,9 @@ updated: 2026-11-20
 ---
 # Zero energy play restriction and refill
 
+
+Current behavior revision — 2026-11-24: wallet plus routing, More Lives presentation/live countdown and 900-coin full refill supersede the historical free-plus/one-point/fixed-timer behavior below. See [more-lives-refill.md](more-lives-refill.md) for the current contract and verification. Existing fifteen-minute natural recovery and save schema remain.
+
 ## Goal
 Prevent zero-energy play using the supplied modal and offer one energy for 900 coins. Change natural recovery to one point per fifteen minutes.
 

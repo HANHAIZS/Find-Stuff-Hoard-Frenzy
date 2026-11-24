@@ -56,7 +56,7 @@ public sealed class MainMenuPlayModeTests
         Assert.That(Root.Find("Content/Layers/Pages/Background/HomeBackground").gameObject.activeSelf,Is.True);
         Assert.That(Root.Find("Content/Layers/Pages/Background/CommonBackground").gameObject.activeSelf,Is.False);
     }
-    [UnityTest] public IEnumerator ZeroEnergyPlayShowsFixedTimerAnd900CoinsBuysOneWithoutStarting()
+    [UnityTest] public IEnumerator ZeroEnergyPlayShowsLiveTimerAnd900CoinsRefillsWithoutStarting()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");for(var i=0;i<10;i++)yield return null;
         var app=ClutterHuntApp.Interface;for(var i=0;i<5;i++)Assert.That(app.SendCommand<bool>(new SpendEnergyCommand()),Is.True);
@@ -66,9 +66,9 @@ public sealed class MainMenuPlayModeTests
         Assert.That(popup,Is.Not.Null,"Zero energy should show the requested play restriction popup.");
         Assert.That(popup.Find("PopupContent/Inset/Timer/Value").GetComponent<Text>().text,Is.EqualTo("15:00"));
         Click(popup.Find("PopupContent/Buy"));yield return new WaitForSecondsRealtime(.18f);
-        Assert.That(app.GetModel<WalletModel>().Coins.Value,Is.EqualTo(700));Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(1));
+        Assert.That(app.GetModel<WalletModel>().Coins.Value,Is.EqualTo(700));Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(5));
         popup.Find("PopupContent/Buy").GetComponent<Button>().onClick.Invoke();
-        Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(1));Assert.That(popup.gameObject.activeSelf,Is.False);
+        Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(5));Assert.That(popup.gameObject.activeSelf,Is.False);
         Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("MainMenu"));
     }
     [UnityTest] public IEnumerator StartOpensLabelledLevelAndReturningHomeKeepsProgress()
@@ -215,47 +215,35 @@ public sealed class MainMenuPlayModeTests
         text.font.RequestCharactersInTexture("关",32,FontStyle.Normal);
         Assert.That(text.font.GetCharacterInfo('关',out var glyph,32,FontStyle.Normal),Is.True,"Existing Chinese requires a fallback glyph.");
     }
-    [UnityTest] public IEnumerator WalletHudAddsExactlyOnceAndPersistsAcrossTabsAndScenes()
+    [UnityTest] public IEnumerator WalletHudRoutesPlusToShopAndRefillPersistsAcrossScenes()
     {
         var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         var app=ClutterHuntApp.Interface;var wallet=app.GetModel<WalletModel>();
-        Assert.That(Control("WalletHud/Coins/AmountPanel/Balance").GetComponent<Text>().text,Is.EqualTo("1600"));
-        Assert.That(Control("WalletHud/Energy/AmountPanel/Balance").GetComponent<Text>().text,Is.EqualTo("FULL"));
-        for(var i=0;i<3;i++)Click(Control("WalletHud/Coins/Add"));
-        Assert.That(wallet.Coins.Value,Is.EqualTo(6400));
-        Click(Control("WalletHud/Energy/Add"));Assert.That(wallet.Energy.Value,Is.EqualTo(5));
-        Click(Control("PageContent/HomeContent/PlayButton"));yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);yield return null;
-        Assert.That(wallet.Energy.Value,Is.EqualTo(4),"Entry must be charged once, not again during level Start.");
-        Assert.That(app.SendCommand<bool>(new OpenGameSceneCommand(0)), Is.True);
+        Click(Control("WalletHud/Coins/Add"));yield return new WaitForSecondsRealtime(.3f);
+        Assert.That(app.GetModel<MenuModel>().Selected.Value,Is.EqualTo(MenuTab.Shop));Assert.That(wallet.Coins.Value,Is.EqualTo(1600));
+        Click(Control("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.3f);
+        Click(Control("PageContent/HomeContent/PlayButton"));yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);
+        Assert.That(wallet.Energy.Value,Is.EqualTo(4));Assert.That(app.SendCommand<bool>(new OpenGameSceneCommand(0)),Is.True);
         yield return WaitForScene("MainMenu");yield return null;
-        Assert.That(Control("WalletHud/Energy/Icon/Count").GetComponent<Text>().text,Is.EqualTo("4"));
-        Click(Control("WalletHud/Energy/Add"));Assert.That(wallet.Energy.Value,Is.EqualTo(5));
+        Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);
+        var popup=UnityEngine.Object.FindObjectOfType<EnergyShortagePopupView>();Click(popup.transform.Find("PopupContent/Buy"));yield return new WaitForSecondsRealtime(.2f);
+        Assert.That(wallet.Energy.Value,Is.EqualTo(5));Assert.That(wallet.Coins.Value,Is.EqualTo(700));
         Assert.That(Control("WalletHud/Energy/AmountPanel/Balance").GetComponent<Text>().text,Is.EqualTo("FULL"));
-        Click(Control("Navigation/ShopTab"));yield return new WaitForSecondsRealtime(0.25f);
-        Assert.That(Control("WalletHud").gameObject.activeInHierarchy,Is.True);
-        var hudCorners=new Vector3[4];var titleCorners=new Vector3[4];
-        ((RectTransform)Control("WalletHud/Coins/AmountPanel")).GetWorldCorners(hudCorners);
-        ((RectTransform)Control("PageContent/ShopContent/Heading")).GetWorldCorners(titleCorners);
-        Assert.That(hudCorners[2].x,Is.LessThan(titleCorners[0].x));
-        yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
-        Click(Control("WalletHud/Coins/Add"));Assert.That(wallet.Coins.Value,Is.EqualTo(8000));
+        yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;Assert.That(wallet.Coins.Value,Is.EqualTo(700));
     }
-    [UnityTest] public IEnumerator ZeroEnergyBlocksStartAndOneAddedPointAllowsOneEntry()
+    [UnityTest] public IEnumerator ZeroEnergyBlocksStartAndPaidRefillAllowsEntry()
     {
         var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         var app=ClutterHuntApp.Interface;var wallet=app.GetModel<WalletModel>();
         for(var i=0;i<5;i++)Assert.That(app.SendCommand<bool>(new SpendEnergyCommand()),Is.True);
-        Assert.That(wallet.Energy.Value,Is.Zero);
-        Click(Control("PageContent/HomeContent/PlayButton"));yield return null;
-        Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("MainMenu"));
-        Assert.That(app.GetModel<MenuModel>().Loading.Value,Is.False);
-        var shortage=UnityEngine.Object.FindObjectOfType<EnergyShortagePopupView>();
-        Assert.That(shortage,Is.Not.Null);Click(shortage.transform.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(.18f);yield return null;
-        Click(Control("WalletHud/Energy/Add"));Assert.That(wallet.Energy.Value,Is.EqualTo(1));
-        Click(Control("PageContent/HomeContent/PlayButton"));yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);yield return null;
-        Assert.That(wallet.Energy.Value,Is.Zero);
+        Click(Control("PageContent/HomeContent/PlayButton"));yield return new WaitForSecondsRealtime(.3f);
+        var popup=UnityEngine.Object.FindObjectOfType<EnergyShortagePopupView>();Assert.That(popup,Is.Not.Null);
+        Click(popup.transform.Find("PopupContent/Buy"));yield return new WaitForSecondsRealtime(.2f);
+        Assert.That(wallet.Energy.Value,Is.EqualTo(5));Assert.That(wallet.Coins.Value,Is.EqualTo(700));
+        Click(Control("PageContent/HomeContent/PlayButton"));yield return GameplayTestSupport.WaitForLevelReady(1,beforeNavigation);
+        Assert.That(wallet.Energy.Value,Is.EqualTo(4));
     }
     [UnityTest] public IEnumerator RestartCostsOneAndInsufficientEnergyPreservesTheCurrentRound()
     {
@@ -333,8 +321,8 @@ public sealed class MainMenuPlayModeTests
         Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().SettingsOpen.Value,Is.False);
         Assert.That(UnityEngine.Object.FindObjectsOfType<SettingsPopupView>(true),Is.Empty);
         var coins=ClutterHuntApp.Interface.GetModel<WalletModel>().Coins.Value;Click(Control("WalletHud/Coins/Add"));
-        Assert.That(ClutterHuntApp.Interface.GetModel<WalletModel>().Coins.Value,Is.EqualTo(coins+1600));
-        key.SetValue(view,SettingsPopupView.ResourceKey);Click(Control("SettingsButton"));yield return null;
+        Assert.That(ClutterHuntApp.Interface.GetModel<WalletModel>().Coins.Value,Is.EqualTo(coins));
+        key.SetValue(view,SettingsPopupView.ResourceKey);Click(Control("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.3f);Click(Control("SettingsButton"));yield return null;
         var popup=UnityEngine.Object.FindObjectOfType<SettingsPopupView>();var content=popup.transform.Find("PopupContent");
         Click(content.Find("Inset/Music"));yield return null;
         Assert.That(content.Find("Inset/Music/Off").gameObject.activeSelf,Is.True);
@@ -362,7 +350,7 @@ public sealed class MainMenuPlayModeTests
         Assert.That(Root.Find("Content/Layers/Blockers").gameObject.activeInHierarchy,Is.True);
         model.Loading.Value=false;yield return null;
         Assert.That(Root.Find("Content/Layers/Pages").GetComponent<CanvasGroup>().interactable,Is.True);
-        Click(Control("WalletHud/Coins/Add"));Assert.That(ClutterHuntApp.Interface.GetModel<WalletModel>().Coins.Value,Is.EqualTo(3200));
+        Click(Control("WalletHud/Coins/Add"));Assert.That(ClutterHuntApp.Interface.GetModel<WalletModel>().Coins.Value,Is.EqualTo(1600));
     }
     [UnityTest] public IEnumerator MenuEntryShowsTransitionUntilReadyAndChargesOnce()
     {
@@ -633,12 +621,12 @@ public sealed class MainMenuPlayModeTests
                 var balance=wallet.Coins.Value;var count=wallet.Energy.Value;button.GetComponent<Button>().onClick.Invoke();
                 Assert.That(wallet.Coins.Value,Is.EqualTo(balance),name+" hidden coin callback");Assert.That(wallet.Energy.Value,Is.EqualTo(count),name+" hidden energy callback");
             }
-            if(name=="Shop"){var before=wallet.Coins.Value;Click(coins.Find("Add"));Assert.That(wallet.Coins.Value,Is.EqualTo(before+1600));}
+            if(name=="Shop"){var before=wallet.Coins.Value;Click(coins.Find("Add"));Assert.That(wallet.Coins.Value,Is.EqualTo(before));}
             if(name=="Rank")app.SendCommand(new AddWalletBalanceCommand(WalletCurrency.Coins));
             Assert.That(coins.GetInstanceID(),Is.EqualTo(coinId));Assert.That(energy.GetInstanceID(),Is.EqualTo(energyId));
         }
         Assert.That(Control("WalletHud/Coins/AmountPanel/Balance").GetComponent<Text>().text,Is.EqualTo(wallet.Coins.Value.ToString()));
-        var current=wallet.Coins.Value;Click(coins.Find("Add"));Assert.That(wallet.Coins.Value,Is.EqualTo(current+1600));
+        var current=wallet.Coins.Value;Click(coins.Find("Add"));Assert.That(wallet.Coins.Value,Is.EqualTo(current));
         foreach(var name in new[]{"Rank","Shop"})
         {
             Click(Control("Navigation/"+name+"Tab"));yield return null;yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;

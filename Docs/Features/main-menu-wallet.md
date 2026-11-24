@@ -8,7 +8,10 @@ updated: 2026-11-20
 ---
 # Main menu coins and energy
 
-Current recovery rule, revised 2026-11-20: one point per fifteen minutes; zero-energy restriction and the 900-coin one-point refill are specified and verified in [zero-energy-popup.md](zero-energy-popup.md). The November 18–19 implementation/evidence entries below retain their original ten-minute historical values. Existing saved absolute deadlines are honored; following intervals use fifteen minutes.
+Historical recovery revision, 2026-11-20: one point per fifteen minutes; zero-energy restriction and the 900-coin one-point refill are specified and verified in [zero-energy-popup.md](zero-energy-popup.md). The November 18–19 implementation/evidence entries below retain their original ten-minute historical values. Existing saved absolute deadlines are honored; following intervals use fifteen minutes.
+
+
+Current behavior revision — 2026-11-24: wallet plus routing, More Lives presentation/live countdown and 900-coin full refill supersede the historical free-plus/one-point/fixed-timer behavior below. See [more-lives-refill.md](more-lives-refill.md) for the current contract and verification. Existing fifteen-minute natural recovery and save schema remain.
 
 ## Goal
 Add the user-supplied coin, heart, amount-panel and plus sprites to the top of the existing five-page main menu. Use MikadoBlack and reference brown numbers.

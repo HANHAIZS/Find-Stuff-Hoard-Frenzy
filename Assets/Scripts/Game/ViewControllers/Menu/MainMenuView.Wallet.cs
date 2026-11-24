@@ -20,14 +20,13 @@ namespace ClutterHunt
             walletSystem=this.GetSystem<WalletSystem>();
             addCoinsButton.onClick.AddListener(()=>
             {
-                if(!addCoinsButton.gameObject.activeInHierarchy)return;
-                this.SendCommand(new AddWalletBalanceCommand(WalletCurrency.Coins));
+                if(!isActiveAndEnabled||!pageInput.interactable||!addCoinsButton.gameObject.activeInHierarchy)return;
+                this.SendCommand(new SelectMenuTabCommand(MenuTab.Shop));
             });
             addEnergyButton.onClick.AddListener(()=>
             {
-                if(!addEnergyButton.gameObject.activeInHierarchy)return;
-                this.SendCommand(new AddWalletBalanceCommand(WalletCurrency.Energy));
-                RenderRecoveryCountdown();
+                if(!isActiveAndEnabled||!pageInput.interactable||!addEnergyButton.gameObject.activeInHierarchy)return;
+                ShowMoreLives();
             });
             subscriptions.Add(wallet.Coins.Register(RenderCoins));
             subscriptions.Add(wallet.Energy.Register(RenderEnergy));

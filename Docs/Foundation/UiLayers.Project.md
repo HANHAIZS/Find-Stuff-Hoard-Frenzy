@@ -155,3 +155,8 @@ The existing VictorySettlementPopup owns a noninteractive safe-top-left coin wal
 ## Idle collection hint (2026-11-24)
 
 FirstLevelView owns one reused noninteractive IdleCollectionHintGraphic under the selected board item, retaining its depth/masking in existing Pages. The soft halo pulses independently without changing the item's transform, Sprite, raycasts or geometry. A cached read-only LevelSystem query evaluates visible board points against actual hit/coverage/current orders. The view counts15unscaled active seconds without an item click; modal/loading/busy/drag/background/win gates hide it and exclude their time. Item clicks/replay/disable reset the timer. No Canvas, resource, popup or save state is added. See Docs/Features/idle-collection-hint.md for eligibility and evidence.
+
+
+## More Lives refill (2026-11-24)
+
+The existing EnergyShortagePopup Resources key, Popups hosts and Replace router now also serve manual energy-plus entry. MainMenuView/FirstLevelView retain gate and lifetime ownership. Refill spends 900 through BuyEnergyCommand/WalletSystem and fills to 5; full disables purchase; insufficient coins closes the modal then the active owner navigates Shop, after its own gate is released. Owner disable/disposal cancels stale navigation. Manual mode keeps rendering natural recovery; zero-entry mode keeps its prior dismiss-on-first-recovery policy. Cached wallet/system, one energy subscription and one-second refresh render the current count and HOME deadline. Popup art and bindings are rebuilt through the scoped Editor builder; seven existing supplied Sprite matches are reused, only the new clock/timer variants are imported. No new Canvas, startup hard reference, sort owner or save schema. See Docs/Features/more-lives-refill.md.

@@ -9,7 +9,7 @@ namespace ClutterHunt.Editor
     public static class EnergyShortagePopupBuilder
     {
         public const string PopupPath = "Assets/Resources/Prefabs/UI/Popups/EnergyShortagePopup.prefab";
-        private const string ArtRoot = "Assets/Sprites/UI/EnergyShortage/";
+        private const string ArtRoot = "Assets/Sprites/UI/MoreLives/";
         private static Sprite Shared(string name) => AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Settings/" + name + ".png");
         private static RectTransform Rect(string name, Transform parent, Vector2 size, Vector2 position)
         {
@@ -47,45 +47,57 @@ namespace ClutterHunt.Editor
         public static void Build()
         {
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode before authoring.");
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(PopupPath) != null)
-                throw new InvalidOperationException("Energy popup already exists; edit it in place.");
-            foreach (var name in new[] { "ZeroHeart", "Clock", "TimerSlot" })
+            foreach(var name in new[]{"Clock","TimerSlot"})
             {
-                var path = ArtRoot + name + ".png";AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
-                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
-                if (importer == null) throw new InvalidOperationException("Missing supplied energy art: " + path);
-                importer.textureType = TextureImporterType.Sprite;importer.spriteImportMode = SpriteImportMode.Single;
-                importer.alphaIsTransparency = true;importer.mipmapEnabled = false;importer.npotScale = TextureImporterNPOTScale.None;
-                importer.textureCompression = TextureImporterCompression.Uncompressed;importer.maxTextureSize = 1024;importer.SaveAndReimport();
+                var path=ArtRoot+name+".png";AssetDatabase.ImportAsset(path,ImportAssetOptions.ForceSynchronousImport);
+                var importer=AssetImporter.GetAtPath(path) as TextureImporter;
+                if(importer==null)throw new InvalidOperationException("Missing supplied More Lives art: "+path);
+                importer.textureType=TextureImporterType.Sprite;importer.spriteImportMode=SpriteImportMode.Single;
+                importer.alphaIsTransparency=true;importer.mipmapEnabled=false;importer.npotScale=TextureImporterNPOTScale.None;
+                importer.textureCompression=TextureImporterCompression.Uncompressed;importer.maxTextureSize=1024;importer.SaveAndReimport();
             }
             var profile = AssetDatabase.LoadAssetAtPath<UiPrefabConventionProfile>("Assets/Settings/GameFoundation/ClutterHuntUiPrefabConvention.asset");
             if (profile == null) throw new InvalidOperationException("UI convention profile missing.");
-            var root = new GameObject("EnergyShortagePopup", typeof(RectTransform), typeof(CanvasGroup));Stretch((RectTransform)root.transform);
+            var existing=AssetDatabase.LoadAssetAtPath<GameObject>(PopupPath)!=null;
+            var root=existing?PrefabUtility.LoadPrefabContents(PopupPath):new GameObject("EnergyShortagePopup",typeof(RectTransform),typeof(CanvasGroup));
             try
             {
-                var view = root.AddComponent<EnergyShortagePopupView>();
-                var dim = Picture("DimBackground", root.transform, null, Vector2.zero, Vector2.zero);Stretch(dim.rectTransform);
-                dim.color = new Color(0,0,0,profile.DimBackgroundAlpha);dim.raycastTarget = true;
-                var content = Picture("PopupContent", root.transform, Shared("Background"), new Vector2(620,810), Vector2.down * 12);content.raycastTarget = true;
-                var title = Picture("TitleBar", content.transform, Shared("TitleBar"), new Vector2(560,207), new Vector2(0,365));
-                Label("Title", title.transform, "Setting", 58, new Vector2(490,105), new Vector2(0,2), Color.white, new Color32(0,33,105,255));
-                var inset = Picture("Inset", content.transform, AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/LevelQuit/Inset.png"), new Vector2(520,390), new Vector2(0,5));
-                inset.preserveAspect = false;
-                Picture("ZeroHeart", inset.transform, AssetDatabase.LoadAssetAtPath<Sprite>(ArtRoot + "ZeroHeart.png"), new Vector2(280,251), new Vector2(0,53));
-                Label("Message", inset.transform, "Time to next life!", 45, new Vector2(495,68), new Vector2(0,-95), new Color32(157,88,25,255));
-                var timer = Picture("Timer", inset.transform, AssetDatabase.LoadAssetAtPath<Sprite>(ArtRoot + "TimerSlot.png"), new Vector2(210,66), new Vector2(8,-151));
-                Label("Value", timer.transform, "15:00", 39, new Vector2(154,58), new Vector2(19,0), Color.white);
-                Picture("Clock", inset.transform, AssetDatabase.LoadAssetAtPath<Sprite>(ArtRoot + "Clock.png"), new Vector2(69,82), new Vector2(-82,-151));
-                var buy = Picture("Buy", content.transform, AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Shop/PurchasePopup/ContinueButton.png"), new Vector2(370,167), new Vector2(0,-282));
-                Picture("Coin", buy.transform, AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Wallet/Coins.png"), new Vector2(103,103), new Vector2(-103,1));
-                Label("Price", buy.transform, "900", 78, new Vector2(209,111), new Vector2(38,3), Color.white, new Color32(0,101,0,255));
-                var close = Picture("Close", content.transform, Shared("Close"), new Vector2(100,103), new Vector2(288,340));
-                var binding = new SerializedObject(view);binding.FindProperty("content").objectReferenceValue = content.rectTransform;
-                binding.FindProperty("backdrop").objectReferenceValue = dim.rectTransform;binding.FindProperty("close").objectReferenceValue = Button(close);
-                binding.FindProperty("buy").objectReferenceValue = Button(buy);binding.ApplyModifiedPropertiesWithoutUndo();
+                Stretch((RectTransform)root.transform);
+                var view=root.GetComponent<EnergyShortagePopupView>()??root.AddComponent<EnergyShortagePopupView>();
+                var dimTransform=root.transform.Find("DimBackground");
+                var dim=dimTransform!=null?dimTransform.GetComponent<Image>():Picture("DimBackground",root.transform,null,Vector2.zero,Vector2.zero);
+                Stretch(dim.rectTransform);dim.color=new Color(0,0,0,profile.DimBackgroundAlpha);dim.raycastTarget=true;
+                var contentTransform=root.transform.Find("PopupContent");
+                var content=contentTransform!=null?contentTransform.GetComponent<Image>():Picture("PopupContent",root.transform,Shared("Background"),new Vector2(620,810),Vector2.down*12);
+                // This redesign owns the contents; preserve the existing prefab root, dim and view identity.
+                for(var i=content.transform.childCount-1;i>=0;i--)UnityEngine.Object.DestroyImmediate(content.transform.GetChild(i).gameObject);
+                content.sprite=Shared("Background");content.preserveAspect=true;content.raycastTarget=true;
+                content.rectTransform.sizeDelta=new Vector2(620,810);content.rectTransform.anchoredPosition=Vector2.down*12;
+                var title=Picture("TitleBar",content.transform,Shared("TitleBar"),new Vector2(560,207),new Vector2(0,365));
+                Label("Title",title.transform,"More Lives",58,new Vector2(490,105),new Vector2(0,2),Color.white,new Color32(0,33,105,255));
+                var inset=Picture("Inset",content.transform,AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/LevelQuit/Inset.png"),new Vector2(520,430),new Vector2(0,65));
+                inset.preserveAspect=false;
+                var rays=Rect("HeartRays",inset.transform,new Vector2(460,280),new Vector2(0,48)).gameObject.AddComponent<VictoryRaysGraphic>();
+                rays.color=new Color(1,1,.8f,.65f);rays.raycastTarget=false;
+                var heart=Picture("Heart",inset.transform,AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Wallet/Energy.png"),new Vector2(190,170),new Vector2(0,63));
+                var count=Label("Count",heart.transform,"4",92,new Vector2(140,110),new Vector2(0,2),new Color32(255,245,220,255),new Color32(139,20,8,255));
+                Label("Plus",heart.transform,"+",80,new Vector2(90,90),new Vector2(65,-52),new Color32(255,245,220,255),new Color32(139,20,8,255));
+                Label("Message",inset.transform,"Time to next life:",37,new Vector2(495,68),new Vector2(0,-68),new Color32(127,51,16,255));
+                var timer=Picture("Timer",inset.transform,AssetDatabase.LoadAssetAtPath<Sprite>(ArtRoot+"TimerSlot.png"),new Vector2(210,66),new Vector2(24,-136));
+                var time=Label("Value",timer.transform,"15:00",37,new Vector2(174,58),new Vector2(8,0),Color.white);
+                Picture("Clock",inset.transform,AssetDatabase.LoadAssetAtPath<Sprite>(ArtRoot+"Clock.png"),new Vector2(73,78),new Vector2(-99,-136));
+                var buy=Picture("Buy",content.transform,AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Shop/PurchasePopup/ContinueButton.png"),new Vector2(460,207),new Vector2(0,-265));
+                Label("Caption",buy.transform,"Refill",58,new Vector2(178,100),new Vector2(-117,3),Color.white,new Color32(0,101,0,255));
+                Picture("Coin",buy.transform,AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Wallet/Coins.png"),new Vector2(66,72),new Vector2(5,1));
+                Label("Price",buy.transform,"900",62,new Vector2(142,100),new Vector2(113,3),Color.white,new Color32(0,101,0,255));
+                var close=Picture("Close",content.transform,Shared("Close"),new Vector2(100,103),new Vector2(288,340));
+                var binding=new SerializedObject(view);binding.FindProperty("content").objectReferenceValue=content.rectTransform;
+                binding.FindProperty("backdrop").objectReferenceValue=dim.rectTransform;binding.FindProperty("close").objectReferenceValue=Button(close);
+                binding.FindProperty("buy").objectReferenceValue=Button(buy);binding.FindProperty("energyCount").objectReferenceValue=count;
+                binding.FindProperty("recoveryTimer").objectReferenceValue=time;binding.ApplyModifiedPropertiesWithoutUndo();
                 root.SetActive(false);PrefabUtility.SaveAsPrefabAsset(root,PopupPath);
             }
-            finally { UnityEngine.Object.DestroyImmediate(root); }
+            finally {if(existing)PrefabUtility.UnloadPrefabContents(root);else UnityEngine.Object.DestroyImmediate(root);}
             AssetDatabase.SaveAssets();
             var report = UiPrefabValidator.Validate(PopupPath,profile,UiPrefabKind.Popup);
             if (!report.IsValid) throw new InvalidOperationException(report.ToMultilineString());

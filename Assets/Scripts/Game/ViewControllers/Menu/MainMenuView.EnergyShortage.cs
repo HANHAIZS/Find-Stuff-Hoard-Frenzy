@@ -8,8 +8,14 @@ namespace ClutterHunt
         private EnergyShortagePopupHost energyShortage;
         private void BindEnergyShortage()
         {
-            energyShortage = new EnergyShortagePopupHost(this, model, wallet, popupRouter, ApplyMenuInput, ShowNotice);
+            energyShortage = new EnergyShortagePopupHost(this, model, wallet, popupRouter, ApplyMenuInput, ShowNotice,()=>this.SendCommand(new SelectMenuTabCommand(MenuTab.Shop)));
             subscriptions.Add(model.EnergyShortageOpen.Register(_ => ApplyMenuInput()));
+        }
+        private void ShowMoreLives()
+        {
+            if(!isActiveAndEnabled || model.Selected.Value!=MenuTab.Home)return;
+            if(energyShortage.Show(popupHost,energyShortageResource,true))
+            {noticeUntil=0;notice.transform.parent.gameObject.SetActive(false);}
         }
         private void TryEnterLevel(int level = -1)
         {

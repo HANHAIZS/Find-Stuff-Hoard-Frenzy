@@ -1,0 +1,56 @@
+[
+  {
+    "source": "/Users/zhangshuai/Documents/找物素材/通用弹窗背景图.png",
+    "sprite": "Assets/Sprites/UI/MainMenu/Settings/Background.png",
+    "sha256": "67d23edc261cf87812f1c276ad06d85ceb21664966d341abfd959c2e95acb263",
+    "identical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/找物素材/通用弹窗顶部栏.png",
+    "sprite": "Assets/Sprites/UI/MainMenu/Settings/TitleBar.png",
+    "sha256": "bc3036e9dae4079ac909904fe940fe7ecc5b7eac271cc7c02c63309547b9916f",
+    "identical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/找物素材/通用弹窗嵌入背景图.png",
+    "sprite": "Assets/Sprites/UI/LevelQuit/Inset.png",
+    "sha256": "0fcf7acfad7c400abcd762d2915afdd43052bd5b57fdfa02df1918d27656c882",
+    "identical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/找物素材/通用弹窗关闭按钮.png",
+    "sprite": "Assets/Sprites/UI/MainMenu/Settings/Close.png",
+    "sha256": "88b482586ee0fa816775db08bd48de4bd115cdb3b252f086f54f18555b6f6900",
+    "identical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/找物素材/体力图标.png",
+    "sprite": "Assets/Sprites/UI/MainMenu/Wallet/Energy.png",
+    "sha256": "5109c4ef30cf76a2dcf3ac9eb6a067ad42afa6ddb97e4b8ba92568cdefa63da5",
+    "identical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/找物素材/通用弹窗按钮.png",
+    "sprite": "Assets/Sprites/UI/MainMenu/Shop/PurchasePopup/ContinueButton.png",
+    "sha256": "76631339319fb21da2368c9eb612be7d862c38b02214e5c9c973e613e9ea19bc",
+    "identical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Documents/找物素材/主界面之金币图标.png",
+    "sprite": "Assets/Sprites/UI/MainMenu/Wallet/Coins.png",
+    "sha256": "df6bcfcfd08f2633bbe32262b59fd54eeff990af436af7c1533535274ef979fa",
+    "identical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Downloads/ChatGPT 图像 2026年11月17日 19_40_13@2x.png",
+    "sprite": "Assets/Sprites/UI/MoreLives/Clock.png",
+    "sha256": "f11018a228a6ee941836f337917e305215a55da8336cbc8ba832e6c9f1b640f6",
+    "identical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Downloads/矩形 13 拷贝@2x (1).png",
+    "sprite": "Assets/Sprites/UI/MoreLives/TimerSlot.png",
+    "sha256": "7646f6e6ef5c5260e009b1bbfa39385966989486fa4b52209e080cc336e0eebe",
+    "identical": true
+  }
+]

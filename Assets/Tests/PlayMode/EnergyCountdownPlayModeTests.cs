@@ -54,7 +54,7 @@ public sealed class EnergyCountdownPlayModeTests
         Assert.That(app.SendCommand<bool>(new SpendEnergyCommand()),Is.True);
         clock.Now=clock.Now.AddSeconds(65);yield return new WaitForSecondsRealtime(1.1f);
         Assert.That(Count,Is.EqualTo("3"));Assert.That(Timer,Is.EqualTo("13:55"));
-        Click(Control("WalletHud/Energy/Add"));Assert.That(Count,Is.EqualTo("4"));Assert.That(Timer,Is.EqualTo("13:55"));
+        app.SendCommand(new AddWalletBalanceCommand(WalletCurrency.Energy));Assert.That(Count,Is.EqualTo("4"));Assert.That(Timer,Is.EqualTo("13:55"));
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;Assert.That(Timer,Is.EqualTo("13:55"));
         clock.Now=clock.Now.AddSeconds(834.8);yield return new WaitForSecondsRealtime(1.1f);Assert.That(Timer,Is.EqualTo("00:01"));
         clock.Now=clock.Now.AddSeconds(.2);yield return new WaitForSecondsRealtime(1.1f);Assert.That(Count,Is.EqualTo("5"));Assert.That(Timer,Is.EqualTo("FULL"));
@@ -64,11 +64,11 @@ public sealed class EnergyCountdownPlayModeTests
         Assert.That(Count,Is.EqualTo("1"));Assert.That(Timer,Is.EqualTo("15:00"),"Recovery must display the new deadline, not the consumed one.");
         clock.Now=clock.Now.AddMinutes(30);yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         Assert.That(Count,Is.EqualTo("3"));Assert.That(Timer,Is.EqualTo("15:00"));
-        Click(Control("WalletHud/Energy/Add"));Click(Control("WalletHud/Energy/Add"));Assert.That(Count,Is.EqualTo("5"));Assert.That(Timer,Is.EqualTo("FULL"));
+        app.SendCommand(new AddWalletBalanceCommand(WalletCurrency.Energy));app.SendCommand(new AddWalletBalanceCommand(WalletCurrency.Energy));Assert.That(Count,Is.EqualTo("5"));Assert.That(Timer,Is.EqualTo("FULL"));
         app.SendCommand<bool>(new SpendEnergyCommand());app.SendCommand<bool>(new SpendEnergyCommand());
         clock.Now=clock.Now.AddMinutes(15);
-        Click(Control("WalletHud/Coins/Add"));
-        Assert.That(Count,Is.EqualTo("4"));Assert.That(Timer,Is.EqualTo("15:00"),"A coin-add-triggered recovery must immediately publish the next deadline.");
+        Click(Control("WalletHud/Coins/Add"));yield return new WaitForSecondsRealtime(1.1f);
+        Assert.That(Count,Is.EqualTo("4"));Assert.That(Timer,Is.EqualTo("15:00"),"Recovery continues while the coin plus opens Shop.");
     }
     [UnityTest]public IEnumerator CountdownAndHeartCountRenderAtBothPortraitRatios()
     {
@@ -97,7 +97,7 @@ public sealed class EnergyCountdownPlayModeTests
                 Assert.That(label.rect.width,Is.LessThanOrEqualTo(icon.rect.width));
                 var folder=Environment.GetEnvironmentVariable("CLUTTER_HUNT_CAPTURE_DIR")??Application.temporaryCachePath;Directory.CreateDirectory(folder);
                 var file=Path.Combine(folder,"Energy-"+viewport.x+"x"+viewport.y+".png");ScreenCapture.CaptureScreenshot(file);for(var f=0;f<20;f++)yield return null;Assert.That(File.Exists(file),Is.True);
-                Click(Control("WalletHud/Energy/Add"));Assert.That(Count,Is.EqualTo("4"));
+                app.SendCommand(new AddWalletBalanceCommand(WalletCurrency.Energy));Assert.That(Count,Is.EqualTo("4"));
             }
             finally{gameType.GetProperty("selectedSizeIndex").SetValue(window,previousIndex,null);group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{index});}
         }

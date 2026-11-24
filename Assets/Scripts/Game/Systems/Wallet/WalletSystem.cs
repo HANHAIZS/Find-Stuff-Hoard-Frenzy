@@ -12,7 +12,7 @@ namespace ClutterHunt
         private WalletModel model;
         private MenuModel menu;
         private IFoundationClock clock;
-        private bool pending;
+        private bool pending, buyingEnergy;
         protected override void OnInit()
         {
             model=this.GetModel<WalletModel>();menu=this.GetModel<MenuModel>();
@@ -86,21 +86,22 @@ namespace ClutterHunt
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(DeveloperInputBlocked)return false;
 #endif
-            if (!menu.EnergyShortageOpen.Value || menu.Loading.Value || menu.SettingsOpen.Value ||
+            if (buyingEnergy || !menu.EnergyShortageOpen.Value || menu.Loading.Value || menu.SettingsOpen.Value ||
                 menu.ShopPurchaseOpen.Value || menu.LevelQuitOpen.Value) return false;
-            pending |= RecoverAt(clock.UtcNow.UtcDateTime.Ticks);
-            if (model.Energy.Value != 0) { Persist(); return false; }
-            if (model.Coins.Value < EnergyRefillCost)
+            buyingEnergy=true;
+            try
             {
-                menu.Notice.Value = "Not enough coins.";Persist();return false;
+                pending |= RecoverAt(clock.UtcNow.UtcDateTime.Ticks);
+                if (model.Energy.Value >= MaxEnergy || model.Coins.Value < EnergyRefillCost)
+                { Persist();return false; }
+                model.NextEnergyAtTicks=0;
+                model.Coins.Value-=EnergyRefillCost;
+                model.Energy.Value=MaxEnergy;
+                pending=true;menu.Notice.Value=null;Persist();return true;
             }
-            model.Coins.Value -= EnergyRefillCost;
-            model.Energy.Value = 1;
-            pending = true;
-            menu.Notice.Value = null;
-            Persist();
-            return true;
+            finally { buyingEnergy=false; }
         }
+
         internal void Refresh()
         {
             if(RecoverAt(clock.UtcNow.UtcDateTime.Ticks)){pending=true;Persist();}

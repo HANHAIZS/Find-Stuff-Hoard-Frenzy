@@ -14,21 +14,22 @@ namespace ClutterHunt
         private readonly UiPopupRouter router;
         private readonly Action applyInput;
         private readonly Action<string> notice;
+        private readonly Action openShop;
         private EnergyShortagePopupView popup;
         private bool disposed;
         internal bool IsOpen => popup != null && popup.IsOpen;
         internal EnergyShortagePopupHost(ClutterHuntController owner, MenuModel menu, WalletModel wallet,
-            UiPopupRouter router, Action applyInput, Action<string> notice)
+            UiPopupRouter router, Action applyInput, Action<string> notice, Action openShop)
         {
             this.owner = owner;this.menu = menu;this.wallet = wallet;this.router = router;
-            this.applyInput = applyInput;this.notice = notice;
+            this.applyInput = applyInput;this.notice = notice;this.openShop=openShop;
         }
-        internal bool Show(RectTransform parent, string resource)
+        internal bool Show(RectTransform parent, string resource,bool manual=false)
         {
             if (disposed || menu.Loading.Value || menu.SettingsOpen.Value || menu.ShopPurchaseOpen.Value ||
                 menu.LevelQuitOpen.Value || menu.EnergyShortageOpen.Value) return false;
             owner.SendCommand(new RefreshWalletCommand());
-            if (wallet.Energy.Value > 0) return false;
+            if (!manual && wallet.Energy.Value > 0) return false;
             GameObject instance = null;
             try
             {
@@ -40,11 +41,11 @@ namespace ClutterHunt
                         throw new InvalidOperationException("Missing or invalid energy shortage popup: " + resource);
                     instance = UnityEngine.Object.Instantiate(prefab, parent, false);
                     var view = instance.GetComponent<EnergyShortagePopupView>();
-                    view.Initialize(OnClosed, notice);router.Register(view);popup = view;
+                    view.Initialize(OnClosed, OnShopRequested);router.Register(view);popup = view;
                 }
-                owner.SendCommand(new SetEnergyShortageOpenCommand(true));
+                owner.SendCommand(new SetEnergyShortageOpenCommand(true,manual));
                 if (!menu.EnergyShortageOpen.Value) return false;
-                if (!router.Show(popup.PopupId, UiPopupOpenMode.Replace))
+                if (!router.Show(popup.PopupId, UiPopupOpenMode.Replace,!manual))
                     throw new InvalidOperationException("Energy shortage popup could not open.");
                 applyInput();return true;
             }
@@ -56,6 +57,10 @@ namespace ClutterHunt
                 applyInput();Debug.LogWarning(error.Message, owner);notice("Unable to open energy message. Please try again.");
                 return false;
             }
+        }
+        private void OnShopRequested()
+        {
+            if(!disposed && owner!=null && owner.isActiveAndEnabled && !menu.Loading.Value)openShop?.Invoke();
         }
         private void OnClosed(EnergyShortagePopupView view)
         {

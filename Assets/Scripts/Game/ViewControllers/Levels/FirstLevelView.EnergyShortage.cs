@@ -10,7 +10,8 @@ namespace ClutterHunt
         private void InitializeEnergyShortage()
         {
             energyShortage = new EnergyShortagePopupHost(this, navigation, this.GetModel<WalletModel>(),
-                levelSettingsRouter, RefreshLevelInput, ShowNotice);
+                levelSettingsRouter, RefreshLevelInput, ShowNotice,()=>
+                {if(!this.SendCommand<bool>(new OpenGameSceneCommand(0,MenuTab.Shop)))ShowNotice(navigation.Notice.Value);});
         }
         private void OpenEnergyShortage()
         {
