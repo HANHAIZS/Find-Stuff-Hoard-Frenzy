@@ -315,16 +315,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   categoryToastResource: Prefabs/UI/Toasts/LevelCategoryToast
-  header: {fileID: 21300000, guid: 62f0c4cf319864a2e8cce702729df407, type: 3}
+  countdownHudResource: Prefabs/UI/GameplayCountdownHud
+  timeExpiredResource: Prefabs/UI/Popups/OutOfTimePopup
   slotBar: {fileID: 21300000, guid: 7bc630eda7ba04f60ab85bdbfdc8b08b, type: 3}
-  orderBox: {fileID: 21300000, guid: 587440e042e754b999c17a6bb2f60f93, type: 3}
   lockedBox: {fileID: 21300000, guid: 9b84d0b438619435d862ba4ffff5c9c1, type: 3}
   counter: {fileID: 21300000, guid: c33e45ea451ea43919ee04fa5c857386, type: 3}
   slot: {fileID: 21300000, guid: 3e2e758bb25014e49898b21649dde8ca, type: 3}
-  video: {fileID: 21300000, guid: a6ca853d21e68449eb37ef6bf30b9319, type: 3}
   replay: {fileID: 21300000, guid: b7b86a30e10964474b746599a0f7513b, type: 3}
-  victory: {fileID: 21300000, guid: ae055e680beed41c0893b4e0564d6cc4, type: 3}
-  failure: {fileID: 21300000, guid: dea202692224a4deda4b9ed79da93167, type: 3}
   interfaceFont: {fileID: 12800000, guid: f1c4f986d0dc94ea09a25de7c3473e49, type: 3}
   energyShortageResource: Prefabs/UI/Popups/EnergyShortagePopup
   homeNavigationIcon: {fileID: 21300000, guid: 11edd592e81054e04af487d550d51c7b, type: 3}

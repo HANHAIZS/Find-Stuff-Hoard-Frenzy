@@ -24,16 +24,11 @@ namespace ClutterHunt
 #if UNITY_EDITOR
         public static int EditorPreviewLevel { get; set; }=1;
 #endif
-        [SerializeField] private Sprite header;
         [SerializeField] private Sprite slotBar;
-        [SerializeField] private Sprite orderBox;
         [SerializeField] private Sprite lockedBox;
         [SerializeField] private Sprite counter;
         [SerializeField] private Sprite slot;
-        [SerializeField] private Sprite video;
         [SerializeField] private Sprite replay;
-        [SerializeField] private Sprite victory;
-        [SerializeField] private Sprite failure;
 
         private static readonly Vector2 DesignSize = new Vector2(720, 1560);
         private static readonly Color Ink = new Color32(83, 51, 26, 255);
@@ -235,7 +230,7 @@ namespace ClutterHunt
 
             if (!useCompactHud)
             {
-                var bar = Picture("Header", hud, header, new Vector2(0, 724), new Vector2(720, 112), Color.white);
+                var bar = Picture("Header", hud, null, new Vector2(0, 724), new Vector2(720, 112), Cream);
                 bar.raycastTarget = true;
                 Label("Room Title", bar.transform, definition.title, new Vector2(180, 0), new Vector2(300, 75), 43, Ink);
             }
@@ -246,7 +241,7 @@ namespace ClutterHunt
             var orderSlots = tapUnlock || useCompactHud ? LevelModel.MaxOpenOrders : LevelModel.OpenOrders;
             for (var i = 0; i < orderSlots; i++)
             {
-                var box = Picture($"Order {i + 1}", hud, orderBox, OrderPosition(i), new Vector2(190, 147), Color.white);
+                var box = Picture($"Order {i + 1}", hud, null, OrderPosition(i), new Vector2(190, 147), new Color32(0, 129, 238, 255));
                 box.raycastTarget = true;
                 orderBoxes[i] = box.rectTransform;
                 orderLabels[i] = Label("Category", box.transform, "", new Vector2(0, -14), new Vector2(172, 53), 34, CategoryInk);
@@ -263,7 +258,7 @@ namespace ClutterHunt
                 ButtonOn(lockedOrder, () => UnlockStorage());
             else
             {
-                Picture("Video", lockedOrder.transform, video, new Vector2(0, -45), new Vector2(36, 27), Color.white);
+                Label("Ad Label", lockedOrder.transform, "AD", new Vector2(0, -45), new Vector2(48, 27), 22, Cream);
                 ButtonOn(lockedOrder, OfflineAd);
             }
 
@@ -295,7 +290,7 @@ namespace ClutterHunt
                 }
                 else
                 {
-                    Picture("Video", square.transform, video, Vector2.zero, new Vector2(40, 30), Color.white);
+                    Label("Ad Label", square.transform, "AD", Vector2.zero, new Vector2(48, 30), 22, Cream);
                     ButtonOn(square, OfflineAd);
                 }
             }
@@ -424,7 +419,7 @@ namespace ClutterHunt
             if (TryOpenTimeExpired()) return;
             if (TryOpenStorageFullFailure()) return;
             var won = model.Status == LevelStatus.Won;
-            ShowModal(model.TimeExpired ? "Time's up!" : won ? "所有订单已完成" : "暂存槽满了", model.TimeExpired ? "Try Again" : "再玩一次", won ? victory : failure);
+            ShowModal(model.TimeExpired ? "Time's up!" : won ? "所有订单已完成" : "暂存槽满了", model.TimeExpired ? "Try Again" : "再玩一次", null);
             if (won && nextLevel>0)
             {
                 confirmText.text = "下一关";

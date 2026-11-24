@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-24",
+  "baseline": "8584d81",
+  "backup": "/Users/zhangshuai/Documents/ChatGPT/Hunt/APKResourceAudit/legacy-ui-removal/before-removal.zip",
+  "native_deleted_assets": 5,
+  "native_reverse_references_before_delete": 0,
+  "gameplay_components_inspected": 11,
+  "gameplay_missing_references": [],
+  "gameplay_remaining_legacy_dependencies": [],
+  "unity_compile": "Passed; no compiler errors after refresh",
+  "convention_check": "Passed with pre-existing MenuNavigationSystem private Request ownership advisory",
+  "playmode_job": "4dbbd09cb54a4271af004d98c28d280d",
+  "playmode_summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0
+  },
+  "playmode_tests": [
+    "CourtyardFirstLevelPlayModeTests.CourtyardItemsRemainVisibleAndPlayThroughStashWinReplayAndContinue",
+    "VictorySettlementPlayModeTests.MissingPresentationUsesTheExistingResultFallback",
+    "StorageFullRevivePlayModeTests.ClearButtonRestoresOriginalItemsContinuesAndReusesThePopup",
+    "GameplayCountdownPlayModeTests.ClosingTimeoutReturnsHomeAndMissingPopupOffersFailureFallbackWithoutCharge"
+  ],
+  "post_test_tooling_exception": {
+    "type": "NullReferenceException",
+    "location": "com.unity.test-framework@1.1.33/UnityEditor.TestRunner/TestLaunchers/PlaymodeLauncher.cs:113",
+    "method": "PlaymodeLauncher.BackgroundWatcher.OnPlayModeStateChanged",
+    "context": "Recorded on leaving Play Mode after all four tests passed. Stack is inside Unity Test Framework, not game code; no claim of an entirely empty Console."
+  },
+  "performance": "No new runtime lookup/allocation/subscription paths. No measured package-size claim."
+}

@@ -1,0 +1,18 @@
+{
+  "deleted_png_and_meta_files": [
+    "Assets/Sprites/Level01/Header.png",
+    "Assets/Sprites/Level01/OrderBox.png",
+    "Assets/Sprites/Level01/Victory.png",
+    "Assets/Sprites/Level01/Failure.png",
+    "Assets/Sprites/Level01/Video.png",
+    "Assets/Sprites/Level01/Header.png.meta",
+    "Assets/Sprites/Level01/OrderBox.png.meta",
+    "Assets/Sprites/Level01/Victory.png.meta",
+    "Assets/Sprites/Level01/Failure.png.meta",
+    "Assets/Sprites/Level01/Video.png.meta"
+  ],
+  "protected_asset_hashes_unchanged": 1865,
+  "removed_guid_references": [],
+  "scene_changes": "Only five selected bindings removed; Unity also serialized two existing countdown Resources default keys without changing values.",
+  "importer_syntax": "Passed"
+}

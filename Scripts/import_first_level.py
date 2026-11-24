@@ -11,16 +11,11 @@ import subprocess
 from zipfile import ZipFile
 
 UI_ART = {
-    "Header": "ui/topbarBg",
     "SlotBar": "ui/bg_topbar",
-    "OrderBox": "ui/img_box2",
     "LockedBox": "ui/img_box1",
     "Counter": "ui/bg4",
     "Slot": "ui/bg2",
-    "Video": "common/ad_1",
     "Replay": "failPop/btn_base02",
-    "Victory": "winPop/img_Victory",
-    "Failure": "failPop/img_failure",
     "Settings": "ui/img_setting",
 }
 

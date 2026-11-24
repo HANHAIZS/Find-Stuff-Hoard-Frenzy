@@ -1,0 +1,15 @@
+{
+  "Assets/Sprites/Level01/Header.png": "d811292d915bbe88902f2189e99132d782b022723a98ed82051c882ad2c18fbf",
+  "Assets/Sprites/Level01/OrderBox.png": "75a85f6ae2a9e40e1c32e399a1c0c45ee82118d8021684c444ea400a10449eac",
+  "Assets/Sprites/Level01/Victory.png": "bcfe7e7d4d0fb9cd0f5667ba49518791aaa1dbf07fd035e8f51d260d2f57b2c0",
+  "Assets/Sprites/Level01/Failure.png": "5a7af0e357c81b901773ab22a5d21276184cda0656db69b233ff93241ba5b44d",
+  "Assets/Sprites/Level01/Video.png": "9897a7ad1a000c5c83ddd5afa6249416ee6baccebc196179c61d069abd32882a",
+  "Assets/Sprites/Level01/Header.png.meta": "09c7190009d392c027b36a175b9ed592fc53c9e4a38d19e3ad495b9956dc09fa",
+  "Assets/Sprites/Level01/OrderBox.png.meta": "108397f7fa85db4e95717252d23560f167e1233223655cf48727ec39a1530f7d",
+  "Assets/Sprites/Level01/Victory.png.meta": "0600b6ccf2d4f035451509fd0f3496d2e0d083b30900df75ad88aed0e01d0c13",
+  "Assets/Sprites/Level01/Failure.png.meta": "60e3e288d0f849a6b59b30b7f7354f0901cb68758fbfd57c5bf61ad58b353968",
+  "Assets/Sprites/Level01/Video.png.meta": "5e0a39a28333ca839292264ac0fe75c672a1e4cf8c3c88ffe80980ee86431000",
+  "Assets/Scenes/Gameplay.unity": "97ec4c21d396a7635e98eb42eee473314ecf5ad552eda8be7c922174a58bbab9",
+  "Assets/Scripts/Game/ViewControllers/Levels/FirstLevelView.cs": "e63c340db47e92f86bb6005661b124fd60981e14358aee41eeb1c34fb93e4d02",
+  "Scripts/import_first_level.py": "fd0ef4ae5f0cf79a3b99ea8a20f0d1cf51383a42f69e11f0d8f696ac0bc04217"
+}
