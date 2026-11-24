@@ -45,7 +45,7 @@ namespace ClutterHunt
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (!horizontalRoom || model == null || GameplayModalOpen ||
+            if (model == null || GameplayModalOpen || ViewportPointerBlocked ||
                 eventData.button != PointerEventData.InputButton.Left)
                 return;
 
@@ -54,11 +54,11 @@ namespace ClutterHunt
                     eventData.pressPosition, eventData.pressEventCamera, out var point))
                 return;
 
-            eventData.eligibleForClick = false;
             if (dragPointer.HasValue)
                 return;
 
-            SuspendIdleHint();
+            SuspendIdleHint();portraitScale.FreezeZoom();
+            dragExceededThreshold=false;dragScreenOrigin=eventData.pressPosition;
             dragPointer = eventData.pointerId;
             dragStartX = point.x;
             roomStartX = board.anchoredPosition.x;
@@ -66,9 +66,12 @@ namespace ClutterHunt
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (dragPointer != eventData.pointerId || GameplayModalOpen)
+            if (dragPointer != eventData.pointerId || GameplayModalOpen || ViewportPointerBlocked)
                 return;
 
+            if(!dragExceededThreshold&&(eventData.position-dragScreenOrigin).sqrMagnitude<100f)return;
+            dragExceededThreshold=true;eventData.eligibleForClick=false;
+            if(!horizontalRoom)return;
             if (RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)board.parent,
                     eventData.position, eventData.pressEventCamera, out var point))
                 portraitScale.PanTo(roomStartX + point.x - dragStartX);
@@ -77,7 +80,7 @@ namespace ClutterHunt
         public void OnEndDrag(PointerEventData eventData)
         {
             if (dragPointer == eventData.pointerId)
-                dragPointer = null;
+            {if(dragExceededThreshold)panClickSuppressedFrame=Time.frameCount;dragPointer=null;dragExceededThreshold=false;}
         }
 
         private IEnumerator AnimatePickup(Pickup pickup)

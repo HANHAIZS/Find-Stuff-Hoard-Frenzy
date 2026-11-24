@@ -11,7 +11,7 @@ namespace ClutterHunt
 {
     [RequireComponent(typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster))]
     public sealed partial class FirstLevelView : ClutterHuntController, IPointerClickHandler,
-        IBeginDragHandler, IDragHandler, IEndDragHandler
+        IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerDownHandler, IInitializePotentialDragHandler, IScrollHandler
     {
         private bool horizontalRoom;
         private Sprite[] itemSprites;
@@ -108,7 +108,7 @@ namespace ClutterHunt
                 definition=prepared.Definition;useCompactHud=true;
                 BuildLayers();
                 foreach(var sprite in itemSprites)sprites.Add(sprite.name,sprite);
-                InitializeCategoryNames();BuildBoard();BuildCountdownHud();BuildHomeNavigation();BuildLevelSettings();
+                InitializeCategoryNames();BuildBoard();InitializeViewportInput();BuildCountdownHud();BuildHomeNavigation();BuildLevelSettings();
                 InitializeStorageFullFailure();
                 InitializeStashTransfers();
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -143,6 +143,7 @@ namespace ClutterHunt
             if(navigation!=null&&navigation.Loading.Value)
                 this.SendCommand(new AdvanceSceneTransitionCommand(Time.unscaledDeltaTime,!applicationPaused&&(Application.isEditor||applicationFocused)));
             if(!IsReady)return;
+            TickViewportInput();
             TickLevelClock(true);
             TickCountdown();
             TickIdleHint(Time.unscaledDeltaTime);
@@ -316,7 +317,7 @@ namespace ClutterHunt
         public void OnPointerClick(PointerEventData eventData)
         {
             if (model == null || busy || GameplayModalOpen ||
-                eventData.button != PointerEventData.InputButton.Left || horizontalRoom && eventData.dragging)
+                eventData.button != PointerEventData.InputButton.Left || ViewportPointerBlocked || dragExceededThreshold || panClickSuppressedFrame==Time.frameCount)
                 return;
             if (!CanUseBoard(eventData.position, eventData.pressEventCamera) ||
                 !RectTransformUtility.ScreenPointToLocalPointInRectangle(board, eventData.position,
@@ -395,6 +396,7 @@ namespace ClutterHunt
                 return;
             }
             ResetIdleHint();
+            CancelViewportInput();portraitScale.ResetViewport();
             roundStarted = true;
             for (var i = 0; i < orderBoxes.Length; i++)
                 if (orderBoxes[i] != null)
@@ -519,7 +521,7 @@ namespace ClutterHunt
         private void SetPageInput(bool enabled)
         {
             pageInput.interactable = pageInput.blocksRaycasts = enabled;
-            hudInput.interactable = hudInput.blocksRaycasts = enabled;
+            hudInput.interactable = hudInput.blocksRaycasts = enabled && !viewportHudBlocked;
             panelInput.interactable = panelInput.blocksRaycasts = enabled;
         }
 

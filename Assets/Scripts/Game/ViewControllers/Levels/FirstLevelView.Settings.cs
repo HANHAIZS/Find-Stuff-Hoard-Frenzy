@@ -104,6 +104,7 @@ namespace ClutterHunt
 
         private void OnEnable()
         {
+            if(IsReady)RefreshLevelInput();
             if (roundStarted && model != null && navigation != null && !navigation.Loading.Value &&
                 (model.Status == LevelStatus.Won || (model.Status == LevelStatus.Failed && (model.TimeExpired || model.Stash.Count == model.CurrentStashCapacity))))
                 ShowResult();
@@ -111,6 +112,7 @@ namespace ClutterHunt
 
         private void OnDisable()
         {
+            CancelViewportInput();
             ResetIdleHint();
             TickLevelClock(false);
             CancelBlockedShake();

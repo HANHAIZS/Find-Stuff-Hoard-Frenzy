@@ -29,9 +29,9 @@ namespace ClutterHunt
             developerBlocked=navigation.DeveloperPanelOpen.Value||navigation.DeveloperBusy.Value;
 #endif
             if (popupInput != null)
-                popupInput.interactable = !navigation.Loading.Value&&!developerBlocked;
+                popupInput.interactable = !navigation.Loading.Value&&!developerBlocked&&!viewportHudBlocked;
             if (resultInput != null)
-                resultInput.interactable = resultInput.blocksRaycasts = !navigation.Loading.Value && !navigation.EnergyShortageOpen.Value&&!developerBlocked;
+                resultInput.interactable = resultInput.blocksRaycasts = !navigation.Loading.Value && !navigation.EnergyShortageOpen.Value&&!developerBlocked&&!viewportHudBlocked;
         }
 
         private void OpenLevelQuit()

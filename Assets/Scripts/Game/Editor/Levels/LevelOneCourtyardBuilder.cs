@@ -29,9 +29,9 @@ namespace ClutterHunt.Editor
             // Back cushions are painted before the straw hat in front of them.
             Existing(200,6,"200-7", .16f,.355f,100f,-5f),
             Existing(200,6,"200-9", .26f,.351f,92f),
-            Existing(11,4,"11-2", .17f,.40f,128f,-3f),
-            Existing(59,6,"59-11", .815f,.267f,55f),
-            Existing(5,4,"5-2", .74f,.263f,42f),
+            Existing(11,4,"11-2", .14f,.378f,128f,-3f),
+            Existing(59,6,"59-11", .90f,.250f,55f),
+            Existing(5,4,"5-2", .805f,.247f,42f),
             Existing(4,4,"4-3", .87f,.265f,60f,-7f),
             Existing(59,6,"59-10", .373f,.294f,56f,-3f),
             Existing(236,7,"236-1", .54f,.345f,112f),

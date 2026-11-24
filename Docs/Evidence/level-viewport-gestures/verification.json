@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-24",
+  "baseline": "f56bd8c",
+  "zoomRange": [
+    1,
+    2
+  ],
+  "editMode": {
+    "job": "ce4dfe1ac2ae4efe9548515f69472cfb",
+    "passed": 23,
+    "total": 23
+  },
+  "playMode": {
+    "job": "2a33547ae2094a1e843e13ce35386d0d",
+    "passed": 15,
+    "total": 15,
+    "durationSeconds": 53.5808614
+  },
+  "courtyard": {
+    "job": "c88285ba99354acda421a7010c0249ce",
+    "passed": 1,
+    "total": 1
+  },
+  "minimumZoomRed": {
+    "job": "03690755c90c45abbbc9479e6b3d616f",
+    "failed": 2,
+    "reason": "Existing wheel and pinch reached 0.6x; new minimum assertion expected1x."
+  },
+  "testNotes": [
+    "Initial EditMode filter used short class names, discovered0tests; rerun with qualified ClutterHunt.Tests names discovered and passed23.",
+    "One earlier development run had4 input/pick failures; unchanged code passed11 on diagnostic retry; final production removes obsolete below1x path and passes15 plus courtyard end-to-end1.",
+    "Touch contacts are injected into the real runtime adapter; HUD jitter is exercised through PointerInputModule.ProcessDrag. Physical-device multitouch has not been verified."
+  ],
+  "review": {
+    "reviewer": "/root/review_viewport",
+    "unresolvedImportantFindings": 0,
+    "resolutions": [
+      "HUD jitter retains normal click threshold.",
+      "Disable/re-enable composes and releases only the gesture gate.",
+      "Modal/focus/pause stops wheel interpolation immediately.",
+      "Held stationary contact across a modal requires all contacts up.",
+      "Final1x minimum removes below-default matte and viewport rect changes."
+    ]
+  },
+  "assets": {
+    "changedPositions": [
+      2,
+      3,
+      4
+    ],
+    "placements": 24,
+    "otherDefinitionFieldsIdentical": true,
+    "retainedHashesUnchanged": 1167,
+    "level01sha256": "5c60cf1c9d24dca28a651a29d595bcc8641bf0899119778f8f647b89d3ba2ffb",
+    "scenePrefabSerializedChanges": false
+  },
+  "validation": {
+    "conventions": "passed; pre-existing MenuNavigationSystem.Request ownership advisory",
+    "diffCheck": "passed",
+    "newCompileErrors": 0,
+    "consoleNote": "MCP WebSocket reconnect warning observed; no new compiler/gameplay error in final checks."
+  },
+  "performance": "Cached contact/raycast lists and dependencies; no recurring resource loading, new Canvas or persistent listeners. Zoom interpolates unscaled in existing layout component.",
+  "limitations": [
+    "Unity Editor rendered and contact-adapter validation; not a physical iPhone touch test.",
+    "No new iPhone model configuration or device simulator matrix claimed."
+  ]
+}

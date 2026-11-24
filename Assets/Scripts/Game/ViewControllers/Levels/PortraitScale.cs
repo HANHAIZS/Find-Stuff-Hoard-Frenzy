@@ -47,7 +47,7 @@ namespace ClutterHunt
             Refresh();
         }
 
-        private void LateUpdate() => Refresh();
+        private void LateUpdate(){Refresh();TickZoom(Time.unscaledDeltaTime);}
 
         private void Refresh()
         {
@@ -71,19 +71,20 @@ namespace ClutterHunt
             hud.localScale = new Vector3(scale, scale, 1f);
             hud.anchoredPosition = Vector2.up * ((safeSize.y - designSize.y * scale) * 0.5f);
 
-            var roomScale = RoomScale(viewport.size, artworkSize, designSize, scrolls);
+            baseRoomScale = RoomScale(viewport.size, artworkSize, designSize, scrolls);
+            var roomScale = baseRoomScale*zoomFactor;
             room.localScale = new Vector3(roomScale.x, roomScale.y, 1f);
             room.anchoredPosition = Vector2.up * verticalShift;
-            panLimit = scrolls ? HorizontalLimit(artworkSize.x, viewport.width / roomScale.x) : 0f;
-            board.anchoredPosition = Vector2.right * Mathf.Clamp(board.anchoredPosition.x, -panLimit, panLimit);
+            RecalculatePanLimit();
+            board.anchoredPosition = new Vector2(Mathf.Clamp(board.anchoredPosition.x, -panLimit, panLimit),board.anchoredPosition.y);
             UpdateBackground();
             FitBackdrop(backdrop);
             FitSettings();
             if(storageTray!=null)
             {
                 var floor=((RectTransform)room.parent).InverseTransformPoint(storageTray.TransformPoint(new Vector3(0,storageTray.rect.yMax,0))).y;
-                var clearanceShift=Mathf.Max(80f,floor+24f-lowestItemTop*roomScale.y);
-                var topLimit=RoomInputTop()-highestItemBottom*roomScale.y;
+                var clearanceShift=Mathf.Max(80f,floor+24f-lowestItemTop*baseRoomScale.y);
+                var topLimit=RoomInputTop()-highestItemBottom*baseRoomScale.y;
                 // The requested lift uses available play space; keep every upper item below the order HUD.
                 verticalShift=clearanceShift+Mathf.Min(additionalRoomLift,Mathf.Max(0f,topLimit-clearanceShift));
                 room.anchoredPosition=Vector2.up*verticalShift;
@@ -94,7 +95,7 @@ namespace ClutterHunt
 
         internal void PanTo(float position)
         {
-            var offset = new Vector2(Mathf.Clamp(position, -panLimit, panLimit), 0f);
+            var offset = new Vector2(Mathf.Clamp(position, -panLimit, panLimit), board.anchoredPosition.y);
             if (board.anchoredPosition == offset)
                 return;
             board.anchoredPosition = offset;

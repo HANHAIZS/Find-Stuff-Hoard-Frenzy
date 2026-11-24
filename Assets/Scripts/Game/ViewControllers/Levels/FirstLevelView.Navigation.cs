@@ -31,13 +31,13 @@ namespace ClutterHunt
         }
         private void OnApplicationFocus(bool focused)
         {
-            if (!focused) { SuspendIdleHint();TickLevelClock(false); }
+            if (!focused) { CancelViewportInput();SuspendIdleHint();TickLevelClock(false); }
             applicationFocused = focused;
             if (focused) TickLevelClock(true);
         }
         private void OnApplicationPause(bool paused)
         {
-            if (paused) { SuspendIdleHint();TickLevelClock(false); }
+            if (paused) { CancelViewportInput();SuspendIdleHint();TickLevelClock(false); }
             applicationPaused = paused;
             if (!paused) TickLevelClock(true);
             if (paused && model != null)
