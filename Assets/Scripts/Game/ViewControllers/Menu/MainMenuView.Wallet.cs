@@ -47,6 +47,7 @@ namespace ClutterHunt
         private void RenderEnergy(int value)
         {
             energyCountLabel.text=value.ToString(CultureInfo.InvariantCulture);
+            addEnergyButton.gameObject.SetActive(value<WalletSystem.MaxEnergy);
             RenderRecoveryCountdown();
         }
         private void RenderRecoveryCountdown()

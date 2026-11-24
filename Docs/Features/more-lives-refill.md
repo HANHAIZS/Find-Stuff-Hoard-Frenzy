@@ -15,7 +15,7 @@ Replace free wallet plus actions with Shop navigation and a supplied-art energy 
 
 ## User-visible behavior
 
-Coins plus opens the existing Shop page without granting coins. Energy plus opens More Lives at any remaining energy (0–5). Refill costs 900 coins and fills energy to 5/FULL; insufficient coins closes the modal and opens Shop without an insufficient-coins toast. Purchase success closes the modal without auto-starting a level. At full energy, show FULL and disable Refill without charging. Closing returns to the source page/round.
+Coins plus opens the existing Shop page without granting coins. Energy plus is hidden at 5/FULL and visible below 5; when visible it opens More Lives at the current remaining energy. Refill costs 900 coins and fills energy to 5/FULL; insufficient coins closes the modal and opens Shop without an insufficient-coins toast. Purchase success closes the modal without auto-starting a level. At full energy, show FULL and disable Refill without charging. Closing returns to the source page/round.
 
 Replace the presentation and purchase rule in the existing zero-energy popup too; zero-energy Play/replay/Continue still opens the same lazily loaded popup. Preserve its existing auto-dismiss after natural recovery from zero. The manually opened energy-plus popup remains open while its count/timer refresh. Countdown reads the same absolute deadline/WalletSystem as HOME and shows FULL at 5. Natural recovery remains one per 15 minutes.
 
@@ -75,3 +75,10 @@ Shop product/pricing/IAP changes, new energy capacity or recovery intervals, cha
 - Inspected final screenshots at [720×1560](../Evidence/more-lives-refill/MoreLives-720x1560.png) and [1080×1920](../Evidence/more-lives-refill/MoreLives-1080x1920.png); safe content/close/buy bounds, full-screen dim, real-pointer controls, visible labels and original source artwork verified in both menu and gameplay. Cream inset moved into the upper half and decorative rays contained inside it. No unrelated main-menu/navigation prefab geometry changed.
 - Project validator passed with the existing MenuNavigationSystem.Request ownership warning; C# source diff check passed and no new Unity compiler/project errors were found. The known Unity Test Framework 1.1.33 BackgroundWatcher null exception on Play Mode exit (PlaymodeLauncher.cs:113) remains unrelated to project code.
 - Read-only independent review found no new blocking defect. QA used MemorySaveStore and a deterministic clock, preserving actual-user balances. No new save schema, Foundation code, Canvas, generated artwork or Blender changes. Cached dependencies, one lazy instance/energy subscription, one-second updates and viewport-change-only fitting keep work bounded. No physical-device sweep, Player build or profiler measurement was performed.
+
+
+## Full energy plus visibility (2026-11-24)
+
+Hide only the HOME energy-add badge at 5/FULL; show it again immediately below 5. Initial load, purchase and passive recovery follow the observed wallet energy. Keep the heart/count/FULL label and coin plus unchanged. The existing hidden-button callback guard prevents stale clicks opening More Lives.
+
+Verified with 3/3 focused PlayMode tests (job f05a6ad510be4c6f953c139935a7348d): initial FULL hides the badge, purchase/passive recovery hide it, spending shows it again, stale hidden callbacks cannot reopen the popup, and existing countdown/Shop behavior remains. Real-pointer tests wait a rendered frame after badge reactivation for uGUI raycast registration. The first refresh occurred during Editor Play Mode and exposed stale hot-reload model references; fresh scene runs have no project errors. The preexisting Test Framework BackgroundWatcher exit exception remains. Project validator passes with its existing Request ownership warning; no prefab/art changes.

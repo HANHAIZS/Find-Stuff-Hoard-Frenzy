@@ -119,11 +119,12 @@ public sealed class EnergyShortagePopupPlayModeTests
     [UnityTest] public IEnumerator PlusRoutesShopAndManualRefillUsesLiveCountTimerAndFullGuard()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");for(var i=0;i<8;i++)yield return null;
+        Assert.That(Control("WalletHud/Energy/Add").gameObject.activeSelf,Is.False,"Full energy hides the add badge on initial load.");
         var coins=Wallet.Coins.Value;Click(Control("WalletHud/Coins/Add"));yield return new WaitForSecondsRealtime(.3f);
         Assert.That(Menu.Selected.Value,Is.EqualTo(MenuTab.Shop));Assert.That(Wallet.Coins.Value,Is.EqualTo(coins));
         Click(Control("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.3f);
         App.SendCommand<bool>(new SpendEnergyCommand());App.SendCommand<bool>(new SpendEnergyCommand());clock.Now=clock.Now.AddSeconds(65);
-        Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);var popup=Popup;var id=popup.GetInstanceID();
+        yield return null;Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);var popup=Popup;var id=popup.GetInstanceID();
         Assert.That(popup.transform.Find("PopupContent/TitleBar/Title").GetComponent<Text>().text,Is.EqualTo("More Lives"));
         Assert.That(popup.transform.Find("PopupContent/Inset/Heart/Count").GetComponent<Text>().text,Is.EqualTo("3"));
         Assert.That(popup.transform.Find("PopupContent/Inset/Timer/Value").GetComponent<Text>().text,Is.EqualTo("13:55"));
@@ -134,12 +135,10 @@ public sealed class EnergyShortagePopupPlayModeTests
         Assert.That(Wallet.Energy.Value,Is.EqualTo(5));Assert.That(Wallet.Coins.Value,Is.EqualTo(coins-900));
         yield return new WaitForSecondsRealtime(.2f);Assert.That(Menu.EnergyShortageOpen.Value,Is.False);
         Assert.That(Control("WalletHud/Energy/AmountPanel/Balance").GetComponent<Text>().text,Is.EqualTo("FULL"));
-        Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);Assert.That(Popup.GetInstanceID(),Is.EqualTo(id));
-        Assert.That(popup.transform.Find("PopupContent/Inset/Timer/Value").GetComponent<Text>().text,Is.EqualTo("FULL"));
-        Assert.That(popup.transform.Find("PopupContent/Buy").GetComponent<Button>().interactable,Is.False);
-        popup.transform.Find("PopupContent/Buy").GetComponent<Button>().onClick.Invoke();Assert.That(Wallet.Coins.Value,Is.EqualTo(coins-900));
-        Click(popup.transform.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(.2f);
-        App.SendCommand<bool>(new SpendEnergyCommand());Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);
+        var add=Control("WalletHud/Energy/Add");Assert.That(add.gameObject.activeInHierarchy,Is.False);
+        add.GetComponent<Button>().onClick.Invoke();Assert.That(popup.IsOpen,Is.False);Assert.That(Wallet.Coins.Value,Is.EqualTo(coins-900));
+        App.SendCommand<bool>(new SpendEnergyCommand());Assert.That(add.gameObject.activeInHierarchy,Is.True);
+        yield return null;Click(add);yield return new WaitForSecondsRealtime(.3f);Assert.That(Popup.GetInstanceID(),Is.EqualTo(id));
         Click(popup.transform.Find("PopupContent/Buy"));yield return new WaitForSecondsRealtime(.3f);
         Assert.That(Menu.Selected.Value,Is.EqualTo(MenuTab.Shop));Assert.That(Menu.EnergyShortageOpen.Value,Is.False);
         Assert.That(Wallet.Coins.Value,Is.EqualTo(coins-900));Assert.That(Wallet.Energy.Value,Is.EqualTo(4));Assert.That(Menu.Notice.Value,Is.Null.Or.Empty);
@@ -148,14 +147,16 @@ public sealed class EnergyShortagePopupPlayModeTests
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");for(var i=0;i<8;i++)yield return null;
         App.SendCommand<bool>(new SpendEnergyCommand());App.SendCommand<bool>(new SpendEnergyCommand());
-        Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);var popup=Popup;
+        yield return null;Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);var popup=Popup;
         clock.Now=clock.Now.AddMinutes(15);yield return new WaitForSecondsRealtime(1.1f);
         Assert.That(popup.IsOpen,Is.True);Assert.That(popup.transform.Find("PopupContent/Inset/Heart/Count").GetComponent<Text>().text,Is.EqualTo("4"));
         clock.Now=clock.Now.AddMinutes(15);yield return new WaitForSecondsRealtime(1.1f);
         Assert.That(popup.IsOpen,Is.True);Assert.That(popup.transform.Find("PopupContent/Inset/Timer/Value").GetComponent<Text>().text,Is.EqualTo("FULL"));
+        Assert.That(Control("WalletHud/Energy/Add").gameObject.activeInHierarchy,Is.False,"Natural recovery to full hides the add badge.");
+        Assert.That(popup.transform.Find("PopupContent/Buy").GetComponent<Button>().interactable,Is.False);
         Click(popup.transform.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(.2f);
         App.SendCommand<bool>(new SpendEnergyCommand());Wallet.Coins.Value=0;
-        Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);Click(popup.transform.Find("PopupContent/Buy"));
+        yield return null;Click(Control("WalletHud/Energy/Add"));yield return new WaitForSecondsRealtime(.3f);Click(popup.transform.Find("PopupContent/Buy"));
         UnityEngine.Object.FindObjectOfType<MainMenuView>().enabled=false;yield return new WaitForSecondsRealtime(.25f);
         Assert.That(Menu.Selected.Value,Is.EqualTo(MenuTab.Home));Assert.That(Menu.EnergyShortageOpen.Value,Is.False);
     }
