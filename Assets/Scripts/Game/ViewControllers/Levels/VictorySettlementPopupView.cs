@@ -88,7 +88,7 @@ namespace ClutterHunt
         private void Update() => RefreshInteraction();
         private void LateUpdate() { if (initialized) Fit(false); }
         internal void HideForOwner() { gameObject.SetActive(false); }
-        internal void ResetRound() { phase = 0; HideForOwner(); }
+        internal void ResetRound() { phase = 0; ResetCoinRewardPresentation(); HideForOwner(); }
         private void CancelEntrance()
         {
             if (entrance != null) StopCoroutine(entrance);

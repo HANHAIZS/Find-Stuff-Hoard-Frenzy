@@ -56,6 +56,26 @@ public sealed class VictorySettlementPlayModeTests
         var from=coins[0].rectTransform.anchoredPosition;yield return new WaitForSecondsRealtime(.12f);Assert.That(Vector2.Distance(coins[0].rectTransform.anchoredPosition,from),Is.GreaterThan(10f));
         yield return GameplayTestSupport.WaitForLevelReady(4,generation);Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));
     }
+    [UnityTest] public IEnumerator ReferenceCoinFeedbackPopsInPlaceThenFlipsAndSparklesOnArrival()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();wallet.Energy.Value=0;var before=wallet.Coins.Value;
+        Win(view);yield return null;var popup=Popup(view);Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
+        var effects=(RectTransform)popup.Find("Coin Reward Effects");var pile=(RectTransform)popup.Find("PopupContent/Settlement/Coins");var origin=(Vector2)effects.InverseTransformPoint(pile.TransformPoint(pile.rect.center));
+        Click(Continue(popup));yield return new WaitForSecondsRealtime(.22f);System.IO.Directory.CreateDirectory("/private/tmp/victory-coin-refinement");ScreenCapture.CaptureScreenshot("/private/tmp/victory-coin-refinement/pop.png");var captureStart=Time.realtimeSinceStartup;var capturedFlight=false;var capturedArrival=false;var coins=effects.GetComponentsInChildren<Image>();Assert.That(coins.Length,Is.GreaterThanOrEqualTo(5));
+        Assert.That(coins.Max(c=>Vector2.Distance(c.rectTransform.anchoredPosition,origin)),Is.LessThan(140f),"Coins first pop into a compact group near the reward, then launch.");
+        Assert.That(popup.Find("Wallet HUD/Balance").GetComponent<Text>().text,Is.EqualTo(before.ToString()));
+        var sawFlip=false;var sawBurst=false;var deadline=Time.realtimeSinceStartup+3f;
+        while(!ClutterHuntApp.Interface.GetModel<MenuModel>().EnergyShortageOpen.Value&&Time.realtimeSinceStartup<deadline)
+        {
+            foreach(var coin in effects.GetComponentsInChildren<Image>())if(Mathf.Abs(coin.rectTransform.localScale.x)<coin.rectTransform.localScale.y*.65f)sawFlip=true;
+            sawBurst|=effects.GetComponentsInChildren<Graphic>().Any(g=>g.GetType().Name=="CoinRewardBurstGraphic");
+            if(!capturedFlight&&Time.realtimeSinceStartup-captureStart>.3f){ScreenCapture.CaptureScreenshot("/private/tmp/victory-coin-refinement/flight.png");capturedFlight=true;}
+            if(!capturedArrival&&sawBurst&&Time.realtimeSinceStartup-captureStart>.57f){ScreenCapture.CaptureScreenshot("/private/tmp/victory-coin-refinement/arrival.png");capturedArrival=true;}
+            yield return null;
+        }
+        Assert.That(sawFlip,Is.True,"Flight includes visible coin turns.");Assert.That(sawBurst,Is.True,"Arrivals sparkle at the wallet target.");Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));
+        yield return null;Assert.That(effects.childCount,Is.Zero);
+    }
     [UnityTest] public IEnumerator InterruptingCoinCollectionKeepsTheSavedRewardAndReopeningCannotClaimAgain()
     {
         yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();wallet.Energy.Value=0;var before=wallet.Coins.Value;
@@ -128,9 +148,10 @@ public sealed class VictorySettlementPlayModeTests
         yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;
         var v=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;var w=app.GetModel<WalletModel>();w.Energy.Value=0;
         Win(v);yield return null;var p=Popup(v);Assert.That(p,Is.Not.Null,"Two-stage victory popup is missing.");Click(p.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
-        Click(Continue(p));yield return new WaitForSecondsRealtime(1.1f);
+        Click(Continue(p));var energyDeadline=Time.realtimeSinceStartup+3f;while(!app.GetModel<MenuModel>().EnergyShortageOpen.Value&&Time.realtimeSinceStartup<energyDeadline)yield return null;
         Assert.That(app.GetModel<MenuModel>().EnergyShortageOpen.Value,Is.True);Assert.That(p.gameObject.activeSelf,Is.True);
         var shortage=v.GetComponentsInChildren<EnergyShortagePopupView>(true).Single().transform;
+        var shortageMotion=shortage.GetComponent<UiPopupMotion>();while(shortageMotion.IsAnimating&&Time.realtimeSinceStartup<energyDeadline)yield return null;
         var close=shortage.GetComponentsInChildren<Button>(true).First(x=>x.name=="Close");Click(close.transform);yield return new WaitForSecondsRealtime(.25f);
         var beforeContinue=app.GetModel<LevelModel>().ReadyGeneration;w.Energy.Value=3;Click(Continue(p));Continue(p).GetComponent<Button>().onClick.Invoke();Assert.That(w.Energy.Value,Is.EqualTo(2));
         yield return GameplayTestSupport.WaitForLevelReady(4,beforeContinue);

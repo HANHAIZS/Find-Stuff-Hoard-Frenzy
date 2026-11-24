@@ -15,7 +15,7 @@ User requests a top-left coin destination in the victory interface and coin coll
 
 ## User-visible behavior
 
-Show the existing coin icon/current balance at the victory popup's safe top-left. Display30at the pile's lower right. First valid Continue saves a30coin reward once, then shows a short stream of small coins from the pile to the wallet icon, with balance count-up and icon pulse, then uses existing next-level navigation. Duplicate clicks and reopening do not grant again. Insufficient energy/navigation failure retain the earned reward and existing popup behavior; retry only navigates. Cancellation never rolls back an already saved reward. Fixed reward is independent of star rating.
+Show the existing coin icon/current balance at the victory popup's safe top-left. Display30at the pile's lower right. First valid Continue saves a30coin reward once, then shows six readable coins that pop into a compact cluster, briefly settle and flip while accelerating sequentially to the wallet, with arrival sparkles, stepped balance count-up and icon pulse, then uses existing next-level navigation. Duplicate clicks and reopening do not grant again. Insufficient energy/navigation failure retain the earned reward and existing popup behavior; retry only navigates. Cancellation never rolls back an already saved reward. Fixed reward is independent of star rating.
 
 ## Ownership and architecture
 
@@ -56,3 +56,17 @@ Focused EditMode claim/persistence tests; real pointer PlayMode effect/navigatio
 - Deferred minor robustness only: manually disabling just the popup while its owner stays enabled can retain the owner's reward-action guard. All supported hide/restart/navigation paths suspend through the owner and are covered. No ordinary UI path performs popup-only hide.
 
 See [final screenshot](../Evidence/victory-coin-reward/settlement.png).
+
+## Reference flight refinement (2026-11-24)
+
+User supplied /Users/zhangshuai/Movies/箭头37关超完整演示.mov, specifically3:07–3:09. Frame inspection shows a compact larger-coin group near the reward origin, a short pop/spread/settle, sequential accelerating upward collection with coin flips, then repeated bright sparkles at the HUD and stepped balance increase. Reproduce that movement in the existing victory screen rather than copying the reference game's immediate HOME navigation. Keep30coins/once, persistence, wallet target and current continue/energy behavior. Use six readable coins, a0.16sburst+0.12ssettle,0.075slaunchoffsets,0.45saccelerating flights and a short sparkle tail (approximately1.35soverall). No new art, Canvas or economy behavior. Tests should await actual completion/energy popup rather than rely on the old fixed0.8seffect.
+
+
+### Refinement verification
+
+- Movement regression first failed against the original immediate-flight effect: coins had moved 510.5 design units during the expected pop phase (job b5a2866d3f3241b6856b65fb2ce98f39). It now verifies compact spread, turning profiles, arrival glints, final balance and transient cleanup.
+- Final focused PlayMode: 18/18 passed (job d61629942b714c8eb0e351f4fbcf81f3), including reward/duplicate claims, interrupted collection, energy shortage/retry, next-level/final-level navigation, stars and popup layouts. The first run exposed a test clicking the shortage close button during its opening motion; the test now awaits UiPopupMotion completion before the real pointer click.
+- Reward EditMode: 5/5 passed (job 409d1e1563a54a209364f93c1f954efd), covering once-only credit, save failure/retry, stars/new round, overflow and observer reentrancy.
+- Visually inspected pop, flight and arrival Game View captures at 1080×1920. Arrival glints render over the wallet through the existing noninteractive effects root, which moves to the last sibling during collection; there are no Canvas or prefab changes. See [pop](../Evidence/victory-coin-refinement/pop.png) and [arrival](../Evidence/victory-coin-refinement/arrival.png).
+- Original pile/30 caption fades into the flying coins and stays consumed on retry or interrupted collection; a new round restores its visibility. Six temporary Images plus one procedural seven-glint Graphic are destroyed on completion/disable. Duration is approximately 1.365 seconds, using unscaled time. No per-frame resource loads, hierarchy searches or QFramework dependency resolution. Economy and navigation production code are unchanged.
+- Unity compiled with no new console errors; project validator passed with its existing MenuNavigationSystem.Request ownership warning. QA used isolated MemorySaveStore; no actual-user wallet changes. No hardware or Player-build verification performed.
