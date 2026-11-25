@@ -21,7 +21,7 @@ namespace ClutterHunt
         private void TickIdleHint(float deltaTime)
         {
             var active=isActiveAndEnabled&&IsReady&&ReferenceEquals(definition,model.Definition)&&model.Status==LevelStatus.Playing&&
-                !busy&&!FirstLevelTutorialActive&&!GameplayModalOpen&&!applicationPaused&&(Application.isEditor||applicationFocused)&&!dragPointer.HasValue&&!viewportHudBlocked&&!portraitScale.IsZooming;
+                !busy&&!FirstLevelTutorialActive&&!zoomTutorialRunning&&!GameplayModalOpen&&!applicationPaused&&(Application.isEditor||applicationFocused)&&!dragPointer.HasValue&&!viewportHudBlocked&&!portraitScale.IsZooming;
             if(!active){SuspendIdleHint();return;}
             if(!idleHintWasActive){idleHintWasActive=true;return;}
             idleHintElapsed=Mathf.Min(IdleHintDelay,idleHintElapsed+Mathf.Max(0,deltaTime));

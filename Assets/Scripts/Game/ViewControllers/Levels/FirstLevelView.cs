@@ -417,7 +417,8 @@ namespace ClutterHunt
                 portraitScale.PanTo(0);
             }
             BeginFirstLevelTutorial();
-            if (!FirstLevelTutorialActive) ShowNotice(horizontalRoom ? "Swipe to explore. Tap items to fill the boxes." : "Tap items to fill the boxes.");
+            BeginSecondLevelTutorial();
+            if (!FirstLevelTutorialActive && !zoomTutorialRunning) ShowNotice(horizontalRoom ? "Swipe to explore. Tap items to fill the boxes." : "Tap items to fill the boxes.");
         }
 
         private void ShowResult()

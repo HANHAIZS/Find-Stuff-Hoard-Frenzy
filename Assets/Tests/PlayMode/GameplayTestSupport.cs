@@ -33,7 +33,11 @@ public static class GameplayTestSupport
         yield return WaitForLevelReady(level,previous);
         // Existing feature fixtures exercise gameplay independently of the tutorial gate.
         if(!withTutorial)
-            typeof(FirstLevelView).GetMethod("EndFirstLevelTutorial",BindingFlags.Instance|BindingFlags.NonPublic)?.Invoke(Object.FindObjectOfType<FirstLevelView>(),null);
+        {
+            var view=Object.FindObjectOfType<FirstLevelView>();
+            typeof(FirstLevelView).GetMethod("EndFirstLevelTutorial",BindingFlags.Instance|BindingFlags.NonPublic)?.Invoke(view,null);
+            typeof(FirstLevelView).GetMethod("EndSecondLevelTutorial",BindingFlags.Instance|BindingFlags.NonPublic)?.Invoke(view,null);
+        }
     }
     public static IEnumerator WaitForLevelReady(int level,long afterGeneration=0)
     {

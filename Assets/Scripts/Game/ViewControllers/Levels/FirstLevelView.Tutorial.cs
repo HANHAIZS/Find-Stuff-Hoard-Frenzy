@@ -44,7 +44,7 @@ namespace ClutterHunt
         }
         private void HideFirstLevelTutorial()
         { if (tutorialRoot != null) tutorialRoot.gameObject.SetActive(false); }
-        private void LateUpdate() { TickFirstLevelTutorial(); }
+        private void LateUpdate() { TickFirstLevelTutorial(); TickSecondLevelTutorial(); }
         private Rect TutorialBounds(RectTransform source, RectTransform space, float padding)
         {
             source.GetWorldCorners(tutorialCorners);

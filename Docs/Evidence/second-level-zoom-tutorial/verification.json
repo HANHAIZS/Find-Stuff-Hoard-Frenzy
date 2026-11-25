@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-25",
+  "baseline": "a67e560",
+  "reference": {
+    "videoDurationSeconds": 6.22,
+    "inspectedSeconds": [
+      0,
+      3
+    ],
+    "samplingFPS": 4,
+    "dimensions": [
+      576,
+      1280
+    ],
+    "runtimeVideoImported": false
+  },
+  "red": {
+    "job": "11283b3d09a646e99e907d4195b83c87",
+    "failure": "Second-level animated zoom guide missing"
+  },
+  "regressionRun": {
+    "job": "314b330f615c4072ab879439a6c1e3d2",
+    "passed": 25,
+    "total": 25,
+    "failed": 0,
+    "durationSeconds": 91.8105138,
+    "classes": [
+      "SecondLevelZoomTutorialPlayModeTests",
+      "FirstLevelTutorialPlayModeTests",
+      "LevelViewportPlayModeTests",
+      "LevelCategoryFeedbackPlayModeTests"
+    ]
+  },
+  "finalAfterContinuousArrowEdges": {
+    "job": "06025175640c470f96307e5bf008a37a",
+    "passed": 5,
+    "total": 5,
+    "failed": 0,
+    "durationSeconds": 18.3806921,
+    "class": "SecondLevelZoomTutorialPlayModeTests"
+  },
+  "verified": [
+    "Actual raw-contact pinch changes zoom then dismisses guide",
+    "Editor wheel changes zoom then dismisses guide",
+    "Touch-down/pair translation/HUD contacts/clamped minimum zoom do not dismiss",
+    "Graphics do not intercept pointer rays",
+    "Unscaled articulated finger mesh changes while wrist, board and HUD stay fixed",
+    "Modal/pause/disable pending guide resumes, dismissed guide cannot revive thisround",
+    "Restart and next level2entry show guide again; level3does not",
+    "Three native portrait sizes keep guide within playable area",
+    "Native8phase captures exported to1.5sGIF, no simulated board zoom"
+  ],
+  "nativeSprite": {
+    "type": "Sprite",
+    "alpha": true,
+    "maxSize": 512,
+    "mipmaps": false,
+    "texture": [
+      512,
+      486
+    ],
+    "runtimeBytes": 223584
+  },
+  "screenshots": [
+    {
+      "viewport": "1170x2532",
+      "file": "guide-1170x2532-00.png",
+      "sha256": "a0309b323d8b08a5851a4db02eebcc922d9f5f8b09374e9eefd6ac8f18900907"
+    },
+    {
+      "viewport": "1284x2778",
+      "file": "guide-1284x2778-00.png",
+      "sha256": "5f8516be6fe2d8b85922a70aa4267b29fcc84e158c91d39155084193c1e596ff"
+    },
+    {
+      "viewport": "1179x2556",
+      "file": "guide-1179x2556-00.png",
+      "sha256": "54c1baf723c984d84b61f882cb8f79f8c3c145b5d07dd69f3ec193474cef0885"
+    }
+  ],
+  "review": "Read-only reviewer approved lifecycle/input/articulation/fallback; final arrow edge refinement also visually inspected",
+  "conventions": "Passed with pre-existing MenuNavigationSystem.Request advisory",
+  "console": "No new compiler errors; known Unity Test Framework1.1.33BackgroundWatcher teardown exception at PlaymodeLauncher.cs:113 is separate",
+  "notes": [
+    "Initial4test run passed2; test sampled an equal animation phase and omitted the existing extra touch release step. Fixed fixture sampling/release, then25cases passed.",
+    "Only procedural arrow edge continuity/rounded tail changed after25case run; all5guide tests revalidated and native captures regenerated."
+  ],
+  "limits": [
+    "No physical touch-device run or full Device Simulator preset sweep.",
+    "No mobile GPU/CPU profile performed; animation owns625handvertices and2small procedural arrow meshes while visible."
+  ]
+}

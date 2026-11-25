@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "prompt": "Create ONE transparent-background game UI sprite: a single white cartoon glove HAND demonstrating a two-finger pinch-to-zoom gesture. Reference image1 is POSE/ORIENTATION reference only: back of a right-hand glove, wrist toward bottom-right, palm toward viewer/back-of-hand visible, thumb extended toward the lower-left and index finger extended diagonally toward the upper-left, the thumb tip and index tip clearly separated in a loose open C shape; other three fingers tucked together on the right, soft readable finger folds. References2 and3 are MATERIAL/RENDERING references only: glossy rounded 3D toy-plastic casual puzzle game style with soft highlights and subtle cool-blue contact shadows. White/ivory glove, softly beveled puffy fingers, tasteful pale blue-gray edge shading and white specular highlights. No heavy black/brown outline. Fingers must be anatomically coherent: exactly one thumb, one extended index, the other three folded. One isolated hand only, front view matching the pose reference, fully visible short rounded cuff. IMPORTANT finger animation suitability: clean elongated index separated from thumb; keep index above central palm and thumb to the left with a clear transparent gap; palm and cuff form a compact fixed base. No arrows, no rings, no text, no symbols, no background, no floor/cast shadow, no skin, no tools, no extra hands. Generous transparent padding, centered complete silhouette, production-ready high quality mobile game sprite.",
+  "references": [
+    "/Users/zhangshuai/Library/Containers/com.tencent.qq/Data/Library/Application Support/QQ/nt_qq_43c3acdd9c806e11761329bb7fb482f3/nt_data/Pic/2026-11/Ori/add80ef88c12c6ac93c3cec95b4c3cdc.jpg",
+    "/Users/zhangshuai/Downloads/ChatGPT 图像 2026年11月20日 11_54_25 拷贝@2x.png",
+    "/Users/zhangshuai/Downloads/ChatGPT 图像 2026年11月19日 14_05_56 拷贝@2x.png"
+  ],
+  "source": "/Users/zhangshuai/.codex/generated_images/01a20db2-d408-79d1-be78-ca79e656a426/exec-50e09117-e637-429d-a20e-3b53e473d44d.png",
+  "asset": "Assets/Resources/Sprites/UI/Tutorial/ZoomHand.png",
+  "postprocessing": "Original generated PNG copied byte-identically; Sprite importer max512, alpha preserved; runtime mesh articulation only.",
+  "sha256": "eb4f090f010a663a8ab2f6c6ca7777d661e7a6adb24a5f40d2e7335fd81ea8dd"
+}
