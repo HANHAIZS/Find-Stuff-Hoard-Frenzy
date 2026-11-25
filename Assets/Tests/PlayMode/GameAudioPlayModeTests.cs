@@ -36,7 +36,7 @@ public sealed class GameAudioPlayModeTests
     private static IEnumerator Idle()
     {var deadline=Time.realtimeSinceStartup+5;while((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View)&&Time.realtimeSinceStartup<deadline)yield return null;Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View),Is.False);yield return null;}
     private static void StopEffects(){foreach(var name in new[]{"Correct Pickup","Stash Pickup","Basket Complete"})Source(name).Stop();}
-    private static int Pick(int? category=null,bool activeOnly=true)
+    private static int Pick(int? category=null,bool activeOnly=true,int? specificItem=null)
     {
         var view=View;var model=Model;var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(App.GetSystem<LevelSystem>());
         var remaining=typeof(LevelModel).GetProperty("RemainingItems",Private).GetValue(model,null);
@@ -44,7 +44,7 @@ public sealed class GameAudioPlayModeTests
         var active=Enumerable.Range(0,model.OrderSlotCount).Select(i=>model.OrderAt(i)?.category??-1).ToArray();
         for(var item=model.Definition.placements.Length-1;item>=0;item--)
         {
-            if(!model.HasItem(item))continue;var type=model.Definition.shapes[model.Definition.placements[item].shape].category;
+            if(!model.HasItem(item)||specificItem.HasValue&&item!=specificItem.Value)continue;var type=model.Definition.shapes[model.Definition.placements[item].shape].category;
             if(category.HasValue&&type!=category.Value||activeOnly&&!active.Contains(type))continue;
             if((bool)geometry.GetType().GetMethod("IsCovered").Invoke(geometry,new object[]{item,remaining}))continue;
             for(var y=1;y<8;y++)for(var x=1;x<8;x++)
@@ -87,10 +87,27 @@ public sealed class GameAudioPlayModeTests
     [UnityTest]public IEnumerator CompletingPrimaryAndAutomaticStashArrivalsEachPlayTheBoxCue()
     {
         yield return Load();var full=Source("Basket Complete");Assert.That(full.clip.name,Is.EqualTo("BasketComplete"));
-        for(var i=0;i<4;i++){Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));yield return Idle();}
-        Assert.That(Model.Stash.Count,Is.EqualTo(4));Assert.That(full.isPlaying,Is.False,"Filling temporary storage is not a completed receiving box.");
+        var cans=Model.Definition.orders.Single(order=>order.category==5).target;
+        var clearedBalls=0;var clearHat=true;
+        for(var attempt=0;Model.Stash.Count<cans&&attempt<30;attempt++)
+        {
+            var item=Pick(5,false);
+            if(item<0)
+            {
+                if(clearedBalls<3)
+                {
+                    var sprite=new[]{"236-1","236-5","236-6"}[clearedBalls];
+                    var ball=Enumerable.Range(0,Model.Definition.placements.Length).First(i=>Model.Definition.shapes[Model.Definition.placements[i].shape].sprite==sprite);
+                    item=Pick(236,true,ball);if(item>=0)clearedBalls++;
+                }
+                else{item=Pick(clearHat?11:59,true);clearHat=!clearHat;}
+            }
+            Assert.That(item,Is.GreaterThanOrEqualTo(0),"Expose waiting cans through real active-category pickups.");yield return Idle();
+            Assert.That(Model.Status,Is.EqualTo(LevelStatus.Playing));
+        }
+        Assert.That(Model.Stash.Count,Is.EqualTo(cans));Assert.That(full.isPlaying,Is.False,"Filling temporary storage is not a completed receiving box.");
         var transferred=false;
-        for(var attempt=0;attempt<12&&!transferred;attempt++)
+        for(var attempt=0;attempt<34&&!transferred;attempt++)
         {
             full.Stop();var before=Model.Stash.Count;Assert.That(Pick(),Is.GreaterThanOrEqualTo(0));Assert.That(full.isPlaying,Is.False,"Box cue must wait for arrival.");
             transferred=before>Model.Stash.Count;
@@ -99,7 +116,7 @@ public sealed class GameAudioPlayModeTests
                 var deadline=Time.realtimeSinceStartup+4;while(!full.isPlaying&&Time.realtimeSinceStartup<deadline)yield return null;
                 Assert.That(full.isPlaying,Is.True,"Primary completing arrival needs a cue.");full.Stop();
                 while(!full.isPlaying&&(bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View)&&Time.realtimeSinceStartup<deadline)yield return null;
-                Assert.That(full.isPlaying,Is.True,"The fourth automatic can completing the replacement order needs its own cue.");
+                Assert.That(full.isPlaying,Is.True,"The final automatic can completing the replacement order needs its own cue.");
             }
             yield return Idle();
         }

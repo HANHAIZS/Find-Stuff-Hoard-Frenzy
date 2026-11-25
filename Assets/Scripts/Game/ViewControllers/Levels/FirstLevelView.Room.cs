@@ -101,6 +101,7 @@ namespace ClutterHunt
             fly.localRotation = originalRotation;
             fly.localScale = originalScale;
             source.gameObject.SetActive(false);
+            SetCourtyardShadowVisible(pickup.Item, false);
 
             var check = matching ? PickupCheck(from + Vector2.up * 18, 1f) : null;
             collectionMark=check;

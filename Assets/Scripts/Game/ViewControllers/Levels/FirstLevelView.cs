@@ -224,6 +224,7 @@ namespace ClutterHunt
             {
                 var placement = definition.placements[i];
                 var sprite = sprites[definition.shapes[placement.shape].sprite];
+                BuildCourtyardShadow(i);
                 var image = Picture($"Item {i + 1:00} · {sprite.name}", board, sprite, placement.position,
                     sprite.rect.size, Color.white);
                 image.rectTransform.localScale = new Vector3(placement.scale.x, placement.scale.y, 1);
@@ -355,7 +356,10 @@ namespace ClutterHunt
         private void RenderState()
         {
             for (var i = 0; i < boardItems.Length; i++)
+            {
                 boardItems[i].gameObject.SetActive(model.HasItem(i));
+                SetCourtyardShadowVisible(i, model.HasItem(i));
+            }
             if (lockedOrder != null) lockedOrder.gameObject.SetActive(model.OrderSlotCount == LevelModel.OpenOrders);
             if (definition.tapToUnlockExtras && !modernStorage)
                 orderBoxes[LevelModel.OpenOrders].gameObject.SetActive(model.OrderSlotCount == LevelModel.MaxOpenOrders);

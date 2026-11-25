@@ -16,12 +16,86 @@ namespace ClutterHunt.Tests
             Assert.That(asset, Is.Not.Null);
             var level = EncryptedLevelReader.Read(asset.bytes);
             Assert.That(level.title, Is.EqualTo("Courtyard Cleanup"));
-            Assert.That(level.placements, Has.Length.EqualTo(24));
-            Assert.That(level.shapes, Has.Length.EqualTo(24));
-            Assert.That(level.orders.Select(order => order.target), Is.EqualTo(new[] { 4, 4, 4, 4, 4, 4 }));
+            Assert.That(level.placements, Has.Length.EqualTo(34));
+            Assert.That(level.shapes, Has.Length.EqualTo(34));
+            Assert.That(level.orders.Select(order => order.target), Is.EqualTo(new[] { 6, 6, 4, 6, 6, 6 }));
             var altered = (byte[])asset.bytes.Clone();
             altered[32] ^= 1;
             Assert.Throws<InvalidDataException>(() => EncryptedLevelReader.Read(altered));
+        }
+
+        [Test]
+        public void CourtyardHasRealLayeringUncoveredTutorialBallsAndUniqueSpriteBindings()
+        {
+            var presentation=AssetDatabase.LoadAssetAtPath<LevelPresentation>("Assets/Resources/Levels/Presentations/Level01.asset");
+            presentation.Validate(1);
+            Assert.That(presentation.itemSprites.Select(sprite=>sprite.name).Distinct().Count(),Is.EqualTo(presentation.itemSprites.Length));
+            var level=EncryptedLevelReader.Read(presentation.encryptedLevel.bytes);
+            foreach(var order in level.orders)
+                Assert.That(level.placements.Count(p=>level.shapes[p.shape].category==order.category),Is.EqualTo(order.target));
+            var type=typeof(LevelSystem).Assembly.GetType("ClutterHunt.BoardGeometry");
+            var geometry=Activator.CreateInstance(type,new object[]{level});var covered=type.GetMethod("IsCovered");
+            var all=Enumerable.Repeat(true,level.placements.Length).ToArray();
+            Assert.That(Enumerable.Range(0,all.Length).Count(i=>(bool)covered.Invoke(geometry,new object[]{i,all})),Is.GreaterThanOrEqualTo(10));
+            foreach(var ball in Enumerable.Range(0,all.Length).Where(i=>level.shapes[level.placements[i].shape].category==236))
+                Assert.That((bool)covered.Invoke(geometry,new object[]{ball,all}),Is.False,"Tutorial ball must be fully accessible: "+ball);
+            var samples=(int[][])type.GetField("coverSamples",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(geometry);
+            Assert.That(Enumerable.Range(0,samples.Length).Any(i=>samples[i].Any(j=>j>=0&&samples[j].Any(k=>k>=0))),Is.True,"At least one real three-layer chain must exist.");
+        }
+
+        [Test]
+        public void CourtyardOpaqueContactPointsBelongToExactlyOnePhysicalSupportSurface()
+        {
+            var level=EncryptedLevelReader.Read(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Levels/Level01.bytes").bytes);
+            var bench=new[]{0,1,2,6,11,12};var table=new[]{13,14,15,16};var chest=new[]{20,32};
+            var seat=new[]{new Vector2(40,785),new Vector2(365,648),new Vector2(505,698),new Vector2(143,840)};
+            var lid=new[]{new Vector2(590,1080),new Vector2(754,1040),new Vector2(910,1092),new Vector2(818,1168)};
+            for(var item=0;item<level.placements.Length;item++)
+            {
+                var p=level.placements[item];var rotation=Quaternion.Euler(0,0,p.angle);
+                var points=level.shapes[p.shape].rings.SelectMany(r=>r.points).Select(v=>p.position+(Vector2)(rotation*Vector2.Scale(v,p.scale))).ToArray();
+                var bottom=points.Min(v=>v.y);
+                foreach(var point in points.Where(v=>v.y<=bottom+2f))
+                {
+                var contact=new Vector2(point.x+455,864-point.y);
+                if(bench.Contains(item))Assert.That(Inside(seat,contact),Is.True,"Bench item crosses its supporting seat: "+item+" "+contact);
+                else if(table.Contains(item))Assert.That(Mathf.Pow((contact.x-730)/168,2)+Mathf.Pow((contact.y-545)/44,2),Is.LessThan(1f),"Table contact outside tabletop: "+item);
+                else if(chest.Contains(item))Assert.That(Inside(lid,contact),Is.True,"Chest contact outside lid: "+item);
+                else
+                {
+                    Assert.That(contact.y,Is.InRange(880f,1430f),"Floor contact: "+item);
+                    Assert.That(contact.x,Is.InRange(180f,680f),"Floor contact: "+item);
+                    Assert.That(Inside(lid,contact)||Inside(seat,contact),Is.False,"Object cannot use two surfaces: "+item);
+                }
+                }
+            }
+        }
+        [Test]
+        public void HatBrimsHaveACompleteSeatOrUnobstructedFloorFootprint()
+        {
+            var level=EncryptedLevelReader.Read(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Levels/Level01.bytes").bytes);
+            var type=typeof(LevelSystem).Assembly.GetType("ClutterHunt.BoardGeometry");var geometry=Activator.CreateInstance(type,new object[]{level});
+            var contains=type.GetMethod("Contains",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
+            var seat=new[]{new Vector2(40,785),new Vector2(365,648),new Vector2(505,698),new Vector2(143,840)};
+            foreach(var item in new[]{11,12,21,22,24})
+            {
+                var p=level.placements[item];var rotation=Quaternion.Euler(0,0,p.angle);
+                var points=level.shapes[p.shape].rings.SelectMany(r=>r.points).Select(v=>p.position+(Vector2)(rotation*Vector2.Scale(v,p.scale))).ToArray();
+                var bottom=points.Min(v=>v.y);var top=points.Max(v=>v.y);
+                foreach(var point in points.Where(v=>item>12||v.y<=bottom+(top-bottom)*.35f))
+                {
+                    if(item==11||item==12)Assert.That(Inside(seat,new Vector2(point.x+455,864-point.y)),Is.True,"Entire bench brim must fit seat: "+item+" "+new Vector2(point.x+455,864-point.y));
+                    else for(var below=0;below<item;below++)
+                        Assert.That((bool)contains.Invoke(geometry,new object[]{below,point}),Is.False,"Ground hat brim straddles another prop: "+item+" over "+below);
+                }
+            }
+        }
+        private static bool Inside(Vector2[] polygon,Vector2 point)
+        {
+            var inside=false;var previous=polygon[polygon.Length-1];
+            foreach(var current in polygon)
+            {if((previous.y>point.y)!=(current.y>point.y)&&point.x<(current.x-previous.x)*(point.y-previous.y)/(current.y-previous.y)+previous.x)inside=!inside;previous=current;}
+            return inside;
         }
 
         [TestCase(720f, 1560f)]

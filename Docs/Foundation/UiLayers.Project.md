@@ -197,3 +197,7 @@ FirstLevelView owns a scene-local Zoom Tutorial in existing Guides, with one tex
 ## Shop Bundles / Small Bundle (2026-11-25)
 
 The existing Pages-owned ShopScroll/Viewport/Offers now holds Bundles between StarterBundle and CoinOffers. New card art is decorative/noninteractive except the Small Bundle purchase button, which uses the same first-use/reused ShopPurchase popup and existing menu/terminal/loading/input gates. No Canvas/router/sorting owner or model state is added. Content height remains authored while width adapts and scroll clamps above fixed navigation. Existing MainMenuView binding owns the button listener and child lifetime; menu destruction reclaims them. See Docs/Features/shop-small-bundle.md.
+
+## Courtyard item contact shadows (2026-11-25)
+
+Only level1adds34texture-free noninteractive shadow Graphics directly in Board/Pages, each immediately before its associated item. They follow existing board pan/zoom, hide when that item starts pickup, restore from model state on restart/cancellation, and are reclaimed with Board. No additional Canvas, input surface, resource key, state or per-frame dependency search is added. See Docs/Features/first-level-layered-courtyard.md.

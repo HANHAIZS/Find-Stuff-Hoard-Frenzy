@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-25",
+  "items": 34,
+  "orders": [
+    6,
+    6,
+    4,
+    6,
+    6,
+    6
+  ],
+  "initiallyCovered": 17,
+  "supportSurfaces": {
+    "bench": 6,
+    "table": 4,
+    "chest": 2,
+    "paving": 22
+  },
+  "editMode": {
+    "job": "b62e29411721493fb285063940e6df8c",
+    "passed": 16,
+    "failed": 0
+  },
+  "playMode": {
+    "job": "476d5cb92e414acb8208b484e81c36fe",
+    "passed": 27,
+    "failed": 0
+  },
+  "portraitTutorialPixels": [
+    [
+      1170,
+      2532
+    ],
+    [
+      1284,
+      2778
+    ],
+    [
+      1179,
+      2556
+    ]
+  ],
+  "protectedHashCount": 828,
+  "authorizedChangedPaths": [
+    "Assets/Sprites/Level01/Courtyard.png"
+  ],
+  "review": "One Important actual-contour support finding fixed; RED tests6642992d1b7e46e5ad611006dfef649e, final16/16EditMode and27/27PlayMode green. Ground-hat full contour and bench brim tests cover final requested corrections.",
+  "physicalDevice": "Not tested"
+}

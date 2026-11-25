@@ -90,7 +90,7 @@ public sealed class SharedGameplayPlayModeTests
         Assert.That(Application.CanStreamedLevelBeLoaded("Gameplay"),Is.True,"Shared Gameplay is not installed.");
         yield return GameplayTestSupport.LoadLevel(1);
         var model=ClutterHuntApp.Interface.GetModel<LevelModel>();var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
-        Assert.That(model.Definition.title,Is.EqualTo("Courtyard Cleanup"));Assert.That(model.RemainingCount,Is.EqualTo(24));
+        Assert.That(model.Definition.title,Is.EqualTo("Courtyard Cleanup"));Assert.That(model.RemainingCount,Is.EqualTo(34));
         Assert.That(view.transform.Find("Study Background").GetComponent<RawImage>().texture.name,Is.EqualTo("Courtyard"));
         var first=model.ReadyGeneration;
         yield return GameplayTestSupport.LoadLevel(2);

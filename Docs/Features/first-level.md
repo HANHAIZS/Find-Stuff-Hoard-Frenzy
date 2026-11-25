@@ -11,7 +11,7 @@ updated: 2026-11-23
 
 ## Goal
 
-在 Unity 中离线游玩已批准的露天庭院第一关，24 个独立可点击物品、6 类各 4 件订单，沿用后续关卡的手绘美术和共享收纳流程。
+在 Unity 中离线游玩已批准的露天庭院第一关，34 个独立可点击物品；四个球，其余五类各六件订单，沿用后续关卡的手绘美术和共享收纳流程。
 
 ## User-visible behavior
 
@@ -152,3 +152,7 @@ Verified:5/5focused PlayMode tests passed (jobc5ac026649764a789dbd95c6a9974107,3
 On a real board click returning PickupStatus.Covered, shake that existing item horizontally in place for0.24unscaled seconds with6design-unit amplitude and decaying oscillation. Keep its original depth/rotation/scale and existing English notice. The item remains on the board; no stash/order/progress/energy changes and no global busy gate. Repeated blocked clicks restart from the canonical position, canceling the previous shake. Restore position on accepted pickup, replay, view disable/destruction and normal completion. Shared view applies to all seven levels. No art, scenes, prefabs, hardware haptics or extra resources.
 
 Verified: real-pointer blocked-item regression first failed with0movement (job76b230bb03bc4e13a56bf2c2e5c42501). After implementation,6/6focused PlayMode tests passed (job2301b7221f004bfdabe893ab620fe8ab,38.65s). New regression covers visible motion at timeScale0, repeated clicks, exact position restoration, unchanged remaining/stash/order counts, no busy gate, disable and replay cleanup. Existing actual pickup/category/full-tray, courtyard full playthrough and seven-level basket/replay checks remain green. Compile0errors; project validator passed with the existing nested Request heuristic warning; diff check passed. Changes:FirstLevelView.Room.cs owns one bounded coroutine/target reference, FirstLevelView.cs routes Covered and cancels before accepted collection/replay, FirstLevelView.Settings.cs cancels on disable. No assets, serialized references, new Resources loads or recurring dependency lookup. No device sweep or Player rebuild required for this scene-owned visual feedback.
+
+## Compact layered courtyard —2026-11-25
+
+Current content supersedes the historical24-item revision: approved compact background,34independent props, explicit seat/table/lid/paving support, whole-brim floor/bench hat checks and17initially blocked props. See [current spec](first-level-layered-courtyard.md) and [native evidence](../Evidence/first-level-layered-courtyard/README.md). Four-ball guide, shared HUD/game rules and level2–7 remain intact.
