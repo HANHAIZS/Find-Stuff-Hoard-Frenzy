@@ -236,6 +236,40 @@ public sealed class VictorySettlementPlayModeTests
             finally{gameType.GetProperty("selectedSizeIndex").SetValue(window,original,null);group.GetType().GetMethod("RemoveCustomSize").Invoke(group,new object[]{index});}
         }
     }
+    private static Mesh RayMesh(VictoryRaysGraphic ray)
+    {
+        var mesh=new Mesh();
+        using(var vertices=new VertexHelper())
+        {
+            typeof(VictoryRaysGraphic).GetMethod("OnPopulateMesh",Private|BindingFlags.DeclaredOnly).Invoke(ray,new object[]{vertices});
+            vertices.FillMesh(mesh);
+        }
+        return mesh;
+    }
+    [UnityTest] public IEnumerator RewardRaysFlowAndBreatheUnscaledWithoutMovingRewardsAndResetOnReopen()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+        Win(view);yield return null;var popup=Popup(view);Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(1.3f);
+        var stage=popup.Find("PopupContent/Settlement");var rays=new[]{stage.Find("StarRays").GetComponent<VictoryRaysGraphic>(),stage.Find("CoinRays").GetComponent<VictoryRaysGraphic>()};
+        var rewards=new[]{stage.Find("StarLeft"),stage.Find("StarCenter"),stage.Find("StarRight"),stage.Find("Coins"),stage.Find("Timer")};
+        var positions=rewards.Select(t=>t.localPosition).ToArray();var scales=rewards.Select(t=>t.localScale).ToArray();var colors=rays.Select(t=>t.color).ToArray();
+        var before=rays.Select(RayMesh).ToArray();Time.timeScale=0;yield return new WaitForSecondsRealtime(.75f);
+        for(var n=0;n<rays.Length;n++)
+        {
+            var after=RayMesh(rays[n]);var a=before[n];var b=after;
+            Assert.That(a.vertices.Length!=b.vertices.Length||a.vertices.Where((v,j)=>Vector3.Distance(v,b.vertices[j])>.2f).Any(),Is.True,"Ray angles must flow even at timeScale0.");
+            Assert.That(Mathf.Abs(a.colors32[0].a-b.colors32[0].a),Is.GreaterThan(1),"Ray brightness must breathe.");
+            if(n==0)Assert.That(b.vertices.All(v=>v.y>=-.001f),Is.True,"Gold rays remain above the plate center.");
+            Assert.That(rays[n].color,Is.EqualTo(colors[n]));Assert.That(rays[n].raycastTarget,Is.False);
+            UnityEngine.Object.Destroy(a);UnityEngine.Object.Destroy(b);
+        }
+        for(var n=0;n<rewards.Length;n++){Assert.That(rewards[n].localPosition,Is.EqualTo(positions[n]));Assert.That(rewards[n].localScale,Is.EqualTo(scales[n]));}
+        System.IO.Directory.CreateDirectory("/private/tmp/victory-dynamic-rays");
+        ScreenCapture.CaptureScreenshot("/private/tmp/victory-dynamic-rays/settlement.png");yield return new WaitForSecondsRealtime(.15f);
+        var clock=typeof(VictoryRaysGraphic).GetField("elapsed",Private);stage.gameObject.SetActive(false);var held=(float)clock.GetValue(rays[0]);yield return new WaitForSecondsRealtime(.2f);
+        Assert.That((float)clock.GetValue(rays[0]),Is.EqualTo(held));stage.gameObject.SetActive(true);
+        Assert.That((float)clock.GetValue(rays[0]),Is.EqualTo(0f));yield return null;Assert.That((float)clock.GetValue(rays[0]),Is.GreaterThan(0));
+    }
     [UnityTest] public IEnumerator DecorativeStarRaysProduceVisiblePixels()
     {
         yield return GameplayTestSupport.LoadLevel(3);for(var i=0;i<12;i++)yield return null;

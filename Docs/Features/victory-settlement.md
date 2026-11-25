@@ -4,7 +4,7 @@ title: Two-stage victory celebration and timed star settlement
 status: Verified
 owner: Project
 created: 2026-11-22
-updated: 2026-11-24
+updated: 2026-11-25
 ---
 
 # Two-stage victory celebration and timed star settlement
@@ -125,3 +125,15 @@ Verification: two focused regressions first failed on the old immediate scale1st
 User supplied a closer reference where gold fills meet the white frame inner wall. The earlier dark-blue-only contour fit retained a visible dark inset. Fit original gold PNG silhouettes against the supplied reference after plate registration; enlarge fills approximately5–6%and refine each center. Preserve original art/aspect, base/timer/mask and elastic animation. Validate exposed navy below0.3%of socket area, with up to8source pixels for the original inner-wall shadow transition, while preserving the white outer frame. Changes are limited to three authored RectTransforms and matching builder values; no scene or runtime logic changes.
 
 Verified: strengthened source-contour test observed old navy gap1.0554%and failed; corrected geometry and all11victory PlayMode tests passed, job260c9c11e3224758acccf192e3af228c. Fresh720×1560/1080×1920captures reviewed against the supplied reference. Only three position/size pairs in the prefab and builder changed; no runtime work, original-art or animation changes. [Reference refinement evidence](Evidence/victory-settlement/reference-refinement/README.md). Known test-runner exit exception is documented separately from project behavior in that record.
+
+
+## Animated reward rays (2026-11-24)
+
+Animate existing StarRays and CoinRays in VictoryRaysGraphic: unscaled slow angular flow (gold8degrees/sec, coin−13degrees/sec), subtle brightness breathing with distinct periods. Gold rays remain clipped to their authored upper semicircle; animate geometry, not star/coin/timer transforms. Preserve authored colors, sizes, sorting, raycast exclusion and original popup prefab/Resources key. No new art, Canvas, model mutation or asset loading. Only active visible ray components tick; disable stops updates and re-enable starts a fresh phase. Use existing popup visibility/owner lifecycle. Verify timeScale0, angular/alpha change, clipping, noninteractive behavior and reset, then existing victory/navigation/reward regression and native rendered captures.
+
+- [x] Unscaled angular/brightness motion for both rays with upper-half boundary preserved.
+- [x] Hide/reopen resets motion; no transform/color/input or asset changes.
+- [x] Native rendering, focused victory tests, compile and convention validation.
+
+
+Verified2026-11-25: existing14victory regression cases passed on unchanged production code; after fixing a test-only reflection overload, the new dynamic lifecycle/render test passed separately (job76f9941b9251406daf2b942818b90cb2). Screenshot reviewed, convention validation passes with the existing Request advisory, Console0errors, diff check passes. One broad retry was interrupted by assembly reload and is not counted as a full passing suite. Only VictoryRaysGraphic runtime and its focused test changed; no authored assets or Inspector work. [Dynamic-ray evidence](../Evidence/victory-dynamic-rays/README.md). Mobile GPU profiling remains unperformed.

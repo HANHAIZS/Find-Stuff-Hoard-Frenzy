@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-25",
+  "changedRuntime": "VictoryRaysGraphic.cs",
+  "starDegreesPerSecond": 8,
+  "coinDegreesPerSecond": -13,
+  "breathingPeriodsSeconds": [
+    3.8,
+    2.9
+  ],
+  "alphaMultiplierRange": [
+    0.84,
+    1.0
+  ],
+  "existingVictoryRegression": {
+    "job": "b24bb869834c4d63b08ba6f2fd75b626",
+    "existingCasesPassed": 14,
+    "newCaseInitialError": "AmbiguousMatchException in test-only reflection; fixed by DeclaredOnly"
+  },
+  "newDynamicCase": {
+    "job": "76f9941b9251406daf2b942818b90cb2",
+    "passed": 1,
+    "failed": 0,
+    "durationSeconds": 5.8570965,
+    "checks": [
+      "timeScale0 angular flow and brightness change",
+      "upper hemisphere clipping",
+      "unchanged reward transforms and authored colors",
+      "raycast exclusion",
+      "hidden clock stops; reopen resets and resumes"
+    ]
+  },
+  "interruptions": [
+    "Initial runs timed out entering PlayMode.",
+    "8d213c6e51714e708c6ac428bfbe29f3 interrupted by assembly reload; not counted as a passing full suite. Cleared orphaned runner state after stopping playback, then focused test passed.",
+    "CUA connection failed; native Unity tools completed verification."
+  ],
+  "validation": {
+    "foundation": "passed with pre-existing MenuNavigationSystem.Request warning",
+    "consoleErrors": 0,
+    "diffCheck": "passed"
+  },
+  "assets": "No prefab, scene, art or Resources changes; existing popup owns visibility.",
+  "performance": "Only two active small ray meshes rebuild per frame; no new Canvas, texture, material, resource lookup or subscription. No device GPU profiling performed."
+}
