@@ -24,13 +24,16 @@ public static class GameplayTestSupport
         var level=LevelCatalog.Number(scene);
         if(level>0)yield return LoadLevel(level);else yield return SceneManager.LoadSceneAsync(scene);
     }
-    public static IEnumerator LoadLevel(int level)
+    public static IEnumerator LoadLevel(int level,bool withTutorial=false)
     {
         var previous=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         var preview=typeof(FirstLevelView).GetProperty("EditorPreviewLevel",BindingFlags.Public|BindingFlags.Static);
         Assert.That(preview,Is.Not.Null);preview.SetValue(null,level,null);
         yield return SceneManager.LoadSceneAsync(LevelCatalog.GameplayScene);
         yield return WaitForLevelReady(level,previous);
+        // Existing feature fixtures exercise gameplay independently of the tutorial gate.
+        if(!withTutorial)
+            typeof(FirstLevelView).GetMethod("EndFirstLevelTutorial",BindingFlags.Instance|BindingFlags.NonPublic)?.Invoke(Object.FindObjectOfType<FirstLevelView>(),null);
     }
     public static IEnumerator WaitForLevelReady(int level,long afterGeneration=0)
     {

@@ -19,7 +19,7 @@ namespace ClutterHunt
         private Vector2 dragScreenOrigin;
         private bool ViewportPointerBlocked=>viewportHudBlocked||Input.touchCount>1;
         private bool ViewportCanInteract=>IsReady&&isActiveAndEnabled&&model!=null&&model.Status==LevelStatus.Playing&&
-            !busy&&!GameplayModalOpen&&!applicationPaused&&(Application.isEditor||applicationFocused);
+            !busy&&!FirstLevelTutorialActive&&!GameplayModalOpen&&!applicationPaused&&(Application.isEditor||applicationFocused);
         private void InitializeViewportInput(){viewportCanBegin=CanBeginViewportContact;portraitScale.SetZoomEligibility(()=>ViewportCanInteract);}
         private bool CanBeginViewportContact(Vector2 point)
         {

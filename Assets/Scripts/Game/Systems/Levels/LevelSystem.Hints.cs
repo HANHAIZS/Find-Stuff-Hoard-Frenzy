@@ -4,6 +4,14 @@ namespace ClutterHunt
 {
     public sealed partial class LevelSystem
     {
+        public bool CanCollectItemAt(int item, Vector2 position)
+        {
+            if (board == null || model.Status != LevelStatus.Playing || item < 0 || item >= model.Definition.placements.Length ||
+                !model.HasItem(item) || board.Hit(position, model.RemainingItems) != item || board.IsCovered(item, model.RemainingItems)) return false;
+            var category = Category(item);
+            for (var slot = 0; slot < model.OrderSlotCount; slot++) if (model.OrderAt(slot)?.category == category) return true;
+            return false;
+        }
         public CollectionHint FindCollectableHint(IReadOnlyList<Vector2> accessiblePoints)
         {
             if(board==null||model.Status!=LevelStatus.Playing||accessiblePoints==null)return new CollectionHint(-1,Vector2.zero);

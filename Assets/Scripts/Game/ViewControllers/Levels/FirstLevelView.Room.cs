@@ -45,7 +45,7 @@ namespace ClutterHunt
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (model == null || GameplayModalOpen || ViewportPointerBlocked ||
+            if (model == null || FirstLevelTutorialActive || GameplayModalOpen || ViewportPointerBlocked ||
                 eventData.button != PointerEventData.InputButton.Left)
                 return;
 

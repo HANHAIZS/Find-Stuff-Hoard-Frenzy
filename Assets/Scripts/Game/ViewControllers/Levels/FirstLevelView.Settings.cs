@@ -112,6 +112,7 @@ namespace ClutterHunt
 
         private void OnDisable()
         {
+            HideFirstLevelTutorial();
             CancelViewportInput();
             ResetIdleHint();
             TickLevelClock(false);

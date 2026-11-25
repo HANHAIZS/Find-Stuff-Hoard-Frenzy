@@ -203,7 +203,7 @@ namespace ClutterHunt
             hudInput = hud.gameObject.AddComponent<CanvasGroup>();
             panelInput = Layer("Panels", layerRoot, true).GetComponent<CanvasGroup>();
             popups = Layer("Popups", layerRoot, true);
-            Layer("Guides", layerRoot, false);
+            Layer("Guides", layerRoot, true);
             effects = Layer("Effects", layerRoot, false);
             var toasts = Layer("Toasts", layerRoot, false);
             Layer("Blockers", layerRoot, true);
@@ -324,6 +324,7 @@ namespace ClutterHunt
                     eventData.pressEventCamera, out var point))
                 return;
 
+            if (!TutorialCanCollect(point)) return;
             var pickup = this.SendCommand(new PickLevelItemCommand(point));
             if(pickup.Item>=0)ResetIdleHint();
             switch (pickup.Status)
@@ -415,7 +416,8 @@ namespace ClutterHunt
                 dragPointer = null;
                 portraitScale.PanTo(0);
             }
-            ShowNotice(horizontalRoom ? "Swipe to explore. Tap items to fill the boxes." : "Tap items to fill the boxes.");
+            BeginFirstLevelTutorial();
+            if (!FirstLevelTutorialActive) ShowNotice(horizontalRoom ? "Swipe to explore. Tap items to fill the boxes." : "Tap items to fill the boxes.");
         }
 
         private void ShowResult()

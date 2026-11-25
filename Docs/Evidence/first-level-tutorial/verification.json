@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-25",
+  "baseline": "25c7486",
+  "red": {
+    "job": "1d8bcee519d44870a0ec74a2e160df87",
+    "result": "1failed; missing spotlight guide"
+  },
+  "final": {
+    "job": "ebcf3b9afe104829979a2bf3ad27b41b",
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "durationSeconds": 121.6048399,
+    "classes": [
+      "FirstLevelTutorialPlayModeTests",
+      "CourtyardFirstLevelPlayModeTests",
+      "LevelViewportPlayModeTests",
+      "LevelCategoryFeedbackPlayModeTests",
+      "GameAudioPlayModeTests"
+    ]
+  },
+  "checks": [
+    "4distinct actual EventSystem ball clicks, start236-6, no stash items",
+    "other item/HUD clicks blocked, normal collection resumes afterwards",
+    "vertical-only unscaled white-arrow bob; zoom cannot start",
+    "modal/pause/disable resume without losing target",
+    "flight cancellation selects remaining ball without duplication",
+    "externally removed targets release guide",
+    "every entry/restart shows guide even after saved completion; later level no guide",
+    "native1170x2532,1284x2778,1179x2556renders: full-screen dim and undimmed target pixels"
+  ],
+  "screenshots": [
+    {
+      "viewport": "1170x2532",
+      "file": "guide-1170x2532.png",
+      "sha256": "c6fcdf296a14c13dc2983e2b1ae6b239e1e85748bbe483111f10785406164087"
+    },
+    {
+      "viewport": "1284x2778",
+      "file": "guide-1284x2778.png",
+      "sha256": "cd44c1492dcf44014ffeac4ed51ffcc873e0dc9e55bfeaac09e645ba05e5bc59"
+    },
+    {
+      "viewport": "1179x2556",
+      "file": "guide-1179x2556.png",
+      "sha256": "af59442c0e7f3628d3e4ccf566510d9ec975375239a87a848c764f11000acdcd"
+    }
+  ],
+  "nativeSprite": {
+    "key": "Sprites/UI/Tutorial/DownArrow",
+    "type": "Sprite",
+    "alphaIsTransparency": true,
+    "maxTextureSize": 512,
+    "mipmaps": false
+  },
+  "review": "Read-only reviewer approved original integration and final rounded/circular mask",
+  "conventions": "Passed; existing MenuNavigationSystem.Request advisory remains",
+  "console": "No new compiler errors; known Test Framework BackgroundWatcher teardown exception PlaymodeLauncher.cs:113 after tests",
+  "notes": [
+    "A compile-only test reflection access issue and Rect helper/type collision were fixed before final run. Empty/init-timeout runner jobs are not counted as tests.",
+    "First3case run passed2; corrected internal property reflection. First5case run passed4; screenshot threshold was comparing gamma instead of linear RGB; fixed calculation and waited for existing Spine entrance.",
+    "Legacy LoadLevel fixtures suppress presentation only unless withTutorial=true; actual gameplay data is unchanged."
+  ],
+  "limits": [
+    "Unity Editor native rendering/input verified; no physical iPhone or Android device run.",
+    "Portrait dimension checks are not a full Device Simulator notch/safe-area preset sweep."
+  ]
+}

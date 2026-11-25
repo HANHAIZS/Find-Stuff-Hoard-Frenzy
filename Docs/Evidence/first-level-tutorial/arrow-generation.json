@@ -1,0 +1,14 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "mode": "generate using style references",
+  "transparentBackground": true,
+  "prompt": "Create ONE production-ready mobile casual puzzle game tutorial arrow sprite, on truly transparent background. Reference images are STYLE REFERENCES ONLY: mimic their premium rounded glossy toy-plastic rendering, soft bevels, clear upper-left specular highlights and soft cool shading. The subject must be one simple chunky WHITE arrow pointing straight DOWN, front-facing orthographic, vertically symmetric, thick short straight shaft with rounded top and a broad triangular down arrowhead with rounded corners. White/ivory face with very pale ice-blue shadow along bevels, high contrast silhouette suitable for pointing at a teal ball on warm terracotta floor. No colored trim, no dark outline, no floor shadow, no objects, no labels/text, no clock/broom parts, no extra arrows, no hand, no glowing aura, no background. Center the arrow with generous fully transparent padding, entire arrow visible, approximately twice as tall as wide. Polished readable 3D cartoon game UI asset, not a flat vector icon.",
+  "references": [
+    "/Users/zhangshuai/Downloads/ChatGPT 图像 2026年11月19日 14_05_56 拷贝@2x.png",
+    "/Users/zhangshuai/Downloads/ChatGPT 图像 2026年11月20日 11_54_25 拷贝@2x.png"
+  ],
+  "source": "/Users/zhangshuai/.codex/generated_images/01a20db2-d408-79d1-be78-ca79e656a426/exec-e8785532-3c3f-4c0e-90c2-1fed2d2d61c9.png",
+  "asset": "Assets/Resources/Sprites/UI/Tutorial/DownArrow.png",
+  "sha256": "7de9b4f9a307b369c5007a97bd19059df74cf15d33dee2720dc80aa9975c7821",
+  "postprocessing": "Original PNG copied byte-identically; Unity TextureImporter Sprite/alpha, no mipmaps, max512."
+}
