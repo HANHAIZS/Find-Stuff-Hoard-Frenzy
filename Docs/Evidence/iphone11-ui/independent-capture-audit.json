@@ -1,0 +1,20 @@
+{
+  "nativeCaptureCounts": {
+    "AppleiPhone11": 28,
+    "AppleiPhone11Pro": 28,
+    "AppleiPhone11ProMax": 28
+  },
+  "dimensionMismatches": [],
+  "observedSafeRects": {
+    "Apple iPhone 11": [
+      "(x:0.00, y:68.00, width:828.00, height:1636.00)"
+    ],
+    "Apple iPhone 11 Pro": [
+      "(x:0.00, y:102.00, width:1125.00, height:2202.00)"
+    ],
+    "Apple iPhone 11 Pro Max": [
+      "(x:0.00, y:102.00, width:1242.00, height:2454.00)"
+    ]
+  },
+  "safeRectMismatches": []
+}

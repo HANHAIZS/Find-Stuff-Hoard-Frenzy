@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-25",
+  "totalProfiles": 15,
+  "added": [
+    "Apple iPhone 11",
+    "Apple iPhone 11 Pro",
+    "Apple iPhone 11 Pro Max"
+  ],
+  "nativeSweep": {
+    "job": "2cfe732ba6774cd2bcb2b8fc5fa91280",
+    "passed": 1,
+    "failed": 0,
+    "description": "three profiles, five main pages + Shop/Map top/bottom, eight popup families + victory celebration, seven level HUDs, two guides, Startup",
+    "capturesPerNewDevice": 28
+  },
+  "old12NativeNavigation": {
+    "job": "a8f521ec5a944bd3acfe05e04cc5dbc2",
+    "test": "ExistingTwelveProfilesKeepFixedNavigationAndRimClearance",
+    "passed": 1,
+    "failed": 0,
+    "profiles": 12
+  },
+  "uiRegression": {
+    "job": "d23c063abad9466396c5f87b6b3e249e",
+    "passed": 43,
+    "failed": 0
+  },
+  "combinedEditMode": {
+    "job": "38654bdfdb3e426da102210f55b8a04f",
+    "passed": 19,
+    "failed": 0,
+    "includes": "first-level16 + profile3"
+  },
+  "navigation": {
+    "normalHeight": 128,
+    "selectedHeight": 168,
+    "iconTopInsetBefore": 4,
+    "iconTopInsetNow": 12,
+    "hitRectAndWhiteEdge": "unchanged"
+  },
+  "original12ProfileChanges": [],
+  "review": "Approved; no Critical/Important findings. One Minor deferred automation assertion, with an independent current-run offline capture/safe-rect audit passing.",
+  "physicalDevice": "Unverified",
+  "knownTooling": "Unity Test Framework1.1.33 PlaymodeLauncher.cs:113 teardown NullReferenceException observed after successful PlayMode tests; no new project compilation errors.",
+  "fullPlayMode": {
+    "job": "95836dc5d9ca4ad8be11476cf6874dfe",
+    "total": 158,
+    "passed": 157,
+    "failed": 1,
+    "failure": "Courtyard full-flow case was interrupted by a background GameView frame/screenshot focus stall; no new runtime-code defect identified"
+  },
+  "focusIsolationRetest": {
+    "job": "954bbbfa9d5a4d54af38cfbbdea5a24e",
+    "passed": 9,
+    "failed": 0,
+    "change": "Removed incidental ScreenshotAsTexture/WaitForEndOfFrame from the business-flow case; explicitly focus render view. Dedicated Simulator capture remains."
+  },
+  "fullBatchRerun": "Not repeated after fixture-only correction; all other157cases passed unchanged, corrected full-flow plus its preceding bottom-HUD group passed9/9."
+}

@@ -31,7 +31,8 @@ public sealed class CourtyardFirstLevelPlayModeTests
         var size=Activator.CreateInstance(asm.GetType("UnityEditor.GameViewSize"),Enum.Parse(asm.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),720,1560,"Courtyard first level verification");
         group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{size});
         addedSize=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null)-1;
-        gt.GetProperty("selectedSizeIndex").SetValue(gameWindow,addedSize,null);gameWindow.Focus();gameWindow.Repaint();
+        gt.GetProperty("selectedSizeIndex").SetValue(gameWindow,addedSize,null);gameWindow.Show();gameWindow.Focus();
+        asm.GetType("UnityEditor.PlayModeView").GetMethod("SetFocus",BindingFlags.Static|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(gameWindow,new object[]{true});gameWindow.Repaint();
     }
     [UnityTearDown] public IEnumerator Cleanup()
     {
@@ -79,7 +80,7 @@ public sealed class CourtyardFirstLevelPlayModeTests
                 var screen=RectTransformUtility.WorldToScreenPoint(null,board.TransformPoint(local));
                 if(screen.x<1||screen.x>Screen.width-1||screen.y<1||screen.y>Screen.height-1)continue;
                 if(!(bool)typeof(FirstLevelView).GetMethod("CanUseBoard",Private).Invoke(view,new object[]{screen,null}))continue;
-                ClickScreen(screen,view.gameObject);Assert.That(model.HasItem(item),Is.False,"Visible courtyard item must respond to actual pointer click: "+item);return item;
+                ClickScreen(screen,view.gameObject);Assert.That(model.HasItem(item),Is.False,"Visible courtyard item must respond to actual pointer click: "+item+" busy="+typeof(FirstLevelView).GetField("busy",Private).GetValue(view)+" modal="+typeof(FirstLevelView).GetProperty("GameplayModalOpen",Private).GetValue(view,null)+" pointerBlocked="+typeof(FirstLevelView).GetProperty("ViewportPointerBlocked",Private).GetValue(view,null)+" touches="+Input.touchCount+" status="+model.Status);return item;
             }
         }
         return -1;
@@ -171,10 +172,6 @@ public sealed class CourtyardFirstLevelPlayModeTests
         Assert.That(model.Definition.title,Is.EqualTo("Courtyard Cleanup"));Assert.That(model.RemainingCount,Is.EqualTo(34));Assert.That(((Image[])typeof(FirstLevelView).GetField("boardItems",Private).GetValue(view)).Length,Is.EqualTo(34));
         Assert.That(view.transform.Find("Study Background").GetComponent<RawImage>().texture.name,Is.EqualTo("Courtyard"));
         Assert.That(Enumerable.Range(0,3).Select(i=>model.OrderAt(i).label),Is.EqualTo(new[]{"Paper Cups","Hats","Balls"}));
-        yield return new WaitForEndOfFrame();
-        var shot=ScreenCapture.CaptureScreenshotAsTexture();
-        System.IO.Directory.CreateDirectory("/private/tmp/courtyard-layered/captures");
-        System.IO.File.WriteAllBytes("/private/tmp/courtyard-layered/captures/gameplay-720x1560.png",shot.EncodeToPNG());UnityEngine.Object.Destroy(shot);
         var geometry=Geometry;var bounds=(Rect[])geometry.GetType().GetField("bounds",Private).GetValue(geometry);
         for(var i=0;i<bounds.Length;i++)
         {

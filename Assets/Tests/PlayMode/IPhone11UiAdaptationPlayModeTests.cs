@@ -1,0 +1,203 @@
+#if UNITY_EDITOR
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using ClutterHunt;
+using GameFoundation.Save;
+using NUnit.Framework;
+using QFramework;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+using UnityEngine.UI;
+
+public sealed class IPhone11UiAdaptationPlayModeTests
+{
+    private const BindingFlags Flags=BindingFlags.Instance|BindingFlags.Static|BindingFlags.Public|BindingFlags.NonPublic;
+    private const string Evidence="/private/tmp/iphone11-ui";
+    private object previous;private Action<ClutterHuntApp> patch;private bool background;
+    private EditorWindow simulator;private object simulatorMain;private PropertyInfo deviceIndex;private int previousDevice;
+    private Type playView;private UnityEngine.Object[] devices;
+    private readonly List<string> report=new List<string>();
+    private static FieldInfo AppField=>typeof(Architecture<ClutterHuntApp>).GetField("mArchitecture",Flags);
+    private static IArchitecture App=>ClutterHuntApp.Interface;
+    [SetUp]public void Setup()
+    {
+        previous=AppField.GetValue(null);patch=ClutterHuntApp.OnRegisterPatch;AppField.SetValue(null,null);
+        ClutterHuntApp.OnRegisterPatch=a=>a.RegisterUtility<ISaveStore>(new MemorySaveStore());
+        background=Application.runInBackground;Application.runInBackground=true;
+        var type=Type.GetType("UnityEditor.DeviceSimulation.SimulatorWindow, UnityEditor.DeviceSimulatorModule");Assert.That(type,Is.Not.Null);
+        simulator=EditorWindow.GetWindow(type);simulator.Show();simulatorMain=type.GetField("m_Main",Flags).GetValue(simulator);
+        deviceIndex=simulatorMain.GetType().GetProperty("deviceIndex",Flags);previousDevice=(int)deviceIndex.GetValue(simulatorMain,null);
+        devices=((Array)simulatorMain.GetType().GetProperty("devices",Flags).GetValue(simulatorMain,null)).Cast<UnityEngine.Object>().ToArray();
+        playView=typeof(Editor).Assembly.GetType("UnityEditor.PlayModeView");Directory.CreateDirectory(Evidence);
+    }
+    [UnityTearDown]public IEnumerator Cleanup()
+    {
+        File.WriteAllLines(Evidence+"/"+GetType().Name+"-"+report.Count+".txt",report);
+        var scene=SceneManager.GetActiveScene();var clean=SceneManager.CreateScene("iPhone UI cleanup");SceneManager.SetActiveScene(clean);
+        if(scene.IsValid()&&scene.isLoaded)yield return SceneManager.UnloadSceneAsync(scene);
+        var audio=GameObject.Find("Game Audio");if(audio!=null)UnityEngine.Object.Destroy(audio);yield return null;
+        if(simulatorMain!=null){deviceIndex.SetValue(simulatorMain,previousDevice,null);simulator.Repaint();}
+        AppField.SetValue(null,previous);ClutterHuntApp.OnRegisterPatch=patch;Application.runInBackground=background;
+    }
+    private void Device(string name)
+    {
+        var index=Array.FindIndex(devices,d=>d.name==name);Assert.That(index,Is.GreaterThanOrEqualTo(0),name);
+        deviceIndex.SetValue(simulatorMain,index,null);simulator.Focus();playView.GetMethod("SetFocus",Flags).Invoke(simulator,new object[]{true});simulator.Repaint();
+    }
+    private static Rect ScreenBounds(RectTransform rect)
+    {
+        var c=new Vector3[4];rect.GetWorldCorners(c);var min=Vector2.positiveInfinity;var max=Vector2.negativeInfinity;
+        foreach(var corner in c){var p=RectTransformUtility.WorldToScreenPoint(null,corner);min=Vector2.Min(min,p);max=Vector2.Max(max,p);}return Rect.MinMaxRect(min.x,min.y,max.x,max.y);
+    }
+    private void CheckButtons(Transform root,string label)
+    {
+        Canvas.ForceUpdateCanvases();var safe=UnityEngine.Device.Screen.safeArea;var screen=new Rect(0,0,UnityEngine.Device.Screen.width,UnityEngine.Device.Screen.height);
+        var checkedCount=0;
+        foreach(var button in root.GetComponentsInChildren<Button>(false))
+        {
+            if(button.name=="DimBackground")continue; // Full-screen dismiss surface is verified separately.
+            if(button.name.IndexOf("Developer",StringComparison.OrdinalIgnoreCase)>=0||button.GetComponentsInChildren<Text>().Any(t=>t.text=="DEV"))continue;
+            var bounds=ScreenBounds((RectTransform)button.transform);var visible=bounds;
+            foreach(var mask in button.GetComponentsInParent<RectMask2D>())
+            {
+                var clip=ScreenBounds(mask.rectTransform);visible=Rect.MinMaxRect(Mathf.Max(visible.xMin,clip.xMin),Mathf.Max(visible.yMin,clip.yMin),Mathf.Min(visible.xMax,clip.xMax),Mathf.Min(visible.yMax,clip.yMax));
+            }
+            if(visible.width<=1||visible.height<=1)continue;
+            Assert.That(visible.xMin,Is.GreaterThanOrEqualTo(screen.xMin-2),label+" left: "+button.name);
+            Assert.That(visible.xMax,Is.LessThanOrEqualTo(screen.xMax+2),label+" right: "+button.name);
+            var footer=root.GetComponent<FirstLevelView>()!=null&&(button.name.StartsWith("Tool ")||button.name=="Level Settings");
+            if(footer)
+            {
+                // Preserve the approved low circular row: its art may overlap the gesture inset.
+                Assert.That(bounds.yMin,Is.GreaterThanOrEqualTo(-2f),label+" physical floor: "+button.name);
+                Assert.That(bounds.center.y,Is.GreaterThan(safe.yMin),label+" center unsafe: "+button.name);
+                Assert.That(bounds.yMax-Mathf.Max(bounds.yMin,safe.yMin),Is.GreaterThan(bounds.height*.5f),label+" majority hit area: "+button.name);
+            }
+            else Assert.That(visible.yMin,Is.GreaterThanOrEqualTo(safe.yMin-2),label+" bottom unsafe: "+button.name);
+            Assert.That(visible.yMax,Is.LessThanOrEqualTo(safe.yMax+2),label+" top unsafe: "+button.name);checkedCount++;
+        }
+        report.Add(label+" | safe="+safe+" | visibleButtons="+checkedCount);
+    }
+    private void CheckNavigation(MainMenuView view,string label)
+    {
+        var pages=view.transform.Find("Content/Layers/Pages");var nav=pages.Find("SafeArea/Navigation");
+        var bar=(RectTransform)pages.Find("BottomBar");var frame=(RectTransform)nav.Find("SelectionFrame");
+        Assert.That(bar.rect.height,Is.EqualTo(128).Within(.1));Assert.That(frame.rect.height,Is.EqualTo(168).Within(.1));
+        Assert.That(ScreenBounds(bar).yMin,Is.EqualTo(0).Within(2));
+        foreach(var name in new[]{"Shop","Rank","Home","Team","Levels"})
+        {
+            var tab=(RectTransform)nav.Find(name+"Tab");var icon=(RectTransform)tab.Find("Icon");
+            Assert.That((ScreenBounds(tab).yMax-ScreenBounds(icon).yMax)/view.GetComponent<Canvas>().scaleFactor,Is.GreaterThanOrEqualTo(11.7f),label+" icon rim: "+name);
+        }
+        CheckButtons(view.transform,label);
+    }
+    private IEnumerator Capture(string device,string label)
+    {
+        simulator.Focus();playView.GetMethod("SetFocus",Flags).Invoke(simulator,new object[]{true});simulator.Repaint();yield return new WaitForEndOfFrame();yield return null;
+        var target=(Vector2)simulatorMain.GetType().GetProperty("targetSize",Flags).GetValue(simulatorMain,null);
+        var rt=(RenderTexture)playView.GetField("m_TargetTexture",Flags).GetValue(simulator);Assert.That(rt,Is.Not.Null);
+        Assert.That(rt.width,Is.EqualTo((int)target.x));Assert.That(rt.height,Is.EqualTo((int)target.y));
+        var old=RenderTexture.active;var texture=new Texture2D(rt.width,rt.height,TextureFormat.RGBA32,false);
+        try
+        {
+            RenderTexture.active=rt;texture.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);texture.Apply();
+            if(SystemInfo.graphicsUVStartsAtTop)
+            {
+                var pixels=texture.GetPixels32();for(var y=0;y<texture.height/2;y++)for(var x=0;x<texture.width;x++)
+                {var a=y*texture.width+x;var b=(texture.height-1-y)*texture.width+x;var pixel=pixels[a];pixels[a]=pixels[b];pixels[b]=pixel;}
+                texture.SetPixels32(pixels);texture.Apply();
+            }
+            File.WriteAllBytes(Evidence+"/"+device.Replace(" ","")+"-"+label+".jpg",texture.EncodeToJPG(85));
+            report.Add(device+" "+label+" | nativeRender="+rt.width+"x"+rt.height);
+        }
+        finally{RenderTexture.active=old;UnityEngine.Object.Destroy(texture);}
+    }
+    private IEnumerator PopupFamilies(string device,MainMenuView menu)
+    {
+        var host=menu.transform.Find("Content/Layers/Popups");Assert.That(host,Is.Not.Null);
+        foreach(var name in new[]{"SettingsPopup","EnergyShortagePopup","ShopPurchasePopup","LevelSettingsPopup","LevelQuitPopup","StorageFullFailurePopup","OutOfTimePopup","VictorySettlementPopup"})
+        {
+            var prefab=Resources.Load<GameObject>("Prefabs/UI/Popups/"+name);Assert.That(prefab,Is.Not.Null,name);
+            var instance=UnityEngine.Object.Instantiate(prefab,host,false);
+            try
+            {
+                var owner=instance.GetComponents<MonoBehaviour>().First(c=>c.GetType().Namespace=="ClutterHunt");
+                var initialize=owner.GetType().GetMethod("Initialize",Flags);Assert.That(initialize,Is.Not.Null,name);
+                var args=initialize.GetParameters().Select(p=>p.ParameterType==typeof(Func<bool>)?(object)new Func<bool>(()=>true):
+                    p.ParameterType==typeof(Action)?new Action(()=>{}):p.ParameterType==typeof(Action<string>)?(object)new Action<string>(_=>{}):null).ToArray();initialize.Invoke(owner,args);
+                if(name=="VictorySettlementPopup")
+                {owner.GetType().GetMethod("Show",Flags).Invoke(owner,new object[]{71d,3});yield return new WaitForSecondsRealtime(.2f);yield return Capture(device,"VictoryCelebration");owner.GetType().GetMethod("Advance",Flags).Invoke(owner,null);}
+                else owner.GetType().GetMethod("Open",Flags).Invoke(owner,new object[]{null});
+                yield return new WaitForSecondsRealtime(1.1f);CheckButtons(instance.transform,device+" "+name);yield return Capture(device,name);
+                var dim=instance.transform.Find("DimBackground");if(dim!=null)
+                {var bounds=ScreenBounds((RectTransform)dim);Assert.That(bounds.xMin,Is.LessThanOrEqualTo(1));Assert.That(bounds.yMin,Is.LessThanOrEqualTo(1));Assert.That(bounds.xMax,Is.GreaterThanOrEqualTo(UnityEngine.Device.Screen.width-1));Assert.That(bounds.yMax,Is.GreaterThanOrEqualTo(UnityEngine.Device.Screen.height-1));}
+            }
+            finally{UnityEngine.Object.Destroy(instance);}yield return null;
+        }
+    }
+    [UnityTest]public IEnumerator IPhone11FamilyFitsAllMainPagesPopupFamiliesAndSevenLevelHuds()
+    {
+        foreach(var device in new[]{"Apple iPhone 11","Apple iPhone 11 Pro","Apple iPhone 11 Pro Max"})
+        {
+            Device(device);yield return new WaitForSecondsRealtime(.5f);
+            yield return SceneManager.LoadSceneAsync("Startup");yield return new WaitForSecondsRealtime(.12f);yield return Capture(device,"Startup");yield return GameplayTestSupport.WaitForMenuReady();
+            var menu=UnityEngine.Object.FindObjectOfType<MainMenuView>();
+            foreach(var tab in new[]{"Home","Shop","Rank","Team","Levels","Home"})
+            {
+                menu.transform.Find("Content/Layers/Pages/SafeArea/Navigation/"+tab+"Tab").GetComponent<Button>().onClick.Invoke();
+                yield return new WaitForSecondsRealtime(.65f);CheckNavigation(menu,device+" "+tab);yield return Capture(device,tab=="Levels"?"Map":tab);
+                if(tab=="Shop"||tab=="Levels")
+                {
+                    foreach(var scroll in menu.GetComponentsInChildren<ScrollRect>(false).Where(s=>s.vertical))
+                    {
+                        var original=scroll.verticalNormalizedPosition;
+                        foreach(var end in new[]{0f,1f})
+                        {
+                            scroll.StopMovement();scroll.verticalNormalizedPosition=end;Canvas.ForceUpdateCanvases();yield return new WaitForSecondsRealtime(.15f);
+                            var viewport=ScreenBounds(scroll.viewport);var bar=ScreenBounds((RectTransform)menu.transform.Find("Content/Layers/Pages/BottomBar"));
+                            Assert.That(viewport.yMin,Is.GreaterThanOrEqualTo(bar.yMax-2f),"Scroll viewport stays above fixed navigation: "+tab);
+                            CheckButtons(menu.transform,device+" "+tab+" scroll="+end);yield return Capture(device,(tab=="Levels"?"Map":tab)+(end==0?"Bottom":"Top"));
+                        }
+                        scroll.verticalNormalizedPosition=original;
+                    }
+                }
+            }
+            yield return PopupFamilies(device,menu);
+            for(var level=1;level<=7;level++)
+            {
+                yield return GameplayTestSupport.LoadLevel(level);yield return new WaitForSecondsRealtime(.4f);
+                var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();CheckButtons(view.transform,device+" Gameplay"+level);
+                var hud=view.transform.Find("Safe Area/Layers/HUD");var bar=(RectTransform)hud.Find("Tool Navigation");
+                Assert.That(ScreenBounds(bar).yMin,Is.EqualTo(0).Within(2));var edge=ScreenBounds((RectTransform)bar.Find("Top Edge")).center.y;
+                var tray=ScreenBounds((RectTransform)typeof(FirstLevelView).GetField("storageTray",Flags).GetValue(view));
+                foreach(var control in Enumerable.Range(1,4).Select(i=>(RectTransform)bar.Find("Tool "+i)).Concat(new[]{(RectTransform)hud.Find("Level Settings")}))
+                {var bounds=ScreenBounds(control);Assert.That(bounds.center.y,Is.EqualTo(edge).Within(1));Assert.That(tray.yMin,Is.GreaterThan(bounds.yMax));}
+                yield return Capture(device,"Gameplay"+level);
+            }
+            foreach(var level in new[]{1,2})
+            {
+                yield return GameplayTestSupport.LoadLevel(level,true);yield return new WaitForSecondsRealtime(.5f);yield return Capture(device,"Tutorial"+level);
+                var guide=UnityEngine.Object.FindObjectOfType<FirstLevelView>().transform.Find("Safe Area/Layers/Guides/"+(level==1?"First Level Tutorial":"Zoom Tutorial"));
+                Assert.That(guide,Is.Not.Null);Assert.That(guide.gameObject.activeInHierarchy,Is.True);
+            }
+        }
+    }
+    [UnityTest]public IEnumerator ExistingTwelveProfilesKeepFixedNavigationAndRimClearance()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();
+        foreach(var device in new[]{"Apple iPhone 12","Apple iPhone 12 mini","Apple iPhone 12 Pro","Apple iPhone 12 Pro Max","Apple iPhone 13","Apple iPhone 13 mini","Apple iPhone 13 Pro","Apple iPhone 13 Pro Max","Apple iPhone 14","Apple iPhone 14 Plus","Apple iPhone 14 Pro","Apple iPhone 14 Pro Max"})
+        {
+            Device(device);yield return new WaitForSecondsRealtime(.5f);var menu=UnityEngine.Object.FindObjectOfType<MainMenuView>();
+            foreach(var tab in new[]{"Shop","Rank","Team","Levels","Home"})
+            {menu.transform.Find("Content/Layers/Pages/SafeArea/Navigation/"+tab+"Tab").GetComponent<Button>().onClick.Invoke();yield return new WaitForSecondsRealtime(.2f);}
+            yield return new WaitForSecondsRealtime(.3f);CheckNavigation(menu,device);yield return Capture(device,"Home");
+        }
+    }
+}
+#endif

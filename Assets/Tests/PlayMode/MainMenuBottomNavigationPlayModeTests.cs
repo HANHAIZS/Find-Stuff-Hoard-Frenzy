@@ -49,6 +49,7 @@ public sealed class MainMenuBottomNavigationPlayModeTests
             Assert.That(hit.xMin,Is.GreaterThanOrEqualTo(usable.xMin-.1f));Assert.That(hit.xMax,Is.LessThanOrEqualTo(usable.xMax+.1f));
             var icon=Bounds((RectTransform)tab.Find("Icon"),root);Assert.That(hit.Contains(icon.center),Is.True,"The visible icon center must belong to the safe touch target.");
             Assert.That(icon.yMax,Is.LessThanOrEqualTo(hit.yMax+.1f));
+            Assert.That(hit.yMax-icon.yMax,Is.GreaterThanOrEqualTo(11.8f),"Icons must leave visible breathing room below the upper white rim.");
         }
     }
     private static void Click(Transform control)

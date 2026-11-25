@@ -119,9 +119,9 @@ namespace ClutterHunt
                 rect.anchoredPosition = new Vector2(left, touchBottom);
                 var iconSize = Mathf.Lerp(inactiveIconSize, activeIconSize, value);
                 var iconOffset = Mathf.Lerp(20f, 40f, value);
-                // Compact visual spacing keeps the reference proportions; hitboxes reserve the full gesture inset.
+                // Leave clear space below the white upper rim while preserving the fixed surface and safe hitboxes.
                 var visualBottom = Mathf.Min(navigationSafeBottom, 24f) + 4f;
-                var contentScale = Mathf.Clamp01((panelHeight - visualBottom - 4f) / (iconOffset + iconSize));
+                var contentScale = Mathf.Clamp01((panelHeight - visualBottom - 12f) / (iconOffset + iconSize));
                 tab.icon.sizeDelta = Vector2.one * (iconSize * contentScale);
                 tab.icon.anchoredPosition = new Vector2(0f, visualBottom + iconOffset * contentScale - touchBottom);
                 navigationCaptions[i].anchoredPosition = captionPositions[i] + Vector2.up * (visualBottom - touchBottom);

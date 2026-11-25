@@ -1,0 +1,770 @@
+[
+  {
+    "file": "AppleiPhone11-EnergyShortagePopup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "527115af6b8ecc452094bc2f6731b02fda94b11290fadac6679beef56a0db17f"
+  },
+  {
+    "file": "AppleiPhone11-Gameplay1.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "901d837a8daad98e3696068a85ffa9b8815cac7861c059970215766c0c9a241d"
+  },
+  {
+    "file": "AppleiPhone11-Gameplay2.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "ef516a2b7aa587eddada790b87a9450857dfee0d067dcabc8ff8d509ada01db5"
+  },
+  {
+    "file": "AppleiPhone11-Gameplay3.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "0b0326796ea984b4c9af404ce6d697645b4b7759b0807263faecca54e233a8e5"
+  },
+  {
+    "file": "AppleiPhone11-Gameplay4.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "d94632aae1edbc47d9feddb713be43af8d2f96af668cd1902805049203819508"
+  },
+  {
+    "file": "AppleiPhone11-Gameplay5.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "50b66acd106430a808de184c9218da43ba04ccb8ffc37d2684fd6f071f4ad8c5"
+  },
+  {
+    "file": "AppleiPhone11-Gameplay6.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "b4cbfe06dcc85134707fd7f6a0ba09bc8f7decb7b4d4fee6c3cba98b33a52bfc"
+  },
+  {
+    "file": "AppleiPhone11-Gameplay7.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "7d99b20dbdd2d184f5e1776284eefff0d42faf19a5fd5ded485b41b1ba43cb15"
+  },
+  {
+    "file": "AppleiPhone11-Home.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "77cd65f27d98d07b23c61ed601909cfe5a32fa07ce0319eb800837ac35c8e5fb"
+  },
+  {
+    "file": "AppleiPhone11-LevelQuitPopup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "3dc502128a16913b4daa60fc0f9e5590dc80e4d6d58007a530cc366a55a34321"
+  },
+  {
+    "file": "AppleiPhone11-LevelSettingsPopup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "67af3000e2f8c5142d95cf766bf75594d7d9512a44833cf358a587a9e65043ac"
+  },
+  {
+    "file": "AppleiPhone11-Map.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "8595313e869ce3ad6628ce18d700a9d563daa8155d0f924c90fbc04e789875bd"
+  },
+  {
+    "file": "AppleiPhone11-MapBottom.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "8595313e869ce3ad6628ce18d700a9d563daa8155d0f924c90fbc04e789875bd"
+  },
+  {
+    "file": "AppleiPhone11-MapTop.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "339df2f7a31a3e171d3bd3f8635bb5f829de225bea3d7379590ae9223b1cacca"
+  },
+  {
+    "file": "AppleiPhone11-OutOfTimePopup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "abe252681b6c85168c5f8b4e82aa390a75784dca44db5fd1ae44c252d6a1415d"
+  },
+  {
+    "file": "AppleiPhone11-Rank.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "6dd84b63d754fb545aac3a6b8597498c627e8eab17525ed9ec494b2a04e3739d"
+  },
+  {
+    "file": "AppleiPhone11-SettingsPopup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "f8e3828da934c13a9d8ea07e9b5bd3310ee9e61d8281608e67e0b23fa33aa331"
+  },
+  {
+    "file": "AppleiPhone11-Shop.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "faafd813925b7f428d1991d4d58f35a71585c55011488b7647818f2a516917b8"
+  },
+  {
+    "file": "AppleiPhone11-ShopBottom.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "47cd67d1c6ae04c7fa010c558e49e33a54aa8e24a5e1ff75f29cbd2e9e4a29ac"
+  },
+  {
+    "file": "AppleiPhone11-ShopPurchasePopup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "1915f11f19effa36e4a2aed104f76366ccbac3a32bc7958fc7039908349f35ec"
+  },
+  {
+    "file": "AppleiPhone11-ShopTop.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "b0477461c5916a7a65fa121fc11598acaa67743b3e188cbf38de679ef3d9cc6a"
+  },
+  {
+    "file": "AppleiPhone11-Startup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "b2e1521eb05f52220222772779c79838a8a33f2896de12864f6e107950a4a88c"
+  },
+  {
+    "file": "AppleiPhone11-StorageFullFailurePopup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "5952cb7f3fc13a9283e42b8572640f0720a94d8b1bc2cd2c3e9a6eea6ac465d4"
+  },
+  {
+    "file": "AppleiPhone11-Team.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "d1fb391a9d499c7b10a435bd3d2094c230b823b3087e8e2c8e6b1da72e586229"
+  },
+  {
+    "file": "AppleiPhone11-Tutorial1.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "50da64127a069a018a7f48a2fe6ff01ca48fd9d18622e0fc747d931b82367843"
+  },
+  {
+    "file": "AppleiPhone11-Tutorial2.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "e58375792d09df0dd458b87f9df3936c92af86816aaac32776bd94d5301772eb"
+  },
+  {
+    "file": "AppleiPhone11-VictoryCelebration.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "40649046c05f0e6ebc36e5066ca2213a39ab7312ca59678c1f29edb1f3542f83"
+  },
+  {
+    "file": "AppleiPhone11-VictorySettlementPopup.jpg",
+    "pixels": [
+      828,
+      1792
+    ],
+    "sha256": "b5797907ede5316c5e9aa762662a5ca1892af3cddfd8b34a3c6ac22eff4e4228"
+  },
+  {
+    "file": "AppleiPhone11Pro-EnergyShortagePopup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "a4e988f735752df3a77ee05e87656e27d2d2c44147f655dc93f80bff0d662a7d"
+  },
+  {
+    "file": "AppleiPhone11Pro-Gameplay1.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "b0fbaf58148d15eef8e2dce28cebc711558f388d03ca0d01f699a235fab12267"
+  },
+  {
+    "file": "AppleiPhone11Pro-Gameplay2.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "2278e52c8e0c4345f72f1ef771979ac1106a0acd4cbab7fd7bb92907ad31351b"
+  },
+  {
+    "file": "AppleiPhone11Pro-Gameplay3.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "202d375c4aa0e839b95d9a977c41af7da0c9b36137710a5ace3cc8158a5b1854"
+  },
+  {
+    "file": "AppleiPhone11Pro-Gameplay4.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "530b43701eeb99a2c2d0faf1ed6d6fe16bf50da6438e31758c84a0b6cd8ae3ce"
+  },
+  {
+    "file": "AppleiPhone11Pro-Gameplay5.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "aa8340849d50d729322704c1ebce6917cf61c46249b54ea07a37aaad3a51935c"
+  },
+  {
+    "file": "AppleiPhone11Pro-Gameplay6.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "a1335e6e106b26c74fef40fffebaf7f43e896363fee4dea18846f57039882ee2"
+  },
+  {
+    "file": "AppleiPhone11Pro-Gameplay7.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "c44771a86da5e7f6b0868ad72a670c4d1d8df10327c97961bcd24e55b5c02a8e"
+  },
+  {
+    "file": "AppleiPhone11Pro-Home.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "f5a9b01de46fa85613179b7065535737b6bf77a1d4785c5580d21f9c1badf653"
+  },
+  {
+    "file": "AppleiPhone11Pro-LevelQuitPopup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "b0bc7bbfe948f7bf136300a1c1a4a41f45f7cfe4d80b156f40aa223a31eeb5ef"
+  },
+  {
+    "file": "AppleiPhone11Pro-LevelSettingsPopup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "c6e12493d18f6d03a8e403b8a0993a4b786bb3613c1c656c6811439d88605157"
+  },
+  {
+    "file": "AppleiPhone11Pro-Map.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "a3ea31d983e994b475829c256ca94ab1018be5780e57287a89a45801141416bd"
+  },
+  {
+    "file": "AppleiPhone11Pro-MapBottom.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "a3ea31d983e994b475829c256ca94ab1018be5780e57287a89a45801141416bd"
+  },
+  {
+    "file": "AppleiPhone11Pro-MapTop.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "8527cff97766d602ea624cc9a0b1437e15d3ef24d841e23eb43fc0a988c62575"
+  },
+  {
+    "file": "AppleiPhone11Pro-OutOfTimePopup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "1543c1d763c12146866ec953c9435221d351eae0a57610bb3090e94a26eba895"
+  },
+  {
+    "file": "AppleiPhone11Pro-Rank.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "213f2c900ba09e64eb40b060486ee7d4cb0d3c3ff48be437b2df9ca88158c19b"
+  },
+  {
+    "file": "AppleiPhone11Pro-SettingsPopup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "945011049fed5b642271ac27b11d03dec2df524c6c77985f2697d4470afba4b4"
+  },
+  {
+    "file": "AppleiPhone11Pro-Shop.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "848b6575a1b558715a476ccc27bd592ae46e9c1100c01415dc461585cc3fd0d4"
+  },
+  {
+    "file": "AppleiPhone11Pro-ShopBottom.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "6ecd6e9f481f2f96f6ed7e73c2b7bc1dc83bc105ba21602def67b4de5a1d2a8c"
+  },
+  {
+    "file": "AppleiPhone11Pro-ShopPurchasePopup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "25a1685c069d198125ef800477e618ffec362a5ef1017ccf89545e888c38f0a3"
+  },
+  {
+    "file": "AppleiPhone11Pro-ShopTop.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "ecb3582f494b5235b33e63857e6b42d2c10f061c7d310e0ca2d0c6e6a5c26b7b"
+  },
+  {
+    "file": "AppleiPhone11Pro-Startup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "9a23694b6c8831d5643c8c4d9bf006c3a30a4305944bd6d1fb5ee2ea3bd837ba"
+  },
+  {
+    "file": "AppleiPhone11Pro-StorageFullFailurePopup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "1e6b5121a9d7cab6c3837818981f9595d331b5835b523c0347852eee336969fe"
+  },
+  {
+    "file": "AppleiPhone11Pro-Team.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "da09163bd6217b9c83cea72b6bbcd8166cd610b3e81a750e011535901c7df8d3"
+  },
+  {
+    "file": "AppleiPhone11Pro-Tutorial1.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "1d53fdbae9c40cd364ae14fc38151ff3e7acffa072e75feeb3e2786408e49fe8"
+  },
+  {
+    "file": "AppleiPhone11Pro-Tutorial2.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "87f5664474ba3fdb05f7d355cfd5d583e453d33558775bc41f033a8ade27f771"
+  },
+  {
+    "file": "AppleiPhone11Pro-VictoryCelebration.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "5d796d636c377495e8853dbf666d3d40d38a55a617e9b691537a7ea36782df39"
+  },
+  {
+    "file": "AppleiPhone11Pro-VictorySettlementPopup.jpg",
+    "pixels": [
+      1125,
+      2436
+    ],
+    "sha256": "14b46babebff2ca36244c4a0cf8a8dafce3a6b6e9c94229352683b382669351e"
+  },
+  {
+    "file": "AppleiPhone11ProMax-EnergyShortagePopup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "237741b3201782c733d93a301ac6633de8bad50db532151e92c52ef2462f3c59"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Gameplay1.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "9f0aa35581b77558eff942e85fd68f3942a7d5376d0d7c3ff56f0556b7b6aee5"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Gameplay2.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "3515388865b37bfba28b44bbe4b394e8d31e52c57029bd446ad6891fda06e910"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Gameplay3.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "678410f3c192533e37d1caccb7c232680776f107eb69596514bf75092c0efd82"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Gameplay4.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "00de2aff7b970db753b644566066be32c1709c813871b8ee04d2cd82b65ea356"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Gameplay5.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "3fbb89e6f955e4b9329e669ceb4ec1c5c73917fcfefc4cbd9fa9477d8e168328"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Gameplay6.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "3fb938e356170bc79eb2ff6fa70464733a2869b22a82a2d03f8fc599dc02b7ab"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Gameplay7.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "e595d37212eb07a62c3460f4a52269c9a3ce9dbbad2cfe5ddbd30b9efeca30d5"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Home.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "d58540c8143b7bfd4e31d332b40d71302cbdbae3c0a9112ed4898d3c964efc8f"
+  },
+  {
+    "file": "AppleiPhone11ProMax-LevelQuitPopup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "e0dd762c5976ed65acf785c6865a31e633b954bf23bdc5f8ff8fa5488840c2b1"
+  },
+  {
+    "file": "AppleiPhone11ProMax-LevelSettingsPopup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "4a904412fc06171e0312b52875ef1a39800ff18f0c5795cc79b1b0207c385708"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Map.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "25a5af59130327bb4e395d0c7da37263d7c72738c4f10e8a3cc7f165e7f7b44c"
+  },
+  {
+    "file": "AppleiPhone11ProMax-MapBottom.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "25a5af59130327bb4e395d0c7da37263d7c72738c4f10e8a3cc7f165e7f7b44c"
+  },
+  {
+    "file": "AppleiPhone11ProMax-MapTop.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "c0333a1da2915b6a15c4dd5ea1148004597620c33a93ae7db65c1fc2d6b14a97"
+  },
+  {
+    "file": "AppleiPhone11ProMax-OutOfTimePopup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "fb4317236cc2eebbf9ee8e400fdfaed19b4e1ddd02feb604168f6f5bf808a780"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Rank.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "00a53c7284aab1da7e94f16027f3ff99bd2fefb3ee55600fa53b067a4d8a41fa"
+  },
+  {
+    "file": "AppleiPhone11ProMax-SettingsPopup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "53ec049fc9c471b4ed74551230b4cc6c97ad8f26c43583d20fd12712df9ae1c4"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Shop.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "bacc97dfd8f1a274bf8cf50113a1bf390dbc0c9a48aa037e521c37e73f43f678"
+  },
+  {
+    "file": "AppleiPhone11ProMax-ShopBottom.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "1a29dbff87bfe67adcb5f219ea8f5a393fa24aefa6f943851943cf16d26ab002"
+  },
+  {
+    "file": "AppleiPhone11ProMax-ShopPurchasePopup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "00f3d748399608fbb1d06c79dd2920a2b278ab2acdec352c7b38a9b97aac9a93"
+  },
+  {
+    "file": "AppleiPhone11ProMax-ShopTop.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "01ad9ecc5980dd8513a42dfbe956e5b60ac705a25817c596768c4af57747a6d0"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Startup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "1bfc3fc7096f8ccfdb3466368df9150af4d2c1c348390bd48cd2bc7f901c8b6a"
+  },
+  {
+    "file": "AppleiPhone11ProMax-StorageFullFailurePopup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "bedca5e742d30aa70fa5da31fefaa9ae92951c2cd7559ea5104bba23845e47ce"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Team.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "e5da9323758fb8d16b1951b55dba2e08bcc537c7c5b7ab8dbc0efa476cdcf5c9"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Tutorial1.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "2b275e61777cda733efd4cb4dce96275cf5f331a3edbab48e72988550a5933ef"
+  },
+  {
+    "file": "AppleiPhone11ProMax-Tutorial2.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "b4ce0923aa18e2a7d16cb46d6e3b2de0d54a4494248c9abb7fa4c3c5b9f131f4"
+  },
+  {
+    "file": "AppleiPhone11ProMax-VictoryCelebration.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "11b8b41bf6c2a3c2b1990d8415af09c8851a431999d4384945116544d854de9b"
+  },
+  {
+    "file": "AppleiPhone11ProMax-VictorySettlementPopup.jpg",
+    "pixels": [
+      1242,
+      2688
+    ],
+    "sha256": "703784eb56dc1211e7c8353c150d801447f9ea3964b51b245ae7a485bce3ebda"
+  },
+  {
+    "file": "AppleiPhone12-Home.jpg",
+    "pixels": [
+      1170,
+      2532
+    ],
+    "sha256": "37b8a9f8c2c076beda7929839b9d266d74ee2e51a1187e716a76db2298877454"
+  },
+  {
+    "file": "AppleiPhone12Pro-Home.jpg",
+    "pixels": [
+      1170,
+      2532
+    ],
+    "sha256": "3cdead255917661f1bba3c1fce8a22479f672dd3b2a76b1b93c35d55321d8bef"
+  },
+  {
+    "file": "AppleiPhone12ProMax-Home.jpg",
+    "pixels": [
+      1284,
+      2778
+    ],
+    "sha256": "44d9c35ad453eb1ee28f17a09767292fa5d2ccd6852de05a65939f319e24fdc6"
+  },
+  {
+    "file": "AppleiPhone12mini-Home.jpg",
+    "pixels": [
+      1080,
+      2338
+    ],
+    "sha256": "a95a91a0ea134613a563c31837615f8560ef4f204cdba029e7595e56bdb24840"
+  },
+  {
+    "file": "AppleiPhone13-Home.jpg",
+    "pixels": [
+      1170,
+      2532
+    ],
+    "sha256": "9d668db6a9f7725b441a524f716dead823e97133674b4f656345392d41f1ff3d"
+  },
+  {
+    "file": "AppleiPhone13Pro-Home.jpg",
+    "pixels": [
+      1170,
+      2532
+    ],
+    "sha256": "63f1bf7a047f068697adf54d9bb033432a14bff0677b49026756488be6e77a7c"
+  },
+  {
+    "file": "AppleiPhone13ProMax-Home.jpg",
+    "pixels": [
+      1284,
+      2778
+    ],
+    "sha256": "253825ac8214b5fa87059d11e10e5c448f30d33f59707e2d3196fdcdb1f35142"
+  },
+  {
+    "file": "AppleiPhone13mini-Home.jpg",
+    "pixels": [
+      1080,
+      2340
+    ],
+    "sha256": "83fe2c4e350ea1e0b93135de1c596c906483a73f2e46276cfc936f02c5b2915a"
+  },
+  {
+    "file": "AppleiPhone14-Home.jpg",
+    "pixels": [
+      1170,
+      2532
+    ],
+    "sha256": "1b1848bc481cd5368d860033945a946ad67d53fcaec4ca80bf61f2b451d2a9d4"
+  },
+  {
+    "file": "AppleiPhone14Plus-Home.jpg",
+    "pixels": [
+      1284,
+      2778
+    ],
+    "sha256": "44d9c35ad453eb1ee28f17a09767292fa5d2ccd6852de05a65939f319e24fdc6"
+  },
+  {
+    "file": "AppleiPhone14Pro-Home.jpg",
+    "pixels": [
+      1179,
+      2556
+    ],
+    "sha256": "1216c04eb8ad1adb42f081800a05900f480171af3ebdf5ce728feab47832b481"
+  },
+  {
+    "file": "AppleiPhone14ProMax-Home.jpg",
+    "pixels": [
+      1290,
+      2796
+    ],
+    "sha256": "009d88e9932d9fddfe49c9bf5917e46b584b3d66fea8bc22392095ce6a205c35"
+  }
+]

@@ -1,0 +1,162 @@
+Apple iPhone 11 Startup | nativeRender=828x1792
+Apple iPhone 11 Home | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=9
+Apple iPhone 11 Home | nativeRender=828x1792
+Apple iPhone 11 Shop | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=8
+Apple iPhone 11 Shop | nativeRender=828x1792
+Apple iPhone 11 Shop scroll=0 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=13
+Apple iPhone 11 ShopBottom | nativeRender=828x1792
+Apple iPhone 11 Shop scroll=1 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=8
+Apple iPhone 11 ShopTop | nativeRender=828x1792
+Apple iPhone 11 Rank | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Rank | nativeRender=828x1792
+Apple iPhone 11 Team | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Team | nativeRender=828x1792
+Apple iPhone 11 Levels | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Map | nativeRender=828x1792
+Apple iPhone 11 Levels scroll=0 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 MapBottom | nativeRender=828x1792
+Apple iPhone 11 Levels scroll=1 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 MapTop | nativeRender=828x1792
+Apple iPhone 11 Home | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=9
+Apple iPhone 11 Home | nativeRender=828x1792
+Apple iPhone 11 SettingsPopup | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=6
+Apple iPhone 11 SettingsPopup | nativeRender=828x1792
+Apple iPhone 11 EnergyShortagePopup | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=2
+Apple iPhone 11 EnergyShortagePopup | nativeRender=828x1792
+Apple iPhone 11 ShopPurchasePopup | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=2
+Apple iPhone 11 ShopPurchasePopup | nativeRender=828x1792
+Apple iPhone 11 LevelSettingsPopup | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 LevelSettingsPopup | nativeRender=828x1792
+Apple iPhone 11 LevelQuitPopup | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=2
+Apple iPhone 11 LevelQuitPopup | nativeRender=828x1792
+Apple iPhone 11 StorageFullFailurePopup | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=2
+Apple iPhone 11 StorageFullFailurePopup | nativeRender=828x1792
+Apple iPhone 11 OutOfTimePopup | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=2
+Apple iPhone 11 OutOfTimePopup | nativeRender=828x1792
+Apple iPhone 11 VictoryCelebration | nativeRender=828x1792
+Apple iPhone 11 VictorySettlementPopup | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=1
+Apple iPhone 11 VictorySettlementPopup | nativeRender=828x1792
+Apple iPhone 11 Gameplay1 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Gameplay1 | nativeRender=828x1792
+Apple iPhone 11 Gameplay2 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Gameplay2 | nativeRender=828x1792
+Apple iPhone 11 Gameplay3 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Gameplay3 | nativeRender=828x1792
+Apple iPhone 11 Gameplay4 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Gameplay4 | nativeRender=828x1792
+Apple iPhone 11 Gameplay5 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Gameplay5 | nativeRender=828x1792
+Apple iPhone 11 Gameplay6 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Gameplay6 | nativeRender=828x1792
+Apple iPhone 11 Gameplay7 | safe=(x:0.00, y:68.00, width:828.00, height:1636.00) | visibleButtons=5
+Apple iPhone 11 Gameplay7 | nativeRender=828x1792
+Apple iPhone 11 Tutorial1 | nativeRender=828x1792
+Apple iPhone 11 Tutorial2 | nativeRender=828x1792
+Apple iPhone 11 Pro Startup | nativeRender=1125x2436
+Apple iPhone 11 Pro Home | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=9
+Apple iPhone 11 Pro Home | nativeRender=1125x2436
+Apple iPhone 11 Pro Shop | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=8
+Apple iPhone 11 Pro Shop | nativeRender=1125x2436
+Apple iPhone 11 Pro Shop scroll=0 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=13
+Apple iPhone 11 Pro ShopBottom | nativeRender=1125x2436
+Apple iPhone 11 Pro Shop scroll=1 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=8
+Apple iPhone 11 Pro ShopTop | nativeRender=1125x2436
+Apple iPhone 11 Pro Rank | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Rank | nativeRender=1125x2436
+Apple iPhone 11 Pro Team | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Team | nativeRender=1125x2436
+Apple iPhone 11 Pro Levels | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Map | nativeRender=1125x2436
+Apple iPhone 11 Pro Levels scroll=0 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro MapBottom | nativeRender=1125x2436
+Apple iPhone 11 Pro Levels scroll=1 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro MapTop | nativeRender=1125x2436
+Apple iPhone 11 Pro Home | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=9
+Apple iPhone 11 Pro Home | nativeRender=1125x2436
+Apple iPhone 11 Pro SettingsPopup | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=6
+Apple iPhone 11 Pro SettingsPopup | nativeRender=1125x2436
+Apple iPhone 11 Pro EnergyShortagePopup | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=2
+Apple iPhone 11 Pro EnergyShortagePopup | nativeRender=1125x2436
+Apple iPhone 11 Pro ShopPurchasePopup | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=2
+Apple iPhone 11 Pro ShopPurchasePopup | nativeRender=1125x2436
+Apple iPhone 11 Pro LevelSettingsPopup | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro LevelSettingsPopup | nativeRender=1125x2436
+Apple iPhone 11 Pro LevelQuitPopup | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=2
+Apple iPhone 11 Pro LevelQuitPopup | nativeRender=1125x2436
+Apple iPhone 11 Pro StorageFullFailurePopup | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=2
+Apple iPhone 11 Pro StorageFullFailurePopup | nativeRender=1125x2436
+Apple iPhone 11 Pro OutOfTimePopup | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=2
+Apple iPhone 11 Pro OutOfTimePopup | nativeRender=1125x2436
+Apple iPhone 11 Pro VictoryCelebration | nativeRender=1125x2436
+Apple iPhone 11 Pro VictorySettlementPopup | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=1
+Apple iPhone 11 Pro VictorySettlementPopup | nativeRender=1125x2436
+Apple iPhone 11 Pro Gameplay1 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Gameplay1 | nativeRender=1125x2436
+Apple iPhone 11 Pro Gameplay2 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Gameplay2 | nativeRender=1125x2436
+Apple iPhone 11 Pro Gameplay3 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Gameplay3 | nativeRender=1125x2436
+Apple iPhone 11 Pro Gameplay4 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Gameplay4 | nativeRender=1125x2436
+Apple iPhone 11 Pro Gameplay5 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Gameplay5 | nativeRender=1125x2436
+Apple iPhone 11 Pro Gameplay6 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Gameplay6 | nativeRender=1125x2436
+Apple iPhone 11 Pro Gameplay7 | safe=(x:0.00, y:102.00, width:1125.00, height:2202.00) | visibleButtons=5
+Apple iPhone 11 Pro Gameplay7 | nativeRender=1125x2436
+Apple iPhone 11 Pro Tutorial1 | nativeRender=1125x2436
+Apple iPhone 11 Pro Tutorial2 | nativeRender=1125x2436
+Apple iPhone 11 Pro Max Startup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Home | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=9
+Apple iPhone 11 Pro Max Home | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Shop | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=8
+Apple iPhone 11 Pro Max Shop | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Shop scroll=0 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=13
+Apple iPhone 11 Pro Max ShopBottom | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Shop scroll=1 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=8
+Apple iPhone 11 Pro Max ShopTop | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Rank | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Rank | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Team | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Team | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Levels | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Map | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Levels scroll=0 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max MapBottom | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Levels scroll=1 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max MapTop | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Home | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=9
+Apple iPhone 11 Pro Max Home | nativeRender=1242x2688
+Apple iPhone 11 Pro Max SettingsPopup | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=6
+Apple iPhone 11 Pro Max SettingsPopup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max EnergyShortagePopup | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=2
+Apple iPhone 11 Pro Max EnergyShortagePopup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max ShopPurchasePopup | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=2
+Apple iPhone 11 Pro Max ShopPurchasePopup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max LevelSettingsPopup | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max LevelSettingsPopup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max LevelQuitPopup | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=2
+Apple iPhone 11 Pro Max LevelQuitPopup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max StorageFullFailurePopup | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=2
+Apple iPhone 11 Pro Max StorageFullFailurePopup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max OutOfTimePopup | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=2
+Apple iPhone 11 Pro Max OutOfTimePopup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max VictoryCelebration | nativeRender=1242x2688
+Apple iPhone 11 Pro Max VictorySettlementPopup | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=1
+Apple iPhone 11 Pro Max VictorySettlementPopup | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Gameplay1 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Gameplay1 | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Gameplay2 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Gameplay2 | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Gameplay3 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Gameplay3 | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Gameplay4 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Gameplay4 | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Gameplay5 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Gameplay5 | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Gameplay6 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Gameplay6 | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Gameplay7 | safe=(x:0.00, y:102.00, width:1242.00, height:2454.00) | visibleButtons=5
+Apple iPhone 11 Pro Max Gameplay7 | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Tutorial1 | nativeRender=1242x2688
+Apple iPhone 11 Pro Max Tutorial2 | nativeRender=1242x2688
