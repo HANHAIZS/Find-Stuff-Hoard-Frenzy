@@ -1,0 +1,22 @@
+{
+  "changedExistingObjects": [
+    "8783105586222367015",
+    "6039138181141950892"
+  ],
+  "addedObjects": 16,
+  "removedObjects": 0,
+  "sources": [
+    {
+      "file": "VictoryCharacters.webm",
+      "bytes": 1271889,
+      "sha256": "638fa3d9b5cc96aab57c9e28040969983be49bb3cfc426a2be80b65753975e71",
+      "byteIdentical": true
+    },
+    {
+      "file": "VictoryLogo.webm",
+      "bytes": 957246,
+      "sha256": "8ae799939bc562f6e59510d5f8d1276d48be9c17ba4084ddabf0c733696b1805",
+      "byteIdentical": true
+    }
+  ]
+}

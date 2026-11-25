@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-25",
+  "baseline": "92b02dc",
+  "playMode": {
+    "job": "48537aac19584870ab33a9df2d17b33b",
+    "passed": 18,
+    "total": 18,
+    "failed": 0,
+    "durationSeconds": 46.963253
+  },
+  "runtimeChecks": [
+    "both decoders advance while timeScale0",
+    "start-frame skew<=2frames",
+    "actual ARGB texture pixels contain transparent and opaque pixels",
+    "Logo final frame remains visible",
+    "Characters final frame is transparent",
+    "tap during preparation cannot restart video later",
+    "settlement stops players and releases render targets",
+    "pause/resume and owner disable/reopen",
+    "missing clip restores original logo and remains clickable",
+    "stars, rays, reward30once, coin feedback and Continue navigation regressions"
+  ],
+  "audioDecision": "Embedded tracks muted; existing victory music retained.",
+  "import": {
+    "originalFilesByteIdentical": true,
+    "transcode": true,
+    "codec": "H264",
+    "sourceHasAlpha": true,
+    "keepAlpha": true,
+    "importAudio": false
+  },
+  "prefabAudit": {
+    "changedExistingObjects": 2,
+    "newObjects": 16,
+    "removedObjects": 0,
+    "changedExistingScope": [
+      "VictorySettlementPopupView bindings",
+      "Celebration child list"
+    ]
+  },
+  "validation": {
+    "foundation": "passed with existing MenuNavigationSystem.Request advisory",
+    "newCompilerErrors": 0,
+    "popupProfile": "Two pre-existing root-child errors for Wallet HUD and Coin Reward Effects. These original objects are unchanged by the source-native audit. Video additions reside under PopupContent/Celebration.",
+    "console": "Known Unity Test Framework1.1.33 BackgroundWatcher teardown NullReference at PlaymodeLauncher.cs:113after successful tests, no gameplay stack."
+  },
+  "review": "/root/review_victory_video approved with no important findings.",
+  "limits": [
+    "Editor native playback verified; new video playback not tested on physical iPhone.",
+    "Render targets consume approximately15.8MiB at source dimensions plus native decoder buffers; released on settlement/hide.",
+    "No full iOS rebuild/device performance profile performed."
+  ],
+  "developmentNotes": [
+    "First broad run passed17of18. Immediate-click fixture ran before first UI input refresh. Corrected to next rendered frame and final18passed."
+  ]
+}

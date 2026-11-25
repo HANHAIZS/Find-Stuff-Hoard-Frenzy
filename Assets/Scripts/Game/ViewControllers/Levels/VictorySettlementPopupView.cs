@@ -46,6 +46,7 @@ namespace ClutterHunt
             starScales = new Vector3[stars.Length];
             for (var i=0;i<stars.Length;i++) starScales[i]=stars[i].rectTransform.localScale;
             InitializeCoinReward();
+            InitializeCelebrationVideo();
             initialized = true;
         }
         internal void Show(double seconds, int count)
@@ -63,13 +64,21 @@ namespace ClutterHunt
             CancelEntrance();
             if (phase==1)
                 for (var i=0;i<earnedStars;i++) stars[i].rectTransform.localScale=Vector3.zero;
-            if (first) entrance = StartCoroutine(Pop(celebration, true));
+            if (phase == 1)
+            {
+                if (!BeginCelebrationVideo())
+                {
+                    if (fallbackLogo != null) fallbackLogo.SetActive(true);
+                    if (first) entrance = StartCoroutine(Pop(celebration, true));
+                }
+            }
             RefreshInteraction();
         }
         private bool CanAct => initialized && isActiveAndEnabled && canAct != null && canAct();
         private void Advance()
         {
             if (!CanAct || phase != 1) return;
+            StopCelebrationVideo();
             CancelEntrance(); phase = 2; settlementFrame = Time.frameCount;
             celebration.gameObject.SetActive(false); settlement.gameObject.SetActive(true);
             entrance = StartCoroutine(Pop(settlement, false));
@@ -85,7 +94,7 @@ namespace ClutterHunt
             input.interactable = CanAct;
             continueButton.interactable = CanAct && phase == 2 && Time.frameCount > settlementFrame;
         }
-        private void Update() => RefreshInteraction();
+        private void Update() { RefreshInteraction(); TickCelebrationVideo(); }
         private void LateUpdate() { if (initialized) Fit(false); }
         internal void HideForOwner() { gameObject.SetActive(false); }
         internal void ResetRound() { phase = 0; ResetCoinRewardPresentation(); HideForOwner(); }
@@ -167,7 +176,7 @@ namespace ClutterHunt
             content.anchoredPosition = (lower + upper) * .5f;
             if(rewardWallet!=null)rewardWallet.anchoredPosition=new Vector2(lower.x+120f,upper.y-102f);
         }
-        private void OnDisable() { if (initialized) { CancelEntrance(); CancelStarEntrance(); CancelCoinReward(); } }
-        private void OnDestroy() { DisposeCoinReward(); continueAction = null; canAct = null; }
+        private void OnDisable() { if (initialized) { StopCelebrationVideo(); CancelEntrance(); CancelStarEntrance(); CancelCoinReward(); } }
+        private void OnDestroy() { DisposeCelebrationVideo(); DisposeCoinReward(); continueAction = null; canAct = null; }
     }
 }

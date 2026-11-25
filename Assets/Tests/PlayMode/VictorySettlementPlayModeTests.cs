@@ -13,6 +13,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 public sealed class VictorySettlementPlayModeTests
 {
@@ -128,9 +129,11 @@ public sealed class VictorySettlementPlayModeTests
         Assert.That(p.GetComponentsInChildren<Canvas>(true),Is.Empty);
         var effects=v.transform.Find("Safe Area/Layers/Effects");var confetti=effects.GetComponentsInChildren<Image>(true);
         Assert.That(confetti.Length,Is.EqualTo(160));Assert.That(confetti.All(x=>!x.raycastTarget),Is.True);
-        var elapsed=0f;var peak=0f;var shrink=2f;
-        while(elapsed<.75f){yield return null;elapsed+=Time.unscaledDeltaTime;var factor=p.Find("PopupContent/Celebration").localScale.x;peak=Mathf.Max(peak,factor);if(elapsed>.35f)shrink=Mathf.Min(shrink,factor);}
-        Assert.That(peak,Is.GreaterThan(1.1f));Assert.That(shrink,Is.LessThan(.99f));
+        yield return WaitForVideos(p);
+        var players=p.GetComponentsInChildren<VideoPlayer>(true);
+        Assert.That(players.Length,Is.EqualTo(2));
+        Assert.That(players.All(player=>player.frame>=4),Is.True);
+        Assert.That(p.Find("PopupContent/Celebration/Logo").gameObject.activeSelf,Is.False);
         Assert.That(p.Find("PopupContent/Celebration").localScale,Is.EqualTo(Vector3.one));
         Assert.That(confetti.Any(x=>x.gameObject.activeSelf&&x.color.a>0),Is.True);
         Click(p.Find("DimBackground"),new Vector2(20,Screen.height-20));
@@ -142,6 +145,67 @@ public sealed class VictorySettlementPlayModeTests
         Assert.That(p.Find("PopupContent/Settlement/Timer/Time").GetComponent<Text>().text,Is.EqualTo("1:11"));
         var id=p.GetInstanceID();v.enabled=false;yield return null;Assert.That(p.gameObject.activeSelf,Is.False);
         v.enabled=true;yield return null;Assert.That(Popup(v).GetInstanceID(),Is.EqualTo(id));Assert.That(p.Find("PopupContent/Settlement").gameObject.activeSelf,Is.True);
+    }
+    private static IEnumerator WaitForVideos(Transform popup)
+    {
+        var players=popup.GetComponentsInChildren<VideoPlayer>(true);var deadline=Time.realtimeSinceStartup+8f;
+        while(players.Any(player=>player.frame<4)&&Time.realtimeSinceStartup<deadline)yield return null;
+        Assert.That(players.All(player=>player.isPrepared&&player.frame>=4),Is.True,"Both celebration videos must decode and advance.");
+    }
+    [UnityTest] public IEnumerator SuppliedVideosCompositeAlphaUnscaledAndReleaseOnSettlement()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+        Time.timeScale=0;Win(view);yield return null;var popup=Popup(view);yield return WaitForVideos(popup);
+        var players=popup.GetComponentsInChildren<VideoPlayer>(true);Assert.That(Math.Abs(players[0].frame-players[1].frame),Is.LessThanOrEqualTo(2));
+        yield return new WaitForSecondsRealtime(.6f);
+        System.IO.Directory.CreateDirectory("/private/tmp/victory-video-analysis/runtime");
+        var textures=players.Select(player=>player.targetTexture).ToArray();
+        foreach(var player in players)
+        {
+            Assert.That(player.audioOutputMode,Is.EqualTo(VideoAudioOutputMode.None));
+            Assert.That(player.timeUpdateMode,Is.EqualTo(VideoTimeUpdateMode.UnscaledGameTime));
+            var rt=player.targetTexture;Assert.That(rt.IsCreated(),Is.True);var previous=RenderTexture.active;RenderTexture.active=rt;
+            var pixels=new Texture2D(rt.width,rt.height,TextureFormat.RGBA32,false);pixels.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);pixels.Apply();RenderTexture.active=previous;
+            var alpha=pixels.GetPixels32();Assert.That(alpha.Any(c=>c.a==0),Is.True,"Transparent pixels must survive native video decoding.");
+            Assert.That(alpha.Any(c=>c.a>240),Is.True,"The character/logo must remain visible over transparency.");
+            System.IO.File.WriteAllBytes("/private/tmp/victory-video-analysis/runtime/"+player.clip.name+".png",pixels.EncodeToPNG());UnityEngine.Object.Destroy(pixels);
+        }
+        ScreenCapture.CaptureScreenshot("/private/tmp/victory-video-analysis/runtime/combined.png");yield return new WaitForSecondsRealtime(2.5f);
+        foreach(var player in players)
+        {
+            Assert.That(player.isPlaying,Is.False,"Each clip plays once and holds its final frame.");
+            Assert.That(player.frame,Is.GreaterThanOrEqualTo((long)player.clip.frameCount-2));
+            var previous=RenderTexture.active;var rt=player.targetTexture;RenderTexture.active=rt;
+            var end=new Texture2D(rt.width,rt.height,TextureFormat.RGBA32,false);end.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);end.Apply();RenderTexture.active=previous;
+            var visible=end.GetPixels32().Count(c=>c.a>240);
+            Assert.That(visible,player.clip.name=="VictoryLogo"?Is.GreaterThan(100):Is.EqualTo(0));UnityEngine.Object.Destroy(end);
+        }
+        ScreenCapture.CaptureScreenshot("/private/tmp/victory-video-analysis/runtime/final-frame.png");yield return null;
+        Click(popup.Find("DimBackground"));yield return null;
+        Assert.That(players.All(player=>!player.isPlaying&&player.targetTexture==null),Is.True);
+        Assert.That(textures.All(texture=>!texture.IsCreated()),Is.True);
+        Assert.That(popup.Find("PopupContent/Settlement").gameObject.activeSelf,Is.True);
+    }
+    [UnityTest] public IEnumerator VideoPreparationCanBeSkippedAndOwnerPauseAndMissingClipRecover()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(view);yield return null;
+        var popup=Popup(view);var players=popup.GetComponentsInChildren<VideoPlayer>(true);yield return WaitForVideos(popup);
+        popup.SendMessage("OnApplicationPause",true);Assert.That(players.All(player=>!player.isPlaying&&player.targetTexture==null),Is.True);
+        popup.SendMessage("OnApplicationPause",false);yield return WaitForVideos(popup);
+        view.enabled=false;yield return null;Assert.That(players.All(player=>!player.isPlaying&&player.targetTexture==null),Is.True);
+        view.enabled=true;yield return null;yield return WaitForVideos(popup);
+        popup.GetComponent<VictorySettlementPopupView>().SendMessage("HideForOwner");yield return null;
+        players.First(player=>player.clip.name=="VictoryLogo").clip=null;
+        typeof(VictorySettlementPopupView).GetMethod("Show",Private).Invoke(popup.GetComponent<VictorySettlementPopupView>(),new object[]{71d,3});yield return null;
+        Assert.That(popup.Find("PopupContent/Celebration/Logo").gameObject.activeSelf,Is.True,"Missing video falls back to the original interactive logo.");
+        Click(popup.Find("DimBackground"));yield return null;Assert.That(popup.Find("PopupContent/Settlement").gameObject.activeSelf,Is.True);
+    }
+    [UnityTest] public IEnumerator TapDuringPreparationCancelsBothVideosWithoutLateRestart()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);Win(UnityEngine.Object.FindObjectOfType<FirstLevelView>());
+        var popup=Popup(UnityEngine.Object.FindObjectOfType<FirstLevelView>());yield return null;Click(popup.Find("DimBackground"));
+        yield return new WaitForSecondsRealtime(.5f);Assert.That(popup.Find("PopupContent/Settlement").gameObject.activeSelf,Is.True);
+        Assert.That(popup.GetComponentsInChildren<VideoPlayer>(true).All(player=>!player.isPlaying&&player.targetTexture==null),Is.True);
     }
     [UnityTest] public IEnumerator InsufficientEnergyKeepsSettlementThenContinueLoadsNextOnlyOnce()
     {

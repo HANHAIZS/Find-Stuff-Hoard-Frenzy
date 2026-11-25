@@ -177,3 +177,8 @@ FirstLevelView arbitrates board-origin contacts in existing Pages/Room/Board; Po
 ## Twenty-level Map page (2026-11-25)
 
 The existing Levels tab route/value4now presents Map inside the same Pages/SafeArea domain. One authored ScrollRect/RectMask2D contains six noninteractive decorative card subtrees, with original art and dynamic20-level progress text/fill. Only the viewport accepts scroll/drag; no card has a gameplay Button. Title and bottom navigation remain outside the clipped scroll host. MainMenuView caches ProgressModel and owns its existing subscription/unregister lifecycle; current-card focus updates on entry, resize and group change, preserving manual scroll for changes within a group. Existing page/modal/loading gates remain authoritative. No Canvas, popup, sorting owner or new Resources key is added. See Docs/Features/map-page.md.
+
+
+## Supplied victory celebration videos (2026-11-25)
+
+The existing VictorySettlementPopup owns two VideoPlayers and noninteractive RawImages under PopupContent/Celebration. Both prepare before simultaneous unscaled playback. Original source VideoClips are direct references loaded with the first-use popup. Video output uses two reusable ARGB targets, released on settlement/hide and destroyed with the owner. The completed Logo frame remains visible until the existing anywhere-tap handler advances. Preparation/error fallback restores the original logo. Existing victory music supplies audio. Current Popups, Effects and terminal-result input gates own sorting and navigation. No additional Canvas or popup router is added. See Docs/Features/victory-settlement.md and Docs/Evidence/victory-video-celebration.

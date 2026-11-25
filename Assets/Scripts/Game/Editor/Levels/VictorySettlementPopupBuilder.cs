@@ -4,11 +4,47 @@ using GameFoundation.UI.Editor;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Video;
 namespace ClutterHunt.Editor
 {
     public static class VictorySettlementPopupBuilder
     {
         public const string Path = "Assets/Resources/Prefabs/UI/Popups/VictorySettlementPopup.prefab";
+        public static void AuthorCelebrationVideo(GameObject root)
+        {
+            var celebration = root.transform.Find("PopupContent/Celebration");
+            if (celebration == null) throw new InvalidOperationException("Victory celebration host is missing.");
+            foreach (var name in new[] { "Logo Video", "Characters Video", "Video Players" })
+            {
+                var existing = celebration.Find(name);
+                if (existing != null) UnityEngine.Object.DestroyImmediate(existing.gameObject);
+            }
+            var players = new GameObject("Video Players");
+            players.transform.SetParent(celebration, false);
+            var binding = new SerializedObject(root.GetComponent<VictorySettlementPopupView>());
+            foreach (var name in new[] { "Characters", "Logo" })
+            {
+                var clip = AssetDatabase.LoadAssetAtPath<VideoClip>("Assets/Art/Video/Victory/Victory" + name + ".webm");
+                if (clip == null) throw new InvalidOperationException("Missing victory video: " + name);
+                var image = Rect(name + " Video", celebration,
+                    new Vector2(498, 498f * clip.height / clip.width), Vector2.zero).gameObject.AddComponent<RawImage>();
+                image.raycastTarget = false;
+                image.gameObject.SetActive(false);
+                var playerObject = new GameObject(name + " Player");
+                playerObject.transform.SetParent(players.transform, false);
+                var player = playerObject.AddComponent<VideoPlayer>();
+                player.clip = clip;
+                player.playOnAwake = false;
+                player.isLooping = false;
+                player.audioOutputMode = VideoAudioOutputMode.None;
+                player.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
+                var prefix = name == "Logo" ? "logo" : "characters";
+                binding.FindProperty(prefix + "Video").objectReferenceValue = player;
+                binding.FindProperty(prefix + "VideoImage").objectReferenceValue = image;
+            }
+            binding.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         private static RectTransform Rect(string name, Transform parent, Vector2 size, Vector2 position)
         {
             var r = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
@@ -129,6 +165,7 @@ namespace ClutterHunt.Editor
                 stars.GetArrayElementAtIndex(0).objectReferenceValue = left; stars.GetArrayElementAtIndex(1).objectReferenceValue = center; stars.GetArrayElementAtIndex(2).objectReferenceValue = right;
                 binding.ApplyModifiedPropertiesWithoutUndo(); settlement.gameObject.SetActive(false); root.SetActive(false);
                 AuthorCoinRewardUI(root);
+                AuthorCelebrationVideo(root);
                 PrefabUtility.SaveAsPrefabAsset(root,Path);
             }
             finally { UnityEngine.Object.DestroyImmediate(root); }
