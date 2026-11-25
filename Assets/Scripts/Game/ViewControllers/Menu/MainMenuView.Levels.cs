@@ -16,6 +16,7 @@ namespace ClutterHunt
         [SerializeField] private ScrollRect mapScroll;
         [SerializeField] private MapCardBinding[] mapCards;
         [SerializeField] private Sprite mapRibbonActive,mapRibbonLocked,mapFrameActive,mapFrameLocked,mapHouseMessy,mapHouseClean;
+        private const float MapCardGap = 28f;
         private float levelsAuthoredBarHeight,mapCardHeight,mapStride,mapContentHeight;
         private int focusedMap=-1;
         private bool mapFocusPending;
@@ -60,8 +61,8 @@ namespace ClutterHunt
             var scroll=(RectTransform)mapScroll.transform;var parent=(RectTransform)scroll.parent;
             var navTop=parent.InverseTransformPoint(navigation.TransformPoint(new Vector2(0,selectedHeight+16))).y;
             scroll.offsetMin=new Vector2(0,Mathf.Max(0,navTop-parent.rect.yMin));scroll.offsetMax=new Vector2(0,-244);
-            var scale=Mathf.Max(.1f,(scroll.rect.width-20)/696f);mapCardHeight=556*scale;mapStride=mapCardHeight+56*scale;
-            mapContentHeight=40+mapCards.Length*mapCardHeight+(mapCards.Length-1)*56*scale;
+            var scale=Mathf.Max(.1f,(scroll.rect.width-20)/696f);mapCardHeight=556*scale;var gap=MapCardGap*scale;mapStride=mapCardHeight+gap;
+            mapContentHeight=40+mapCards.Length*mapCardHeight+(mapCards.Length-1)*gap;
             mapScroll.content.sizeDelta=new Vector2(0,mapContentHeight);
             for(var i=0;i<mapCards.Length;i++)
             {

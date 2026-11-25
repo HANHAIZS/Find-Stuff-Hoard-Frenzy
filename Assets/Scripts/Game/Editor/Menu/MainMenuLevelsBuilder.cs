@@ -3,6 +3,7 @@ using System.IO;
 using GameFoundation.UI;
 using GameFoundation.UI.Editor;
 using UnityEditor;
+using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UI;
 namespace ClutterHunt.Editor
@@ -34,6 +35,56 @@ namespace ClutterHunt.Editor
             t.text=value;t.fontSize=size;t.color=Color.white;t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;t.horizontalOverflow=HorizontalWrapMode.Wrap;t.verticalOverflow=VerticalWrapMode.Truncate;
             var outline=t.gameObject.AddComponent<Outline>();outline.effectColor=new Color32(112,48,9,255);outline.effectDistance=new Vector2(2,-2);return t;
         }
+        private static void StyleRibbonTitle(Text title)
+        {
+            const float availableWidth = 496f;
+            title.rectTransform.sizeDelta = new Vector2(availableWidth, 116f);
+            title.rectTransform.anchoredPosition = new Vector2(0f, 38f);
+            title.resizeTextForBestFit = false;
+            title.horizontalOverflow = HorizontalWrapMode.Overflow;
+            title.verticalOverflow = VerticalWrapMode.Overflow;
+            title.fontSize = 56;
+            while (title.fontSize > 1 && title.preferredWidth > availableWidth)
+                title.fontSize--;
+
+            var outline = title.GetComponent<Outline>();
+            outline.effectColor = new Color32(178, 62, 4, 255);
+            outline.effectDistance = new Vector2(3.5f, -3.5f);
+            if (title.GetComponent<MapRibbonTitleCurve>() == null)
+            {
+                var curve = title.gameObject.AddComponent<MapRibbonTitleCurve>();
+                // Curve the original glyph quads before Outline expands them.
+                ComponentUtility.MoveComponentUp(curve);
+            }
+            title.SetVerticesDirty();
+        }
+
+        [MenuItem("Clutter Hunt/Apply Map Ribbon Titles")]
+        public static void ApplyRibbonTitles()
+        {
+            var root = PrefabUtility.LoadPrefabContents(MainMenuBuilder.PrefabPath);
+            try
+            {
+                var content = root.transform.Find("Content/Layers/Pages/SafeArea/PageContent/LevelsContent/MapScroll/Viewport/Content");
+                if (content == null || content.childCount != Names.Length)
+                    throw new InvalidOperationException("Map cards are missing.");
+
+                foreach (Transform card in content)
+                {
+                    var title = card.Find("Ribbon/Name")?.GetComponent<Text>();
+                    if (title == null || title.GetComponent<Outline>() == null)
+                        throw new InvalidOperationException("Map ribbon title is missing on " + card.name);
+                    StyleRibbonTitle(title);
+                }
+
+                PrefabUtility.SaveAsPrefabAsset(root, MainMenuBuilder.PrefabPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
         private static void ImportArt()
         {
             foreach(var path in Directory.GetFiles(ArtRoot,"*.png"))
@@ -77,7 +128,7 @@ namespace ClutterHunt.Editor
                 var viewport=Rect("Viewport",scrollRoot,Vector2.zero,Vector2.zero);Stretch(viewport);
                 var hit=viewport.gameObject.AddComponent<Image>();hit.color=Color.clear;hit.raycastTarget=true;hit.canvasRenderer.cullTransparentMesh=false;
                 viewport.gameObject.AddComponent<RectMask2D>();
-                var content=Rect("Content",viewport,new Vector2(0,3700),Vector2.zero);content.anchorMin=new Vector2(0,1);content.anchorMax=Vector2.one;content.pivot=new Vector2(.5f,1);
+                var content=Rect("Content",viewport,new Vector2(0,3516),Vector2.zero);content.anchorMin=new Vector2(0,1);content.anchorMax=Vector2.one;content.pivot=new Vector2(.5f,1);
                 scroll.viewport=viewport;scroll.content=content;
                 var s=new SerializedObject(root.GetComponent<MainMenuView>());
                 s.FindProperty("levelsTopBar").objectReferenceValue=bar;s.FindProperty("mapScroll").objectReferenceValue=scroll;
@@ -85,13 +136,15 @@ namespace ClutterHunt.Editor
                 var cards=s.FindProperty("mapCards");cards.arraySize=Names.Length;
                 for(var i=0;i<Names.Length;i++)
                 {
-                    var card=Rect("Map"+(i+1).ToString("00"),content,new Vector2(696,556),new Vector2(0,-20-(Names.Length-1-i)*612));card.anchorMin=card.anchorMax=new Vector2(.5f,1);card.pivot=new Vector2(.5f,1);
+                    var card=Rect("Map"+(i+1).ToString("00"),content,new Vector2(696,556),new Vector2(0,-20-(Names.Length-1-i)*584));card.anchorMin=card.anchorMax=new Vector2(.5f,1);card.pivot=new Vector2(.5f,1);
                     var window=Picture("Window",card,Art("CardBacking"),new Vector2(616,430),new Vector2(0,-305));Top(window);window.gameObject.AddComponent<Mask>().showMaskGraphic=true;
                     var art=Picture("Artwork",window.transform,Art(Images[i]),Vector2.zero,Vector2.zero);Stretch(art.rectTransform);
                     var fit=art.gameObject.AddComponent<AspectRatioFitter>();fit.aspectMode=AspectRatioFitter.AspectMode.EnvelopeParent;fit.aspectRatio=art.sprite.rect.width/art.sprite.rect.height;
                     var frame=Picture("Frame",card,Art(i==0?"FrameActive":"FrameLocked"),new Vector2(660,474),new Vector2(0,-305));
                     Top(frame);var ribbon=Picture("Ribbon",card,Art(i==0?"RibbonActive":"RibbonLocked"),new Vector2(696,196),new Vector2(0,-98));
-                    Top(ribbon);var title=Caption("Name",ribbon.transform,Names[i],42,new Vector2(598,96),new Vector2(0,12));title.resizeTextForBestFit=true;title.resizeTextMinSize=32;title.resizeTextMaxSize=42;
+                    Top(ribbon);
+                    var title = Caption("Name", ribbon.transform, Names[i], 56, new Vector2(500, 116), Vector2.zero);
+                    StyleRibbonTitle(title);
                     var progress=Picture("Progress",card,Art("ProgressSlot"),new Vector2(350,44),new Vector2(0,-483));
                     Top(progress);var fill=Picture("Fill",progress.transform,Art("ProgressFill"),new Vector2(342,36),Vector2.zero);fill.type=Image.Type.Filled;fill.fillMethod=Image.FillMethod.Horizontal;fill.fillOrigin=0;fill.fillAmount=0;
                     var count=Caption("Count",progress.transform,"0/20",32,new Vector2(310,64),Vector2.zero);count.verticalOverflow=VerticalWrapMode.Overflow;count.GetComponent<Outline>().effectColor=new Color32(0,88,0,255);

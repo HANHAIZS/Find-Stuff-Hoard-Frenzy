@@ -57,3 +57,10 @@ All acceptance checks above pass with recorded evidence; source assets are trace
 ## Final evidence
 
 [Verification record](../Evidence/map-page/README.md), [source hashes](../Evidence/map-page/source-audit.json), [native scope audit](../Evidence/map-page/prefab-audit.json). Final11focused PlayMode cases passed; native UI validator0issues; convention check passes with existing Request advisory. Test-framework teardown exception is recorded separately. Read-only review approved. Two portrait17/20captures and first-map20/20clean capture reviewed. Runtime files:MainMenuView.cs and MainMenuView.Levels.cs; authoring:MainMenuBuilder.cs and MainMenuLevelsBuilder.cs. Only MainMenuPage.prefab serialized structure changes. No Inspector assignments remain. Existing staged iOS settings/evidence are outside this commit. Physical-device/GPU checks remain unperformed.
+
+
+## Ribbon title styling
+
+Match the supplied House and Yard reference with larger MikadoBlack lettering, a higher center line and a shallow arch following the ribbon. Apply the typography to each map title. Fit longer names on one line within the ribbon. Reduce the gap between cards to keep the upcoming title readable in the tall portrait layout. Author through the existing menu builder and patch only the existing ribbon title objects. Verify the visible text at both existing portrait sizes and validate the prefab.
+
+Verified in Unity at 720 × 1560 and 1080 × 1920. All four focused PlayMode tests passed (job `5f1c15ceb98e4ba386f930bb34938ea3`). Native prefab validation reported zero issues. The House and Yard title renders at size 56 with an authored baseline offset of 38. The curve runs before the outline and rebuilds with the existing text mesh. No new assets or Inspector assignments are required.

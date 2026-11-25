@@ -77,6 +77,23 @@ public sealed class LevelsHeaderPlayModeTests
                 Assert.That(scroll.viewport.GetComponent<RectMask2D>(),Is.Not.Null);
                 var map=scroll.content.Find("Map01");var title=map.Find("Ribbon/Name").GetComponent<Text>();
                 Assert.That(title.font.name,Is.EqualTo("MikadoBlack"));Assert.That(title.text,Is.EqualTo("House and Yard"));
+                foreach (Transform card in scroll.content)
+                {
+                    var caption = card.Find("Ribbon/Name").GetComponent<Text>();
+                    Assert.That(caption.preferredWidth, Is.LessThanOrEqualTo(caption.rectTransform.rect.width), caption.text);
+                    Assert.That(caption.cachedTextGenerator.lineCount, Is.LessThanOrEqualTo(1), caption.text);
+                }
+
+                var curve = title.GetComponent<MapRibbonTitleCurve>();
+                Assert.That(curve, Is.Not.Null);
+                var curvedBounds = title.canvasRenderer.GetMesh().bounds;
+                Assert.That(curvedBounds.size.x, Is.InRange(375f, 440f));
+                curve.enabled = false;
+                Canvas.ForceUpdateCanvases();
+                var straightBounds = title.canvasRenderer.GetMesh().bounds;
+                Assert.That(curvedBounds.size.y, Is.GreaterThan(straightBounds.size.y + 6f));
+                curve.enabled = true;
+                Canvas.ForceUpdateCanvases();
                 ClutterHuntApp.Interface.GetModel<ProgressModel>().CompletedThrough.Value=17;yield return null;Canvas.ForceUpdateCanvases();
                 var countText=map.Find("Progress/Count").GetComponent<Text>();var countMesh=countText.canvasRenderer.GetMesh();
                 Assert.That(countMesh.vertexCount,Is.GreaterThan(0),"Mikado progress digits must render actual vertices.");
