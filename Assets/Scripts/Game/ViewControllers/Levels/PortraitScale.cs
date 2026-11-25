@@ -13,6 +13,7 @@ namespace ClutterHunt
         private RectTransform board;
         private RectTransform backdrop;
         private RectTransform storageToolbar, storageTray;
+        private RectTransform countdownHud;
         private float verticalShift;
         private float additionalRoomLift;
         private float lowestItemTop;
@@ -134,8 +135,24 @@ namespace ClutterHunt
             verticalShift=80f+additionalRoomLift;lastPixels=Rect.zero;Refresh();
         }
 
+        internal void SetCountdownLayout(RectTransform timer)
+        {
+            countdownHud = timer;
+            countdownHud.anchorMin = countdownHud.anchorMax = new Vector2(.5f, .5f);
+            FitCountdown();
+        }
+
+        private void FitCountdown()
+        {
+            if (countdownHud == null) return;
+            var parent = (RectTransform)countdownHud.parent;
+            var upperLeft = parent.InverseTransformPoint(safeArea.TransformPoint(new Vector2(safeArea.rect.xMin, safeArea.rect.yMax)));
+            countdownHud.localPosition = upperLeft + new Vector3(12f + countdownHud.rect.width * .5f, -2f - countdownHud.rect.height * .5f, 0f);
+        }
+
         private void FitSettings()
         {
+            FitCountdown();
             var edge = safeArea.rect;
             var bottomRight = safeArea.TransformPoint(new Vector2(edge.xMax, edge.yMin));
             var settingsAnchor = storageToolbar != null ? FitBottomHud() :

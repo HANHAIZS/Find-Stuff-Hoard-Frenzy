@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-26",
+  "countdown": {
+    "corner": "safe upper-left",
+    "size": [
+      190,
+      32
+    ],
+    "font": "MikadoBlack",
+    "fontSize": 28
+  },
+  "baskets": {
+    "lift": 24,
+    "size": [
+      200,
+      138
+    ],
+    "childrenAndFlightTargets": "follow OrderPosition",
+    "roomAndBottomHud": "preserved"
+  },
+  "developerEntry": {
+    "gameplayCorner": "safe upper-right",
+    "gameplaySize": [
+      90,
+      28
+    ],
+    "mainMenu": "unchanged"
+  },
+  "nativeCoverage": "15 iPhone11\u201314 profiles \u00d7 Level01; Level02\u201307 on iPhone14ProMax",
+  "finalPlayMode": {
+    "job": "71d594f236ce401182d096785193fb78",
+    "passed": 4,
+    "failed": 0
+  },
+  "solveAndDeveloperFlow": {
+    "job": "44f3a614a88d42fca524adad1113c1de",
+    "passed": 3,
+    "failed": 0
+  },
+  "captures": [
+    "AppleiPhone11-RaisedGameplayHeader.jpg",
+    "AppleiPhone14Pro-RaisedGameplayHeader.jpg",
+    "AppleiPhone14ProMax-RaisedGameplayHeaderLevel03.jpg"
+  ],
+  "limitations": "Simulator coverage; physical devices unverified; existing Test Framework teardown error and missing AudioListener warnings observed in intermediate runs"
+}

@@ -188,6 +188,56 @@ public sealed class IPhone11UiAdaptationPlayModeTests
             }
         }
     }
+    private void CheckGameplayHeader(string label)
+    {
+        Canvas.ForceUpdateCanvases();
+        var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+        var hud=view.transform.Find("Safe Area/Layers/HUD");
+        var timer=(RectTransform)hud.Find("Gameplay Countdown");
+        var bounds=ScreenBounds(timer);var safe=UnityEngine.Device.Screen.safeArea;
+        var scale=timer.lossyScale.x;
+        Assert.That((bounds.xMin-safe.xMin)/scale,Is.EqualTo(12f).Within(.15f),label+" timer left");
+        Assert.That((safe.yMax-bounds.yMax)/scale,Is.EqualTo(2f).Within(.15f),label+" timer top");
+        Assert.That(timer.rect.size,Is.EqualTo(new Vector2(190,32)));
+        Assert.That(timer.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget),Is.True);
+        Assert.That(timer.Find("Time").GetComponent<Text>().font.name,Is.EqualTo("MikadoBlack"));
+        for(var i=1;i<=3;i++)
+        {
+            var box=(RectTransform)hud.Find("Order "+i);var boxBounds=ScreenBounds(box);
+            Assert.That(box.anchoredPosition.y,Is.EqualTo(674f).Within(.1f));
+            Assert.That(box.rect.size,Is.EqualTo(new Vector2(200,138)),"Preserve basket size");
+            Assert.That(bounds.yMin,Is.GreaterThan(boxBounds.yMax),label+" header/basket overlap");
+            var badge=(RectTransform)box.Find("Count Badge");
+            var point=RectTransformUtility.WorldToScreenPoint(null,badge.TransformPoint(new Vector2(0,badge.rect.yMin)))-Vector2.up*12f*scale;
+            Assert.That((bool)typeof(FirstLevelView).GetMethod("CanUseBoard",Flags).Invoke(view,new object[]{point,null}),Is.True,label+" space beneath raised basket stays tappable");
+        }
+        var dev=UnityEngine.Object.FindObjectOfType<DeveloperPanelView>();
+        Assert.That(dev,Is.Not.Null);
+        var entry=(RectTransform)dev.transform.Find("Safe Area/DEV");var entryBounds=ScreenBounds(entry);
+        Assert.That(entryBounds.center.x,Is.GreaterThan(safe.center.x),label+" DEV right");
+        Assert.That(entryBounds.yMin,Is.GreaterThan(ScreenBounds((RectTransform)hud.Find("Order 3")).yMax),label+" DEV/basket overlap");
+        Assert.That(bounds.Overlaps(entryBounds),Is.False);
+        report.Add(label+" | timer="+bounds+" | DEV="+entryBounds+" | safe="+safe);
+    }
+    [UnityTest]public IEnumerator GameplayHeaderFitsFifteenIPhoneProfilesAndAllSevenLevels()
+    {
+        var profiles=new[]{"Apple iPhone 11","Apple iPhone 11 Pro","Apple iPhone 11 Pro Max","Apple iPhone 12","Apple iPhone 12 mini","Apple iPhone 12 Pro","Apple iPhone 12 Pro Max","Apple iPhone 13","Apple iPhone 13 mini","Apple iPhone 13 Pro","Apple iPhone 13 Pro Max","Apple iPhone 14","Apple iPhone 14 Plus","Apple iPhone 14 Pro","Apple iPhone 14 Pro Max"};
+        foreach(var device in profiles)
+        {
+            Device(device);yield return new WaitForSecondsRealtime(.2f);
+            yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.85f);
+            typeof(FirstLevelView).GetMethod("OnApplicationFocus",Flags).Invoke(UnityEngine.Object.FindObjectOfType<FirstLevelView>(),new object[]{true});
+            CheckGameplayHeader(device+" Level01");
+            if(device=="Apple iPhone 11"||device=="Apple iPhone 14 Pro")yield return Capture(device,"RaisedGameplayHeader");
+        }
+        for(var level=2;level<=7;level++)
+        {
+            yield return GameplayTestSupport.LoadLevel(level);yield return new WaitForSecondsRealtime(.85f);
+            typeof(FirstLevelView).GetMethod("OnApplicationFocus",Flags).Invoke(UnityEngine.Object.FindObjectOfType<FirstLevelView>(),new object[]{true});
+            CheckGameplayHeader("Apple iPhone 14 Pro Max Level"+level);
+            if(level==3)yield return Capture("Apple iPhone 14 Pro Max","RaisedGameplayHeaderLevel03");
+        }
+    }
     [UnityTest]public IEnumerator ExistingTwelveProfilesKeepFixedNavigationAndRimClearance()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();

@@ -67,6 +67,7 @@ namespace ClutterHunt
         [SerializeField] private Font interfaceFont;
         private Font font;
         private const float CompactHudLift = 92f;
+        internal const float OrderHudLift = 24f;
         private bool useCompactHud;
         private float StorageHudOffset => useCompactHud ? CompactHudLift : 0f;
         private GameAudioView gameAudio;
@@ -573,7 +574,7 @@ namespace ClutterHunt
             noticeUntil = Time.unscaledTime + duration;
         }
 
-        private Vector2 OrderPosition(int index) => new Vector2((index - 1) * 220, modernStorage ? 650 : 602 + StorageHudOffset);
+        private Vector2 OrderPosition(int index) => new Vector2((index - 1) * 220, modernStorage ? 650 + OrderHudLift : (useCompactHud ? 669 : 602));
         private Vector2 StashPosition(int index) => modernStorage ? (Vector2)effects.InverseTransformPoint(stashIcons[index].rectTransform.TransformPoint(stashIcons[index].rectTransform.rect.center)) : new Vector2((index - 3) * 81, 452 + StorageHudOffset);
 
         private static RectTransform Rect(string name, Transform parent, Vector2 center, Vector2 size)

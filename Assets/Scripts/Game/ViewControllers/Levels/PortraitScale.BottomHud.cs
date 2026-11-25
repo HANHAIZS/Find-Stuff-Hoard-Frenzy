@@ -26,9 +26,9 @@ namespace ClutterHunt
             foreach (var badge in orderBadges)
                 if (badge != null)
                     bottom = Mathf.Min(bottom, host.InverseTransformPoint(badge.TransformPoint(new Vector2(0f, badge.rect.yMin))).y);
-            // Eight units separate board input from the HUD; another24 keep upper items comfortably tappable.
+            // Preserve the existing room lift and use the raised basket row as additional item clearance.
             return float.IsPositiveInfinity(bottom) ? float.PositiveInfinity :
-                room.parent.InverseTransformPoint(host.TransformPoint(new Vector3(0f, bottom - 32f, 0f))).y;
+                room.parent.InverseTransformPoint(host.TransformPoint(new Vector3(0f, bottom - 32f - FirstLevelView.OrderHudLift, 0f))).y;
         }
 
         private Vector3 FitBottomHud()

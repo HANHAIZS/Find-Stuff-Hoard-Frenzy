@@ -24,11 +24,13 @@ namespace ClutterHunt
             countdownLabel=instance.transform.Find("Time").GetComponent<Text>();
             if(countdownLabel==null){Destroy(instance);Debug.LogWarning("Missing countdown text binding.",this);BuildCountdownFallback();return;}
             foreach(var graphic in instance.GetComponentsInChildren<Graphic>(true))graphic.raycastTarget=false;
+            portraitScale.SetCountdownLayout((RectTransform)instance.transform);
         }
         private void BuildCountdownFallback()
         {
-            var root=Rect("Gameplay Countdown",hud,new Vector2(0,750),new Vector2(190,54));
-            countdownLabel=Label("Time",root,"15:00",new Vector2(24,0),new Vector2(130,44),32,Color.white);
+            var root=Rect("Gameplay Countdown",hud,Vector2.zero,new Vector2(190,32));
+            countdownLabel=Label("Time",root,"15:00",new Vector2(4,0),new Vector2(130,32),28,Color.white);
+            portraitScale.SetCountdownLayout(root);
         }
         private void TickCountdown()
         {

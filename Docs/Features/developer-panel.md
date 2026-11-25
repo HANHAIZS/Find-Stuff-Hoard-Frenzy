@@ -66,3 +66,9 @@ EditMode command/persistence tests with controlled scene/provider/store/clock; P
 ## Verified evidence and user-directed scope
 
 Full114EditMode+104PlayMode passed. Development/release macOS builds succeeded with0errors/0warnings; managed metadata shows developer types/fields/methods present only in development. Actual pointer/layout/font screenshot and fresh-context review passed. Details: [verification](../Evidence/developer-panel/verification.md). User explicitly waived iPhone safe-area/device-profile checks for this personal developer panel on2026-11-23; no such sweep was run.
+
+## Gameplay header alignment —2026-11-26
+
+During Gameplay only, the existing DEV entry moves to the safe upper-right in a90×28header slot, preserving its caption/font, actions, keyboard access and input gating. MainMenu retains the original upper-left entry. No developer window redesign or additional device polish is introduced.
+
+Verification: DEV gameplay interaction/pause/victory regression passed (job44f3a614a88d42fca524adad1113c1de); shared header checks passed on15iPhone11–14Simulator configurations and all7levels (job71d594f236ce401182d096785193fb78). MainMenu entry placement remains unchanged.

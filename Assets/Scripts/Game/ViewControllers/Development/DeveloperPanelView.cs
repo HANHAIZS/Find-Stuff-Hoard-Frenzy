@@ -124,6 +124,10 @@ namespace ClutterHunt
             var min=new Vector2(Mathf.Clamp01((safe.xMin-pixels.xMin)/pixels.width),Mathf.Clamp01((safe.yMin-pixels.yMin)/pixels.height));
             var max=new Vector2(Mathf.Clamp01((safe.xMax-pixels.xMin)/pixels.width),Mathf.Clamp01((safe.yMax-pixels.yMin)/pixels.height));
             entrySafe.anchorMin=overlaySafe.anchorMin=min;entrySafe.anchorMax=overlaySafe.anchorMax=max;
+            var entryRect=(RectTransform)entry.transform;
+            entryRect.anchorMin=entryRect.anchorMax=new Vector2(gameplay!=null?1f:0f,1f);
+            entryRect.sizeDelta=new Vector2(90,gameplay!=null?28:52);
+            entryRect.anchoredPosition=gameplay!=null?new Vector2(-56,-16):new Vector2(56,-38);
             var size=Vector2.Scale(((RectTransform)transform).rect.size,max-min);window.localScale=Vector3.one*Mathf.Min(1,size.x/700f,size.y/940f);
         }
         private void OnDisable(){if(architecture!=null&&menu!=null&&menu.DeveloperPanelOpen.Value)architecture.SendCommand<bool>(new SetDeveloperPanelOpenCommand(false));}

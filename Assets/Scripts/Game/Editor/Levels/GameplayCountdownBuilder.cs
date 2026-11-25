@@ -54,12 +54,12 @@ namespace ClutterHunt.Editor
         }
         private static void BuildHud()
         {
-            var root=Rect("GameplayCountdownHud",null,new Vector2(190,54),new Vector2(0,750));
+            var root=Rect("GameplayCountdownHud",null,new Vector2(190,32),new Vector2(-253,762));
             try
             {
-                Picture("Timer Panel",root,"Assets/Sprites/UI/MoreLives/TimerSlot.png",new Vector2(152,53),new Vector2(14,0));
-                Picture("Stopwatch",root,"Assets/Sprites/UI/GameplayCountdown/Stopwatch.png",new Vector2(49,54),new Vector2(-70,0));
-                Label("Time",root,"15:00",32,new Vector2(130,44),new Vector2(24,0),Color.white);
+                Picture("Timer Panel",root,"Assets/Sprites/UI/MoreLives/TimerSlot.png",new Vector2(152,32),new Vector2(-6,0));
+                Picture("Stopwatch",root,"Assets/Sprites/UI/GameplayCountdown/Stopwatch.png",new Vector2(29,32),new Vector2(-70,0));
+                Label("Time",root,"15:00",28,new Vector2(130,32),new Vector2(4,0),Color.white);
                 PrefabUtility.SaveAsPrefabAsset(root.gameObject,HudPath);
             }
             finally{UnityEngine.Object.DestroyImmediate(root.gameObject);}
