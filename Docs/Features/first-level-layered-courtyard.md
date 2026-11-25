@@ -4,7 +4,7 @@ title: Layered34-item courtyard first level
 status: Verified
 owner: Project
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 
 # Layered34-item courtyard first level
@@ -72,3 +72,9 @@ Each prop belongs to exactly one support surface: bench seat, tabletop ellipse, 
 ## Final verification
 
 16/16EditMode and27/27PlayMode passed. [Evidence and actual screenshots](../Evidence/first-level-layered-courtyard/README.md). Final physical support checks use true lowest contour points, full ground-hat contours and bench brim zones;17props initially blocked and a three-layer chain exists. Final targets6/6/4/6/6/6. Other levels/scenes are protected by828hashes; only user-approved first-level background changed. Physical devices remain unverified.
+
+## Placement refinement —2026-11-26
+
+Move the bench yellow cushion right on the existing seat, and gather the three outlying ground hats toward the central pile. Keep all Sprite sizes/angles, the other placements,34items, existing shadow following, and four-ball guide unchanged. Hats retain their full floor footprint without straddling a lower prop; update the authoring recipe and rebuild the authenticated Level01 data through Unity. Verify physical support, layering, ball access and the actual solve flow.
+
+Final anchor changes in910×1728art coordinates (lower opaque contact, top-left origin): bench yellow cushion(210,787)→(250,775), upper white hat(625,1000)→(565,1000), ground straw hat(210,1160)→(285,1300), lower white hat(345,1390)→(395,1380). The cushion follows the seat plane after shifting right; all sizes/angles remain unchanged. Only the recipe and authenticated Level01.bytes change; no scene, presentation, Sprite or runtime script changes. Native support/hat-footprint/layering tests passed3/3 (job1b83d82419834c7ea6071ddfe015a2c0); actual34-item stash/win/replay/Continue PlayMode flow passed1/1 (job2fd447c9ac534d78ae1e6ada98dd3ff4). Foundation validation passed with its existing MenuNavigationSystem ownership warning. No added runtime work; physical device visual review remains with the user.

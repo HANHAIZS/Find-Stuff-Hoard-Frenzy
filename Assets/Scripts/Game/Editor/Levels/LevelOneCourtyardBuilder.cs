@@ -36,7 +36,7 @@ namespace ClutterHunt.Editor
             // Bench seat only. Every opaque lower edge stays above its front lip.
             On(200,6,"200-9",250,715,135,-8),
             On(200,6,"200-8",335,710,170,10),
-            new Item(200,CushionPath,210f/910f,787f/1728f,145f,12f),
+            new Item(200,CushionPath,250f/910f,775f/1728f,145f,12f),
             // Floor pile. Keep silhouettes left of the chest's vertical sides.
             On(200,6,"200-8",410,1110,240,-18),
             new Item(200,CushionPath,500f/910f,1180f/1728f,165f,-10f),
@@ -57,10 +57,10 @@ namespace ClutterHunt.Editor
             OnPose(5,"RedCanLying",455,1240,105,25),
             OnPose(5,"GreenCanLying",335,1245,105,-25),
             OnPose(5,"BrownCanLying",725,1105,105,18), // chest lid only
-            On(11,2,"11-4",625,1000,130,7),
-            On(11,4,"11-2",210,1160,100,-10),
+            On(11,2,"11-4",565,1000,130,7),
+            On(11,4,"11-2",285,1300,100,-10),
             On(11,4,"11-1",490,1290,150,-10),
-            On(11,4,"11-5",345,1390,125,-6),
+            On(11,4,"11-5",395,1380,125,-6),
             On(59,6,"59-14",415,970,95,12),
             On(59,6,"59-11",350,1080,65,-8),
             On(59,6,"59-11",425,1270,70,-5),
