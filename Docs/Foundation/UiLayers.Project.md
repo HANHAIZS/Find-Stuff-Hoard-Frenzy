@@ -192,3 +192,8 @@ FirstLevelView owns one scene-local First Level Tutorial root in existing Guides
 ## Second-level zoom gesture guide (2026-11-25)
 
 FirstLevelView owns a scene-local Zoom Tutorial in existing Guides, with one textured articulated white-hand Graphic and two procedural curved arrow Graphics. Its CanvasGroup and all Graphics disable raycasts; it introduces no modal/input gate, Canvas, sorting owner or gameplay zoom write. Position follows the playable area between basket counts and tray. Observe existing PortraitScale real scale to dismiss, while existing gesture/modality/HUD/loading rules remain authoritative. Pending animation pauses/hides with modal/loading/busy/application/owner suspension; dismissal lasts until a new level2entry/restart. Owner destruction reclaims the subtree and cached Sprite. Idle item hint presentation suspends while the zoom guide is pending. See Docs/Features/second-level-zoom-tutorial.md.
+
+
+## Shop Bundles / Small Bundle (2026-11-25)
+
+The existing Pages-owned ShopScroll/Viewport/Offers now holds Bundles between StarterBundle and CoinOffers. New card art is decorative/noninteractive except the Small Bundle purchase button, which uses the same first-use/reused ShopPurchase popup and existing menu/terminal/loading/input gates. No Canvas/router/sorting owner or model state is added. Content height remains authored while width adapts and scroll clamps above fixed navigation. Existing MainMenuView binding owns the button listener and child lifetime; menu destruction reclaims them. See Docs/Features/shop-small-bundle.md.

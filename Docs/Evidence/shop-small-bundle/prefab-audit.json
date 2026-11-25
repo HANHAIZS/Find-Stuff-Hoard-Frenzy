@@ -1,0 +1,22 @@
+{
+  "changedExisting": 3,
+  "added": 92,
+  "removed": 0,
+  "changedObjects": [
+    {
+      "id": "3469593686209579201",
+      "type": "224",
+      "name": "CoinOffers"
+    },
+    {
+      "id": "6112916615202818158",
+      "type": "114",
+      "name": "MainMenuPage"
+    },
+    {
+      "id": "8394724344220461480",
+      "type": "224",
+      "name": "Offers"
+    }
+  ]
+}

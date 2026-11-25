@@ -76,7 +76,7 @@ public sealed class ShopHeaderPlayModeTests
                 Assert.That(cb.xMax,Is.LessThan(titleBounds.xMin-5));Assert.That(eb.xMin,Is.GreaterThan(titleBounds.xMax+5));
                 Assert.That(cb.xMin,Is.GreaterThanOrEqualTo(0));Assert.That(eb.xMax,Is.LessThanOrEqualTo(Screen.width));
                 foreach(var g in header.GetComponentsInChildren<Graphic>())Assert.That(g.raycastTarget,Is.False);
-                var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();var before=wallet.Coins.Value;Click(coins.Find("Add"));Assert.That(wallet.Coins.Value,Is.EqualTo(before+1600));
+                var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();var before=wallet.Coins.Value;Click(coins.Find("Add"));Assert.That(wallet.Coins.Value,Is.EqualTo(before));Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Selected.Value,Is.EqualTo(MenuTab.Shop));
                 Assert.That(Control("SettingsButton").gameObject.activeInHierarchy,Is.False);
                 var folder=Environment.GetEnvironmentVariable("CLUTTER_HUNT_CAPTURE_DIR")??Application.temporaryCachePath;Directory.CreateDirectory(folder);
                 var file=Path.Combine(folder,"Shop-Awning-"+viewport.x+"x"+viewport.y+".png");ScreenCapture.CaptureScreenshot(file);for(var f=0;f<20;f++)yield return null;Assert.That(File.Exists(file),Is.True);

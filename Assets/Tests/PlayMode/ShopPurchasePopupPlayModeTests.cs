@@ -27,7 +27,7 @@ public sealed class ShopPurchasePopupPlayModeTests
         yield return SceneManager.LoadSceneAsync("MainMenu");for(var f=0;f<10;f++)yield return null;
         Assert.That(Popup,Is.Null,"No purchase popup at startup.");
         var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();var balance=wallet.Coins.Value;
-        Click(Safe.Find("WalletHud/Coins/Add"));Assert.That(Popup,Is.Null);Assert.That(wallet.Coins.Value,Is.EqualTo(balance+1600));balance=wallet.Coins.Value;
+        Click(Safe.Find("WalletHud/Coins/Add"));Assert.That(Popup,Is.Null);Assert.That(wallet.Coins.Value,Is.EqualTo(balance));Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Selected.Value,Is.EqualTo(MenuTab.Shop));
         Click(Safe.Find("Navigation/ShopTab"));yield return new WaitForSecondsRealtime(.4f);
         var scroll=Safe.Find("PageContent/ShopContent").GetComponentInChildren<ScrollRect>();
         Click(scroll.content.Find("StarterBundle/Card/PriceButton"));yield return null;

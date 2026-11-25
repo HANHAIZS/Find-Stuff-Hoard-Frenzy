@@ -1,0 +1,41 @@
+[
+  {
+    "source": "/Users/zhangshuai/Downloads/ChatGPT 图像 2026年11月17日 15_18_07 拷贝@2x.png",
+    "asset": "Assets/Sprites/UI/MainMenu/Shop/Bundles/Header.png",
+    "sha256": "52006b1bb2c37950eadb60485a2205c625ac8468521c7b58b1ad08a0f3338ba6",
+    "copiedByteIdentical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Downloads/组 10 拷贝@2x (1).png",
+    "asset": "Assets/Sprites/UI/MainMenu/Shop/Bundles/Background.png",
+    "sha256": "57f7dfee976b5bb0dec2550a88e72e705d6516ffddfc0e0dbf3c20c5f5124aeb",
+    "copiedByteIdentical": true
+  },
+  {
+    "source": "/Users/zhangshuai/Downloads/ChatGPT 图像 2026年11月17日 15_55_53@2x (1).png",
+    "asset": "Assets/Sprites/UI/MainMenu/Shop/Bundles/Coins.png",
+    "sha256": "de0bd054817eaf996c4119d21fad887f4ad321423a25f9469850ba414fb5ca8a",
+    "copiedByteIdentical": true
+  },
+  {
+    "key": "Inset",
+    "source": "/Users/zhangshuai/Documents/找物素材/特惠礼包嵌入图.png",
+    "asset": "Assets/Sprites/UI/MainMenu/Shop/StarterBundle/Inset.png",
+    "sha256": "370f60822da1cefb51c49ebdb6edabb9d771e73ebbc4ee56a1c9dce33faa474e",
+    "reused": true
+  },
+  {
+    "key": "InfiniteEnergy",
+    "source": "/Users/zhangshuai/Documents/找物素材/体力FULL图标.png",
+    "asset": "Assets/Sprites/UI/MainMenu/Shop/StarterBundle/InfiniteEnergy.png",
+    "sha256": "53951148b4690fe7f3c534c710cae67fa8d3b051845292323455e49ed1ca73ed",
+    "reused": true
+  },
+  {
+    "key": "PriceButton",
+    "source": "/Users/zhangshuai/Documents/找物素材/金币购买按钮.png",
+    "asset": "Assets/Sprites/UI/MainMenu/Shop/StarterBundle/PriceButton.png",
+    "sha256": "3e87efdd2016a5ec37e2b3650894003f9fda2d89aa5be742c4e2977e081943ff",
+    "reused": true
+  }
+]

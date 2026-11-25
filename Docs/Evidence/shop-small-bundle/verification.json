@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-25",
+  "baseline": "beb30bd",
+  "red": {
+    "job": "006a8518bde344adad19fd5d10efbdbf",
+    "failure": "Small Bundle missing"
+  },
+  "focused": {
+    "job": "82044aa3d098483ba9af2f328ffcc1d2",
+    "passed": 2,
+    "total": 2
+  },
+  "final": {
+    "job": "df1d124d85a54ed5b0780e1f8b1bb5b7",
+    "passed": 8,
+    "total": 8,
+    "failed": 0,
+    "durationSeconds": 35.8006638,
+    "classes": [
+      "SmallBundlePlayModeTests",
+      "StarterBundlePlayModeTests",
+      "ShopCoinsPlayModeTests",
+      "ShopHeaderPlayModeTests",
+      "ShopPurchasePopupPlayModeTests"
+    ]
+  },
+  "nativeReadback": {
+    "content": [
+      720,
+      1806
+    ],
+    "coinsPosition": [
+      0,
+      -1026
+    ],
+    "buttonBinding": true,
+    "pageValidatorValid": true,
+    "pageValidatorIssues": 0,
+    "textures": [
+      {
+        "name": "Header",
+        "size": [
+          1324,
+          166
+        ]
+      },
+      {
+        "name": "Background",
+        "size": [
+          1282,
+          667
+        ]
+      },
+      {
+        "name": "Coins",
+        "size": [
+          801,
+          818
+        ]
+      }
+    ],
+    "editorTextureRuntimeBytes": 6922400
+  },
+  "scope": {
+    "changedExistingObjects": [
+      "CoinOffers RectTransform vertical position",
+      "Offers RectTransform height and children",
+      "MainMenuView new smallBundleButton binding"
+    ],
+    "addedSerializedObjects": 92,
+    "removedOriginalObjects": 0,
+    "protectedOriginalNonTransformComponents": "unchanged"
+  },
+  "checks": [
+    "Exact title/amount/tool count/energy duration/price and Sprite paths",
+    "Native actual EventSystem buy opens existing popup; coins/energy unchanged",
+    "Hidden-Shop callback rejected and tab reopening reuses same card",
+    "Three portrait sizes fit card/insets and fixed navigation",
+    "Last100000coin price reachable after scrolling",
+    "Original starter/card/coin/header/purchase regressions pass"
+  ],
+  "screenshots": [
+    {
+      "viewport": "720x1560",
+      "file": "small-720x1560.png",
+      "sha256": "f957fe0957a23601586791be0c3ef1c2bc6105f1df3cb7b86117fa52be543428"
+    },
+    {
+      "viewport": "1080x1920",
+      "file": "small-1080x1920.png",
+      "sha256": "853cc49aecff6ddcd20a0d0251564c309f396da576833e6277adb3d1796f03fb"
+    },
+    {
+      "viewport": "1170x2532",
+      "file": "small-1170x2532.png",
+      "sha256": "eef5643745064bba2738e0825faef835475c7386e210961fc56970de6dd7eb62"
+    }
+  ],
+  "review": "Read-only reviewer approved binding, purchase path, scrolling and lifecycle",
+  "conventions": "Passed with existing MenuNavigationSystem.Request advisory",
+  "console": "No new compiler errors; known Test Framework1.1.33BackgroundWatcher teardown NullReference at PlaymodeLauncher.cs:113",
+  "developmentNotes": [
+    "First full Shop regression run6/8: two old tests still expected coin-plus to grant1600coins. Existing documented product rule opens Shop with unchanged balance. Updated test-only assertions to current behavior, final8/8passed.",
+    "Initial scope-audit expected4changed blocks, but Offers height and child list share1RectTransform; corrected expected3and checked exact names."
+  ],
+  "limits": [
+    "UI only: existing purchase-message popup, no real payment/rewardgranting added.",
+    "Native Editor portrait renders verified; no physical phone or full Device Simulator safe-area sweep.",
+    "Texture memory shown is Editor readback, no mobile memory/GPU profile performed."
+  ]
+}
