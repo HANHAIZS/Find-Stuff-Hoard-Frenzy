@@ -65,7 +65,7 @@ namespace ClutterHunt
                 {
                     missingWarning=false;correct.clip=library.correctPickup;stash.clip=library.stashPickup;complete.clip=library.basketComplete;
                     correct.volume=stash.volume=complete.volume=library.soundVolume;
-                    if(library.backgroundLoop==null||library.victory==null||correct.clip==null||stash.clip==null||complete.clip==null)
+                    if(library.backgroundLoop==null||correct.clip==null||stash.clip==null||complete.clip==null)
                         Debug.LogWarning("Game audio library has a missing clip: "+ResourceKey,this);
                 }
             }
@@ -100,7 +100,8 @@ namespace ClutterHunt
         {
             if(victoryPlayed)return;
             victoryPlayed=true;
-            if(library!=null)SelectMusic(library.victory,false,library.victoryVolume);
+            // The victory popup plays the two original video soundtracks in sync.
+            SelectMusic(null,false,0);
         }
         private void SelectMusic(AudioClip clip,bool loop,float volume)
         {

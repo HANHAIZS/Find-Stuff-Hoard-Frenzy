@@ -25,7 +25,7 @@ Replace the existing generic victory result with the user's two reference screen
 
 ## Out of scope
 
-New levels, leaderboards, best-score/star persistence, store pricing, failure-popup redesign, new music/audio and Blender.
+New levels, leaderboards, best-score/star persistence, store pricing, failure-popup redesign, unrelated audio redesign and Blender.
 
 ## Ownership and architecture
 
@@ -147,3 +147,12 @@ Video alpha data was independently decoded during source analysis. Originals go 
 
 
 Verified2026-11-25 in native Unity Editor playback. All18victory PlayMode cases passed, job48537aac19584870ab33a9df2d17b33b. Actual render-target readback proves decoded transparency, simultaneous advancement at timeScale0, retained final Logo and transparent final Characters. Early skip, owner disable/reopen, pause/resume and missing-clip fallback pass with existing reward/navigation cases. Read-only review approved. Project conventions pass with the existing Request advisory. The existing popup-profile root-child findings for Wallet HUD/Coin Reward Effects and known Test Framework teardown exception are recorded in the evidence. Physical iPhone playback remains unverified. [Video evidence](../Evidence/victory-video-celebration/README.md).
+
+
+## Original video audio replacement (2026-11-25)
+
+User requested both supplied original video soundtracks replace the old victory music after auditioning them. Enable each VideoClip audio track and route it through its own popup-owned 2D AudioSource so audio follows that video’s preparation, start, finish and skip. Use the existing Music setting (not Sound), with cached settings and authored volume0.65. Winning stops the background loop and does not play the legacy Victory.wav. Replay/next level/Home restore the existing loop. No duplicate WAV assets, new music loop or gameplay-state changes. Hidden/disposed/failed/preparing-cancelled videos leave no sound playing; pause/resume follows the existing video restart behavior, with settings reapplied on reopen.
+
+Acceptance: native imported clips each expose one original audio track; both players route to nonlooping 2D sources, track output is nonzero during playback, Music toggles mute both immediately without restarting the videos, Sound does not mute them, tap/owner cancellation stops them, and old music never overlaps. Run focused victory plus GameAudio PlayMode regressions and conventions. Physical device playback/loudness remains unverified.
+
+Verified2026-11-25: final25/25victory and GameAudio PlayMode cases passed, job e27e8ae490394e24be0a6eeb81f6cd02. Both native video tracks produced nonzero AudioSource output with timeScale0; Music mute/unmute without video restart, Sound independence, legacy music suppression and tap-stop passed. Native imports/source bindings read back correctly; conventions pass with existing advisory; read-only review approved. No new layout, resource key or standalone audio assets. Physical iPhone playback/loudness remains unverified. [Original audio evidence](../Evidence/victory-original-audio/README.md).

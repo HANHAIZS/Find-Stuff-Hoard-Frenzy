@@ -4,7 +4,7 @@ title: Supplied background music and collection feedback
 status: Verified
 owner: Project
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-11-25
 ---
 
 # Supplied background music and collection feedback
@@ -18,7 +18,7 @@ Make the five user-supplied audio files audible through the existing music/sound
 - MainMenu (all tabs) and Gameplay share the looping BackgroundLoop track; ordinary scene transitions do not restart or duplicate it.
 - Accepted Order pickup plays CorrectPickup immediately when the visual flight starts. Accepted Stash pickup plays StashPickup. Ignored, blocked, modal-gated or repeated busy clicks do not play these clips.
 - A completed receiving order plays BasketComplete at the matching item arrival, including a completing automatic stash transfer. Never interpret a full temporary tray as a completed receiving basket.
-- When victory is presented, stop the loop and play Victory once, without looping/restarting on settlement changes or owner disable/reopen. Return to loop on replay, next level or Home. The victory track is controlled by Music; three collection effects by Sound.
+- When victory is presented, stop the regular loop and play both original video soundtracks once with their respective animations. Tapping through to settlement stops them. Video restart after owner reopen/pause resumes the celebration and audio together. Return to the regular loop on replay, next level or Home. Both victory tracks are controlled by Music; three collection effects by Sound.
 - Music off pauses the current track; on resumes it without replaying an already finished victory. Sound off stops existing effects and suppresses new ones. Background suspension pauses music and discards short effects, resuming the chosen track on return.
 
 ## Out of scope
@@ -75,3 +75,12 @@ No network/SDK/update dependency. Ordinary Settings do not interrupt the loop ex
 Docs/Evidence/game-audio records exact supplied-file hashes, native Resources clip GUID bindings, original waveform non-silence statistics, import/load modes, test job IDs and independent review. Initial missing-host regression failed before implementation; root-activation regression failed before its repair. Final verification:11/11 PlayMode (e4cd76f70f524e67b49b9e302dca9abe) and4/4 EditMode (03552fc657df424b98600d7aec3cf31d). All dependency resolution in changed files is confined to existing Awake/Start or audio initialization/rebinding; no gameplay state mutation was added.
 
 Native MainMenu save also serializes an equal-to-prefab default HomeBackground width0 override; its authored layout is unchanged. MainMenu and Gameplay each read back exactly one enabled AudioListener. Existing per-level assets, art, settings save format and all Foundation packages remain unchanged. Normal playback owns only four reused AudioSources and one tiny library; the long loop streams instead of decoding the full track. No recurring resource/dependency lookup or cue-time source allocation. Actual loudness balance on device speakers/headphones remains an audition task; automated tests verify playback state and supplied waveforms, not subjective listening. The existing Test Framework1.1.33 BackgroundWatcher exception on Play Mode exit is documented separately from successful gameplay assertions and compilation.
+
+
+## Original video audio replacement (2026-11-25)
+
+User requested both supplied original video soundtracks replace the old victory music after auditioning them. Enable each VideoClip audio track and route it through its own popup-owned 2D AudioSource so audio follows that video’s preparation, start, finish and skip. Use the existing Music setting (not Sound), with cached settings and authored volume0.65. Winning stops the background loop and does not play the legacy Victory.wav. Replay/next level/Home restore the existing loop. No duplicate WAV assets, new music loop or gameplay-state changes. Hidden/disposed/failed/preparing-cancelled videos leave no sound playing; pause/resume follows the existing video restart behavior, with settings reapplied on reopen.
+
+Acceptance: native imported clips each expose one original audio track; both players route to nonlooping 2D sources, track output is nonzero during playback, Music toggles mute both immediately without restarting the videos, Sound does not mute them, tap/owner cancellation stops them, and old music never overlaps. Run focused victory plus GameAudio PlayMode regressions and conventions. Physical device playback/loudness remains unverified.
+
+Verified2026-11-25: final25/25victory and GameAudio PlayMode cases passed, job e27e8ae490394e24be0a6eeb81f6cd02. Both native video tracks produced nonzero AudioSource output with timeScale0; Music mute/unmute without video restart, Sound independence, legacy music suppression and tap-stop passed. Native imports/source bindings read back correctly; conventions pass with existing advisory; read-only review approved. No new layout, resource key or standalone audio assets. Physical iPhone playback/loudness remains unverified. [Original audio evidence](../Evidence/victory-original-audio/README.md).

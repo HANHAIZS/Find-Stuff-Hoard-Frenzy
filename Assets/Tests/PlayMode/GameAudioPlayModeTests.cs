@@ -105,17 +105,17 @@ public sealed class GameAudioPlayModeTests
         }
         Assert.That(transferred,Is.True);
     }
-    [UnityTest]public IEnumerator VictoryIsOneShotDoesNotReplayOnReopenAndReplayRestoresLoop()
+    [UnityTest]public IEnumerator VictoryStopsLegacyMusicAcrossReopenAndReplayRestoresLoop()
     {
         yield return Load();var music=Source("Music");Assert.That(App.SendCommand<bool>(new SetDeveloperPanelOpenCommand(true)),Is.True);Assert.That(App.SendCommand<bool>(new DeveloperActionCommand(DeveloperAction.Win)),Is.True);yield return new WaitForSecondsRealtime(.15f);
-        Assert.That(Model.Status,Is.EqualTo(LevelStatus.Won));Assert.That(music.clip.name,Is.EqualTo("Victory"));Assert.That(music.loop,Is.False);Assert.That(music.isPlaying,Is.True);
+        Assert.That(Model.Status,Is.EqualTo(LevelStatus.Won));Assert.That(music.clip,Is.Null);Assert.That(music.loop,Is.False);Assert.That(music.isPlaying,Is.False);
         yield return new WaitForSecondsRealtime(.3f);var time=music.time;View.enabled=false;yield return null;View.enabled=true;yield return null;
         Assert.That(music.time,Is.GreaterThanOrEqualTo(time-.02f),"Reopening the same result must not replay the victory track.");
-        Toggle(UserSetting.Sound);Assert.That(music.isPlaying,Is.True,"Victory is music, independent of effects.");
+        Toggle(UserSetting.Sound);Assert.That(music.isPlaying,Is.False,"The legacy music source stays silent while videos own victory audio.");
         typeof(FirstLevelView).GetMethod("Restart",Private).Invoke(View,null);yield return null;
         Assert.That(Model.Status,Is.EqualTo(LevelStatus.Playing));Assert.That(music.clip.name,Is.EqualTo("BackgroundLoop"));Assert.That(music.loop&&music.isPlaying,Is.True);
     }
-    [UnityTest]public IEnumerator DeactivatingAudioRootResumesPositionWithoutReplayingFinishedVictory()
+    [UnityTest]public IEnumerator DeactivatingAudioRootResumesLoopButDoesNotReviveLegacyVictory()
     {
         yield return Load();var host=Host;var music=Source("Music");yield return new WaitForSecondsRealtime(.4f);var position=music.time;
         host.SetActive(false);yield return null;host.SetActive(true);yield return null;
@@ -124,7 +124,7 @@ public sealed class GameAudioPlayModeTests
         Assert.That(App.SendCommand<bool>(new SetDeveloperPanelOpenCommand(true)),Is.True);Assert.That(App.SendCommand<bool>(new DeveloperActionCommand(DeveloperAction.Win)),Is.True);
         var deadline=Time.realtimeSinceStartup+15f;
         while(music.isPlaying&&Time.realtimeSinceStartup<deadline)yield return null;
-        Assert.That(music.clip.name,Is.EqualTo("Victory"));Assert.That(music.isPlaying,Is.False,"Victory must naturally finish; position="+music.time+" length="+music.clip.length);
+        Assert.That(music.clip,Is.Null);Assert.That(music.isPlaying,Is.False,"Video soundtracks replace the old victory music.");
         host.SetActive(false);yield return null;host.SetActive(true);yield return null;
         Assert.That(music.isPlaying,Is.False,"A finished victory must remain finished after reactivation.");
     }

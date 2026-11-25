@@ -162,7 +162,7 @@ public sealed class VictorySettlementPlayModeTests
         var textures=players.Select(player=>player.targetTexture).ToArray();
         foreach(var player in players)
         {
-            Assert.That(player.audioOutputMode,Is.EqualTo(VideoAudioOutputMode.None));
+            Assert.That(player.audioOutputMode,Is.EqualTo(VideoAudioOutputMode.AudioSource));
             Assert.That(player.timeUpdateMode,Is.EqualTo(VideoTimeUpdateMode.UnscaledGameTime));
             var rt=player.targetTexture;Assert.That(rt.IsCreated(),Is.True);var previous=RenderTexture.active;RenderTexture.active=rt;
             var pixels=new Texture2D(rt.width,rt.height,TextureFormat.RGBA32,false);pixels.ReadPixels(new Rect(0,0,rt.width,rt.height),0,0);pixels.Apply();RenderTexture.active=previous;
@@ -185,6 +185,38 @@ public sealed class VictorySettlementPlayModeTests
         Assert.That(players.All(player=>!player.isPlaying&&player.targetTexture==null),Is.True);
         Assert.That(textures.All(texture=>!texture.IsCreated()),Is.True);
         Assert.That(popup.Find("PopupContent/Settlement").gameObject.activeSelf,Is.True);
+    }
+    [UnityTest] public IEnumerator CelebrationUsesBothOriginalTracksWithMusicSettingAndSkip()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+        Time.timeScale=0;Win(view);yield return null;var popup=Popup(view);yield return WaitForVideos(popup);
+        var players=popup.GetComponentsInChildren<VideoPlayer>(true);
+        foreach(var player in players)
+        {
+            Assert.That(player.audioOutputMode,Is.EqualTo(VideoAudioOutputMode.AudioSource),"Original track must be audible through the music setting.");
+            Assert.That(player.audioTrackCount,Is.EqualTo(1));Assert.That(player.IsAudioTrackEnabled(0),Is.True);
+            var source=player.GetTargetAudioSource(0);Assert.That(source,Is.Not.Null);
+            Assert.That(source.spatialBlend,Is.Zero);Assert.That(source.loop||source.playOnAwake||source.mute,Is.False);
+            Assert.That(source.volume,Is.EqualTo(.65f).Within(.001f));
+        }
+        var sources=players.Select(player=>player.GetTargetAudioSource(0)).ToArray();var peaks=new float[2];var data=new float[512];
+        var deadline=Time.realtimeSinceStartup+.6f;
+        while(Time.realtimeSinceStartup<deadline)
+        {
+            for(var i=0;i<sources.Length;i++){sources[i].GetOutputData(data,0);foreach(var sample in data)peaks[i]=Mathf.Max(peaks[i],Mathf.Abs(sample));}
+            yield return null;
+        }
+        Assert.That(peaks.All(peak=>peak>.0001f),Is.True,"Both native video audio sources must output samples.");
+        var settings=ClutterHuntApp.Interface.GetModel<UserSettingsModel>();settings.Music.Value=false;
+        Assert.That(sources.All(source=>source.mute),Is.True);
+        var frames=players.Select(player=>player.frame).ToArray();yield return new WaitForSecondsRealtime(.15f);
+        Assert.That(players.Select((player,i)=>player.frame>frames[i]).All(advanced=>advanced),Is.True,"Muting music must not pause or restart the animations.");
+        settings.Sound.Value=false;settings.Music.Value=true;Assert.That(sources.All(source=>!source.mute),Is.True,"Sound is independent of victory music.");
+        var background=GameObject.Find("Game Audio").transform.Find("Music").GetComponent<AudioSource>();
+        Assert.That(background.isPlaying,Is.False);Assert.That(background.clip,Is.Null,"Legacy victory music must not overlap the new tracks.");
+        Click(popup.Find("DimBackground"));yield return null;
+        Assert.That(sources.All(source=>!source.isPlaying),Is.True);Assert.That(players.All(player=>!player.isPlaying),Is.True);
+        settings.Music.Value=false;Assert.That(sources.All(source=>!source.isPlaying),Is.True,"Hidden videos cannot restart through settings.");
     }
     [UnityTest] public IEnumerator VideoPreparationCanBeSkippedAndOwnerPauseAndMissingClipRecover()
     {

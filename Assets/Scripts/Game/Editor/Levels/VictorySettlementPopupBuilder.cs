@@ -36,7 +36,13 @@ namespace ClutterHunt.Editor
                 player.clip = clip;
                 player.playOnAwake = false;
                 player.isLooping = false;
-                player.audioOutputMode = VideoAudioOutputMode.None;
+                var audio = playerObject.AddComponent<AudioSource>();
+                audio.playOnAwake = false; audio.loop = false; audio.spatialBlend = 0;
+                audio.dopplerLevel = 0; audio.volume = .65f;
+                player.audioOutputMode = VideoAudioOutputMode.AudioSource;
+                player.controlledAudioTrackCount = 1;
+                player.EnableAudioTrack(0, true);
+                player.SetTargetAudioSource(0, audio);
                 player.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
                 var prefix = name == "Logo" ? "logo" : "characters";
                 binding.FindProperty(prefix + "Video").objectReferenceValue = player;

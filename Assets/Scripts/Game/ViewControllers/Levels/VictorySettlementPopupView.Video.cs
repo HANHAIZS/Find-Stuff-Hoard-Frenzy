@@ -1,4 +1,5 @@
 using System.Collections;
+using QFramework;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.Video;
@@ -11,6 +12,9 @@ namespace ClutterHunt
         [SerializeField] private RawImage logoVideoImage, charactersVideoImage;
         private VideoPlayer[] celebrationPlayers;
         private RawImage[] celebrationImages;
+        private AudioSource[] celebrationAudio;
+        private UserSettingsModel celebrationSettings;
+        private IUnRegister celebrationMusicSubscription;
         private RenderTexture[] celebrationTextures;
         private GameObject fallbackLogo;
         private Coroutine videoPreparation;
@@ -23,6 +27,10 @@ namespace ClutterHunt
             celebrationPlayers = new[] { charactersVideo, logoVideo };
             celebrationImages = new[] { charactersVideoImage, logoVideoImage };
             celebrationTextures = new RenderTexture[2];
+            celebrationSettings = this.GetModel<UserSettingsModel>();
+            celebrationAudio = new AudioSource[celebrationPlayers.Length];
+            for (var i = 0; i < celebrationPlayers.Length; i++)
+                if (celebrationPlayers[i] != null) celebrationAudio[i] = celebrationPlayers[i].GetComponent<AudioSource>();
             foreach (var player in celebrationPlayers)
             {
                 if (player == null) continue;
@@ -34,6 +42,9 @@ namespace ClutterHunt
         private bool BeginCelebrationVideo()
         {
             StopCelebrationVideo();
+            if (celebrationMusicSubscription == null)
+                celebrationMusicSubscription = celebrationSettings.Music.Register(_ => RefreshCelebrationAudio());
+            RefreshCelebrationAudio();
             for (var i = 0; i < celebrationPlayers.Length; i++)
             {
                 if (celebrationPlayers[i] == null || celebrationImages[i] == null || celebrationPlayers[i].clip == null)
@@ -69,7 +80,13 @@ namespace ClutterHunt
                 player.isLooping = false;
                 player.waitForFirstFrame = true;
                 player.timeUpdateMode = VideoTimeUpdateMode.UnscaledGameTime;
-                player.audioOutputMode = VideoAudioOutputMode.None;
+                player.audioOutputMode = celebrationAudio[i] != null ? VideoAudioOutputMode.AudioSource : VideoAudioOutputMode.None;
+                if (celebrationAudio[i] != null)
+                {
+                    player.controlledAudioTrackCount = 1;
+                    player.EnableAudioTrack(0, true);
+                    player.SetTargetAudioSource(0, celebrationAudio[i]);
+                }
                 celebrationImages[i].texture = texture;
                 celebrationImages[i].gameObject.SetActive(false);
                 player.Prepare();
@@ -90,6 +107,12 @@ namespace ClutterHunt
                 celebrationImages[i].gameObject.SetActive(true);
                 celebrationPlayers[i].Play();
             }
+        }
+
+        private void RefreshCelebrationAudio()
+        {
+            foreach (var source in celebrationAudio)
+                if (source != null) source.mute = !celebrationSettings.Music.Value;
         }
 
         private void OnCelebrationVideoFinished(VideoPlayer player)
@@ -120,6 +143,8 @@ namespace ClutterHunt
         {
             if (videoPreparation != null) StopCoroutine(videoPreparation);
             videoPreparation = null;
+            celebrationMusicSubscription?.UnRegister();
+            celebrationMusicSubscription = null;
             videoFailed = false;
             if (celebrationPlayers == null) return;
             for (var i = 0; i < celebrationPlayers.Length; i++)
@@ -129,6 +154,7 @@ namespace ClutterHunt
                     celebrationPlayers[i].Stop();
                     celebrationPlayers[i].targetTexture = null;
                 }
+                if (celebrationAudio[i] != null) celebrationAudio[i].Stop();
                 if (celebrationImages[i] != null)
                 {
                     celebrationImages[i].gameObject.SetActive(false);

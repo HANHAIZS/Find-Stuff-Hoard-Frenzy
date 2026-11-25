@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-25",
+  "baseline": "72e4f0e",
+  "tests": {
+    "redJob": "e3ba01104928454e8dc7ebbf0bb79bdc",
+    "redFailure": "Expected AudioSource; actual None",
+    "focusedGreenJob": "e9372e0d89bf4a35935888508d4ed29b",
+    "finalJob": "e27e8ae490394e24be0a6eeb81f6cd02",
+    "passed": 25,
+    "total": 25,
+    "failed": 0,
+    "durationSeconds": 64.395709
+  },
+  "nativeChecks": [
+    "both imported VideoClips expose 1 original audio track",
+    "each enabled track routes to its own 2D AudioSource with volume0.65, autoplay false, loop false",
+    "both sources produce nonzero output samples at timeScale0",
+    "Music mutes/unmutes both without pausing/restarting video",
+    "Sound does not control victory music",
+    "legacy Game Audio music.clip null and silent on victory",
+    "tap stops both source and player",
+    "victory/video lifecycle and audio replay/navigation regressions pass"
+  ],
+  "prefabAudit": {
+    "changedExisting": 4,
+    "new": 2,
+    "removed": 0,
+    "changedTypes": [
+      "1",
+      "328",
+      "1",
+      "328"
+    ],
+    "newTypes": [
+      "82",
+      "82"
+    ]
+  },
+  "review": "Read-only reviewer approved; no important defects.",
+  "conventions": "Pass with pre-existing MenuNavigationSystem.Request ownership warning",
+  "knownIssues": [
+    "Existing popup-profile root-child errors Wallet HUD/Coin Reward Effects unchanged",
+    "Known Test Framework BackgroundWatcher teardown exception may occur separately from successful tests"
+  ],
+  "limits": [
+    "Physical iPhone audio/video playback and subjective loudness remain unverified"
+  ],
+  "assets": "Uses original embedded tracks, no duplicated WAV assets, no layout changes."
+}
