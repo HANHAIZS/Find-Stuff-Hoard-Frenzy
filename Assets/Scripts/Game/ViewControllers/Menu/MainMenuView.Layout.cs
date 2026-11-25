@@ -124,10 +124,10 @@ namespace ClutterHunt
                 var contentScale = Mathf.Clamp01((panelHeight - visualBottom - 4f) / (iconOffset + iconSize));
                 tab.icon.sizeDelta = Vector2.one * (iconSize * contentScale);
                 var originalIconY = visualBottom + iconOffset * contentScale - touchBottom;
-                var iconDrop = Mathf.Lerp(12f, Mathf.Min(14f, visualBottom + 6f), value);
+                var iconDrop = Mathf.Lerp(16f, Mathf.Min(18f, visualBottom + 6f), value);
                 iconDrop = Mathf.Min(iconDrop, Mathf.Max(0f, originalIconY + tab.icon.sizeDelta.y * .5f - 1f));
                 tab.icon.anchoredPosition = new Vector2(0f, originalIconY - iconDrop);
-                var captionDrop = Mathf.Min(12f, visualBottom);
+                var captionDrop = Mathf.Min(16f, visualBottom);
                 navigationCaptions[i].anchoredPosition = captionPositions[i] + Vector2.up * (visualBottom - touchBottom - captionDrop);
                 navigationCaptions[i].localScale = Vector3.Scale(captionScales[i], new Vector3(contentScale, contentScale, 1f));
                 tab.caption.alpha = Mathf.SmoothStep(0f, 1f, value);

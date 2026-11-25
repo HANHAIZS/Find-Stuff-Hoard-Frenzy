@@ -1,9 +1,9 @@
 {
   "change": "Restore pre-spacing responsive sizes and translate only",
   "legacyFitTopInset": 4,
-  "inactiveIconDrop": 12,
-  "activeIconDrop": "up to14;10with zero bottom inset",
-  "captionDrop": "up to12, limited by available bottom space",
+  "inactiveIconDrop": 16,
+  "activeIconDrop": "up to18;10with zero bottom inset",
+  "captionDrop": "up to16, limited by available bottom space",
   "iconCenter": "remains within existing hit target",
   "barHeights": [
     128,
@@ -15,9 +15,10 @@
     "actualShrunkHeight": 83.60655
   },
   "green": {
-    "job": "c7a6c73011c644ff8e677772cf0a3e07",
+    "job": "3a83f9fb1d2e421782816ec29420768e",
     "passed": 2,
     "failed": 0
   },
-  "scope": "Runtime visual positions + legacy size restoration; no Sprite, bar height, edge or hit rectangle changes"
+  "scope": "Runtime visual positions + legacy size restoration; no Sprite, bar height, edge or hit rectangle changes",
+  "latestRefinement": "Additional4design-unit downward translation on phone safe-area layouts; original sizes preserved"
 }

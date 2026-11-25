@@ -69,7 +69,7 @@ public sealed class MainMenuBottomNavigationPlayModeTests
             // Snapshot of the original responsive sizes before the rim-spacing work.
             Assert.That(icon.rect.height,Is.EqualTo(name=="Home"?121.4458f:100.3279f).Within(.1f),"Spacing must not shrink the original icon: "+name);
             var margin=Bounds(tab,(RectTransform)view.transform).yMax-Bounds(icon,(RectTransform)view.transform).yMax;
-            Assert.That(margin,Is.EqualTo(name=="Home"?14f:16f).Within(.2f),"Only translate the icon lower: "+name);
+            Assert.That(margin,Is.EqualTo(name=="Home"?14f:20f).Within(.2f),"Only translate the icon lower: "+name);
         }
     }
     [UnityTest] public IEnumerator ChangingInsetsKeepsBarHeightFixedAndAllFiveTabsClickable()
