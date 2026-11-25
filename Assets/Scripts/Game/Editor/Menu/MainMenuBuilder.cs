@@ -128,18 +128,6 @@ namespace ClutterHunt.Editor
             var playText = Caption("ProgressLabel", play.transform, "Level 1", 64);
             MainMenuTypographyBuilder.StylePlayLabel(playText);
             Bind(s, "playLabel", playText);
-            var levelButtons = s.FindProperty("levelButtons"); levelButtons.arraySize = LevelCatalog.Count;
-            for (var i = 0; i < LevelCatalog.Count; i++)
-            {
-                var im = Picture("Level" + (i+1).ToString("00"), pages[4], Art("PlayButton"),new Vector2(280,136));
-                im.rectTransform.anchorMin = im.rectTransform.anchorMax = new Vector2(0.5f,1);
-                im.rectTransform.anchoredPosition = new Vector2(i%2 == 0 ? -170 : 170, -330 - i/2 * 180);
-                var button = Button(im);button.interactable = i == 0;
-                var colors = button.colors;colors.disabledColor = new Color(0.4f,0.4f,0.4f,0.7f);button.colors=colors;
-                var levelText = Caption("Caption", im.transform, "Level " + (i+1), playText.fontSize);
-                levelText.color = playText.color;
-                levelButtons.GetArrayElementAtIndex(i).objectReferenceValue = button;
-            }
             var nav = Rect("Navigation", safe,new Vector2(0,184));
             Bottom(nav,new Vector2(0.5f,0),Vector2.zero);nav.anchorMin=Vector2.zero;nav.anchorMax=new Vector2(1,0);
             Bind(s,"navigation",nav);

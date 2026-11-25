@@ -88,7 +88,7 @@ public sealed class MainMenuPlayModeTests
         Assert.That(Control("PageContent/HomeContent/PlayButton/ProgressLabel").GetComponent<Text>().text,Is.EqualTo("Level 1"));
         Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Loading.Value,Is.False);
     }
-    [UnityTest] public IEnumerator ProgressLabelAndUnlockedButtonsFollowRealVictory()
+    [UnityTest] public IEnumerator HomeLabelAndMapProgressFollowRealVictory()
     {
         var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
@@ -100,9 +100,10 @@ public sealed class MainMenuPlayModeTests
         app.SendCommand(new StartLevelCommand(definition,1));app.SendCommand<Pickup>(new PickLevelItemCommand(Vector2.zero));
         Assert.That(Control("PageContent/HomeContent/PlayButton/ProgressLabel").GetComponent<Text>().text,Is.EqualTo("Level 2"));
         Click(Control("Navigation/LevelsTab"));yield return new WaitForSecondsRealtime(0.25f);
-        Assert.That(Control("PageContent/LevelsContent/Level02").GetComponent<Button>().interactable,Is.True);
-        Assert.That(Control("PageContent/LevelsContent/Level03").GetComponent<Button>().interactable,Is.False);
-        Click(Control("PageContent/LevelsContent/Level02"));yield return GameplayTestSupport.WaitForLevelReady(2,beforeNavigation);yield return null;
+        Assert.That(Control("PageContent/LevelsContent/MapScroll/Viewport/Content/Map01/Progress/Count").GetComponent<Text>().text,Is.EqualTo("1/20"));
+        Assert.That(Control("PageContent/LevelsContent").GetComponentsInChildren<Button>(true),Is.Empty);
+        Click(Control("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.25f);
+        Click(Control("PageContent/HomeContent/PlayButton"));yield return GameplayTestSupport.WaitForLevelReady(2,beforeNavigation);yield return null;
         Assert.That(UnityEngine.Object.FindObjectOfType<FirstLevelView>(),Is.Not.Null);
     }
     [UnityTest] public IEnumerator ExistingNextLevelButtonAcceptsItsAuthoredScenePath()

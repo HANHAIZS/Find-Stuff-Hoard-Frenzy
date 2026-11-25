@@ -35,7 +35,6 @@ namespace ClutterHunt
         [SerializeField] private Button playButton;
         [SerializeField] private Button homeAvatar;
         [SerializeField] private Text playLabel;
-        [SerializeField] private Button[] levelButtons;
         [SerializeField] private CanvasGroup pageInput;
         [SerializeField] private CanvasGroup blocker;
         [SerializeField] private Text notice;
@@ -67,7 +66,7 @@ namespace ClutterHunt
             model = this.GetModel<MenuModel>();
             progress = this.GetModel<ProgressModel>();
             GameAudioView.Ensure();
-            if (tabs == null || tabs.Length != 5 || levelButtons == null || levelButtons.Length != LevelCatalog.Count)
+            if (tabs == null || tabs.Length != 5)
                 throw new InvalidOperationException("Main menu bindings are incomplete.");
             for (var i = 0; i < tabs.Length; i++)
             {
@@ -76,11 +75,6 @@ namespace ClutterHunt
                 captionScales[i] = navigationCaptions[i].localScale;
                 var tab = (MenuTab)i;
                 tabs[i].button.onClick.AddListener(() => this.SendCommand(new SelectMenuTabCommand(tab)));
-            }
-            for (var i = 0; i < levelButtons.Length; i++)
-            {
-                var level = i + 1;
-                levelButtons[i].onClick.AddListener(() => TryEnterLevel(level));
             }
             homePlayNavigationGap = ((RectTransform)playButton.transform).anchoredPosition.y - selectedHeight;
             playButton.onClick.AddListener(() => TryEnterLevel());
@@ -130,12 +124,12 @@ namespace ClutterHunt
             RenderWalletVisibility();
             RetargetShopHeader();
             for (var i = 0; i < 5; i++) tabs[i].page.SetActive(i == selected);
+            if(selected==(int)MenuTab.Levels)RequestMapFocus();
         }
         private void RenderProgress()
         {
             playLabel.text = "Level " + progress.PlayableLevel;
-            for (var i = 0; i < levelButtons.Length; i++)
-                levelButtons[i].interactable = i < progress.PlayableLevel;
+            RefreshMapProgress();
         }
         private void RenderLoading(bool loading)
         {

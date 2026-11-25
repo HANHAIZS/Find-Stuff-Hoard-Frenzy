@@ -172,3 +172,8 @@ OutOfTimePopup mounts under existing Popups using Replace, lazy first-use Resour
 ## Gameplay viewport gestures (2026-11-24)
 
 FirstLevelView arbitrates board-origin contacts in existing Pages/Room/Board; PortraitScale applies1–2x fixed-focus zoom and synchronized background UVs. Existing HUD/Popups/Effects remain fixed. A multi-touch HUD hold composes with business/modal/loading gates, lasts through the release frame, and requires all contacts up after cancellation. No Canvas, sorting owner, Resources key or popup is added. Cached lists/delegates are owned by the scene view; replay resets presentation, disable/focus/pause cancels interpolation and preserves held-contact isolation. See Docs/Features/level-viewport-gestures.md.
+
+
+## Twenty-level Map page (2026-11-25)
+
+The existing Levels tab route/value4now presents Map inside the same Pages/SafeArea domain. One authored ScrollRect/RectMask2D contains six noninteractive decorative card subtrees, with original art and dynamic20-level progress text/fill. Only the viewport accepts scroll/drag; no card has a gameplay Button. Title and bottom navigation remain outside the clipped scroll host. MainMenuView caches ProgressModel and owns its existing subscription/unregister lifecycle; current-card focus updates on entry, resize and group change, preserving manual scroll for changes within a group. Existing page/modal/loading gates remain authoritative. No Canvas, popup, sorting owner or new Resources key is added. See Docs/Features/map-page.md.

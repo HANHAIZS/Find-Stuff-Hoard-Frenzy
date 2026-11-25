@@ -50,15 +50,14 @@ public sealed class EnergyShortagePopupPlayModeTests
         var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);Assert.That(hits,Is.Not.Empty,target.name);
         Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler),Is.EqualTo(target.gameObject),target.name);
     }
-    [UnityTest] public IEnumerator LevelsCancelReuseLoadingAndNaturalRecoveryRestoreInput()
+    [UnityTest] public IEnumerator HomeCancelReuseLoadingAndNaturalRecoveryRestoreInput()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");for(var i=0;i<8;i++)yield return null;EmptyEnergy();
-        Click(Control("Navigation/LevelsTab"));yield return new WaitForSecondsRealtime(.3f);
         Assert.That(UnityEngine.Object.FindObjectsOfType<EnergyShortagePopupView>(true),Is.Empty);
-        Click(Control("PageContent/LevelsContent/Level01"));yield return null;
+        Click(Control("PageContent/HomeContent/PlayButton"));yield return null;
         var popup=Popup;Assert.That(popup,Is.Not.Null);var id=popup.GetInstanceID();
-        var coins=Wallet.Coins.Value;Control("Navigation/HomeTab").GetComponent<Button>().onClick.Invoke();
-        Assert.That(Menu.Selected.Value,Is.EqualTo(MenuTab.Levels));
+        var coins=Wallet.Coins.Value;Control("Navigation/LevelsTab").GetComponent<Button>().onClick.Invoke();
+        Assert.That(Menu.Selected.Value,Is.EqualTo(MenuTab.Home));
         Assert.That(App.SendCommand<bool>(new OpenGameSceneCommand(0)),Is.False);
         App.SendCommand(new SetSettingsOpenCommand(true));App.SendCommand(new SetShopPurchaseOpenCommand(true));App.SendCommand(new SetLevelQuitOpenCommand(true));
         Assert.That(Menu.SettingsOpen.Value||Menu.ShopPurchaseOpen.Value||Menu.LevelQuitOpen.Value,Is.False);
@@ -66,8 +65,8 @@ public sealed class EnergyShortagePopupPlayModeTests
         popup.transform.Find("PopupContent/Close").GetComponent<Button>().onClick.Invoke();
         Assert.That(popup.IsOpen,Is.True);Assert.That(Wallet.Coins.Value,Is.EqualTo(coins));Menu.Loading.Value=false;
         Click(popup.transform.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(.18f);yield return null;
-        Assert.That(Menu.EnergyShortageOpen.Value,Is.False);Assert.That(Menu.Selected.Value,Is.EqualTo(MenuTab.Levels));
-        Click(Control("PageContent/LevelsContent/Level01"));yield return null;Assert.That(Popup.GetInstanceID(),Is.EqualTo(id));
+        Assert.That(Menu.EnergyShortageOpen.Value,Is.False);Assert.That(Menu.Selected.Value,Is.EqualTo(MenuTab.Home));
+        Click(Control("PageContent/HomeContent/PlayButton"));yield return null;Assert.That(Popup.GetInstanceID(),Is.EqualTo(id));
         clock.Now=clock.Now.AddMinutes(14);yield return new WaitForSecondsRealtime(1.1f);
         Assert.That(popup.transform.Find("PopupContent/Inset/Timer/Value").GetComponent<Text>().text,Is.EqualTo("01:00"));
         clock.Now=clock.Now.AddMinutes(1);yield return new WaitForSecondsRealtime(1.2f);

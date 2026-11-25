@@ -35,7 +35,7 @@ public sealed class LevelsHeaderPlayModeTests
         Assert.That(hits.Count,Is.GreaterThan(0),t.name);
         ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler);
     }
-    [UnityTest]public IEnumerator LevelsHeaderFitsAndSettingsOnlyOpensFromHome()
+    [UnityTest]public IEnumerator MapHeaderAndScrollFitAndSettingsOnlyOpensFromHome()
     {
         var asm=typeof(UnityEditor.Editor).Assembly;var sizesType=asm.GetType("UnityEditor.GameViewSizes");
         var sizes=typeof(ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null,null);
@@ -61,7 +61,7 @@ public sealed class LevelsHeaderPlayModeTests
                 }
                 Canvas.ForceUpdateCanvases();var levels=Control("PageContent/LevelsContent");var plate=levels.Find("TitlePlate");
                 Assert.That(plate,Is.Not.Null,"Levels needs its rounded title plate.");
-                Assert.That(plate.Find("Title").GetComponent<Text>().text,Is.EqualTo("Levels"));
+                Assert.That(plate.Find("Title").GetComponent<Text>().text,Is.EqualTo("Map"));
                 var header=Root.Find("Content/Layers/Pages/Background/LevelsTopBar");Assert.That(header.gameObject.activeSelf,Is.True);
                 Assert.That(header.GetComponent<Image>().sprite.name,Is.EqualTo("NavigationBase"));
                 Assert.That(plate.GetComponent<Image>().sprite.name,Is.EqualTo("TitlePlate"));
@@ -69,18 +69,20 @@ public sealed class LevelsHeaderPlayModeTests
                 Assert.That(pc[1].y,Is.LessThanOrEqualTo(UnityEngine.Device.Screen.safeArea.yMax-8));
                 var home=Control("PageContent/HomeContent/PlayButton/ProgressLabel").GetComponent<Text>();
                 var nav=new Vector3[4];((RectTransform)Control("Navigation")).GetWorldCorners(nav);
-                var levelButtons=levels.GetComponentsInChildren<Button>();Assert.That(levelButtons.Length,Is.EqualTo(7));
-                foreach(var b in levelButtons)
-                {
-                    var corners=new Vector3[4];((RectTransform)b.transform).GetWorldCorners(corners);
-                    Assert.That(corners[1].y,Is.LessThan(pc[0].y-8),b.name+" overlaps title.");
-                    Assert.That(corners[0].y,Is.GreaterThan(nav[1].y+8),b.name+" overlaps navigation.");
-                    var t=b.GetComponentInChildren<Text>();Assert.That(t.fontSize,Is.EqualTo(home.fontSize));Assert.That(t.color,Is.EqualTo(home.color));
-                    Assert.That(t.preferredWidth,Is.LessThan(t.rectTransform.rect.width));
-                }
+                Assert.That(levels.GetComponentsInChildren<Button>(true),Is.Empty);
+                var scroll=levels.Find("MapScroll").GetComponent<ScrollRect>();var sc=new Vector3[4];scroll.viewport.GetWorldCorners(sc);
+                Assert.That(sc[1].y,Is.LessThan(pc[0].y-8),"Map content stays below the fixed title.");
+                var navPoint=Control("Navigation").TransformPoint(new Vector3(0,168,0));
+                Assert.That(sc[0].y,Is.GreaterThan(navPoint.y-20),"Map clipping stops above navigation.");
+                Assert.That(scroll.viewport.GetComponent<RectMask2D>(),Is.Not.Null);
+                var map=scroll.content.Find("Map01");var title=map.Find("Ribbon/Name").GetComponent<Text>();
+                Assert.That(title.font.name,Is.EqualTo("MikadoBlack"));Assert.That(title.text,Is.EqualTo("House and Yard"));
+                ClutterHuntApp.Interface.GetModel<ProgressModel>().CompletedThrough.Value=17;yield return null;Canvas.ForceUpdateCanvases();
+                var countText=map.Find("Progress/Count").GetComponent<Text>();var countMesh=countText.canvasRenderer.GetMesh();
+                Assert.That(countMesh.vertexCount,Is.GreaterThan(0),"Mikado progress digits must render actual vertices.");
                 foreach(var g in header.GetComponentsInChildren<Graphic>())Assert.That(g.raycastTarget,Is.False);
-                var folder=Environment.GetEnvironmentVariable("CLUTTER_HUNT_CAPTURE_DIR")??Application.temporaryCachePath;Directory.CreateDirectory(folder);
-                var file=Path.Combine(folder,"Levels-"+viewport.x+"x"+viewport.y+".png");ScreenCapture.CaptureScreenshot(file);for(var f=0;f<20;f++)yield return null;Assert.That(File.Exists(file),Is.True);
+                var folder="/private/tmp/map-page/captures";Directory.CreateDirectory(folder);
+                var file=Path.Combine(folder,"Map-"+viewport.x+"x"+viewport.y+".png");ScreenCapture.CaptureScreenshot(file);for(var f=0;f<20;f++)yield return null;Assert.That(File.Exists(file),Is.True);
                 Click(Control("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.3f);
                 Assert.That(header.gameObject.activeSelf,Is.False);Assert.That(gear.gameObject.activeInHierarchy,Is.True);
                 Click(gear);yield return null;var popup=UnityEngine.Object.FindObjectOfType<SettingsPopupView>();Assert.That(popup,Is.Not.Null);var id=popup.GetInstanceID();

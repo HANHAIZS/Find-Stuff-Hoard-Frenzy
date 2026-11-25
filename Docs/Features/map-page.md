@@ -1,0 +1,59 @@
+---
+id: map-page
+title: Twenty-level themed Map page
+status: Verified
+owner: Project
+created: 2026-11-25
+updated: 2026-11-25
+---
+
+# Twenty-level themed Map page
+
+## Goal
+
+Replace the visible Levels page and navigation caption with Map. Approved design: a vertically scrollable themed-card stack, current map toward bottom, later maps above. Each map covers20levels; completed count within a map is clamped0–20 from cached ProgressModel.CompletedThrough. Initial focus follows the current map; returning to the tab restores current focus, while live updates preserve a user's scroll unless the current map changes. Existing7levels yield at most7/20 naturally; no invented gameplay levels, save migration or new level selection.
+
+## User-visible behavior
+
+Cards:1–20 House and Yard;21–40 Garage and Tools;41–60 Kitchen and Baking;61–80 Living Room and Leisure;81–100 Beach and Bay;101–120 Patio and Garden. The user excludes only the malformed park export; do not import it or generate a substitute. Source order is artboard8 left→right, top→bottom after the supplied first map. First card uses supplied messy image before20completions and clean image after. Future art remains its original monochrome export; active/current header/frame use gold/orange and unopened cards gray. Later maps have no supplied clean/color alternatives, so retain their original art when unlocked/completed. Progress bar appears for unlocked cards, including20/20 on completed ones. Use supplied progress trough/fill. Titles and counts use MikadoBlack. Map cards display progress only; HOME still enters the playable level.
+
+## Out of scope
+
+No new playable levels, park import, generated substitute art, direct map-card game entry, new save schema, unrelated page redesign or UI package changes.
+
+## Ownership and architecture
+
+MainMenuView.Levels owns cached presentation bindings and ScrollRect layout under existing Pages/SafeArea/PageContent/LevelsContent. Retain MenuTab.Levels numeric4 and internal hierarchy names to preserve authored references and routing; only visible captions change. Existing MainMenuView owns progress subscription and loading/modal input gates. Read-only arithmetic stays in presentation helper; all gameplay/save writes remain existing Commands. No second architecture, popup, Canvas or new input gate.
+
+Direct-reference source sprites:Assets/Sprites/UI/MainMenu/Map. Existing MainMenu.prefab is patched through scoped Editor builder; remove only7obsolete level-entry objects, replace page body with ScrollRect/viewport/content/cards, update two captions and clear obsolete button bindings. Preserve other pages, navigation sizing, settings/wallet, fonts, transitions, and scene/prefab overrides. Builder must reproduce the final page on regeneration. No runtime Lanhu dependency or per-frame Resources loading. Missing map art fails authoring before replacing production prefab; offline runtime uses packaged sprites. Source downloads and backups stay outside Assets, provenance records exclude credentials.
+
+## Acceptance criteria
+
+- [x] Exact source ordering and supplied PNG reuse; prefab hierarchy/read-back and UI validator.
+- [x]0/7/19/20/21/40/120count boundaries, first-map clean switch, future status, and current focus.
+- [x] Vertical drag/scroll works with fixed title/navigation, preserves modal gates and avoids gameplay entry.
+- [x] Two portrait layouts and resize, reopen and progress updates; no duplicate callbacks or recreated cards.
+- [x] HOME navigation/energy and existing tab/settings regressions, Unity compile, conventions and scoped Git commit.
+
+## Performance and limits
+
+Six authored cards, one ScrollRect/RectMask2D; no per-frame list building or resource lookup. Reflow only on viewport changes; render on progress changes. Direct-reference textures load with the existing menu prefab. Import UI sprites at1024max/bilinear/mipmap-off; validate visible quality. Physical-device GPU/memory profiling is not part of Editor acceptance.
+
+## Verification matrix
+
+| Boundary | Evidence | Status |
+| --- | --- | --- |
+| Progress and image state | MapPagePlayModeTests boundaries and sprite readback | Passed |
+| Layout/input/lifecycle | Native portrait captures, viewport bounds, scroll and reopen | Passed |
+| Regression | HOME start, energy shortage, navigation and modal tests | Passed |
+| Assets | Original supplied/export hashes; native builder and prefab validator | Passed |
+| Completion | Convention validation, console and read-only review | Passed |
+
+## Definition of Done
+
+All acceptance checks above pass with recorded evidence; source assets are traced; no unresolved important review finding; scoped Git commit leaves existing unrelated iOS changes untouched. Editor verification does not claim physical-device profiling.
+
+
+## Final evidence
+
+[Verification record](../Evidence/map-page/README.md), [source hashes](../Evidence/map-page/source-audit.json), [native scope audit](../Evidence/map-page/prefab-audit.json). Final11focused PlayMode cases passed; native UI validator0issues; convention check passes with existing Request advisory. Test-framework teardown exception is recorded separately. Read-only review approved. Two portrait17/20captures and first-map20/20clean capture reviewed. Runtime files:MainMenuView.cs and MainMenuView.Levels.cs; authoring:MainMenuBuilder.cs and MainMenuLevelsBuilder.cs. Only MainMenuPage.prefab serialized structure changes. No Inspector assignments remain. Existing staged iOS settings/evidence are outside this commit. Physical-device/GPU checks remain unperformed.

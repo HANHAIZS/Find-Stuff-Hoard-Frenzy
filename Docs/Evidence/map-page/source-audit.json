@@ -1,0 +1,92 @@
+{
+  "assets": [
+    {
+      "asset": "RibbonActive.png",
+      "source": "ChatGPT 图像 2026年11月24日 14_50_12 拷贝@2x.png",
+      "sha256": "94f0160bce4db028e1fa6b43efb13c23bea2d9c081a59b920503a987aefa5ff9",
+      "byteIdentical": true
+    },
+    {
+      "asset": "CardBacking.png",
+      "source": "矩形 1047 拷贝 2@2x.png",
+      "sha256": "fb14e51d0a1de6a9ceb9ecb35798908cb4b82111131a3b109aa52d6729476bf0",
+      "byteIdentical": true
+    },
+    {
+      "asset": "FrameActive.png",
+      "source": "矩形 1047 拷贝 3 - 智能对象组@2x.png",
+      "sha256": "04cb1cdec368f61e30587fc8107e53ec8877d920e8e90168ee9f162d108111f3",
+      "byteIdentical": true
+    },
+    {
+      "asset": "HouseClean.png",
+      "source": "ChatGPT 图像 2026年11月24日 15_30_49@2x.png",
+      "sha256": "bc33c6c0d62c7063ecb95ce33ffd07f3a76af363288da14bc15c12481aa1d2be",
+      "byteIdentical": true
+    },
+    {
+      "asset": "HouseMessy.png",
+      "source": "图层 1125@2x.png",
+      "sha256": "8fc4d39f83d7e08bbdd71fc093fd99ca10dbd18e5078691b9acdc87af5857528",
+      "byteIdentical": true
+    },
+    {
+      "asset": "RibbonLocked.png",
+      "source": "ChatGPT 图像 2026年11月24日 14_50_12 拷贝 2@2x.png",
+      "sha256": "fbd7794a0c4fc4eb56ccea4155a6f6008d8a014c73f4ac3fd6111e29a68930ff",
+      "byteIdentical": true
+    },
+    {
+      "asset": "FrameLocked.png",
+      "source": "矩形 1047 拷贝 4@2x.png",
+      "sha256": "199de28126cc2f4ddd2283374e0dc03b5647d6efac776af75f4baccd802fa760",
+      "byteIdentical": true
+    },
+    {
+      "asset": "ProgressSlot.png",
+      "source": "矩形 1055 拷贝@2x.png",
+      "sha256": "712afae671193fdac60e06f02e2ecec42a16293fbb1435b2fa58c413df8a91c3",
+      "byteIdentical": true
+    },
+    {
+      "asset": "ProgressFill.png",
+      "source": "矩形 1057 拷贝@2x.png",
+      "sha256": "8c41ca0ed48284707cf182b82b8d0175911d0da7cbbff2bb70390d35c9b509f8",
+      "byteIdentical": true
+    },
+    {
+      "asset": "Garage.png",
+      "lanhuNode": "2616",
+      "sha256": "6dcd93543dfb921afc69259d89fdc8589581f6437448b901256ec3bf499915a8",
+      "byteIdentical": true
+    },
+    {
+      "asset": "Kitchen.png",
+      "lanhuNode": "2619",
+      "sha256": "515c5724e5dc0c8139826d90d01a80cfe09964aeee3c5641fc6433fe533052fd",
+      "byteIdentical": true
+    },
+    {
+      "asset": "LivingRoom.png",
+      "lanhuNode": "2622",
+      "sha256": "08665bb7e3cc2a04c69c8f82043ae557960fe9d9c13b7e6bf3ee05e0d0dc6c92",
+      "byteIdentical": true
+    },
+    {
+      "asset": "Beach.png",
+      "lanhuNode": "2625",
+      "sha256": "0cf6d9c4b9b9bb38d51be7691950c4c7ed1ef729c8d8d40b261a9dfe0755fb08",
+      "byteIdentical": true
+    },
+    {
+      "asset": "Patio.png",
+      "lanhuNode": "2628",
+      "sha256": "92a41bff8039c84395ca1e18e77f3d1fe34d9a582095be6857117143c0b04c2b",
+      "byteIdentical": true
+    }
+  ],
+  "excludedParkNode": "2613",
+  "parkImported": false,
+  "lanhuBoard": "d74bb9b1-e7e7-46b1-a73f-5889632e6346",
+  "runtimeNetworkDependency": false
+}

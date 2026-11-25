@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-25",
+  "baseline": "7c126bc",
+  "finalPlayMode": {
+    "job": "4ededc6c93414d99a3bce46ad2cf04b8",
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "durationSeconds": 19.721598
+  },
+  "red": {
+    "job": "35be10f3a59e4be0bd87b8c030e8babe",
+    "failed": 2,
+    "reasons": [
+      "Title remained Levels.",
+      "No Map ScrollRect existed."
+    ]
+  },
+  "review": {
+    "reviewer": "/root/review_map",
+    "result": "approved, no important findings",
+    "verificationGapsClosed": [
+      "actual raycast drag routing",
+      "same-group scroll retention",
+      "cross20 focus change",
+      "loading blocks drag",
+      "native text renderer vertices"
+    ]
+  },
+  "nativePrefab": {
+    "valid": true,
+    "issues": 0,
+    "maps": 6,
+    "oldSelectionButtons": 0,
+    "visibleTitle": "Map",
+    "changedRetainedObjects": 4,
+    "removedLegacyEntryObjects": 70,
+    "newObjects": 238,
+    "otherRetainedObjectBlocksIdentical": true
+  },
+  "source": {
+    "suppliedPngs": 9,
+    "originalLanhuExports": 5,
+    "allByteIdentical": true,
+    "parkImported": false
+  },
+  "compile": "No project compiler errors in final run.",
+  "consoleNote": "After successful tests, known Unity Test Framework1.1.33 BackgroundWatcher.OnPlayModeStateChanged NullReference at PlaymodeLauncher.cs:113 occurred; no project stack.",
+  "conventions": "Passed with pre-existing MenuNavigationSystem.Request ownership advisory.",
+  "whitespace": "C#/Docs diff check passes. Unity-native YAML/meta empty-field trailing spaces retained; no YAML text normalization.",
+  "limits": [
+    "No new playable levels; currently7levels naturally yield at most7/20.",
+    "17/20 and20/20 captures use isolated memory-save fixtures, not user save changes.",
+    "No physical-device/GPU profiling or iOS rebuild for this task."
+  ],
+  "assets": "14direct-reference Sprite PNGs in Assets/Sprites/UI/MainMenu/Map,1024max/no mipmaps; load with existing MainMenuPage prefab.",
+  "lifecycle": "Six authored cards reused; cached progress subscription belongs to MainMenuView, unsubscribed on destroy; no per-frame resource lookup or new Canvas."
+}
