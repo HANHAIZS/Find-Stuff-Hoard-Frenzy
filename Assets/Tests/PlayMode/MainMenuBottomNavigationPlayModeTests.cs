@@ -58,6 +58,20 @@ public sealed class MainMenuBottomNavigationPlayModeTests
         var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(data,hits);Assert.That(hits,Is.Not.Empty);
         Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler),Is.EqualTo(control.gameObject));
     }
+    [UnityTest] public IEnumerator LoweringIconsPreservesTheirOriginalSize()
+    {
+        yield return Load();var view=UnityEngine.Object.FindObjectOfType<MainMenuView>();view.enabled=false;
+        var safe=(RectTransform)view.transform.Find("Content/Layers/Pages/SafeArea");safe.anchorMin=Vector2.zero;safe.anchorMax=Vector2.one;
+        Canvas.ForceUpdateCanvases();Layout(view);Advance(view);yield return null;Check(view);
+        foreach(var name in new[]{"Shop","Rank","Home","Team","Levels"})
+        {
+            var tab=(RectTransform)safe.Find("Navigation/"+name+"Tab");var icon=(RectTransform)tab.Find("Icon");
+            // Snapshot of the original responsive sizes before the rim-spacing work.
+            Assert.That(icon.rect.height,Is.EqualTo(name=="Home"?121.4458f:100.3279f).Within(.1f),"Spacing must not shrink the original icon: "+name);
+            var margin=Bounds(tab,(RectTransform)view.transform).yMax-Bounds(icon,(RectTransform)view.transform).yMax;
+            Assert.That(margin,Is.EqualTo(name=="Home"?14f:16f).Within(.2f),"Only translate the icon lower: "+name);
+        }
+    }
     [UnityTest] public IEnumerator ChangingInsetsKeepsBarHeightFixedAndAllFiveTabsClickable()
     {
         yield return Load();var view=UnityEngine.Object.FindObjectOfType<MainMenuView>();view.enabled=false;

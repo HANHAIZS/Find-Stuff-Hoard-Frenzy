@@ -119,12 +119,16 @@ namespace ClutterHunt
                 rect.anchoredPosition = new Vector2(left, touchBottom);
                 var iconSize = Mathf.Lerp(inactiveIconSize, activeIconSize, value);
                 var iconOffset = Mathf.Lerp(20f, 40f, value);
-                // Leave clear space below the white upper rim while preserving the fixed surface and safe hitboxes.
+                // Keep the original responsive size; rim clearance is a position-only adjustment.
                 var visualBottom = Mathf.Min(navigationSafeBottom, 24f) + 4f;
-                var contentScale = Mathf.Clamp01((panelHeight - visualBottom - 12f) / (iconOffset + iconSize));
+                var contentScale = Mathf.Clamp01((panelHeight - visualBottom - 4f) / (iconOffset + iconSize));
                 tab.icon.sizeDelta = Vector2.one * (iconSize * contentScale);
-                tab.icon.anchoredPosition = new Vector2(0f, visualBottom + iconOffset * contentScale - touchBottom);
-                navigationCaptions[i].anchoredPosition = captionPositions[i] + Vector2.up * (visualBottom - touchBottom);
+                var originalIconY = visualBottom + iconOffset * contentScale - touchBottom;
+                var iconDrop = Mathf.Lerp(12f, Mathf.Min(14f, visualBottom + 6f), value);
+                iconDrop = Mathf.Min(iconDrop, Mathf.Max(0f, originalIconY + tab.icon.sizeDelta.y * .5f - 1f));
+                tab.icon.anchoredPosition = new Vector2(0f, originalIconY - iconDrop);
+                var captionDrop = Mathf.Min(12f, visualBottom);
+                navigationCaptions[i].anchoredPosition = captionPositions[i] + Vector2.up * (visualBottom - touchBottom - captionDrop);
                 navigationCaptions[i].localScale = Vector3.Scale(captionScales[i], new Vector3(contentScale, contentScale, 1f));
                 tab.caption.alpha = Mathf.SmoothStep(0f, 1f, value);
                 left += tabWidth;
