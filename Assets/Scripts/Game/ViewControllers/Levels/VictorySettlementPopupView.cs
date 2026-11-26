@@ -124,6 +124,7 @@ namespace ClutterHunt
         }
         private IEnumerator RevealStars()
         {
+            if(rewardAudio!=null)rewardAudio.PlayStarReward(earnedStars);
             var elapsed=0f;
             var duration=StarLeadIn+Mathf.Max(0,earnedStars-1)*StarStagger+StarDuration;
             while(elapsed<duration)
@@ -148,6 +149,7 @@ namespace ClutterHunt
         }
         private void CancelStarEntrance()
         {
+            if(rewardAudio!=null)rewardAudio.StopStarReward();
             if(starEntrance!=null)StopCoroutine(starEntrance);
             starEntrance=null;RestoreStarScales();
         }

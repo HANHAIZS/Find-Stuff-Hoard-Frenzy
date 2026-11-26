@@ -1,0 +1,58 @@
+{
+  "date": "2026-11-26",
+  "source": "/Users/zhangshuai/Documents/找物素材/星星依次落框_卡通啵叮版.wav",
+  "originalThreeStarBytesPreserved": true,
+  "assets": [
+    {
+      "path": "Assets/Art/Audio/StarRewardOne.wav",
+      "duration": 0.575,
+      "sampleRate": 48000,
+      "lastSample": 0,
+      "sha256": "c71eb0ced4fae53e72f60707d4b9eb689117c518662122ad3d1ba6e6af9f2113"
+    },
+    {
+      "path": "Assets/Art/Audio/StarRewardTwo.wav",
+      "duration": 0.795,
+      "sampleRate": 48000,
+      "lastSample": 0,
+      "sha256": "fe463c9348e2f794b9649f162207e2236543a0570280fd8cfc401615b08591b5"
+    },
+    {
+      "path": "Assets/Art/Audio/StarReward.wav",
+      "duration": 1.4,
+      "sampleRate": 48000,
+      "lastSample": 0,
+      "sha256": "1096eaf0c12ab1369273d59a731b3956c42cd090bdffeb1ea875c4accfb9a689"
+    }
+  ],
+  "derivation": "First .575/.795 seconds of supplied PCM with25ms fade to zero before the next .58/.80 unearned strike; no pitch/timbre synthesis",
+  "timing": "Source arrivals .36/.58/.80 align existing StarLeadIn .12 + StarDuration .48*.5 and StarStagger .22",
+  "nativeBinding": "Audio/GameAudio.starRewards array order1,2,3; preloaded PCM; 2D Star Reward source; Sound volume",
+  "trigger": "RevealStars only; stop on cancel/hide/reset; no replay on owner reopen or unmute; no Ensure/music reinitialization",
+  "red": {
+    "job": "a20fc742ef9044199edff7ee3526b213",
+    "failed": 2,
+    "reason": "Absent Star Reward source in actual victory reveal tests"
+  },
+  "green": {
+    "job": "a072261ac905425ab0703519ed8d26d1",
+    "passed": 15,
+    "failed": 0,
+    "seconds": 48.7321966,
+    "scope": "new1/2/3 cue lengths and reveal trigger; mute/interruption/reopen; existing star bounce, coin audio/reward and all GameAudio cases"
+  },
+  "checks": {
+    "foundation": "passed with existing MenuNavigationSystem ownership warning",
+    "sourceNativeWhitespace": "passed",
+    "fastPlayOptions": [
+      1,
+      1
+    ],
+    "scenePrefabLayoutChanges": false
+  },
+  "performance": "One reused extra2D source,8shared sources total; cached immutable variants and presenter; no recurring load/lookups/allocations",
+  "limitations": [
+    "No physical-device loudness audition",
+    "Focused suites; no full project suite claim"
+  ]
+}

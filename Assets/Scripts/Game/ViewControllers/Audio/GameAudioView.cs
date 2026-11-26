@@ -13,7 +13,7 @@ namespace ClutterHunt
         private IArchitecture architecture;
         private UserSettingsModel settings;
         private GameAudioLibrary library;
-        private AudioSource music,correct,stash,complete,blocked,click,coinReward;
+        private AudioSource music,correct,stash,complete,blocked,click,coinReward,starReward;
         private readonly List<IUnRegister> subscriptions=new List<IUnRegister>();
         private bool sceneAllowed,applicationPaused,focused=true,musicStarted,victoryPlayed,missingWarning;
         private bool trackFinished,restorePending,restorePosition;
@@ -33,7 +33,7 @@ namespace ClutterHunt
             if(instance!=null&&instance!=this){Destroy(gameObject);return;}
             instance=this;DontDestroyOnLoad(gameObject);
             music=CreateSource("Music");correct=CreateSource("Correct Pickup");
-            stash=CreateSource("Stash Pickup");complete=CreateSource("Basket Complete");blocked=CreateSource("Blocked Pickup");click=CreateSource("Button Click");coinReward=CreateSource("Coin Reward");
+            stash=CreateSource("Stash Pickup");complete=CreateSource("Basket Complete");blocked=CreateSource("Blocked Pickup");click=CreateSource("Button Click");coinReward=CreateSource("Coin Reward");starReward=CreateSource("Star Reward");
         }
         private AudioSource CreateSource(string name)
         {
@@ -65,8 +65,9 @@ namespace ClutterHunt
                 else
                 {
                     missingWarning=false;correct.clip=library.correctPickup;stash.clip=library.stashPickup;complete.clip=library.basketComplete;blocked.clip=library.blockedPickup;click.clip=library.buttonClick;coinReward.clip=library.coinReward;
-                    correct.volume=stash.volume=complete.volume=blocked.volume=click.volume=coinReward.volume=library.soundVolume;
-                    if(library.backgroundLoop==null||correct.clip==null||stash.clip==null||complete.clip==null||blocked.clip==null||click.clip==null||coinReward.clip==null)
+                    starReward.clip=library.starRewards!=null&&library.starRewards.Length==3?library.starRewards[2]:null;
+                    correct.volume=stash.volume=complete.volume=blocked.volume=click.volume=coinReward.volume=starReward.volume=library.soundVolume;
+                    if(library.backgroundLoop==null||correct.clip==null||stash.clip==null||complete.clip==null||blocked.clip==null||click.clip==null||coinReward.clip==null||starReward.clip==null||library.starRewards[0]==null||library.starRewards[1]==null)
                         Debug.LogWarning("Game audio library has a missing clip: "+ResourceKey,this);
                 }
             }
@@ -145,13 +146,21 @@ namespace ClutterHunt
             else if(status==PickupStatus.Covered)PlayEffect(blocked);
         }
         public void PlayBasketComplete(){PlayEffect(complete);}
+        public void PlayStarReward(int count)
+        {
+            StopStarReward();
+            if(count<=0||library==null||library.starRewards==null)return;
+            var index=Mathf.Clamp(count,1,3)-1;if(index>=library.starRewards.Length)return;
+            starReward.clip=library.starRewards[index];PlayEffect(starReward);
+        }
+        public void StopStarReward(){if(starReward!=null)starReward.Stop();}
         public void PlayCoinReward(){PlayEffect(coinReward);}
         public void StopCoinReward(){if(coinReward!=null)coinReward.Stop();}
         public static void PlayButtonClick(){if(instance!=null)instance.PlayEffect(instance.click);}
         private void PlayEffect(AudioSource source)
         {if(CanPlay&&settings!=null&&settings.Sound.Value&&source!=null&&source.clip!=null)source.Play();}
         private void StopEffects()
-        {if(correct!=null)correct.Stop();if(stash!=null)stash.Stop();if(complete!=null)complete.Stop();if(blocked!=null)blocked.Stop();if(click!=null)click.Stop();if(coinReward!=null)coinReward.Stop();}
+        {if(correct!=null)correct.Stop();if(stash!=null)stash.Stop();if(complete!=null)complete.Stop();if(blocked!=null)blocked.Stop();if(click!=null)click.Stop();if(coinReward!=null)coinReward.Stop();StopStarReward();}
         private void OnApplicationPause(bool paused)
         {applicationPaused=paused;if(paused)StopEffects();RenderMusic();}
 #if !UNITY_EDITOR

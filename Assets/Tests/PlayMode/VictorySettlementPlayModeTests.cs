@@ -123,6 +123,38 @@ public sealed class VictorySettlementPlayModeTests
         view.enabled=true;yield return null;Assert.That(popup.gameObject.activeSelf,Is.True);Assert.That(popup.Find("Coin Reward Effects").childCount,Is.Zero);
         Click(Continue(popup));yield return new WaitForSecondsRealtime(.3f);Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().EnergyShortageOpen.Value,Is.True);
     }
+    private static AudioSource StarAudio()
+    {
+        var host=GameObject.Find("Game Audio");Assert.That(host,Is.Not.Null);
+        var child=host.transform.Find("Star Reward");Assert.That(child,Is.Not.Null,"Install supplied star arrival cue");
+        return child.GetComponent<AudioSource>();
+    }
+    [UnityTest] public IEnumerator SuppliedStarAudioStartsAtRevealAndOnlySoundsForEarnedStars()
+    {
+        foreach(var count in new[]{1,2,3})
+        {
+            yield return GameplayTestSupport.LoadLevel(3);Time.timeScale=0;var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+            Win(view,71,count);yield return null;var popup=Popup(view);var audio=StarAudio();Assert.That(audio.isPlaying,Is.False);
+            Click(popup.Find("DimBackground"));Assert.That(audio.isPlaying,Is.True,"Reveal should start its matching audio");
+            if(count==1)Assert.That(audio.clip.length,Is.InRange(.50f,.579f),"Exclude the second unearned strike at .58s");
+            else if(count==2)Assert.That(audio.clip.length,Is.InRange(.72f,.799f),"Exclude the third unearned strike at .80s");
+            else Assert.That(audio.clip.length,Is.EqualTo(1.4f).Within(.001f));
+            yield return new WaitForSecondsRealtime(.40f);
+            Assert.That(popup.Find("PopupContent/Settlement/StarLeft").localScale.x,Is.GreaterThan(.9f));
+            yield return new WaitForSecondsRealtime(1.1f);Assert.That(audio.isPlaying,Is.False);
+        }
+    }
+    [UnityTest] public IEnumerator StarAudioStopsOnOwnerCancellationAndRespectsMuteWithoutReplay()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(view);yield return null;
+        var popup=Popup(view);var audio=StarAudio();Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.2f);Assert.That(audio.isPlaying,Is.True);
+        view.enabled=false;yield return null;Assert.That(audio.isPlaying,Is.False);view.enabled=true;yield return new WaitForSecondsRealtime(.3f);Assert.That(audio.isPlaying,Is.False);
+        yield return GameplayTestSupport.LoadLevel(3);view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(view);yield return null;popup=Popup(view);
+        ToggleAudio(UserSetting.Sound);Click(popup.Find("DimBackground"));Assert.That(audio.isPlaying,Is.False);
+        ToggleAudio(UserSetting.Sound);yield return new WaitForSecondsRealtime(.15f);Assert.That(audio.isPlaying,Is.False,"Unmute cannot replay a stale sequence");
+        yield return GameplayTestSupport.LoadLevel(3);view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Win(view);yield return null;popup=Popup(view);
+        Click(popup.Find("DimBackground"));Assert.That(audio.isPlaying,Is.True);ToggleAudio(UserSetting.Sound);Assert.That(audio.isPlaying,Is.False);
+    }
     [UnityTest] public IEnumerator EarnedStarsAppearInOrderAndBounceAtPausedTimeScale()
     {
         foreach(var count in new[]{3,2,1})
