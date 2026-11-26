@@ -197,16 +197,26 @@ public sealed class IPhone11UiAdaptationPlayModeTests
         var bounds=ScreenBounds(timer);var safe=UnityEngine.Device.Screen.safeArea;
         var scale=timer.lossyScale.x;
         Assert.That((bounds.xMin-safe.xMin)/scale,Is.EqualTo(12f).Within(.15f),label+" timer left");
-        Assert.That((safe.yMax-bounds.yMax)/scale,Is.EqualTo(2f).Within(.15f),label+" timer top");
-        Assert.That(timer.rect.size,Is.EqualTo(new Vector2(190,32)));
+        Assert.That((safe.yMax-bounds.yMax)/scale,Is.EqualTo(1f).Within(.15f),label+" timer top");
+        Assert.That(timer.rect.size,Is.EqualTo(new Vector2(250,35)));
         Assert.That(timer.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget),Is.True);
         Assert.That(timer.Find("Time").GetComponent<Text>().font.name,Is.EqualTo("MikadoBlack"));
+        var timerText=timer.Find("Time").GetComponent<Text>();
+        Assert.That(timerText.fontSize,Is.EqualTo(42));
+        var inkMin=float.PositiveInfinity;var inkMax=float.NegativeInfinity;
+        foreach(var vertex in timerText.cachedTextGenerator.verts)
+        {
+            var screen=RectTransformUtility.WorldToScreenPoint(null,timerText.rectTransform.TransformPoint(vertex.position/timerText.pixelsPerUnit));
+            inkMin=Mathf.Min(inkMin,screen.y);inkMax=Mathf.Max(inkMax,screen.y);
+        }
+        Assert.That(inkMax,Is.LessThanOrEqualTo(safe.yMax+.5f),label+" numeral ink avoids notch");
         for(var i=1;i<=3;i++)
         {
             var box=(RectTransform)hud.Find("Order "+i);var boxBounds=ScreenBounds(box);
             Assert.That(box.anchoredPosition.y,Is.EqualTo(674f).Within(.1f));
             Assert.That(box.rect.size,Is.EqualTo(new Vector2(200,138)),"Preserve basket size");
             Assert.That(bounds.yMin,Is.GreaterThan(boxBounds.yMax),label+" header/basket overlap");
+            Assert.That(inkMin,Is.GreaterThan(boxBounds.yMax),label+" numeral ink avoids basket");
             var badge=(RectTransform)box.Find("Count Badge");
             var point=RectTransformUtility.WorldToScreenPoint(null,badge.TransformPoint(new Vector2(0,badge.rect.yMin)))-Vector2.up*12f*scale;
             Assert.That((bool)typeof(FirstLevelView).GetMethod("CanUseBoard",Flags).Invoke(view,new object[]{point,null}),Is.True,label+" space beneath raised basket stays tappable");

@@ -147,7 +147,7 @@ namespace ClutterHunt
             if (countdownHud == null) return;
             var parent = (RectTransform)countdownHud.parent;
             var upperLeft = parent.InverseTransformPoint(safeArea.TransformPoint(new Vector2(safeArea.rect.xMin, safeArea.rect.yMax)));
-            countdownHud.localPosition = upperLeft + new Vector3(12f + countdownHud.rect.width * .5f, -2f - countdownHud.rect.height * .5f, 0f);
+            countdownHud.localPosition = upperLeft + new Vector3(12f + countdownHud.rect.width * .5f, -1f - countdownHud.rect.height * .5f, 0f);
         }
 
         private void FitSettings()

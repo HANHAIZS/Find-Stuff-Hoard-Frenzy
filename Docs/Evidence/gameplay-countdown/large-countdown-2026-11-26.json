@@ -1,0 +1,24 @@
+{
+  "fontBefore": 28,
+  "fontAfter": 42,
+  "rootSize": [
+    250,
+    35
+  ],
+  "safeInsets": {
+    "left": 12,
+    "top": 1
+  },
+  "basketPositions": "unchanged",
+  "coverage": "15 iPhone11\u201314 profiles at Level01; Level02\u201307 on iPhone14ProMax; actual text vertices checked against notch-safe top and basket body",
+  "playMode": {
+    "job": "28eb696d68c3425d9bf89f3378ba0bc5",
+    "passed": 3,
+    "failed": 0
+  },
+  "captures": [
+    "AppleiPhone11-LargeCountdown.jpg",
+    "AppleiPhone14Pro-LargeCountdown.jpg",
+    "AppleiPhone14ProMax-LargeCountdownLevel03.jpg"
+  ]
+}

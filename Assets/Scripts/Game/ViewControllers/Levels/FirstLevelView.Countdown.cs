@@ -28,8 +28,8 @@ namespace ClutterHunt
         }
         private void BuildCountdownFallback()
         {
-            var root=Rect("Gameplay Countdown",hud,Vector2.zero,new Vector2(190,32));
-            countdownLabel=Label("Time",root,"15:00",new Vector2(4,0),new Vector2(130,32),28,Color.white);
+            var root=Rect("Gameplay Countdown",hud,Vector2.zero,new Vector2(250,35));
+            countdownLabel=Label("Time",root,"15:00",new Vector2(20,0),new Vector2(190,35),42,Color.white);
             portraitScale.SetCountdownLayout(root);
         }
         private void TickCountdown()
