@@ -64,15 +64,14 @@ namespace ClutterHunt.Editor
             }
             finally{UnityEngine.Object.DestroyImmediate(root.gameObject);}
         }
-        private static void BuildPopup()
+        public static void BuildPopup()
         {
             var root=Rect("OutOfTimePopup",null,Vector2.zero,Vector2.zero);root.anchorMin=Vector2.zero;root.anchorMax=Vector2.one;
             root.gameObject.AddComponent<CanvasGroup>();
             try
             {
                 var dim=Picture("DimBackground",root,null,Vector2.zero,Vector2.zero);dim.rectTransform.anchorMin=Vector2.zero;dim.rectTransform.anchorMax=Vector2.one;
-                var profile=AssetDatabase.LoadAssetAtPath<GameFoundation.UI.UiPrefabConventionProfile>("Assets/Settings/GameFoundation/ClutterHuntUiPrefabConvention.asset");
-                dim.color=new Color(0,0,0,profile.DimBackgroundAlpha);dim.raycastTarget=true;
+                dim.color=new Color(0,0,0,AssetDatabase.LoadAssetAtPath<GameFoundation.UI.UiPrefabConventionProfile>("Assets/Settings/GameFoundation/ClutterHuntUiPrefabConvention.asset").DimBackgroundAlpha);dim.raycastTarget=true;
                 var content=Picture("PopupContent",root,"Assets/Sprites/UI/MainMenu/Settings/Background.png",new Vector2(620,810),Vector2.zero);content.raycastTarget=true;
                 var title=Picture("TitleBar",content.transform,"Assets/Sprites/UI/MainMenu/Settings/TitleBar.png",new Vector2(560,207),new Vector2(0,365));
                 Label("Title",title.transform,"Out of Time!",54,new Vector2(490,105),new Vector2(0,2),Color.white,new Color32(0,33,105,255));

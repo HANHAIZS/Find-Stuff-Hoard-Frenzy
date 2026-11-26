@@ -466,7 +466,7 @@ namespace ClutterHunt
         {
             modal = Rect("Result Modal", popups, Vector2.zero, DesignSize);
             resultInput = modal.gameObject.AddComponent<CanvasGroup>();
-            var dim = Picture("DimBackground", modal, null, Vector2.zero, DesignSize, new Color(0.16f, 0.1f, 0.07f, 0.65f));
+            var dim = Picture("DimBackground", modal, null, Vector2.zero, DesignSize, new Color(0, 0, 0, .97f));
             dim.raycastTarget = true;
             portraitScale.SetBackdrop(dim.rectTransform);
             var content = Picture("PopupContent", modal, null, Vector2.zero, new Vector2(550, 415), Cream);

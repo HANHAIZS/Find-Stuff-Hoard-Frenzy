@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-26",
+  "scope": [
+    "illustrated return transition for storage-full and timeout to Home/Shop",
+    "timeout press/popup feedback matches storage-full",
+    "all popup masks match MainMenu Settings"
+  ],
+  "nativeAudit": {
+    "productionPopupCount": 8,
+    "allMasksEqualToSettings": true,
+    "rgba": [
+      0,
+      0,
+      0,
+      0.97
+    ],
+    "runtimeFallbackAndDeveloperOverlay": "matched black .97 in source",
+    "mainMenuTransitionSpriteReferences": "exact shared Background/Logo/ProgressFrame/Fill references",
+    "sourceMainMenuPrefab": "unchanged"
+  },
+  "timing": {
+    "pressFeedback": 0.11,
+    "reveal": 0.22,
+    "dismiss": 0.28,
+    "readinessWait": "actual navigation completion; no added minimum hold",
+    "popupEntrance": 0.34,
+    "popupClose": 0.2
+  },
+  "tests": [
+    {
+      "job": "7e8c8c205b0e40eeaf4f8922ccf157e2",
+      "result": "2/2 new expectations fail before implementation: alpha .97 instead of then-requested .58; black curtain lacks illustrated art"
+    },
+    {
+      "job": "60460f646bdc40d49aebab88cdec7514",
+      "passed": 18,
+      "failed": 0,
+      "scope": "both actual menu routes, revival, shared UI motion, callback faults"
+    },
+    {
+      "job": "84b675975e1346dea77f5bac6335cc7f",
+      "passed": 18,
+      "failed": 1,
+      "reason": "New native progress assertion reproduced first slow frame skipping 90% endpoint; fixed Fade completion to commit 90% explicitly"
+    },
+    {
+      "job": "1508e23f841d44cc89c48a1455e4b327",
+      "passed": 4,
+      "failed": 0,
+      "seconds": 27.085959,
+      "scope": "affected fade endpoint, both real return routes, exception cleanup and four-device layout"
+    }
+  ],
+  "devices": [
+    "Apple iPhone 11",
+    "Apple iPhone 12 mini",
+    "Apple iPhone 13 Pro Max",
+    "Apple iPhone 14 Pro"
+  ],
+  "nativeVisualInspection": "iPhone 14 Pro timeout and 91% illustrated loading capture inspected; clean popup, no startup toast, original loading art and safe progress frame",
+  "checks": {
+    "foundation": "passed with pre-existing MenuNavigationSystem ownership warning",
+    "compilerErrors": 0,
+    "latestConsoleErrors": 0,
+    "sourceAndNativeDiffChecks": "passed",
+    "fastPlayOptions": [
+      1,
+      1
+    ]
+  },
+  "performance": "one on-demand lightweight transition prefab; shared existing art; transaction-local Canvas and input blocker destroyed on success/failure; no model/save mutation or startup preload",
+  "limitations": [
+    "No physical-device execution or Player build",
+    "Focused changed-boundary tests only; complete project suite not run"
+  ]
+}

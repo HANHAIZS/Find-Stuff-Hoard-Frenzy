@@ -57,7 +57,7 @@ namespace ClutterHunt
             entry=Button("DEV",entrySafe,"DEV",new Vector2(56,-38),new Vector2(90,52),()=>SetOpen(!menu.DeveloperPanelOpen.Value));
             entry.GetComponent<RectTransform>().anchorMin=entry.GetComponent<RectTransform>().anchorMax=new Vector2(0,1);
             overlay=Stretch("Overlay",transform).gameObject;
-            var shade=Stretch("Backdrop",overlay.transform).gameObject.AddComponent<Image>();shade.color=new Color(0,0,0,.58f);shade.raycastTarget=true;
+            var shade=Stretch("Backdrop",overlay.transform).gameObject.AddComponent<Image>();shade.color=new Color(0,0,0,.97f);shade.raycastTarget=true;
             shade.gameObject.AddComponent<Button>().onClick.AddListener(()=>SetOpen(false));
             overlaySafe=Stretch("Safe Area",overlay.transform);window=Rect("Window",overlaySafe,Vector2.zero,new Vector2(660,880));
             var background=window.gameObject.AddComponent<Image>();background.color=new Color32(13,47,91,255);background.raycastTarget=true;

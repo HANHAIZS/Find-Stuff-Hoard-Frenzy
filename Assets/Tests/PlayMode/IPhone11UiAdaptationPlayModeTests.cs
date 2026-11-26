@@ -285,6 +285,44 @@ public sealed class IPhone11UiAdaptationPlayModeTests
             yield return null;
         }
     }
+    [UnityTest]public IEnumerator TimeoutAndFailureLoadingArtworkFitIPhone11Through14()
+    {
+        foreach(var device in new[]{"Apple iPhone 11","Apple iPhone 12 mini","Apple iPhone 13 Pro Max","Apple iPhone 14 Pro"})
+        {
+            Device(device);yield return new WaitForSecondsRealtime(.2f);
+            yield return GameplayTestSupport.LoadLevel(3);yield return new WaitForSecondsRealtime(2.5f);
+            var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+            var instance=UnityEngine.Object.Instantiate(Resources.Load<GameObject>(TimeExpiredPopupView.ResourceKey),view.transform.Find("Safe Area/Layers/Popups"),false);
+            UiSceneFade fade=null;
+            try
+            {
+                var popup=instance.GetComponent<TimeExpiredPopupView>();
+                typeof(TimeExpiredPopupView).GetMethod("Initialize",Flags).Invoke(popup,new object[]{null,new Action(()=>{}),new Action(()=>{})});
+                popup.Open(null);yield return new WaitForSecondsRealtime(.5f);
+                CheckButtons(popup.transform,device+" Timeout");yield return Capture(device,"TimeoutDarkDim");
+                Assert.That(instance.transform.Find("DimBackground").GetComponent<Image>().color.a,Is.EqualTo(.97f).Within(.001));
+                var ready=false;Assert.That(UiSceneFade.Begin(()=>true,()=>ready,()=>{}),Is.True);
+                yield return new WaitForSecondsRealtime(.3f);fade=UnityEngine.Object.FindObjectOfType<UiSceneFade>();Assert.That(fade,Is.Not.Null);
+                Assert.That(fade.Opacity,Is.EqualTo(1));
+                var art=fade.transform.Find("Transition");
+                var percent=art.Find("ProgressFrame/Percent").GetComponent<Text>();
+                Assert.That(int.Parse(percent.text.TrimEnd('%')),Is.InRange(90,99),"Keep progress below 100 until destination readiness");
+                var bg=ScreenBounds((RectTransform)art.Find("Background"));
+                Assert.That(bg.xMin,Is.LessThanOrEqualTo(1));Assert.That(bg.yMin,Is.LessThanOrEqualTo(1));
+                Assert.That(bg.xMax,Is.GreaterThanOrEqualTo(UnityEngine.Device.Screen.width-1));Assert.That(bg.yMax,Is.GreaterThanOrEqualTo(UnityEngine.Device.Screen.height-1));
+                var bar=ScreenBounds((RectTransform)art.Find("ProgressFrame"));var safe=UnityEngine.Device.Screen.safeArea;
+                Assert.That(bar.yMin,Is.GreaterThanOrEqualTo(safe.yMin));Assert.That(bar.xMin,Is.GreaterThanOrEqualTo(safe.xMin));Assert.That(bar.xMax,Is.LessThanOrEqualTo(safe.xMax));
+                yield return Capture(device,"FailureLoadingArtwork");
+                ready=true;yield return new WaitForSecondsRealtime(.4f);Assert.That(UnityEngine.Object.FindObjectOfType<UiSceneFade>(),Is.Null);
+            }
+            finally
+            {
+                if(fade!=null)UnityEngine.Object.Destroy(fade.gameObject);
+                UnityEngine.Object.Destroy(instance);
+            }
+            yield return null;
+        }
+    }
     [UnityTest]public IEnumerator ExistingTwelveProfilesKeepFixedNavigationAndRimClearance()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();

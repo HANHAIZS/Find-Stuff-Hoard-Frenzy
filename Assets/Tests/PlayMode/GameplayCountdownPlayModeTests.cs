@@ -39,8 +39,9 @@ public sealed class GameplayCountdownPlayModeTests
     }
     [UnityTearDown]public IEnumerator Cleanup()
     {
-        Time.timeScale=1;var old=SceneManager.GetActiveScene();var empty=SceneManager.CreateScene("CountdownCleanup");SceneManager.SetActiveScene(empty);
+        Time.timeScale=1;var old=SceneManager.GetActiveScene();var empty=SceneManager.CreateScene("CountdownCleanup_"+Guid.NewGuid().ToString("N"));SceneManager.SetActiveScene(empty);
         if(old.IsValid()&&old.isLoaded)yield return SceneManager.UnloadSceneAsync(old);
+        var fade=UnityEngine.Object.FindObjectOfType<UiSceneFade>();if(fade!=null)UnityEngine.Object.Destroy(fade.gameObject);yield return null;
         AppField.SetValue(null,previous);ClutterHuntApp.OnRegisterPatch=patch;
     }
     private IEnumerator Load(int level=3)
@@ -87,7 +88,7 @@ public sealed class GameplayCountdownPlayModeTests
         var popup=Popup;Assert.That(popup.transform.Find("PopupContent/Inset/Message").GetComponent<Text>().text,Is.EqualTo("Get 10 minutes to\nkeep playing!"));
         var coins=App.GetModel<WalletModel>().Coins.Value;var energy=App.GetModel<WalletModel>().Energy.Value;
         clock.Now+=1000;yield return null;Click(popup.transform.Find("PopupContent/Buy"));popup.transform.Find("PopupContent/Buy").GetComponent<Button>().onClick.Invoke();
-        yield return new WaitForSecondsRealtime(.3f);Assert.That(Model.Status,Is.EqualTo(LevelStatus.Playing));Assert.That(Model.TimeExpired,Is.False);
+        yield return new WaitForSecondsRealtime(.45f);Assert.That(Model.Status,Is.EqualTo(LevelStatus.Playing));Assert.That(Model.TimeExpired,Is.False);
         Assert.That(Timer.text,Is.EqualTo("10:00"));Assert.That(App.GetModel<WalletModel>().Coins.Value,Is.EqualTo(coins-900));Assert.That(App.GetModel<WalletModel>().Energy.Value,Is.EqualTo(energy));
         Assert.That(Model.Definition,Is.SameAs(definition));Assert.That(Model.RemainingCount,Is.EqualTo(before));Assert.That(Model.Stash,Is.EqualTo(stash));
         Assert.That(View.transform.Find("Safe Area/Layers/HUD").GetComponent<CanvasGroup>().interactable,Is.True);
@@ -118,6 +119,35 @@ public sealed class GameplayCountdownPlayModeTests
         View.enabled=false;yield return null;View.enabled=true;yield return new WaitForSecondsRealtime(.3f);Assert.That(Popup,Is.Not.Null);
         Click(Popup.transform.Find("PopupContent/Close"));yield return GameplayTestSupport.WaitForMenuReady();
         Assert.That(App.GetModel<MenuModel>().Selected.Value,Is.EqualTo(MenuTab.Home));Assert.That(App.GetModel<ProgressModel>().CompletedThrough.Value,Is.Zero);
+    }
+    [UnityTest]public IEnumerator TimeoutMatchesStorageFeedbackAndReturnsHomeThroughIllustratedTransition()
+    {
+        yield return Load();clock.Now+=901;yield return null;yield return null;
+        var popup=Popup;Assert.That(popup,Is.Not.Null);
+        Assert.That(popup.transform.Find("DimBackground").GetComponent<Image>().color.a,Is.EqualTo(.97f).Within(.001));
+        var motion=popup.GetComponent<UiPopupMotion>();var min=motion.ScaleFactor;var peak=min;var until=Time.realtimeSinceStartup+.45f;
+        while(Time.realtimeSinceStartup<until){min=Mathf.Min(min,motion.ScaleFactor);peak=Mathf.Max(peak,motion.ScaleFactor);yield return null;}
+        Assert.That(min,Is.LessThan(.9f));Assert.That(peak,Is.GreaterThan(1.035f));
+        var close=popup.transform.Find("PopupContent/Close");var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+        ExecuteEvents.Execute(close.gameObject,pointer,ExecuteEvents.pointerDownHandler);yield return new WaitForSecondsRealtime(.075f);
+        Assert.That(close.localScale.x,Is.LessThan(.92f));ExecuteEvents.Execute(close.gameObject,pointer,ExecuteEvents.pointerUpHandler);
+        var coins=App.GetModel<WalletModel>().Coins.Value;Click(close);
+        Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("Gameplay"));
+        var illustrated=false;var coveredHome=false;until=Time.realtimeSinceStartup+10;
+        while(Time.realtimeSinceStartup<until)
+        {
+            var fade=UnityEngine.Object.FindObjectOfType<UiSceneFade>();
+            if(fade!=null)
+            {
+                illustrated|=fade.transform.Find("Transition/Background")!=null&&fade.Opacity>.1f;
+                coveredHome|=SceneManager.GetActiveScene().name=="MainMenu"&&fade.Opacity>.95f;
+            }
+            if(SceneManager.GetActiveScene().name=="MainMenu"&&fade==null&&!App.GetModel<MenuModel>().Loading.Value)break;
+            yield return null;
+        }
+        Assert.That(illustrated&&coveredHome,Is.True);Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("MainMenu"));
+        Assert.That(UnityEngine.Object.FindObjectOfType<UiSceneFade>(),Is.Null);Assert.That(Model.Status,Is.EqualTo(LevelStatus.Failed));
+        Assert.That(App.GetModel<WalletModel>().Coins.Value,Is.EqualTo(coins));
     }
     [UnityTest]public IEnumerator SevenLevelsUseCompactNonInteractiveHudAndPortraitCapturesFitSafeArea()
     {

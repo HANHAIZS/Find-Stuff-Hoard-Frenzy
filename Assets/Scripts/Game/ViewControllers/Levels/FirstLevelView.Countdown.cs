@@ -82,8 +82,17 @@ namespace ClutterHunt
         private void NavigateFromTimeExpired(MenuTab tab)
         {
             if(!isActiveAndEnabled||timeExpiredPopup==null||!timeExpiredPopup.CanAct)return;
-            if(this.SendCommand<bool>(new OpenGameSceneCommand(0,tab)))SetPageInput(false);
-            else ShowNotice(navigation.Notice.Value);
+            var menu=navigation;
+            if(UiSceneFade.Begin(()=>this.SendCommand<bool>(new OpenGameSceneCommand(0,tab)),
+                ()=>UnityEngine.SceneManagement.SceneManager.GetActiveScene().name=="MainMenu"&&!menu.Loading.Value,
+                ()=>
+                {
+                    if(this==null||!isActiveAndEnabled)return;
+                    levelSettingsRouter.Show(timeExpiredPopup.PopupId,GameFoundation.UI.UiPopupOpenMode.Replace);
+                    SetPageInput(false);ShowNotice(menu.Notice.Value);
+                }))
+            {timeExpiredPopup.Close();SetPageInput(false);}
+            else ShowNotice("Please wait for the transition to finish.");
         }
         private void OnTimeExpiredClosed(TimeExpiredPopupView popup)
         {levelSettingsRouter?.NotifyClosed(popup);RefreshLevelInput();}

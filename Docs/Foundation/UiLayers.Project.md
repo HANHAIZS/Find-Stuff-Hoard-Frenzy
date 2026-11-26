@@ -203,3 +203,7 @@ The existing Pages-owned ShopScroll/Viewport/Offers now holds Bundles between St
 Only level1adds34texture-free noninteractive shadow Graphics directly in Board/Pages, each immediately before its associated item. They follow existing board pan/zoom, hide when that item starts pickup, restore from model state on restart/cancellation, and are reclaimed with Board. No additional Canvas, input surface, resource key, state or per-frame dependency search is added. See Docs/Features/first-level-layered-courtyard.md.
 
 Storage-full return transition: UiSceneFade is a lazy, transaction-local cross-scene Blockers canvas at sortingOrder32760. It blocks all pointer input, persists only through the real navigation command/readiness boundary, fades out/in, and destroys its own root on completion/failure. No startup residency or popup sorting ownership change.
+
+Failure returns now reuse the native-extracted MainMenu Transition art at Resources key Prefabs/UI/FailureSceneTransition, under the same transient UiSceneFade Blockers canvas. Both timeout and full-stash failures share .85 dim and press/popup feedback, with independent popup routers and existing Commands. No black fill is used in the return curtain; actual scene readiness and failure cleanup retain the existing lifecycle.
+
+All modal popup shades now match the MainMenu Settings source: black alpha .97, including timeout, storage failure, runtime Result fallback and Developer overlay. Guides and Toasts retain their own presentation policy.

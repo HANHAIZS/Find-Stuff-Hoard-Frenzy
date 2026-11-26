@@ -24,7 +24,7 @@ namespace ClutterHunt.Editor
             var root=Rect("StorageFullFailurePopup",null,Vector2.zero,Vector2.zero);root.anchorMin=Vector2.zero;root.anchorMax=Vector2.one;root.gameObject.AddComponent<CanvasGroup>();
             try
             {
-                var dim=Picture("DimBackground",root,null,Vector2.zero,Vector2.zero);dim.rectTransform.anchorMin=Vector2.zero;dim.rectTransform.anchorMax=Vector2.one;dim.color=new Color(0,0,0,.58f);dim.raycastTarget=true;
+                var dim=Picture("DimBackground",root,null,Vector2.zero,Vector2.zero);dim.rectTransform.anchorMin=Vector2.zero;dim.rectTransform.anchorMax=Vector2.one;dim.color=new Color(0,0,0,AssetDatabase.LoadAssetAtPath<GameFoundation.UI.UiPrefabConventionProfile>("Assets/Settings/GameFoundation/ClutterHuntUiPrefabConvention.asset").DimBackgroundAlpha);dim.raycastTarget=true;
                 const string common="Assets/Sprites/UI/MainMenu/Settings/";
                 var content=Picture("PopupContent",root,common+"Background.png",new Vector2(620,810),Vector2.zero);
                 var title=Picture("TitleBar",content.transform,common+"TitleBar.png",new Vector2(560,207),new Vector2(0,365));

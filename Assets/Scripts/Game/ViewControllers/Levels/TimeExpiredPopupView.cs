@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using GameFoundation.UI;
 using QFramework;
 using UnityEngine;
@@ -18,11 +19,13 @@ namespace ClutterHunt
         private Canvas canvas;
         private UiPopupMotion motion;
         private Action<TimeExpiredPopupView> closed;
-        private bool initialized;
+        private bool initialized,actionPending;
+        private Coroutine actionRoutine;
+        private int actionVersion;
         private Rect lastPixels, lastSafe;
         public string PopupId => "TimeExpired";
         public bool IsOpen { get; private set; }
-        internal bool CanAct => initialized && IsOpen && isActiveAndEnabled &&
+        internal bool CanAct => initialized && IsOpen && isActiveAndEnabled && !actionPending &&
             level.Status == LevelStatus.Failed && level.TimeExpired && !menu.Loading.Value && !menu.SettingsOpen.Value &&
             !menu.LevelQuitOpen.Value && !menu.EnergyShortageOpen.Value && !menu.ShopPurchaseOpen.Value;
 
@@ -35,8 +38,8 @@ namespace ClutterHunt
             menu = this.GetModel<MenuModel>();
             level = this.GetModel<LevelModel>();
             closed = onClosed;
-            buy.onClick.AddListener(() => { if (CanAct) revive(); });
-            close.onClick.AddListener(() => { if (CanAct) home(); });
+            buy.onClick.AddListener(() => QueueAction(buy,revive));
+            close.onClick.AddListener(() => QueueAction(close,home));
             initialized = true;
         }
         public void Open(object arguments)
@@ -46,14 +49,40 @@ namespace ClutterHunt
             gameObject.SetActive(true);
             Fit(true);
             motion = UiPopupMotion.Bind(gameObject, content, backdrop);
+            motion.OpenDuration=.34f;motion.CloseDuration=.20f;motion.FadeDuration=.22f;
+            motion.OpenStartScale=.76f;motion.OpenPeakScale=1.06f;motion.CloseEndScale=.9f;
+            foreach(var b in new[]{buy,close})
+            {
+                var press=b.GetComponent<UiButtonPress>();press.PressedScale=.88f;press.OvershootScale=1.06f;
+            }
             motion.Show();
         }
         public void Close()
         {
             if (!IsOpen) return;
+            CancelAction();
             IsOpen = false;
             if (motion != null) motion.Hide(() => closed?.Invoke(this));
             else { gameObject.SetActive(false); closed?.Invoke(this); }
+        }
+        private void QueueAction(Button button,Action action)
+        {
+            if(!CanAct)return;
+            actionPending=true;var version=++actionVersion;
+            button.GetComponent<UiButtonPress>()?.PlayClick();
+            actionRoutine=StartCoroutine(AfterPress(action,version));
+        }
+        private IEnumerator AfterPress(Action action,int version)
+        {
+            yield return new WaitForSecondsRealtime(.11f);
+            if(version!=actionVersion)yield break;
+            actionRoutine=null;actionPending=false;
+            if(CanAct)action();
+        }
+        private void CancelAction()
+        {
+            actionVersion++;actionPending=false;
+            if(actionRoutine!=null)StopCoroutine(actionRoutine);actionRoutine=null;
         }
         private void LateUpdate() { if (IsOpen) Fit(false); }
         private void Fit(bool force)
@@ -79,6 +108,7 @@ namespace ClutterHunt
         }
         private void OnDisable()
         {
+            CancelAction();
             if (!IsOpen) return;
             IsOpen = false; closed?.Invoke(this);
         }

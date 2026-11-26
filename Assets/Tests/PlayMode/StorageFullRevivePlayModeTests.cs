@@ -115,7 +115,7 @@ public sealed class StorageFullRevivePlayModeTests
         var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;
         var coins=app.GetModel<WalletModel>().Coins.Value;Fail(view);yield return null;
         var popup=Popup(view);var dim=popup.Find("DimBackground").GetComponent<Image>();
-        Assert.That(dim.color.a,Is.InRange(.45f,.7f),"Failure must reveal the level through its dim overlay");
+        Assert.That(dim.color.a,Is.EqualTo(.97f).Within(.001),"Failure must reveal the level through its dim overlay");
         var clear=popup.Find("PopupContent/Clear").GetComponent<Image>();var close=popup.Find("PopupContent/Close").GetComponent<Image>();
         Assert.That(clear.sprite,Is.Not.Null,"Press must scale visible button artwork");Assert.That(close.sprite,Is.Not.Null);
         Assert.That(popup.Find("PopupContent").GetComponent<Image>().sprite.name,Is.Not.EqualTo("Cover"),"No opaque flattened cover");
@@ -132,7 +132,11 @@ public sealed class StorageFullRevivePlayModeTests
         while(Time.realtimeSinceStartup<until)
         {
             var fade=UnityEngine.Object.FindObjectOfType<UiSceneFade>();
-            if(fade!=null){partial|=fade.Opacity>.02f&&fade.Opacity<.98f;coveredMenu|=SceneManager.GetActiveScene().name=="MainMenu"&&fade.Opacity>.95f;}
+            if(fade!=null){
+                Assert.That(fade.transform.Find("Transition/Background"),Is.Not.Null,"Use the existing illustrated loading screen instead of a black curtain");
+                Assert.That(fade.transform.Find("Transition/Logo").GetComponent<Image>().sprite.name,Is.EqualTo("Logo"));
+                Assert.That(fade.transform.Find("Transition/ProgressFrame/Percent").GetComponent<Text>().text,Does.EndWith("%"));
+                partial|=fade.Opacity>.02f&&fade.Opacity<.98f;coveredMenu|=SceneManager.GetActiveScene().name=="MainMenu"&&fade.Opacity>.95f;}
             if(SceneManager.GetActiveScene().name=="MainMenu"&&fade==null&&!app.GetModel<MenuModel>().Loading.Value)break;
             yield return null;
         }
