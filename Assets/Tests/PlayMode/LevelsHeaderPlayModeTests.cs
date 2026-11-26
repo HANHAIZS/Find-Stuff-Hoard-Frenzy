@@ -80,6 +80,8 @@ public sealed class LevelsHeaderPlayModeTests
                 foreach (Transform card in scroll.content)
                 {
                     var caption = card.Find("Ribbon/Name").GetComponent<Text>();
+                    Assert.That(caption.GetComponents<Shadow>(),Is.Empty,"Use a single rounded edge instead of diagonal/offset shadows: "+caption.text);
+                    Assert.That(caption.GetComponents<IMeshModifier>().Length,Is.EqualTo(2),"One curve followed by one edge.");
                     Assert.That(caption.preferredWidth, Is.LessThanOrEqualTo(caption.rectTransform.rect.width), caption.text);
                     Assert.That(caption.cachedTextGenerator.lineCount, Is.LessThanOrEqualTo(1), caption.text);
                 }

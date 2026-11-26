@@ -47,20 +47,31 @@ namespace ClutterHunt.Editor
             while (title.fontSize > 1 && title.preferredWidth > availableWidth)
                 title.fontSize--;
 
-            var outline = title.GetComponent<Outline>();
-            outline.effectColor = new Color32(178, 62, 4, 255);
-            outline.effectDistance = new Vector2(3.5f, -3.5f);
+            StyleRibbonEdge(title);
+        }
+
+        private static void StyleRibbonEdge(Text title)
+        {
+            foreach (var effect in title.GetComponents<Shadow>())
+                UnityEngine.Object.DestroyImmediate(effect);
             if (title.GetComponent<MapRibbonTitleCurve>() == null)
-            {
-                var curve = title.gameObject.AddComponent<MapRibbonTitleCurve>();
-                // Curve the original glyph quads before Outline expands them.
-                ComponentUtility.MoveComponentUp(curve);
-            }
+                title.gameObject.AddComponent<MapRibbonTitleCurve>();
+            var edge = title.GetComponent<MapRibbonTitleOutline>();
+            if (edge == null) edge = title.gameObject.AddComponent<MapRibbonTitleOutline>();
+            // The curve must transform the original glyph quads before stroke expansion.
+            var modifiers = title.GetComponents<BaseMeshEffect>();
+            if (System.Array.IndexOf(modifiers, edge) < System.Array.IndexOf(modifiers, title.GetComponent<MapRibbonTitleCurve>()))
+                ComponentUtility.MoveComponentDown(edge);
             title.SetVerticesDirty();
         }
 
         [MenuItem("Clutter Hunt/Apply Map Ribbon Titles")]
-        public static void ApplyRibbonTitles()
+        public static void ApplyRibbonTitles() { ApplyRibbonTitles(false); }
+
+        [MenuItem("Clutter Hunt/Apply Map Ribbon Edges")]
+        public static void ApplyRibbonEdges() { ApplyRibbonTitles(true); }
+
+        private static void ApplyRibbonTitles(bool edgesOnly)
         {
             var root = PrefabUtility.LoadPrefabContents(MainMenuBuilder.PrefabPath);
             try
@@ -72,9 +83,10 @@ namespace ClutterHunt.Editor
                 foreach (Transform card in content)
                 {
                     var title = card.Find("Ribbon/Name")?.GetComponent<Text>();
-                    if (title == null || title.GetComponent<Outline>() == null)
+                    if (title == null)
                         throw new InvalidOperationException("Map ribbon title is missing on " + card.name);
-                    StyleRibbonTitle(title);
+                    if (edgesOnly) StyleRibbonEdge(title);
+                    else StyleRibbonTitle(title);
                 }
 
                 PrefabUtility.SaveAsPrefabAsset(root, MainMenuBuilder.PrefabPath);

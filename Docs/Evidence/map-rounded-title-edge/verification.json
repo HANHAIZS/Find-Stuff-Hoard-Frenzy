@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-26",
+  "cause": "Four diagonal outline samples produce stepped hard corners; no duplicate title object",
+  "scope": "All6Map ribbon title effects only",
+  "rendering": {
+    "singleCircularStroke": true,
+    "samples": 24,
+    "radius": 4.5,
+    "colorRGB": [
+      178,
+      75,
+      4
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "curveBeforeStroke": true
+  },
+  "sharedImplementation": "RoundedTextOutline; existing ShopTitleOutline type/GUID,6radius and#041D6D retained",
+  "red": {
+    "job": "884f8b9cd2c4483cba2e90aec551494b",
+    "failed": 1,
+    "reason": "Legacy Outline remains on House and Yard"
+  },
+  "green": {
+    "job": "4461ef6b7dfc44dfbeffab348bdc4035",
+    "passed": 6,
+    "failed": 0,
+    "coverage": [
+      "All6names single curve plus rounded edge, no legacy shadows",
+      "Title fit and arch,720/1080captures",
+      "Map progress/clean artwork/scroll/lifecycle/input gates",
+      "Shop stroke symmetry/header/navigation unchanged"
+    ]
+  },
+  "nativePrefabScopeAudit": "No text/font/transform/layout changes; only6edge component replacements",
+  "consoleErrors": 0,
+  "nativePrefabValidator": {
+    "valid": true,
+    "issues": 0
+  },
+  "foundationValidator": "Passed with existing MenuNavigationSystem ownership advisory",
+  "visualReview": "Actual720Map capture: uniform rounded brown edge following unchanged glyph arch",
+  "performance": "Reuses circular offsets/vertex buffers; mesh rebuild only, no Update callback",
+  "physicalDevices": "Not tested"
+}
