@@ -2,6 +2,7 @@ using System;
 using GameFoundation.UI;
 using QFramework;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace ClutterHunt
 {
@@ -79,8 +80,17 @@ namespace ClutterHunt
         }
         private void NavigateFromStorageFull(MenuTab tab)
         {
-            if (this.SendCommand<bool>(new OpenGameSceneCommand(0, tab))) SetPageInput(false);
-            else ShowNotice(navigation.Notice.Value);
+            var menu=navigation;
+            if(UiSceneFade.Begin(()=>this.SendCommand<bool>(new OpenGameSceneCommand(0,tab)),
+                ()=>SceneManager.GetActiveScene().name=="MainMenu"&&!menu.Loading.Value,
+                ()=>
+                {
+                    if(this==null||!isActiveAndEnabled)return;
+                    storageFullRouter.Show(storageFullFailure.PopupId,UiPopupOpenMode.Replace);
+                    SetPageInput(false);ShowNotice(menu.Notice.Value);
+                }))
+            { storageFullFailure.Close();SetPageInput(false); }
+            else ShowNotice("Please wait for the transition to finish.");
         }
         private void OnStorageFullFailureClosed(StorageFullFailurePopupView popup)
         {

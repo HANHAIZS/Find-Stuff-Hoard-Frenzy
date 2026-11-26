@@ -27,8 +27,9 @@ public sealed class StorageFullRevivePlayModeTests
     }
     [UnityTearDown] public IEnumerator TearDown()
     {
-        var scene = SceneManager.GetActiveScene(); var cleanup = SceneManager.CreateScene("StorageReviveCleanup");
+        var scene = SceneManager.GetActiveScene(); var cleanup = SceneManager.CreateScene("StorageReviveCleanup_" + Guid.NewGuid().ToString("N"));
         SceneManager.SetActiveScene(cleanup); if (scene.IsValid() && scene.isLoaded) yield return SceneManager.UnloadSceneAsync(scene);
+        var fade=UnityEngine.Object.FindObjectOfType<UiSceneFade>();if(fade!=null)UnityEngine.Object.Destroy(fade.gameObject);yield return null;
         App.SetValue(null, previous); ClutterHuntApp.OnRegisterPatch = patch;
     }
     private static void Click(Transform target)
@@ -70,11 +71,15 @@ public sealed class StorageFullRevivePlayModeTests
         Assert.That(view.transform.Find("Pages").GetComponent<CanvasGroup>().blocksRaycasts, Is.False);
         var instance = popup.GetInstanceID(); var count = model.RemainingCount; var orders = Enumerable.Range(0, 3).Select(i => model.OrderAt(i)).ToArray();
         Click(popup.Find("PopupContent/Clear"));
+        popup.Find("PopupContent/Clear").GetComponent<Button>().onClick.Invoke();
+        Assert.That(model.Status,Is.EqualTo(LevelStatus.Failed),"Allow the visible press feedback before executing purchase");
+        Assert.That(wallet.Coins.Value,Is.EqualTo(3000));
+        yield return new WaitForSecondsRealtime(.14f);
         Assert.That(model.Status, Is.EqualTo(LevelStatus.Playing)); Assert.That(wallet.Coins.Value, Is.EqualTo(2100));
         Assert.That(model.Stash, Is.EqualTo(ids.Skip(3))); Assert.That(model.RemainingCount, Is.EqualTo(count + 3));
         for (var i = 0; i < 3; i++) { Assert.That(images[ids[i]].gameObject.activeSelf, Is.True); Assert.That(images[ids[i]].rectTransform.anchoredPosition, Is.EqualTo(positions[ids[i]])); Assert.That(images[ids[i]].rectTransform.localScale, Is.EqualTo(scales[ids[i]])); Assert.That(images[ids[i]].rectTransform.localRotation, Is.EqualTo(rotations[ids[i]])); Assert.That(model.OrderAt(i), Is.SameAs(orders[i])); }
         popup.Find("PopupContent/Clear").GetComponent<Button>().onClick.Invoke(); Assert.That(wallet.Coins.Value, Is.EqualTo(2100), "A stale double click must not charge.");
-        yield return new WaitForSecondsRealtime(.2f); yield return null;
+        yield return new WaitForSecondsRealtime(.45f); yield return null;
         Assert.That(popup.gameObject.activeSelf, Is.False); Assert.That(view.transform.Find("Pages").GetComponent<CanvasGroup>().blocksRaycasts, Is.True);
         Assert.That(board.anchoredPosition, Is.EqualTo(pan)); Assert.That(wallet.Energy.Value, Is.EqualTo(energy));
         var stash = (List<int>)typeof(LevelModel).GetProperty("MutableStash", Private).GetValue(model, null);
@@ -87,7 +92,7 @@ public sealed class StorageFullRevivePlayModeTests
         view.enabled = true; yield return new WaitForSecondsRealtime(.3f);
         Assert.That(popup.gameObject.activeSelf, Is.True, "Re-enable must restore the unresolved failure and its action buttons.");
         Assert.That(Popup(view).GetInstanceID(), Is.EqualTo(instance));
-        Click(popup.Find("PopupContent/Clear")); yield return new WaitForSecondsRealtime(.2f); yield return null;
+        Click(popup.Find("PopupContent/Clear")); yield return new WaitForSecondsRealtime(.45f); yield return null;
         Assert.That(model.Status, Is.EqualTo(LevelStatus.Playing)); Assert.That(wallet.Coins.Value, Is.EqualTo(1200));
 
     }
@@ -104,6 +109,72 @@ public sealed class StorageFullRevivePlayModeTests
         Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("MainMenu")); Assert.That(app.GetModel<MenuModel>().Selected.Value, Is.EqualTo(MenuTab.Shop)); Assert.That(model.Status, Is.EqualTo(LevelStatus.Failed));
         Assert.That(model.Definition, Is.SameAs(definition)); Assert.That(wallet.Coins.Value, Is.EqualTo(899)); Assert.That(wallet.Energy.Value, Is.EqualTo(energy));
     }
+    [UnityTest] public IEnumerator VisiblePressAndPopupMotionLeadIntoCoveredSceneFade()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);yield return new WaitForSecondsRealtime(.3f);
+        var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;
+        var coins=app.GetModel<WalletModel>().Coins.Value;Fail(view);yield return null;
+        var popup=Popup(view);var dim=popup.Find("DimBackground").GetComponent<Image>();
+        Assert.That(dim.color.a,Is.InRange(.45f,.7f),"Failure must reveal the level through its dim overlay");
+        var clear=popup.Find("PopupContent/Clear").GetComponent<Image>();var close=popup.Find("PopupContent/Close").GetComponent<Image>();
+        Assert.That(clear.sprite,Is.Not.Null,"Press must scale visible button artwork");Assert.That(close.sprite,Is.Not.Null);
+        Assert.That(popup.Find("PopupContent").GetComponent<Image>().sprite.name,Is.Not.EqualTo("Cover"),"No opaque flattened cover");
+        var motion=popup.GetComponent<UiPopupMotion>();var min=motion.ScaleFactor;var max=min;var until=Time.realtimeSinceStartup+.45f;
+        while(Time.realtimeSinceStartup<until){min=Mathf.Min(min,motion.ScaleFactor);max=Mathf.Max(max,motion.ScaleFactor);yield return null;}
+        Assert.That(min,Is.LessThan(.9f));Assert.That(max,Is.GreaterThan(1.035f));
+        var control=(RectTransform)close.transform;var original=control.localScale;
+        var pointer=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,pointerId=9};
+        ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerDownHandler);yield return new WaitForSecondsRealtime(.075f);
+        Assert.That(control.localScale.x,Is.LessThan(original.x*.92f));
+        ExecuteEvents.Execute(control.gameObject,pointer,ExecuteEvents.pointerUpHandler);Click(control);
+        Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("Gameplay"),"Close must not jump scenes on the click frame");
+        var partial=false;var coveredMenu=false;until=Time.realtimeSinceStartup+10f;
+        while(Time.realtimeSinceStartup<until)
+        {
+            var fade=UnityEngine.Object.FindObjectOfType<UiSceneFade>();
+            if(fade!=null){partial|=fade.Opacity>.02f&&fade.Opacity<.98f;coveredMenu|=SceneManager.GetActiveScene().name=="MainMenu"&&fade.Opacity>.95f;}
+            if(SceneManager.GetActiveScene().name=="MainMenu"&&fade==null&&!app.GetModel<MenuModel>().Loading.Value)break;
+            yield return null;
+        }
+        Assert.That(partial,Is.True,"Curtain must animate through intermediate opacity");Assert.That(coveredMenu,Is.True,"MainMenu activation must be covered before fade-in");
+        Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("MainMenu"));Assert.That(UnityEngine.Object.FindObjectOfType<UiSceneFade>(),Is.Null);
+        Assert.That(app.GetModel<LevelModel>().Status,Is.EqualTo(LevelStatus.Failed));Assert.That(app.GetModel<WalletModel>().Coins.Value,Is.EqualTo(coins));
+    }
+
+    [UnityTest] public IEnumerator FadeCallbacksCannotLeaveAnOpaqueInputBlockerBehind()
+    {
+        LogAssert.Expect(LogType.Warning,"readiness failed");
+        Assert.That(UiSceneFade.Begin(()=>true,()=>{throw new InvalidOperationException("readiness failed");},()=>{}),Is.True);
+        yield return new WaitForSecondsRealtime(.7f);
+        Assert.That(UnityEngine.Object.FindObjectOfType<UiSceneFade>(),Is.Null);
+        LogAssert.Expect(LogType.Warning,"failure callback failed");
+        Assert.That(UiSceneFade.Begin(()=>false,()=>false,()=>{throw new InvalidOperationException("failure callback failed");}),Is.True);
+        yield return new WaitForSecondsRealtime(.7f);
+        Assert.That(UnityEngine.Object.FindObjectOfType<UiSceneFade>(),Is.Null);
+    }
+    private sealed class UnavailableGateway:ISceneLoadingGateway
+    {
+        public string ActiveSceneName=>"Gameplay";
+        public bool CanLoad(string scene)=>false;
+        public ISceneLoadingOperation Load(string scene,bool holdActivation)=>null;
+    }
+    [UnityTest] public IEnumerator UnavailableHomeNavigationRestoresTheFailurePopupWithoutCharge()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);yield return new WaitForSecondsRealtime(.3f);
+        var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;
+        Fail(view);yield return new WaitForSecondsRealtime(.4f);var popup=Popup(view);
+        var nav=app.GetSystem<MenuNavigationSystem>();var field=typeof(MenuNavigationSystem).GetField("gateway",Private);var original=field.GetValue(nav);var coins=app.GetModel<WalletModel>().Coins.Value;
+        field.SetValue(nav,new UnavailableGateway());
+        try
+        {
+            Click(popup.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(1f);
+            Assert.That(SceneManager.GetActiveScene().name,Is.EqualTo("Gameplay"));Assert.That(popup.GetComponent<StorageFullFailurePopupView>().IsOpen,Is.True);
+            Assert.That(UnityEngine.Object.FindObjectOfType<UiSceneFade>(),Is.Null);Assert.That(app.GetModel<MenuModel>().Loading.Value,Is.False);
+            Assert.That(app.GetModel<WalletModel>().Coins.Value,Is.EqualTo(coins));
+        }
+        finally{field.SetValue(nav,original);}
+    }
+
     [UnityTest] public IEnumerator CloseReturnsHomeKeepingTheFailureAndCoins()
     {
         yield return GameplayTestSupport.LoadLevel(3); for (var i = 0; i < 12; i++) yield return null;
@@ -130,7 +201,7 @@ public sealed class StorageFullRevivePlayModeTests
         field.SetValue(view, "Prefabs/UI/Popups/StorageFullFailurePopup");
         typeof(FirstLevelView).GetMethod("ShowResult", Private).Invoke(view, null);
         yield return new WaitForSecondsRealtime(.3f);
-        Click(Popup(view).Find("PopupContent/Clear")); yield return new WaitForSecondsRealtime(.2f); yield return null;
+        Click(Popup(view).Find("PopupContent/Clear")); yield return new WaitForSecondsRealtime(.45f); yield return null;
         Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().Status, Is.EqualTo(LevelStatus.Playing));
         Assert.That(view.transform.Find("Pages").GetComponent<CanvasGroup>().blocksRaycasts, Is.True, "Retire the fallback modal when the real resource recovers.");
     }
@@ -175,8 +246,7 @@ public sealed class StorageFullRevivePlayModeTests
         Fail(view); yield return new WaitForSecondsRealtime(.3f); var popup = Popup(view);
         var clear = popup.Find("PopupContent/Clear").GetComponent<Button>(); var close = popup.Find("PopupContent/Close").GetComponent<Button>();
         var subscription = wallet.Coins.Register(_ => { clear.onClick.Invoke(); close.onClick.Invoke(); });
-        try { Click(clear.transform); } finally { subscription.UnRegister(); }
-        for (var i = 0; i < 15; i++) yield return null;
+        try { Click(clear.transform);yield return new WaitForSecondsRealtime(.45f); } finally { subscription.UnRegister(); }
         Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(3), "The synchronous coin callback cannot redirect a successful revival.");
         Assert.That(wallet.Coins.Value, Is.Zero); Assert.That(app.GetModel<LevelModel>().Status, Is.EqualTo(LevelStatus.Playing));
         Assert.That(app.GetModel<MenuModel>().Loading.Value, Is.False);

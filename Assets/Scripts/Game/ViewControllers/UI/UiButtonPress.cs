@@ -9,6 +9,9 @@ namespace ClutterHunt
         private Button button;private Vector3 baseline,lastApplied;
         private bool applied,pressed,animating;private int pointer;
         private float elapsed,start,factor=1;
+        public float PressedScale {get;set;}=.93f;
+        public float OvershootScale {get;set;}=1.03f;
+        public void PlayClick(){if(!CanAct)return;pressed=false;factor=PressedScale;Begin();}
         private void Awake(){button=GetComponent<Button>();baseline=transform.localScale;}
         private bool CanAct=>button!=null&&button.IsActive()&&button.IsInteractable();
         public void OnPointerDown(PointerEventData e)
@@ -18,7 +21,7 @@ namespace ClutterHunt
         }
         public void OnPointerUp(PointerEventData e){if(pressed&&e.pointerId==pointer){pressed=false;Begin();}}
         public void OnPointerExit(PointerEventData e){OnPointerUp(e);}
-        public void OnSubmit(BaseEventData e){if(!CanAct)return;pressed=false;factor=.93f;Begin();}
+        public void OnSubmit(BaseEventData e){if(!CanAct)return;pressed=false;factor=PressedScale;Begin();}
         private void Begin(){start=factor;elapsed=0;animating=true;}
         private void LateUpdate()
         {
@@ -26,10 +29,10 @@ namespace ClutterHunt
             if(!animating)return;
             if(!applied||(transform.localScale-lastApplied).sqrMagnitude>.00000001f)baseline=transform.localScale;
             elapsed+=Time.unscaledDeltaTime;
-            if(pressed){factor=Mathf.Lerp(start,.93f,Smooth(elapsed/.06f));if(elapsed>=.06f)animating=false;}
+            if(pressed){factor=Mathf.Lerp(start,PressedScale,Smooth(elapsed/.06f));if(elapsed>=.06f)animating=false;}
             else
             {
-                factor=elapsed<.08f?Mathf.Lerp(start,1.03f,Smooth(elapsed/.08f)):Mathf.Lerp(1.03f,1f,Smooth((elapsed-.08f)/.08f));
+                factor=elapsed<.08f?Mathf.Lerp(start,OvershootScale,Smooth(elapsed/.08f)):Mathf.Lerp(OvershootScale,1f,Smooth((elapsed-.08f)/.08f));
                 if(elapsed>=.16f){factor=1;animating=false;}
             }
             lastApplied=baseline*factor;transform.localScale=lastApplied;applied=true;

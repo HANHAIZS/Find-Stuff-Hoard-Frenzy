@@ -201,3 +201,5 @@ The existing Pages-owned ShopScroll/Viewport/Offers now holds Bundles between St
 ## Courtyard item contact shadows (2026-11-25)
 
 Only level1adds34texture-free noninteractive shadow Graphics directly in Board/Pages, each immediately before its associated item. They follow existing board pan/zoom, hide when that item starts pickup, restore from model state on restart/cancellation, and are reclaimed with Board. No additional Canvas, input surface, resource key, state or per-frame dependency search is added. See Docs/Features/first-level-layered-courtyard.md.
+
+Storage-full return transition: UiSceneFade is a lazy, transaction-local cross-scene Blockers canvas at sortingOrder32760. It blocks all pointer input, persists only through the real navigation command/readiness boundary, fades out/in, and destroys its own root on completion/failure. No startup residency or popup sorting ownership change.

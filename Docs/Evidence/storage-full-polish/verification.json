@@ -1,0 +1,62 @@
+{
+  "date": "2026-11-26",
+  "feature": "storage-full-revive presentation polish",
+  "playMode": [
+    {
+      "job": "4fc9ad7f618a4dc3ae23cc901b9ee0e5",
+      "total": 15,
+      "passed": 14,
+      "failed": 1,
+      "note": "Only test TearDown failed: fixed-name cleanup scene already existed for no-scene-load callback fixture. Replaced cleanup name with unique Guid."
+    },
+    {
+      "job": "ad9654da514e49f4b15d7bed8c7bfd4c",
+      "suite": "StorageFullRevivePlayModeTests",
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "seconds": 21.6909544
+    }
+  ],
+  "unchangedProductionAfterFirstRun": true,
+  "additionalPassingChecksFromFirstRun": [
+    "UiMotionPlayModeTests (5)",
+    "StorageFailurePopupFitsIPhone11Through14 (1, four devices)"
+  ],
+  "nativeCaptures": [
+    "Apple iPhone 11",
+    "Apple iPhone 12 mini",
+    "Apple iPhone 13 Pro Max",
+    "Apple iPhone 14 Pro"
+  ],
+  "visualInspection": "iPhone 11 native render inspected: gameplay visible through dim; independent title, broom, close and price button fit.",
+  "dimAlpha": 0.58,
+  "pressScale": 0.88,
+  "pressRebound": 1.06,
+  "actionFeedbackSeconds": 0.11,
+  "popupOpenSeconds": 0.34,
+  "popupCloseSeconds": 0.2,
+  "sceneFadeOutSeconds": 0.22,
+  "sceneFadeInSeconds": 0.28,
+  "asset": {
+    "path": "Assets/Sprites/UI/StorageFull/Broom.png",
+    "source": "/Users/zhangshuai/Downloads/ChatGPT 图像 2026年11月20日 11_54_25 拷贝@2x.png",
+    "sha256": "49f45823732c11d06d8f889977a912baf60f40fb714b9a5d3a71f46021f5dd25",
+    "byteIdentical": true,
+    "originalCoverAndDraft": "unchanged"
+  },
+  "checks": {
+    "foundationValidator": "passed; pre-existing MenuNavigationSystem AbstractSystem ownership warning",
+    "sourceDiffWhitespace": "passed",
+    "nativeAssetDiffWhitespace": "passed excluding native blank-field trailing spaces",
+    "editorFastPlayOptions": [
+      1,
+      1
+    ]
+  },
+  "review": "read-only review complete; callback exception cleanup fixed and tested",
+  "limitations": [
+    "No physical-device validation",
+    "Unity Test Framework 1.1.33 logs its existing BackgroundWatcher teardown NullReferenceException at PlaymodeLauncher.cs:113; focused test report remains passed."
+  ]
+}

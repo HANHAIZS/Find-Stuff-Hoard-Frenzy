@@ -22,6 +22,9 @@ namespace ClutterHunt
         public float CloseDuration {get;set;}=CloseSeconds;
         public float FadeDuration {get;set;}
         public float ElapsedSeconds=>elapsed;
+        public float OpenStartScale {get;set;}=.85f;
+        public float OpenPeakScale {get;set;}=1.03f;
+        public float CloseEndScale {get;set;}=.85f;
         public static float OpenScale(float t)
         {
             t=Mathf.Clamp01(t);
@@ -55,7 +58,7 @@ namespace ClutterHunt
                 }
             hidden=null;closing=false;elapsed=0;IsAnimating=true;
             input.interactable=originalInput;gameObject.SetActive(true);transform.SetAsLastSibling();
-            Progress=0;ScaleFactor=.85f;Opacity=0;Draw();
+            Progress=0;ScaleFactor=OpenStartScale;Opacity=0;Draw();
         }
         public void Hide(Action onHidden)
         {
@@ -80,13 +83,13 @@ namespace ClutterHunt
                 {
                     var t=Mathf.Clamp01(elapsed/Mathf.Max(.001f,CloseDuration));
                     Progress=t;
-                    ScaleFactor=Mathf.Lerp(fromScale,.85f,Ease(t));
+                    ScaleFactor=Mathf.Lerp(fromScale,CloseEndScale,Ease(t));
                     Opacity=Mathf.Lerp(fromAlpha,0,Ease(Mathf.Clamp01(elapsed/Mathf.Max(.001f,FadeDuration>0?FadeDuration:CloseDuration))));
                     if(t>=1){FinishClose();return;}
                 }
                 else
                 {
-                    var t=Mathf.Clamp01(elapsed/Mathf.Max(.001f,OpenDuration));Progress=t;ScaleFactor=OpenScale(t);
+                    var t=Mathf.Clamp01(elapsed/Mathf.Max(.001f,OpenDuration));Progress=t;ScaleFactor=t<.7f?Mathf.Lerp(OpenStartScale,OpenPeakScale,Ease(t/.7f)):Mathf.Lerp(OpenPeakScale,1f,Ease((t-.7f)/.3f));
                     Opacity=Ease(Mathf.Clamp01(elapsed/Mathf.Max(.001f,FadeDuration>0?FadeDuration:OpenDuration*.75f)));
                     if(t>=1){ScaleFactor=Opacity=1;IsAnimating=false;}
                 }

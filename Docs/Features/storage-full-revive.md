@@ -4,7 +4,7 @@ title: Continue a full-stash failed round by returning the first three items
 status: Verified
 owner: Project
 created: 2026-11-21
-updated: 2026-11-21
+updated: 2026-11-26
 ---
 
 # Continue a full-stash failed round by returning the first three items
@@ -116,3 +116,22 @@ No save schema change. Wallet coin writes use the existing SaveStore/pending ret
 - Project conventions: zero warnings; project popup validator: valid. All changed dependency lookups reviewed: initialization or Command setup only. Existing scene/prefab/settings hashes are unchanged, source artwork/draft unchanged. No additional runtime art texture or startup loading was added.
 - No outstanding important review findings. The temporary before-file backups, ledger and full JSON results remain under `/private/tmp/storage-full-revive`; this project has no Git repository, so no commit/branch was created.
 - No real-device verification claimed. Actual Escape-key event synthesis was not run; its dispatch uses the same guarded Home action verified by the Close-button tests.
+
+## Failure popup presentation and Home transition —2026-11-26
+
+Replace the production flattened opaque1320×2868cover/transparent hotspots with independently visible UI pieces: existing common blue background/title/inset/close/green button/coin, MikadoBlack text and the previously supplied transparent broom source. Keep Resources key and owner/router/cost/revive/Shop/failure rules. Source Cover/draft remain untouched. Dim alpha.58; fit the actual popup bounds with safe margins; stronger.34s entrance(.76→1.06→1) and.20s exit. Clear/Close buttons animate visible art with.88press/1.06rebound; action waits.11s so quick taps remain visible and repeat taps cannot double-act.
+
+Returning Home (and insufficient-balance Shop) closes the popup while a lazy transient cross-scene Blockers curtain fades out.22s, holds opaque through actual scene readiness, then fades into MainMenu.28s. UiSceneFade owns its own temporary overlay Canvas/sort32760 above other UI, persists only across this transaction, blocks input and is destroyed on completion/failure. It does not write Models or bypass navigation Commands. Failure reveals/restores the existing popup without charge; disable/destroy cancels pending button actions. No global prefab/profile/shader/other-popup behavior changes; existing motion helpers gain opt-in parameters with unchanged defaults. Native prefab authoring only. Verify actual art press/popup animation/opacity, no black baked-cover residency, real fade phases and failure/Shop/revive/disable flows, plus iPhone safe-area checks.
+
+Read-only review refinement: readiness/failure callbacks are exception-isolated and the transient fade root is destroyed in a coroutine finally block, so an exceptional callback cannot leave a persistent black input blocker. Unavailable navigation restores the same failed popup, preserving coins; focused injection checks cover both paths.
+
+
+## Presentation verification (2026-11-26)
+
+This update supersedes the historical flattened-cover, alpha 0.97 and transparent-hotspot presentation above. The resource key, 900-coin rule and restored item identities remain unchanged. The production prefab now references independent visible sprites and live MikadoBlack text, with a full-screen alpha 0.58 dim.
+
+- StorageFullRevivePlayModeTests: **9/9 passed**, job `ad9654da514e49f4b15d7bed8c7bfd4c`. Covers visible button press, entrance overshoot, covered scene activation and fade removal, purchase/reuse/disable, insufficient-balance Shop, navigation rejection recovery and exception cleanup. The prior run passed all product assertions but exposed a duplicate test-cleanup scene name; unique cleanup names fixed that test-only issue.
+- Shared UiMotionPlayModeTests: **5/5 passed**; four-device native popup-layout test: **1/1 passed**, from job `4fc9ad7f618a4dc3ae23cc901b9ee0e5`. No production code changed after that run. Devices: iPhone 11, 12 mini, 13 Pro Max, 14 Pro. Full-screen dim bounds and safe-area button bounds checked; iPhone 11 native capture visually inspected.
+- [Verification record](../Evidence/storage-full-polish/verification.json), [iPhone 11 render](../Evidence/storage-full-polish/AppleiPhone11.jpg). Foundation validator passed with the existing MenuNavigationSystem ownership advisory. Authored source/docs whitespace and native output checks passed. Unity compiled; existing Test Framework BackgroundWatcher teardown exception is recorded separately from passing tests. No physical-device claim.
+- Changed boundary: StorageFullFailurePopup.prefab and StorageFullPopupBuilder; StorageFullFailurePopupView and FirstLevelView.StorageFullFailure; opt-in UiButtonPress/UiPopupMotion settings; new transient UiSceneFade controller; focused PlayMode/layout tests and UI ownership documentation. Broom source is copied byte-for-byte from the supplied transparent image; original Cover and imported draft are preserved.
+- Performance: no new startup loads. One small broom texture belongs to the first-use popup dependency; the fade Canvas exists only during navigation and releases itself. Model/system/utility dependencies remain cached during initialization. Editor fast-play options remain enabled with DisableDomainReload and Scene Reload retained.

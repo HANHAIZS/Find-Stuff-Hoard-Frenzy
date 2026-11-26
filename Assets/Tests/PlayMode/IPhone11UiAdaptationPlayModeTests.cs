@@ -263,6 +263,28 @@ public sealed class IPhone11UiAdaptationPlayModeTests
             if(level==3)yield return Capture("Apple iPhone 14 Pro Max","RaisedGameplayHeaderLevel03");
         }
     }
+    [UnityTest]public IEnumerator StorageFailurePopupFitsIPhone11Through14()
+    {
+        foreach(var device in new[]{"Apple iPhone 11","Apple iPhone 12 mini","Apple iPhone 13 Pro Max","Apple iPhone 14 Pro"})
+        {
+            Device(device);yield return new WaitForSecondsRealtime(.2f);
+            yield return GameplayTestSupport.LoadLevel(3);yield return new WaitForSecondsRealtime(.6f);
+            var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+            var prefab=Resources.Load<GameObject>(StorageFullFailurePopupView.ResourceKey);
+            var popup=UnityEngine.Object.Instantiate(prefab,view.transform.Find("Safe Area/Layers/Popups"),false).GetComponent<StorageFullFailurePopupView>();
+            try
+            {
+                typeof(StorageFullFailurePopupView).GetMethod("Initialize",Flags).Invoke(popup,new object[]{null,new Action(()=>{}),new Action(()=>{})});
+                popup.Open(null);yield return new WaitForSecondsRealtime(.5f);
+                CheckButtons(popup.transform,device+" StorageFullFailure");yield return Capture(device,"StorageFailurePolished");
+                var dim=ScreenBounds((RectTransform)popup.transform.Find("DimBackground"));
+                Assert.That(dim.xMin,Is.LessThanOrEqualTo(1));Assert.That(dim.yMin,Is.LessThanOrEqualTo(1));
+                Assert.That(dim.xMax,Is.GreaterThanOrEqualTo(UnityEngine.Device.Screen.width-1));Assert.That(dim.yMax,Is.GreaterThanOrEqualTo(UnityEngine.Device.Screen.height-1));
+            }
+            finally{UnityEngine.Object.Destroy(popup.gameObject);}
+            yield return null;
+        }
+    }
     [UnityTest]public IEnumerator ExistingTwelveProfilesKeepFixedNavigationAndRimClearance()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();
