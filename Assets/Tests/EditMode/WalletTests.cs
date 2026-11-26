@@ -12,7 +12,8 @@ namespace ClutterHunt.Tests
         {
             public DateTimeOffset Now=new DateTimeOffset(2026,11,18,0,0,0,TimeSpan.Zero);
             public DateTimeOffset UtcNow=>Now;
-            public float RealtimeSinceStartup=>0;
+            public float Realtime;
+            public float RealtimeSinceStartup=>Realtime;
         }
         private object previous; private Action<ClutterHuntApp> previousPatch;
         private MemorySaveStore store;private ISaveStore injectedStore;private Clock clock;
@@ -51,6 +52,68 @@ namespace ClutterHunt.Tests
             T("WalletSaveData").GetField("coins").SetValue(data,coins);T("WalletSaveData").GetField("energy").SetValue(data,energy);
             T("WalletSaveData").GetField("nextEnergyAtTicks").SetValue(data,next);
             Assert.That(T("WalletRepository").GetMethod("Save").Invoke(repo,new[]{data}),Is.EqualTo(true));
+        }
+        private static LevelDefinition EnergyRound(bool stashFailure = false)
+        {
+            var placements = new LevelPlacement[stashFailure ? 7 : 1];
+            for (var i = 0; i < placements.Length; i++)
+                placements[i] = new LevelPlacement { shape = 0, position = new UnityEngine.Vector2(i * 100, 0), scale = UnityEngine.Vector2.one };
+            return new LevelDefinition {
+                shapes = new[] { new LevelShape { category = stashFailure ? 2 : 1, outline = new[] {
+                    new UnityEngine.Vector2(-10,-10), new UnityEngine.Vector2(10,-10),
+                    new UnityEngine.Vector2(10,10), new UnityEngine.Vector2(-10,10) } } },
+                placements = placements, orders = new[] { new LevelOrder { category = 1, target = 1 } }
+            };
+        }
+        [TestCase(3, 420)]
+        [TestCase(5, 0)]
+        public void VictoryReturnsOneImmediatelyOnceAndPersists(int initialEnergy, int remainingRecovery)
+        {
+            Seed(1600, initialEnergy, clock.Now.AddMinutes(7).UtcDateTime.Ticks);
+            var app = ClutterHuntApp.Interface;
+            Assert.That(Spend(), Is.True);
+            app.SendCommand(new StartLevelCommand(EnergyRound(), 1));
+            app.SendCommand(new PickLevelItemCommand(UnityEngine.Vector2.zero));
+            Assert.That(app.GetModel<LevelModel>().Status, Is.EqualTo(LevelStatus.Won));
+            Assert.That(Balance("Energy"), Is.EqualTo(initialEnergy), "Winning returns the entry energy before Continue.");
+            Assert.That(app.GetSystem<WalletSystem>().SecondsUntilRecovery, Is.EqualTo(remainingRecovery));
+            app.SendCommand(new PickLevelItemCommand(UnityEngine.Vector2.zero));
+            typeof(LevelSystem).GetMethod("CheckVictory", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(app.GetSystem<LevelSystem>(), new object[] { true });
+            Assert.That(Balance("Energy"), Is.EqualTo(initialEnergy), "Duplicate victory cannot return energy again.");
+            Assert.That(Spend(), Is.True);
+            app.SendCommand(new StartLevelCommand(EnergyRound(), 1));
+            app.SendCommand(new PickLevelItemCommand(UnityEngine.Vector2.zero));
+            Assert.That(Balance("Energy"), Is.EqualTo(initialEnergy), "A new round earns its own return.");
+            Reset();
+            Assert.That(Balance("Energy"), Is.EqualTo(initialEnergy));
+            Assert.That(ClutterHuntApp.Interface.GetSystem<WalletSystem>().SecondsUntilRecovery, Is.EqualTo(remainingRecovery));
+        }
+        [Test] public void VictoryAfterNaturalRecoveryCannotExceedFive()
+        {
+            Assert.That(Spend(), Is.True);
+            var app = ClutterHuntApp.Interface;
+            app.SendCommand(new StartLevelCommand(EnergyRound(), 1));
+            clock.Now = clock.Now.AddMinutes(15);
+            app.SendCommand(new PickLevelItemCommand(UnityEngine.Vector2.zero));
+            Assert.That(app.GetModel<LevelModel>().Status, Is.EqualTo(LevelStatus.Won));
+            Assert.That(Balance("Energy"), Is.EqualTo(5));
+            Assert.That(app.GetSystem<WalletSystem>().SecondsUntilRecovery, Is.Zero);
+            Reset(); Assert.That(Balance("Energy"), Is.EqualTo(5));
+        }
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TimeoutAndStorageFailureKeepEntryEnergySpent(bool storageFailure)
+        {
+            Assert.That(Spend(), Is.True);
+            var app = ClutterHuntApp.Interface;
+            app.SendCommand(new StartLevelCommand(EnergyRound(storageFailure), 1));
+            if (storageFailure)
+                for (var i = 0; i < 7; i++) app.SendCommand(new PickLevelItemCommand(new UnityEngine.Vector2(i * 100, 0)));
+            else { clock.Realtime = 900; app.SendCommand(new UpdateLevelClockCommand(true)); }
+            Assert.That(app.GetModel<LevelModel>().Status, Is.EqualTo(LevelStatus.Failed));
+            Assert.That(Balance("Energy"), Is.EqualTo(4));
+            Reset(); Assert.That(Balance("Energy"), Is.EqualTo(4));
         }
         [Test] public void NaturalRecoveryWaitsFifteenMinutesAndRetainsOfflineRemainder()
         {

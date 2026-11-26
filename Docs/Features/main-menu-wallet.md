@@ -4,7 +4,7 @@ title: Main menu coins and energy
 status: Verified
 owner: Project
 created: 2026-11-18
-updated: 2026-11-20
+updated: 2026-11-26
 ---
 # Main menu coins and energy
 
@@ -114,3 +114,12 @@ Verify exact prefab Text/Outline values, protected-document diff, compilation an
 ## 2026-11-20 per-tab visibility revision
 
 The wallet presentation now follows [menu-wallet-tab-visibility.md](menu-wallet-tab-visibility.md): Home shows Coins and Energy, Shop shows Coins only, Rank/Team/Levels show neither. Each hidden group includes its image, amount/countdown and plus button. Returning Home restores the existing instances and current values. Wallet recovery and persistence continue unchanged. Earlier all-tabs visibility evidence is historical; current regression and screenshot evidence is in the linked spec.
+
+
+## Victory returns entry energy (2026-11-26)
+
+User requests winning returns1energy; every other rule remains. Entry/restart/next still costs1, failure and voluntary quit do not return it, failed scene loading still refunds. Commit the return immediately when LevelSystem transitions a round to Won, independently of Continue/coin claiming. Reuse WalletSystem.RefundEnergy for max5, natural recovery before credit, retaining partial deadlines below5, clearing atFULL, persistence and write-retry behavior. Guard an already-won round before victory processing so duplicate/reentrant callbacks cannot return twice. Starting/resetting a round enables a fresh victory. Developer direct-pass follows the shared win path. No new save schema, UI, prefab or runtime dependency lookup.
+
+Verification: tests first for once-only return and persistence, partial timer retention, naturally-full cap, timeout/storage failure unchanged, restart/next/quit/loading regression. Runtime MainMenu victory checks cover HUD/progress binding. No UI layout changes or physical-device work required.
+
+Verified 2026-11-26: tests first failed3new victory cases, then43/43EditMode (wallet/navigation/coin-reward/countdown) and28/28PlayMode (actual MainMenu progress/FULL plus settlement/Continue/restart/quit) passed. Runtime change is restricted to the shared LevelSystem.CheckVictory: reject already-won rounds, then return1energy through cached WalletSystem after marking Won. Existing entry/failure/quit/navigation paths are untouched. Console0errors, source diff check and foundation validation pass (existing ownership advisory). No UI/prefab/save-schema changes; no new per-frame work or dependency lookup. [Evidence](../Evidence/victory-energy-refund/verification.json).

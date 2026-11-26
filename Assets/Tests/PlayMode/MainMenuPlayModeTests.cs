@@ -125,11 +125,17 @@ public sealed class MainMenuPlayModeTests
         var beforeNavigation=ClutterHuntApp.Interface.GetModel<LevelModel>().ReadyGeneration;
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
         var app=ClutterHuntApp.Interface;
+        var wallet=app.GetModel<WalletModel>();
+        Assert.That(app.SendCommand<bool>(new SpendEnergyCommand()),Is.True);
+        Assert.That(wallet.Energy.Value,Is.EqualTo(4));
         var definition=new LevelDefinition{
             title="Test",shapes=new[]{new LevelShape {category=1,outline=new[]{new Vector2(-20,-20),new Vector2(20,-20),new Vector2(20,20),new Vector2(-20,20)}}},
             placements=new[]{new LevelPlacement {shape=0,scale=Vector2.one}},orders=new[]{new LevelOrder {category=1,target=1,label="A"}}
         };
         app.SendCommand(new StartLevelCommand(definition,1));app.SendCommand<Pickup>(new PickLevelItemCommand(Vector2.zero));
+        Assert.That(wallet.Energy.Value,Is.EqualTo(5));
+        Assert.That(Control("WalletHud/Energy/AmountPanel/Balance").GetComponent<Text>().text,Is.EqualTo("FULL"));
+        Assert.That(Control("WalletHud/Energy/Add").gameObject.activeInHierarchy,Is.False);
         Assert.That(Control("PageContent/HomeContent/PlayButton/ProgressLabel").GetComponent<Text>().text,Is.EqualTo("Level 2"));
         Click(Control("Navigation/LevelsTab"));yield return new WaitForSecondsRealtime(0.25f);
         Assert.That(Control("PageContent/LevelsContent/MapScroll/Viewport/Content/Map01/Progress/Count").GetComponent<Text>().text,Is.EqualTo("1/20"));

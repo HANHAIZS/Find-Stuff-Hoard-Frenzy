@@ -139,6 +139,7 @@ namespace ClutterHunt
 
         private void CheckVictory(bool developerOverride=false)
         {
+            if (model.Status == LevelStatus.Won) return;
             for (var slot = 0; slot < model.OrderSlotCount; slot++)
                 if (model.OrderAt(slot) != null)
                     return;
@@ -150,6 +151,7 @@ namespace ClutterHunt
             model.VictoryStars = model.ElapsedSeconds <= 300 ? 3 : model.ElapsedSeconds <= 900 ? 2 : 1;
             model.Status = LevelStatus.Won;
             clockRunning = false;
+            wallet.RefundEnergy();
             progress.RecordVictory(levelNumber);
         }
 

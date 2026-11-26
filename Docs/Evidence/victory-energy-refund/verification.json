@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-26",
+  "feature": "Victory refunds one energy immediately and once per round",
+  "red": {
+    "total": 24,
+    "passed": 21,
+    "failed": 3,
+    "skipped": 0,
+    "durationSeconds": 0.826853,
+    "resultState": "Failed(Child)"
+  },
+  "redJob": "ac3d9ff8a52344e6bf1ffb120f25bbba",
+  "edit": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 1.2824466,
+    "resultState": "Passed"
+  },
+  "editJob": "0e2b7bfe2ff543cfade51e46365ee3b2",
+  "play": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 66.1818894,
+    "resultState": "Passed"
+  },
+  "playJob": "dce4222da4024a51a4cd0caafb4da8c4",
+  "checks": [
+    "Immediate victory refund before Continue, one per round including repeated victory callback",
+    "New round can return its own energy",
+    "Persisted balance and partial natural recovery timer",
+    "Max five after natural recovery, FULL clears countdown",
+    "Timeout and full-stash failure retain entry charge",
+    "Loading error refund, zero-energy entry, restart and quit regression",
+    "Continue coin reward and next-level settlement regression",
+    "MainMenu live FULL label, full-energy plus hidden and progress update"
+  ],
+  "consoleErrors": 0,
+  "foundationValidation": "Passed with existing MenuNavigationSystem ownership advisory",
+  "uiAssetsChanged": false,
+  "physicalDevices": "Not tested"
+}
