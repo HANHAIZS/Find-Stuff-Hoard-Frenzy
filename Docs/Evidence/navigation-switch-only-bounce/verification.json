@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-26",
+  "behavior": "Only switching to a different navigation tab starts icon/caption bounce; selected-tab repeat click does not add an impulse",
+  "change": "Early return for selected tab in MainMenuView.OnNavigationClicked; existing OnSelected changed-tab spring retained",
+  "red": {
+    "job": "c6e67ce6f39b48f494ca2550eb08bbdc",
+    "failed": 1,
+    "reason": "Repeat Shop click enlarged the icon to1.02instead of staying1.0"
+  },
+  "green": {
+    "job": "d495e2b0c834429b9ec7ad272492f79f",
+    "passed": 7,
+    "failed": 0,
+    "coverage": [
+      "All5tabs switch overshoot/rebound and repeat-click rest",
+      "Interrupted navigation and unscaled-time settling",
+      "Actual pointer hit targets and responsive footer geometry",
+      "Navigation/button click sound, disabled/cancelled/muted sound rules"
+    ]
+  },
+  "consoleErrors": 0,
+  "foundationValidator": "Passed with existing MenuNavigationSystem ownership advisory",
+  "diffCheck": "Passed",
+  "nativeAssetsChanged": false,
+  "physicalDevices": "Not tested"
+}

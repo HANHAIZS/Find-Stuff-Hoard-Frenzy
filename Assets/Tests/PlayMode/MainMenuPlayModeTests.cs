@@ -33,26 +33,34 @@ public sealed class MainMenuPlayModeTests
     }
     private static Transform Root => UnityEngine.Object.FindObjectOfType<MainMenuView>().transform;
     private static Transform Control(string path)=>Root.Find("Content/Layers/Pages/SafeArea/"+path);
-    [UnityTest] public IEnumerator NavigationIconAndCaptionBounceOnRepeatClickAndSettleWithoutDrift()
+    [UnityTest] public IEnumerator NavigationBouncesOnlyWhenSwitchingAndRepeatClickStaysStill()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return new WaitForSecondsRealtime(.35f);
         var view=UnityEngine.Object.FindObjectOfType<MainMenuView>();view.enabled=false;
         var advance=typeof(MainMenuView).GetMethod("AdvanceSelection",BindingFlags.Instance|BindingFlags.NonPublic);
         foreach(var name in new[]{"Shop","Rank","Home","Team","Levels"})
         {
-            Click(Control("Navigation/"+name+"Tab"));for(var i=0;i<120;i++)advance.Invoke(view,new object[]{1f/120});
             var icon=(RectTransform)Control("Navigation/"+name+"Tab/Icon");var caption=(RectTransform)Control("Navigation/"+name+"Tab/CaptionGroup");
-            var iconScale=icon.localScale;var captionScale=caption.localScale;var iconPosition=icon.anchoredPosition;var captionPosition=caption.anchoredPosition;
+            var iconScale=icon.localScale;var captionScale=caption.localScale;
             Click(Control("Navigation/"+name+"Tab"));var peak=icon.localScale.y;var trough=peak;var captionPeak=caption.localScale.y;
             for(var i=0;i<120;i++)
             {
                 advance.Invoke(view,new object[]{1f/120});peak=Mathf.Max(peak,icon.localScale.y);trough=Mathf.Min(trough,icon.localScale.y);captionPeak=Mathf.Max(captionPeak,caption.localScale.y);
             }
-            Assert.That(peak,Is.GreaterThan(iconScale.y*1.03f),"Selected icon must visibly overshoot: "+name);
+            Assert.That(peak,Is.GreaterThan(iconScale.y*1.03f),"Switching must bounce the newly selected icon: "+name);
             Assert.That(trough,Is.LessThan(iconScale.y*.999f),"A short rebound follows overshoot");
-            Assert.That(captionPeak,Is.GreaterThan(captionScale.y*1.05f),"Caption must have its own elastic pop");
-            Assert.That(icon.localScale,Is.EqualTo(iconScale));Assert.That(caption.localScale,Is.EqualTo(captionScale));
-            Assert.That(icon.anchoredPosition,Is.EqualTo(iconPosition));Assert.That(caption.anchoredPosition,Is.EqualTo(captionPosition));
+            Assert.That(captionPeak,Is.GreaterThan(captionScale.y*1.05f),"Caption must have its own elastic pop on switching");
+            Assert.That(icon.localScale,Is.EqualTo(iconScale));
+            captionScale=caption.localScale;
+            var iconPosition=icon.anchoredPosition;var captionPosition=caption.anchoredPosition;
+            Click(Control("Navigation/"+name+"Tab"));
+            for(var i=0;i<120;i++)
+            {
+                advance.Invoke(view,new object[]{1f/120});
+                Assert.That(icon.localScale,Is.EqualTo(iconScale),"Repeating the selected tab must not bounce: "+name);
+                Assert.That(caption.localScale,Is.EqualTo(captionScale));
+                Assert.That(icon.anchoredPosition,Is.EqualTo(iconPosition));Assert.That(caption.anchoredPosition,Is.EqualTo(captionPosition));
+            }
         }
         var oldTime=Time.timeScale;Time.timeScale=0;
         try

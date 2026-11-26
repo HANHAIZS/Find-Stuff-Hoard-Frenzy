@@ -28,10 +28,8 @@ namespace ClutterHunt
         private readonly Vector3[] iconRestScales=new Vector3[5];
         private void OnNavigationClicked(MenuTab tab)
         {
-            var repeat=model.Selected.Value==tab;
+            if (model.Selected.Value == tab) return;
             this.SendCommand(new SelectMenuTabCommand(tab));
-            if(repeat&&model.Selected.Value==tab&&pageInput.interactable&&!model.Loading.Value)
-            {KickNavigationBounce((int)tab);animating=true;}
         }
         private void KickNavigationBounce(int index)
         {
