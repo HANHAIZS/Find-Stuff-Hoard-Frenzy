@@ -50,7 +50,7 @@ namespace ClutterHunt.Editor
                 if (!(effect is Outline)) { shadow = effect; break; }
             if (shadow == null) shadow = label.gameObject.AddComponent<Shadow>();
             shadow.effectColor = edgeColor;
-            shadow.effectDistance = new Vector2(3f * referenceScale / scale.x, 0);
+            shadow.effectDistance = new Vector2(2f * referenceScale / scale.x, 0);
             shadow.useGraphicAlpha = false;
         }
 
