@@ -43,6 +43,30 @@ public sealed class ShopHeaderPlayModeTests
     {
         var result=Bounds((RectTransform)t.Find("AmountPanel"));var icon=Bounds((RectTransform)t.Find("Icon"));return Rect.MinMaxRect(Mathf.Min(result.xMin,icon.xMin),Mathf.Min(result.yMin,icon.yMin),Mathf.Max(result.xMax,icon.xMax),Mathf.Max(result.yMax,icon.yMax));
     }
+    [UnityTest] public IEnumerator ShopTitleHasOneSymmetricRoundedEdge()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu"); yield return null;
+        Click(Control("Navigation/ShopTab")); yield return new WaitForSecondsRealtime(.6f);
+        var text=Control("PageContent/ShopContent/Heading/Title").GetComponent<Text>();
+        Assert.That(text.GetComponents<IMeshModifier>().Length,Is.EqualTo(1),"A single stroke must own the title edge.");
+        Assert.That(text.GetComponents<Shadow>(),Is.Empty,"Remove legacy outline and directional shadow copies.");
+        Canvas.ForceUpdateCanvases(); yield return null; Canvas.ForceUpdateCanvases();
+        var mesh=text.canvasRenderer.GetMesh(); Assert.That(mesh,Is.Not.Null);
+        var inkMin=Vector2.positiveInfinity;var inkMax=Vector2.negativeInfinity;
+        var edgeMin=Vector2.positiveInfinity;var edgeMax=Vector2.negativeInfinity;
+        var vertices=mesh.vertices;var colors=mesh.colors32;var edgeCount=0;
+        for(var i=0;i<vertices.Length;i++)
+        {
+            var c=colors[i];var point=(Vector2)vertices[i];
+            if(c.r==255&&c.g==255&&c.b==255){inkMin=Vector2.Min(inkMin,point);inkMax=Vector2.Max(inkMax,point);}
+            else if(c.r==4&&c.g==29&&c.b==109){edgeMin=Vector2.Min(edgeMin,point);edgeMax=Vector2.Max(edgeMax,point);edgeCount++;}
+        }
+        Assert.That(edgeCount,Is.GreaterThan(0));
+        Assert.That(inkMin.x-edgeMin.x,Is.EqualTo(6).Within(.02));
+        Assert.That(edgeMax.x-inkMax.x,Is.EqualTo(6).Within(.02));
+        Assert.That(inkMin.y-edgeMin.y,Is.EqualTo(6).Within(.02));
+        Assert.That(edgeMax.y-inkMax.y,Is.EqualTo(6).Within(.02));
+    }
     [UnityTest]public IEnumerator ShopAwningClearsAnimatedWalletAndRestoresAuthoredPositions()
     {
         var asm=typeof(UnityEditor.Editor).Assembly;var sizesType=asm.GetType("UnityEditor.GameViewSizes");

@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-26",
+  "cause": "Stacked Outline and Shadow duplicated the edge; diagonal-only samples produced stepped corners",
+  "correction": "One ShopTitleOutline, circular24samples, radius6, #041D6D, no offset; original white text and geometry retained",
+  "red": {
+    "job": "c5c738f1798a43e785e28b66d441ff3b",
+    "failed": 1,
+    "reason": "2 edge mesh modifiers instead of1"
+  },
+  "green": {
+    "job": "58cca54fd69b45698708ef7ef6c90bc2",
+    "passed": 2,
+    "failed": 0,
+    "checks": [
+      "Exactly1mesh effect and zero legacy Shadow/Outline",
+      "Rendered blue stroke extends6units equally on all4sides",
+      "Existing Shop header navigation/wallet/settings and720/1080viewport checks"
+    ]
+  },
+  "nativePrefabValidation": {
+    "valid": true,
+    "issues": 0
+  },
+  "consoleErrors": 0,
+  "visualReview": "Actual720Shop capture: rounded navy edge, no right/down duplicate ledge; lettering and header placement retained",
+  "performance": "24cached angular offsets, reused vertex buffers; mesh rebuild only, no Update; Shop four-glyph title about600vertices",
+  "foundationValidation": "Passed with existing MenuNavigationSystem ownership advisory",
+  "physicalDevices": "Not tested"
+}

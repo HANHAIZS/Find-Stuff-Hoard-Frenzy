@@ -10,21 +10,10 @@ namespace ClutterHunt.Editor
     {
         internal static void StyleTitle(Text text)
         {
-            const float referenceScale = 720f / 660f;
-            var color = new Color32(4, 29, 109, 255);
-            var outline = text.GetComponent<Outline>();
-            if (outline == null) throw new InvalidOperationException("Shop title outline missing.");
-            var radius = 4f + .5f * referenceScale;
-            outline.effectColor = color;
-            outline.effectDistance = new Vector2(radius, -radius);
-            outline.useGraphicAlpha = false;
-            Shadow shadow = null;
             foreach (var effect in text.GetComponents<Shadow>())
-                if (!(effect is Outline)) { shadow = effect; break; }
-            if (shadow == null) shadow = text.gameObject.AddComponent<Shadow>();
-            shadow.effectColor = color;
-            shadow.effectDistance = new Vector2(2f * referenceScale, -.5f * referenceScale);
-            shadow.useGraphicAlpha = false;
+                UnityEngine.Object.DestroyImmediate(effect);
+            if (text.GetComponent<ShopTitleOutline>() == null)
+                text.gameObject.AddComponent<ShopTitleOutline>();
         }
 
         [MenuItem("Clutter Hunt/Apply Shop Title Shadow Reference")]
@@ -63,8 +52,7 @@ namespace ClutterHunt.Editor
                 var energy=safe.Find("WalletHud/Energy") as RectTransform;
                 if(background==null||heading==null||coins==null||energy==null)
                     throw new InvalidOperationException("Shop header hosts are incomplete.");
-                var text=heading.Find("Title").GetComponent<Text>();var outline=text.GetComponent<Outline>();
-                if(outline==null)throw new InvalidOperationException("Shop title outline missing.");
+                var text=heading.Find("Title").GetComponent<Text>();
                 var old=background.Find("ShopAwning");if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);
                 var bar=new GameObject("ShopAwning",typeof(RectTransform),typeof(Image)).GetComponent<Image>();
                 bar.transform.SetParent(background,false);bar.sprite=sprite;bar.raycastTarget=false;bar.preserveAspect=false;
