@@ -13,6 +13,7 @@ namespace ClutterHunt
         [SerializeField] private Image coinIcon;
         [SerializeField] private Text coinBalance,rewardAmount;
         private WalletModel rewardWalletModel;
+        private GameAudioView rewardAudio;
         private IUnRegister rewardBalanceSubscription;
         private Coroutine rewardRoutine;
         private readonly List<GameObject> rewardGhosts=new List<GameObject>();
@@ -22,6 +23,7 @@ namespace ClutterHunt
         private void InitializeCoinReward()
         {
             rewardWalletModel=this.GetModel<WalletModel>();
+            rewardAudio=GameAudioView.Current;
             if(coinPile!=null)
             {
                 coinPileVisibility=coinPile.GetComponent<CanvasGroup>();
@@ -40,7 +42,9 @@ namespace ClutterHunt
             if(amount<=0||coinIcon==null||coinPile==null||coinEffects==null){completed?.Invoke();return;}
             // Collection glints and incoming coins draw over the wallet without accepting input.
             coinEffects.SetAsLastSibling();
-            coinRewardActive=true;coinPileConsumed=true;rewardRoutine=StartCoroutine(AnimateCoinReward(amount,completed));
+            coinRewardActive=true;coinPileConsumed=true;
+            if(rewardAudio!=null)rewardAudio.PlayCoinReward();
+            rewardRoutine=StartCoroutine(AnimateCoinReward(amount,completed));
         }
         private IEnumerator AnimateCoinReward(int amount,Action completed)
         {
@@ -97,6 +101,7 @@ namespace ClutterHunt
         }
         private void CancelCoinReward()
         {
+            if(coinRewardActive&&rewardAudio!=null)rewardAudio.StopCoinReward();
             if(rewardRoutine!=null)StopCoroutine(rewardRoutine);rewardRoutine=null;ClearRewardCoins();coinRewardActive=false;
             if(coinPileVisibility!=null)coinPileVisibility.alpha=coinPileConsumed?0:1;
             if(coinIcon!=null)coinIcon.rectTransform.localScale=rewardIconScale;

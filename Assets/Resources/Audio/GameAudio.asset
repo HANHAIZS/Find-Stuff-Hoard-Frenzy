@@ -19,6 +19,7 @@ MonoBehaviour:
   basketComplete: {fileID: 8300000, guid: 4154e8282cd184043a8c38ce6d807800, type: 3}
   blockedPickup: {fileID: 8300000, guid: 57c84e6f6f46842e79d0d28cd16e6c20, type: 3}
   buttonClick: {fileID: 8300000, guid: ff00339fb74e147d0aed7a8ee79a3e4a, type: 3}
+  coinReward: {fileID: 8300000, guid: 6e03427c496bb4479a956e45e5d3f2bd, type: 3}
   musicVolume: 0.35
   victoryVolume: 0.65
   soundVolume: 0.8

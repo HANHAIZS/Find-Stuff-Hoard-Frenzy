@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-26",
+  "selectedVersion": "First preview: soft flight, sequential arrival chimes, confirmation tail",
+  "source": "/Users/zhangshuai/Documents/ChatGPT/Hunt/AudioPreviews/VictoryEffectsV1/victory-coins-flight-v1.wav",
+  "asset": "Assets/Art/Audio/CoinReward.wav",
+  "sha256": "6602c136578e379ae7b25e6493621f20a991d939893d726c9223ebb90450d0d0",
+  "sourceBytesMatch": true,
+  "wav": {
+    "seconds": 1.48,
+    "sampleRate": 44100,
+    "channels": 1,
+    "sampleWidthBytes": 2
+  },
+  "nativeBinding": "Resources Audio/GameAudio.coinReward; preloaded DecompressOnLoad PCM; existing Sound volume",
+  "trigger": "Only nonempty accepted PlayCoinReward starts audio with the six-coin flight; win and star reveal stay silent for this cue",
+  "cancellation": "Cancel active flight on owner disable/teardown; natural visual completion permits short trailing audio decay; Sound-off/pause stops effects without late replay",
+  "stateBoundary": "Existing reward command, amount30 and claim-once persistence unchanged",
+  "red": {
+    "job": "1a2093752ef34ee383c83de299a46554",
+    "failed": 2,
+    "reason": "Both actual-Continue audio tests fail for absent Coin Reward source"
+  },
+  "green": {
+    "job": "857177d8bdb74c0183cff741ec06d16f",
+    "passed": 13,
+    "failed": 0,
+    "seconds": 38.7198471,
+    "scope": "new Continue/mute/cancel cues, existing award/flight/reopen tests, all GameAudio regressions"
+  },
+  "checks": {
+    "foundation": "passed with existing MenuNavigationSystem ownership advisory",
+    "diffWhitespace": "passed",
+    "dependencyLookups": "initialization only",
+    "fastPlayOptions": [
+      1,
+      1
+    ],
+    "scenePrefabLayoutEdits": false
+  },
+  "performance": "one reused extra 2D source, seven shared sources total; no per-claim lookup/load/source creation; popup caches existing Current without Ensure side effects",
+  "excluded": [
+    "crisp coin preview v2",
+    "star audio"
+  ],
+  "limitations": [
+    "No physical-device loudness audition",
+    "Focused suites only; full project suite not run"
+  ]
+}

@@ -4,7 +4,7 @@ title: Thirty-coin victory reward and wallet flight feedback
 status: Verified
 owner: Project
 created: 2026-11-23
-updated: 2026-11-24
+updated: 2026-11-26
 ---
 
 # Victory coin reward
@@ -84,3 +84,18 @@ Verification: focused PlayMode 3/3 passed (job 3c762da6e25a48a3b5d1b11f0117b82f)
 The user requests that the victory top-left coin move slightly right and cover the amount panel's left edge. Move only Wallet HUD/Icon anchoredPosition.x from-78 to-54 (24design units total; the user requested a further10after viewing the initial14-unit adjustment); preserve its y/size/scale/pivot, amount panel, balance caption, wallet safe-area placement, sprite bindings and authored raycast/fitting. The icon already draws after the amount panel. Update the Editor authoring recipe to the same position. Reward flights and arrival sparkles already sample the live icon center; no runtime/economy changes are needed.
 
 Verification: native prefab readback/serialized diff restricted to the Icon RectTransform, rendered wallet preview, existing real-pointer Continue/reward-flight test, compile and convention check. Backup outside Assets:/Users/zhangshuai/Documents/ChatGPT/Hunt/CoinWalletOverlap. Verified: native readback and exact prefab comparison show only Icon anchoredPosition.x changed; amount-panel/balance transforms and all other prefab data are identical. Inspected the 1080x1920 rendered wallet crop at Docs/Evidence/victory-wallet-overlap/wallet-preview.png. Focused PlayMode2/2passed (a55a733b47f84ba5848619b306fdf4c1), covering real-pointer Continue/reward/navigation and pop/flip/sparkle/arrival behavior. Project validation and diff check pass with the existing ownership advisory. Tests use MemorySaveStore; no real wallet changes or runtime/economy edits.
+
+
+## Approved first-version coin collection audio (2026-11-26)
+
+User selects the first preview: soft flying sound, successive incoming-coin chimes and final confirmation. Copy AudioPreviews/VictoryEffectsV1/victory-coins-flight-v1.wav byte-for-byte to Assets/Art/Audio/CoinReward.wav; do not import crisp v2 or star sounds. Bind coinReward in existing Resources Audio/GameAudio through native APIs, preload/decompress PCM. Reuse one additional GameAudioView 2D sound source, volume governed by existing Sound preferences, independently of Music.
+
+VictorySettlementPopupView caches GameAudioView at coin-reward initialization and starts the clip only when a valid nonempty PlayCoinReward actually starts the six-coin animation. Existing claim command/duplicate guard remains authoritative; clicks after a consumed reward only navigate. Cancel an active flight on owner disable/teardown and stop this cue; natural completion leaves the last short audio decay free to finish, preserving existing 1.365s visual/navigation timing while the 1.48s file tail decays. Audio settings/pause stop short effects without resuming a stale cue. No layout, scene, prefab, reward amount or save-schema changes. No runtime dependency lookup or source creation per reward.
+
+Verify real Continue trigger (not stars/win/show), selected source bytes, no restart from duplicate claim clicks, active-flight interruption stop, Sound mute/suppress/no late replay, unchanged wallet reward/coin flight and existing audio lifecycle regressions. No physical-device listening claim.
+
+
+Audio binding detail: popup initialization caches GameAudioView.Current, an existing-instance accessor with no initialization/lookup. It deliberately does not call Ensure, so entering victory cannot reselect the ordinary background loop after PlayVictory silenced it.
+
+
+Verified 2026-11-26: **13/13** selected PlayMode cases passed, job `857177d8bdb74c0183cff741ec06d16f`. Two new tests first failed for the absent Coin Reward source (`1a2093752ef34ee383c83de299a46554`). Actual Continue now plays the first approved 1.48s clip with coin animation; win/reveal do not. Duplicate clicks do not restart it; owner interruption stops it; muted starts and unmute do not replay stale sound; Sound-off stops active playback; timeScale zero and Music independence pass. Existing30-coin persistence/claim-once, flight/cancellation/reopen, button/blocked/collection/music lifecycle tests pass. WAV bytes exactly match first preview; native preload/PCM binding authored, no v2/star sound imported. No scene/prefab/layout change; original1.365s visual/navigation rhythm retained with natural short audio tail. Cached Current avoids restarting legacy music at victory setup. Foundation/diff checks pass with existing ownership advisory; fast Play 1/1 retained. No physical-device listening or full-suite claim. [Evidence](../Evidence/game-audio/first-coin-reward-2026-11-26.json).

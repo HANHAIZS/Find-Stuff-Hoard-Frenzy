@@ -46,6 +46,44 @@ public sealed class VictorySettlementPlayModeTests
         Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,data,ExecuteEvents.pointerClickHandler),Is.EqualTo(target.gameObject));
     }
     private static Transform Continue(Transform p)=>p.Find("PopupContent/Settlement/Continue");
+    private static AudioSource CoinAudio()
+    {
+        var host=GameObject.Find("Game Audio");Assert.That(host,Is.Not.Null);
+        var child=host.transform.Find("Coin Reward");Assert.That(child,Is.Not.Null,"Install approved first-version coin collection cue");
+        return child.GetComponent<AudioSource>();
+    }
+    private static void ToggleAudio(UserSetting setting)
+    {
+        var app=ClutterHuntApp.Interface;app.SendCommand(new SetSettingsOpenCommand(true));
+        app.SendCommand(new ToggleUserSettingCommand(setting));app.SendCommand(new SetSettingsOpenCommand(false));
+    }
+    [UnityTest] public IEnumerator FirstCoinPreviewStartsOnContinueOnceAndStopsWhenFlightIsCancelled()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+        var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();wallet.Energy.Value=0;var before=wallet.Coins.Value;
+        Win(view);yield return null;var popup=Popup(view);var audio=CoinAudio();Assert.That(audio.clip.name,Is.EqualTo("CoinReward"));
+        Assert.That(audio.isPlaying,Is.False,"Win/celebration must not start collection audio");
+        Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);Assert.That(audio.isPlaying,Is.False);
+        ToggleAudio(UserSetting.Music);Time.timeScale=0;Click(Continue(popup));Assert.That(audio.isPlaying,Is.True);
+        Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));yield return new WaitForSecondsRealtime(.12f);
+        var elapsed=audio.time;Assert.That(elapsed,Is.GreaterThan(.04f));Continue(popup).GetComponent<Button>().onClick.Invoke();
+        Assert.That(audio.time,Is.GreaterThanOrEqualTo(elapsed-.02f),"Duplicate clicks must not restart audio");
+        view.enabled=false;yield return null;Assert.That(audio.isPlaying,Is.False,"Cancel sound with the active flight");
+        view.enabled=true;yield return new WaitForSecondsRealtime(.35f);Assert.That(audio.isPlaying,Is.False,"Reopen cannot replay a claimed reward");
+        Assert.That(wallet.Coins.Value,Is.EqualTo(before+30));
+    }
+    [UnityTest] public IEnumerator CoinAudioRespectsMuteWithoutLateReplayAndStopsOnSoundOff()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+        var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();wallet.Energy.Value=0;
+        Win(view);yield return null;var popup=Popup(view);Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
+        var audio=CoinAudio();ToggleAudio(UserSetting.Sound);Click(Continue(popup));Assert.That(audio.isPlaying,Is.False);
+        yield return new WaitForSecondsRealtime(.12f);ToggleAudio(UserSetting.Sound);Assert.That(audio.isPlaying,Is.False,"No delayed cue after unmute");
+        view.enabled=false;yield return null;
+        yield return GameplayTestSupport.LoadLevel(3);view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();wallet.Energy.Value=0;
+        Win(view);yield return null;popup=Popup(view);Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.35f);
+        Click(Continue(popup));Assert.That(audio.isPlaying,Is.True);ToggleAudio(UserSetting.Sound);Assert.That(audio.isPlaying,Is.False);
+    }
     [UnityTest] public IEnumerator ContinueAwardsThirtyOnceAndFliesCoinsToTheVisibleWalletBeforeNavigation()
     {
         yield return GameplayTestSupport.LoadLevel(3);var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var app=ClutterHuntApp.Interface;var wallet=app.GetModel<WalletModel>();var before=wallet.Coins.Value;

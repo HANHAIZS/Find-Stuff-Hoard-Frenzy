@@ -36,7 +36,7 @@ public sealed class GameAudioPlayModeTests
     {App.SendCommand(new SetSettingsOpenCommand(true));App.SendCommand(new ToggleUserSettingCommand(setting));App.SendCommand(new SetSettingsOpenCommand(false));}
     private static IEnumerator Idle()
     {var deadline=Time.realtimeSinceStartup+5;while((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View)&&Time.realtimeSinceStartup<deadline)yield return null;Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View),Is.False);yield return null;}
-    private static void StopEffects(){foreach(var name in new[]{"Correct Pickup","Stash Pickup","Basket Complete","Blocked Pickup","Button Click"})Source(name).Stop();}
+    private static void StopEffects(){foreach(var name in new[]{"Correct Pickup","Stash Pickup","Basket Complete","Blocked Pickup","Button Click","Coin Reward"})Source(name).Stop();}
     private static int Pick(int? category=null,bool activeOnly=true,int? specificItem=null)
     {
         var view=View;var model=Model;var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(App.GetSystem<LevelSystem>());
@@ -146,7 +146,7 @@ public sealed class GameAudioPlayModeTests
         Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));Assert.That(Source("Stash Pickup").isPlaying,Is.False);yield return Idle();
         Toggle(UserSetting.Music);yield return null;Assert.That(music.isPlaying,Is.True);Assert.That(App.GetModel<UserSettingsModel>().Sound.Value,Is.False);
         yield return GameplayTestSupport.LoadLevel(2);Assert.That(Host.GetInstanceID(),Is.EqualTo(host));Assert.That(music.isPlaying,Is.True);
-        Assert.That(UnityEngine.Object.FindObjectsOfType<AudioSource>().Count(a=>a.transform.root.name=="Game Audio"),Is.EqualTo(6));
+        Assert.That(UnityEngine.Object.FindObjectsOfType<AudioSource>().Count(a=>a.transform.root.name=="Game Audio"),Is.EqualTo(7));
     }
     [UnityTest]public IEnumerator RealAcceptedPickupsChooseTheSuppliedCorrectAndStashClips()
     {
