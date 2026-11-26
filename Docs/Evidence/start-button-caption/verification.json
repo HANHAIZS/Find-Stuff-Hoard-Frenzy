@@ -1,0 +1,69 @@
+{
+  "date": "2026-11-26",
+  "scope": "Home PlayButton/ProgressLabel only",
+  "reference": {
+    "artboard": [
+      660,
+      1434
+    ],
+    "sample": "Level 199",
+    "inkSize": [
+      232,
+      58.5
+    ],
+    "opacity": 0.98,
+    "shadowHex": "#046C02",
+    "shadowOffset": [
+      3,
+      0
+    ]
+  },
+  "native": {
+    "font": "MikadoBlack",
+    "fontSize": 76,
+    "scale": [
+      0.8137971,
+      1.012987,
+      1
+    ],
+    "position": [
+      0,
+      6
+    ],
+    "shadowOffsetIn720DesignUnits": [
+      3.272727,
+      0
+    ],
+    "buttonGeometryUnchanged": true,
+    "dynamicLevelPreserved": true
+  },
+  "red": {
+    "job": "f7338b1d8ea848ada25ab2baf8fe070e",
+    "failed": 1,
+    "reason": "Original Level 199 mesh width 250.191 outside reference bounds"
+  },
+  "green": {
+    "job": "a70e1aac58e1443cbe345e3936123f55",
+    "passed": 5,
+    "failed": 0,
+    "checks": [
+      "Level 1/7/199 complete rendered mesh fits button and reference sample dimensions",
+      "MikadoBlack retained",
+      "Start enters actual level and returning preserves progress",
+      "Real victory updates Home level and Map progress",
+      "Twelve iPhone12/13/14 profiles retain navigation and clearance"
+    ]
+  },
+  "verification": {
+    "consoleErrors": 0,
+    "foundationValidator": "Passed with existing MenuNavigationSystem ownership warning",
+    "diffCheck": "Passed",
+    "fastPlayOptions": [
+      1,
+      1
+    ],
+    "screenshot": "iPhone14Pro-Home.jpg",
+    "visualReview": "Caption centered, tall condensed white lettering and dark green rightward edge; button geometry unchanged",
+    "physicalDevices": "Not tested"
+  }
+}

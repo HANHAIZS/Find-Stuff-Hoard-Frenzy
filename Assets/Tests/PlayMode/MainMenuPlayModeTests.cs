@@ -226,6 +226,34 @@ public sealed class MainMenuPlayModeTests
             }
         }
     }
+    [UnityTest] public IEnumerator StartCaptionReferenceFitsOneAndThreeDigitLevelNames()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu");yield return new WaitForSecondsRealtime(.35f);
+        var label=Control("PageContent/HomeContent/PlayButton/ProgressLabel").GetComponent<Text>();
+        var button=(RectTransform)label.transform.parent;var original=label.text;
+        try
+        {
+            foreach(var text in new[]{"Level 1","Level 7","Level 199"})
+            {
+                label.text=text;Canvas.ForceUpdateCanvases();yield return null;Canvas.ForceUpdateCanvases();
+                var mesh=label.canvasRenderer.GetMesh();Assert.That(mesh,Is.Not.Null);Assert.That(mesh.vertexCount,Is.GreaterThan(0));
+                var min=Vector2.positiveInfinity;var max=Vector2.negativeInfinity;
+                foreach(var vertex in mesh.vertices)
+                {
+                    var point=(Vector2)button.InverseTransformPoint(label.rectTransform.TransformPoint(vertex));
+                    min=Vector2.Min(min,point);max=Vector2.Max(max,point);
+                }
+                Assert.That(min.x,Is.GreaterThan(button.rect.xMin+20));Assert.That(max.x,Is.LessThan(button.rect.xMax-20));
+                Assert.That(min.y,Is.GreaterThan(18));Assert.That(max.y,Is.LessThan(button.rect.yMax-18));
+                if(text=="Level 199")
+                {
+                    Assert.That(max.x-min.x,Is.InRange(255f,270f),"Reference width with dark-green effects");
+                    Assert.That(max.y-min.y,Is.InRange(66f,73f),"Reference height with outline");
+                }
+            }
+        }
+        finally{label.text=original;}
+    }
     [UnityTest] public IEnumerator MainMenuAndLevelLabelsUseSharedMikadoBlack()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;
