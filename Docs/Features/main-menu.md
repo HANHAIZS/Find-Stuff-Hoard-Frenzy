@@ -4,7 +4,7 @@ title: Five-tab main menu and player progress
 status: Verified
 owner: Project
 created: 2026-11-18
-updated: 2026-11-22
+updated: 2026-11-26
 ---
 
 # Five-tab main menu and player progress
@@ -234,3 +234,13 @@ Verification: native11/11Pro/11ProMax UI sweep and original12Home/navigation che
 Follow the user's reference: restore the original pre-spacing responsive icon and caption sizing (legacy4-unit fit), then translate icons downward rather than resizing them. Inactive icons move16units and the selected icon moves up to18units (10with no bottom inset); preserve icon center within its existing safe hit target if an extreme inset limits movement. Captions move down up to16units to retain visible separation, bounded at the physical bottom. Preserve128/168bar/crest heights, white-edge position and button rectangles. Frozen zero-inset original size snapshots guard against any further shrinking. Verification: original-size snapshot and all-five-tab/safe-inset PlayMode tests passed2/2, job3a83f9fb1d2e421782816ec29420768e. Zero-inset legacy icon heights remain100.3279inactive/121.4458selected; only positions are offset. No bar, white edge, button rectangle or Sprite changes. The earliershrink-to-clearance method is superseded.
 
 Latest user refinement: lower the five icons another4design units on phone safe-area layouts, retaining all original sizes and the low-inset bottom guard. Unchanged size snapshots and tab hit targets passed2/2 after this refinement (job3a83f9fb1d2e421782816ec29420768e); foundation validation passed with the existing MenuNavigationSystem ownership warning.
+
+
+## Remove bottom navigation outer vertical rims (2026-11-26)
+
+User marked unwanted vertical dark lines at the far left/right of the main menu navigation background. They are baked into the shared NavigationBase Sprite; keep the original PNG and other page headers unchanged. Create a native Sprite rectangle over the original texture excluding 2% on each horizontal side, stored at Assets/Sprites/UI/MainMenu/NavigationBaseEdgeFree.asset, directly referenced only by MainMenuPage BottomBar. No extra texture. Preserve internal tab dividers, white top rim, fixed heights, all icon positions/scales, selection motion and button input/audio.
+
+Native authoring method RemoveOuterRims modifies only the BottomBar Sprite reference; the existing navigation rebuild path also selects the derived Sprite so future builds retain the fix. Verify exact native reference/rect, unchanged other prefab properties and a native simulator capture/layout regression. No gameplay/save/Resources/lifetime changes, runtime work or physical-device claim.
+
+
+Verified 2026-11-26: native derived Sprite rect is (28,0,1316,374) over the unchanged NavigationBase texture. MainMenuPage prefab diff contains **only one BottomBar Image Sprite reference**; no geometry/icon/divider changes. Existing twelve-profile iPhone 12/13/14 navigation/layout test passed 1/1, job `3190549c3ce448e1a7d3711695a9e39b` (all five tabs selected on every device). Native iPhone 14 Pro Home capture visually confirms removed outer lines and intact internal dividers/top rim. Convention and source/native diff checks pass with the existing ownership advisory. No new runtime work or duplicate texture; no physical-device claim. [Evidence](../Evidence/main-menu-outer-rims/verification.json).

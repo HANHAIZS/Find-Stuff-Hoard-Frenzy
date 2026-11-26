@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-26",
+  "change": "Remove far-left/right dark rims from main menu bottom navigation",
+  "nativeSprite": "Assets/Sprites/UI/MainMenu/NavigationBaseEdgeFree.asset",
+  "sourceTexture": "Assets/Sprites/UI/MainMenu/NavigationBase.png",
+  "sourcePngUnchanged": true,
+  "spriteRect": [
+    28,
+    0,
+    1316,
+    374
+  ],
+  "prefabChange": "Only BottomBar Image.m_Sprite reference changed; no transform/size/icon/selection/divider edits",
+  "test": {
+    "job": "3190549c3ce448e1a7d3711695a9e39b",
+    "name": "ExistingTwelveProfilesKeepFixedNavigationAndRimClearance",
+    "passed": 1,
+    "failed": 0,
+    "seconds": 28.5689193,
+    "profiles": "All twelve iPhone 12/13/14 simulator profiles; every tab selected"
+  },
+  "visualInspection": "Native iPhone14Pro Home render confirms both outside vertical rims removed; internal tab dividers, white top edge and authored icon sizes/positions preserved",
+  "checks": {
+    "foundation": "passed with existing MenuNavigationSystem advisory",
+    "diffWhitespace": "passed",
+    "runtimeChanges": false,
+    "extraTexture": false
+  },
+  "limitations": [
+    "Physical-device verification not performed"
+  ]
+}

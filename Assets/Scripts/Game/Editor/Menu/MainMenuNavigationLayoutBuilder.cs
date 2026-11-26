@@ -7,6 +7,28 @@ namespace ClutterHunt.Editor
 {
     public static class MainMenuNavigationLayoutBuilder
     {
+        private const string EdgeFreePath="Assets/Sprites/UI/MainMenu/NavigationBaseEdgeFree.asset";
+        private static Sprite EdgeFreeBackground()
+        {
+            var sprite=AssetDatabase.LoadAssetAtPath<Sprite>(EdgeFreePath);
+            if(sprite!=null)return sprite;
+            var source=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/NavigationBase.png");
+            if(source==null)throw new InvalidOperationException("Missing navigation background Sprite.");
+            var rect=source.rect;var trim=Mathf.Ceil(rect.width*.02f);
+            sprite=Sprite.Create(source.texture,new Rect(rect.x+trim,rect.y,rect.width-2*trim,rect.height),new Vector2(.5f,.5f),source.pixelsPerUnit,0,SpriteMeshType.FullRect);
+            sprite.name="Navigation Base Edge Free";AssetDatabase.CreateAsset(sprite,EdgeFreePath);return sprite;
+        }
+        public static void RemoveOuterRims()
+        {
+            if(EditorApplication.isPlaying)throw new InvalidOperationException("Stop Play Mode before authoring navigation.");
+            var sprite=EdgeFreeBackground();var root=PrefabUtility.LoadPrefabContents(MainMenuBuilder.PrefabPath);
+            try
+            {
+                root.transform.Find("Content/Layers/Pages/BottomBar").GetComponent<Image>().sprite=sprite;
+                PrefabUtility.SaveAsPrefabAsset(root,MainMenuBuilder.PrefabPath);AssetDatabase.SaveAssets();
+            }
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+        }
         [MenuItem("Clutter Hunt/Adapt Main Menu Navigation")]
         public static void Apply()
         {
@@ -22,6 +44,7 @@ namespace ClutterHunt.Editor
                 var view = root.GetComponent<MainMenuView>(); var serialized = new SerializedObject(view);
                 var pages = root.transform.Find("Content/Layers/Pages");
                 var bar = (RectTransform)serialized.FindProperty("backgroundBar").objectReferenceValue;
+                bar.GetComponent<Image>().sprite=EdgeFreeBackground();
                 var frame = (RectTransform)serialized.FindProperty("selectionFrame").objectReferenceValue;
                 var nav = (RectTransform)serialized.FindProperty("navigation").objectReferenceValue;
                 var play = (RectTransform)((Button)serialized.FindProperty("playButton").objectReferenceValue).transform;
