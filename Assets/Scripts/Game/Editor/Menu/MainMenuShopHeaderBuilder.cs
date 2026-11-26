@@ -8,6 +8,39 @@ namespace ClutterHunt.Editor
 {
     public static class MainMenuShopHeaderBuilder
     {
+        internal static void StyleTitle(Text text)
+        {
+            const float referenceScale = 720f / 660f;
+            var color = new Color32(4, 29, 109, 255);
+            var outline = text.GetComponent<Outline>();
+            if (outline == null) throw new InvalidOperationException("Shop title outline missing.");
+            var radius = 4f + .5f * referenceScale;
+            outline.effectColor = color;
+            outline.effectDistance = new Vector2(radius, -radius);
+            outline.useGraphicAlpha = false;
+            Shadow shadow = null;
+            foreach (var effect in text.GetComponents<Shadow>())
+                if (!(effect is Outline)) { shadow = effect; break; }
+            if (shadow == null) shadow = text.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = color;
+            shadow.effectDistance = new Vector2(2f * referenceScale, -.5f * referenceScale);
+            shadow.useGraphicAlpha = false;
+        }
+
+        [MenuItem("Clutter Hunt/Apply Shop Title Shadow Reference")]
+        public static void ApplyTitleShadow()
+        {
+            var root = PrefabUtility.LoadPrefabContents(MainMenuBuilder.PrefabPath);
+            try
+            {
+                var text = root.transform.Find("Content/Layers/Pages/SafeArea/PageContent/ShopContent/Heading/Title").GetComponent<Text>();
+                StyleTitle(text);
+                PrefabUtility.SaveAsPrefabAsset(root, MainMenuBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+        }
+
         [MenuItem("Clutter Hunt/Build Shop Awning")]
         public static void Apply()
         {
@@ -39,7 +72,7 @@ namespace ClutterHunt.Editor
                 r.sizeDelta=new Vector2(0,234);r.anchoredPosition=Vector2.zero;bar.gameObject.SetActive(false);
                 heading.anchoredPosition=new Vector2(0,-132);heading.sizeDelta=new Vector2(220,90);
                 text.text="Shop";text.fontSize=64;text.color=Color.white;
-                outline.effectColor=new Color32(0,19,70,255);outline.effectDistance=new Vector2(4,-4);
+                StyleTitle(text);
                 var group=heading.GetComponent<CanvasGroup>();if(group==null)group=heading.gameObject.AddComponent<CanvasGroup>();
                 group.alpha=0;group.blocksRaycasts=false;group.interactable=false;
                 var s=new SerializedObject(root.GetComponent<MainMenuView>());

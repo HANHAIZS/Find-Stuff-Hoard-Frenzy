@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-26",
+  "scope": "MainMenuPage ShopContent/Heading/Title effects only",
+  "reference": {
+    "color": "#041D6D",
+    "offset": [
+      2,
+      0.5
+    ],
+    "spread": 0.5,
+    "blur": 0,
+    "referenceWidth": 660
+  },
+  "authored": {
+    "shadowOffset": [
+      2.1818182,
+      -0.54545456
+    ],
+    "outlineRadius": 4.5454545,
+    "opacity": 1,
+    "fontSize": 64,
+    "font": "MikadoBlack",
+    "textTransformUnchanged": true
+  },
+  "playMode": {
+    "job": "14a39e8b46d3404e9f577e425cd71aeb",
+    "passed": 1,
+    "failed": 0,
+    "viewports": [
+      "720x1560",
+      "1080x1920"
+    ],
+    "coverage": "Shop synchronous title reveal, wallet clearance, navigation reversals, settings gate, header reuse and screenshots"
+  },
+  "nativePrefabValidator": {
+    "valid": true,
+    "issues": 0
+  },
+  "consoleErrors": 0,
+  "foundationValidation": "Passed with existing MenuNavigationSystem ownership warning",
+  "visualReview": "Deep-blue hard edge and shadow, white lettering and layout retained",
+  "diffCheck": "Source/docs clean; native serialization adds two standard empty-field trailing spaces; no manual native text edits",
+  "physicalDevices": "Not tested"
+}

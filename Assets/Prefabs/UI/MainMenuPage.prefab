@@ -19303,6 +19303,7 @@ GameObject:
   - component: {fileID: 561417683081074886}
   - component: {fileID: 7612040179517328948}
   - component: {fileID: 6326406382429419137}
+  - component: {fileID: 6708201408037915694}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -19383,9 +19384,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_EffectColor: {r: 0, g: 0.07450981, b: 0.27450982, a: 1}
-  m_EffectDistance: {x: 4, y: -4}
-  m_UseGraphicAlpha: 1
+  m_EffectColor: {r: 0.015686275, g: 0.11372549, b: 0.42745098, a: 1}
+  m_EffectDistance: {x: 4.5454545, y: -4.5454545}
+  m_UseGraphicAlpha: 0
+--- !u!114 &6708201408037915694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9140304178377251493}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0.015686275, g: 0.11372549, b: 0.42745098, a: 1}
+  m_EffectDistance: {x: 2.1818182, y: -0.54545456}
+  m_UseGraphicAlpha: 0
 --- !u!1 &9150291357605661220
 GameObject:
   m_ObjectHideFlags: 0

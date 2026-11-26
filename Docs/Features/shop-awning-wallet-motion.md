@@ -4,7 +4,7 @@ title: Shop awning and wallet transition
 status: Verified
 owner: Project
 created: 2026-11-19
-updated: 2026-11-23
+updated: 2026-11-26
 ---
 
 # Shop awning and wallet transition
@@ -91,3 +91,10 @@ Installed14 files with baseline conflict guards and exact-byte verification. Bac
 User requests Shop title to appear in the same tab-switch frame as the Shop page, with slower leftward coin-panel avoidance. Remove the title's wallet-blend delay; set heading alpha from page selection immediately in RetargetShopHeader. Enter-Shop SmoothDamp time0.06→0.12s, preserving the current0.06sreturn motion, responsive endpoints, continuous reversal and all currency behavior. No scene/prefab/art changes or new animation owner.
 
 Verified2026-11-23: existing header regression first failed with heading alpha0in the tab-switch frame (job62866a953e1c40eea085c54b067537c5). Final3/3focused PlayMode tests passed (jobf552e05b2dba467ab0d5d02efd4016f5,17.95s): header geometry/motion/reversal and same-frame title from HOME/Rank/Team/Levels at both portrait sizes; wallet persistence/input; Shop purchase modal/menu restoration. Compile check0errors; project validator passed with its existing nested Request ownership warning; diff check passed. Runtime change limited to MainMenuView.ShopHeader.cs: synchronous selection-owned title alpha,0.12sShop-entry damping and unchanged0.06sreturn. Authored endpoints, asset references, page/wallet rules and prefab/scene files unchanged; no new runtime lookup/allocation or device sweep.
+
+
+## Shop title reference shadow (2026-11-26)
+
+Only change ShopContent/Heading/Title text effects. Preserve MikadoBlack64, white100%opacity, position/size/scale and heading transition. Reference660-wide data uses #041D6D, hard shadow X2/Y0.5down, blur0, spread0.5. Map to720 design units: right2.181818/down0.545455. Use existing outline with additional0.545455edge radius for the slight spread, same blue, plus a separate hard Shadow. No runtime script, hierarchy/layout or other caption change. Scoped native prefab authoring and shared full builder use one helper. Check exact native effects/diff, compile, existing Shop header transitions and capture at720x1560/1080x1920, project conventions. No device claim.
+
+Verified 2026-11-26: native prefab diff contains only Shop Title outline color/distance/alpha mode and added Shadow. Text/font64/geometry and all unrelated controls remain unchanged. Exact native shadow(2.1818182,-.54545456), color#041D6D; outline4.5454545. ShopHeaderPlayModeTests passed1/1 across720x1560and1080x1920 (job `14a39e8b46d3404e9f577e425cd71aeb`); native720capture visually reviewed. Native prefab convention0issues, compiler/console0errors; foundation passes with existing ownership advisory. Native serializer introduces standard trailing spaces in two empty fields, preserved per native-authoring rule; source/docs diff check clean. No runtime component/custom mesh work; standard Shadow mesh expansion applies only when the title rebuilds. [Evidence](../Evidence/shop-title-shadow/verification.json).
