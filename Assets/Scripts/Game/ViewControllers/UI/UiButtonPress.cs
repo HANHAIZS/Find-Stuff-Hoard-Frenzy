@@ -49,7 +49,9 @@ namespace ClutterHunt
     {
         public static void BindButton(Button button)
         {
-            if(button==null||button.name=="DimBackground"||button.name=="Backdrop"||button.GetComponent<UiButtonPress>()!=null)return;
+            if(button==null||button.name=="DimBackground"||button.name=="Backdrop")return;
+            UiButtonSound.Bind(button);
+            if(button.GetComponent<UiButtonPress>()!=null)return;
             button.gameObject.AddComponent<UiButtonPress>();
         }
         public static void BindButtons(Transform root,Transform excludedRoot=null)

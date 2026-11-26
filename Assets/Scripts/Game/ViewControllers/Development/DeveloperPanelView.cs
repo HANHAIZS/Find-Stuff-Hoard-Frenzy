@@ -149,7 +149,7 @@ namespace ClutterHunt
         private Button Button(string name,Transform parent,string caption,Vector2 position,Vector2 size,UnityEngine.Events.UnityAction action,int points=27)
         {
             var rect=Rect(name,parent,position,size);var image=rect.gameObject.AddComponent<Image>();image.color=new Color32(20,111,215,255);image.raycastTarget=true;
-            var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;button.onClick.AddListener(action);
+            var button=rect.gameObject.AddComponent<Button>();button.targetGraphic=image;UiButtonSound.Bind(button);button.onClick.AddListener(action);
             Label("Caption",rect,caption,Vector2.zero,size-new Vector2(16,8),points);return button;
         }
     }

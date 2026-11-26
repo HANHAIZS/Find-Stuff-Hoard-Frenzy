@@ -73,6 +73,7 @@ namespace ClutterHunt
                 navigationCaptions[i] = (RectTransform)tabs[i].caption.transform;
                 captionPositions[i] = navigationCaptions[i].anchoredPosition;
                 captionScales[i] = navigationCaptions[i].localScale;
+                UiButtonSound.Bind(tabs[i].button);
                 var tab = (MenuTab)i;
                 tabs[i].button.onClick.AddListener(() => this.SendCommand(new SelectMenuTabCommand(tab)));
             }

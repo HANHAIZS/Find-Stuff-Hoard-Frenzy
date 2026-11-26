@@ -1,0 +1,64 @@
+{
+  "date": "2026-11-26",
+  "assets": [
+    {
+      "source": "/Users/zhangshuai/Documents/ChatGPT/Hunt/AudioPreviews/blocked-pipa-soft-preview.wav",
+      "asset": "Assets/Art/Audio/BlockedPickup.wav",
+      "sha256": "36da211e7bca0c6512feef2f511f9a9f68471e7512b6838ade29c4cbfb10547d",
+      "byteIdentical": true
+    },
+    {
+      "source": "/Users/zhangshuai/Documents/ChatGPT/Hunt/AudioImplementation/ClickExtract_20261126/按钮点击音效.wav",
+      "asset": "Assets/Art/Audio/ButtonClick.wav",
+      "sha256": "9f8c19c7ee561ef0eca46393d75df65e9d513b55424a3c407f7e5332721bd81e",
+      "byteIdentical": true
+    }
+  ],
+  "blockedGuidPreserved": true,
+  "nativeBinding": {
+    "ButtonClick": "Audio/GameAudio.buttonClick; 0.11 seconds; preloaded PCM DecompressOnLoad",
+    "BlockedPickup": "existing Audio/GameAudio.blockedPickup; 0.72 seconds"
+  },
+  "red": {
+    "job": "40baa53891f049c18219286c07ebce89",
+    "result": "new accepted-button test failed because Button Click source was absent"
+  },
+  "final": {
+    "job": "589105acb2af4fe3bd356d2ff7c1db14",
+    "suites": [
+      "GameAudioPlayModeTests",
+      "UiMotionPlayModeTests"
+    ],
+    "passed": 13,
+    "failed": 0,
+    "seconds": 35.0448448
+  },
+  "verified": [
+    "all five menu navigation icon clicks",
+    "keyboard submit",
+    "cancelled press and disabled button silent",
+    "Sound and Music independent",
+    "Sound off suppresses and stops click",
+    "application pause stops click",
+    "same audio source across scene navigation",
+    "gameplay settings gear and popup action",
+    "covered-item trigger with approved new WAV",
+    "existing correct/stash/completing-basket effects and music lifecycle",
+    "shared popup/button animation behavior"
+  ],
+  "checks": {
+    "foundation": "passed with existing MenuNavigationSystem ownership advisory",
+    "sourceAndNativeWhitespace": "passed",
+    "fastPlayOptions": [
+      1,
+      1
+    ],
+    "sceneOrPrefabEdits": false
+  },
+  "performance": "one extra reused 2D AudioSource; one listener per bound Button; no per-frame scans or click-time lookup/load/allocation",
+  "limitations": [
+    "No physical-device listening or loudness balance check",
+    "Focused suites only; no full-project test run",
+    "Existing Unity Test Framework BackgroundWatcher exit exception may appear separately from successful tests"
+  ]
+}

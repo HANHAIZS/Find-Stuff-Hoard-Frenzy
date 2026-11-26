@@ -12,6 +12,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 public sealed class GameAudioPlayModeTests
 {
@@ -35,7 +36,7 @@ public sealed class GameAudioPlayModeTests
     {App.SendCommand(new SetSettingsOpenCommand(true));App.SendCommand(new ToggleUserSettingCommand(setting));App.SendCommand(new SetSettingsOpenCommand(false));}
     private static IEnumerator Idle()
     {var deadline=Time.realtimeSinceStartup+5;while((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View)&&Time.realtimeSinceStartup<deadline)yield return null;Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View),Is.False);yield return null;}
-    private static void StopEffects(){foreach(var name in new[]{"Correct Pickup","Stash Pickup","Basket Complete","Blocked Pickup"})Source(name).Stop();}
+    private static void StopEffects(){foreach(var name in new[]{"Correct Pickup","Stash Pickup","Basket Complete","Blocked Pickup","Button Click"})Source(name).Stop();}
     private static int Pick(int? category=null,bool activeOnly=true,int? specificItem=null)
     {
         var view=View;var model=Model;var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(App.GetSystem<LevelSystem>());
@@ -96,6 +97,43 @@ public sealed class GameAudioPlayModeTests
         Host.SendMessage("OnApplicationPause",true);Assert.That(blocked.isPlaying,Is.False);
         Host.SendMessage("OnApplicationPause",false);yield return null;Assert.That(blocked.isPlaying,Is.False);
     }
+    private static void ClickButton(Button button)
+    {
+        var data=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left};
+        ExecuteEvents.Execute(button.gameObject,data,ExecuteEvents.pointerClickHandler);
+    }
+    [UnityTest]public IEnumerator AcceptedButtonsAndNavigationPlayClickButCancelledDisabledAndMutedDoNot()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();
+        var audio=Source("Button Click");Assert.That(audio.clip.name,Is.EqualTo("ButtonClick"));
+        var menu=UnityEngine.Object.FindObjectOfType<MainMenuView>();
+        var nav=menu.transform.Find("Content/Layers/Pages/SafeArea/Navigation");
+        foreach(var tab in new[]{"Shop","Rank","Home","Team","Levels"})
+        {
+            audio.Stop();var b=nav.Find(tab+"Tab").GetComponent<Button>();ClickButton(b);
+            Assert.That(audio.isPlaying,Is.True,"Navigation: "+tab);yield return new WaitForSecondsRealtime(.65f);
+        }
+        var home=nav.Find("HomeTab").GetComponent<Button>();audio.Stop();home.interactable=false;ClickButton(home);
+        Assert.That(audio.isPlaying,Is.False);home.interactable=true;
+        var data=new PointerEventData(EventSystem.current){button=PointerEventData.InputButton.Left,pointerId=3};
+        ExecuteEvents.Execute(home.gameObject,data,ExecuteEvents.pointerDownHandler);
+        ExecuteEvents.Execute(home.gameObject,data,ExecuteEvents.pointerExitHandler);ExecuteEvents.Execute(home.gameObject,data,ExecuteEvents.pointerUpHandler);
+        Assert.That(audio.isPlaying,Is.False,"No accepted click on cancelled press");
+        ExecuteEvents.Execute(home.gameObject,new BaseEventData(EventSystem.current),ExecuteEvents.submitHandler);
+        Assert.That(audio.isPlaying,Is.True,"Keyboard submit uses the same accepted-click cue");
+        Toggle(UserSetting.Music);audio.Stop();ClickButton(home);Assert.That(audio.isPlaying,Is.True,"Sound does not depend on Music");
+        Toggle(UserSetting.Sound);Assert.That(audio.isPlaying,Is.False);ClickButton(home);Assert.That(audio.isPlaying,Is.False);
+        Toggle(UserSetting.Sound);ClickButton(home);Assert.That(audio.isPlaying,Is.True);
+        Host.SendMessage("OnApplicationPause",true);Assert.That(audio.isPlaying,Is.False);Host.SendMessage("OnApplicationPause",false);
+        var host=Host.GetInstanceID();yield return GameplayTestSupport.LoadLevel(2);yield return new WaitForSecondsRealtime(.5f);
+        Assert.That(Host.GetInstanceID(),Is.EqualTo(host));Assert.That(Source("Button Click"),Is.SameAs(audio));
+        audio.Stop();var gear=View.GetComponentsInChildren<Button>().First(b=>b.name=="Level Settings");ClickButton(gear);
+        Assert.That(audio.isPlaying,Is.True,"Gameplay settings button");
+        yield return new WaitForSecondsRealtime(.8f);
+        var popup=UnityEngine.Object.FindObjectOfType<LevelSettingsPopupView>();Assert.That(popup,Is.Not.Null);
+        var action=popup.GetComponentsInChildren<Button>().First(b=>b.interactable&&b.name!="DimBackground");audio.Stop();ClickButton(action);
+        Assert.That(audio.isPlaying,Is.True,"Gameplay settings action");
+    }
     [UnityTest]public IEnumerator LoopSurvivesScenesAndMusicAndSoundAreIndependentlyControlled()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();
@@ -108,7 +146,7 @@ public sealed class GameAudioPlayModeTests
         Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));Assert.That(Source("Stash Pickup").isPlaying,Is.False);yield return Idle();
         Toggle(UserSetting.Music);yield return null;Assert.That(music.isPlaying,Is.True);Assert.That(App.GetModel<UserSettingsModel>().Sound.Value,Is.False);
         yield return GameplayTestSupport.LoadLevel(2);Assert.That(Host.GetInstanceID(),Is.EqualTo(host));Assert.That(music.isPlaying,Is.True);
-        Assert.That(UnityEngine.Object.FindObjectsOfType<AudioSource>().Count(a=>a.transform.root.name=="Game Audio"),Is.EqualTo(5));
+        Assert.That(UnityEngine.Object.FindObjectsOfType<AudioSource>().Count(a=>a.transform.root.name=="Game Audio"),Is.EqualTo(6));
     }
     [UnityTest]public IEnumerator RealAcceptedPickupsChooseTheSuppliedCorrectAndStashClips()
     {
