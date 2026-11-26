@@ -49,12 +49,18 @@ namespace ClutterHunt
             var bar=Picture("Tool Navigation",hud,art["Toolbar"],new Vector2(0,-708),new Vector2(720,144),Color.white);
             bar.raycastTarget=true;
             Picture("Top Edge",bar.transform,art["Edge"],new Vector2(0,72),new Vector2(720,14),Color.white);
+            var toolsLocked = levelNumber >= 1 && levelNumber <= 7;
+            Sprite toolLock;
+            art.TryGetValue("ToolLock", out toolLock);
+            if (toolsLocked && toolLock == null) Debug.LogWarning("Missing ToolLock Sprite in LevelStorageHud", this);
             for(var i=0;i<4;i++)
             {
                 var button=Picture("Tool "+(i+1),bar.transform,art["Button"],new Vector2(-280+i*140,8),new Vector2(120,120),Color.white);
                 button.preserveAspect=true;button.raycastTarget=true;
                 var control=button.gameObject.AddComponent<Button>();control.targetGraphic=button;UiMotion.BindButton(control);control.navigation=new Navigation{mode=Navigation.Mode.None};
-                var icon=Picture("Icon",button.transform,art["Tool"+i],Vector2.zero,new Vector2(80,84) * (120f / 112f),Color.white);icon.preserveAspect=true;
+                if (toolsLocked) control.transition = Selectable.Transition.None;
+                control.interactable = !toolsLocked;
+                var icon=Picture("Icon",button.transform,toolsLocked && toolLock != null ? toolLock : art["Tool"+i],Vector2.zero,new Vector2(80,84) * (120f / 112f),Color.white);icon.preserveAspect=true;
             }
             var lowestTop=float.PositiveInfinity;
             var highestBottom=float.NegativeInfinity;

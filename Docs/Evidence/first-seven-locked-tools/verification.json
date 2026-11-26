@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-26",
+  "scope": "Four bottom tool buttons in levels01\u201307; settings unaffected",
+  "asset": "Assets/Sprites/UI/LevelStorage/ToolLock.png",
+  "sha256": "68aba1e8840eca11111d4703d9557cc5083f78725c881645d76ca623475978f1",
+  "matchesUserSourceBytes": true,
+  "directReferenceOwner": "Assets/Resources/Prefabs/UI/LevelStorageHud.prefab/ToolLock",
+  "referenceTreatment": "Original full-color blue button and cream-gold rim, centered gold lock, no disabled tint",
+  "red": {
+    "job": "3b42e615d7404627aadc8c70367c8822",
+    "failed": 1,
+    "reason": "Level1 tool1 was still interactable"
+  },
+  "green": {
+    "job": "800f34350bdf41ae8481c4e32a418c6d",
+    "passed": 2,
+    "failed": 0,
+    "coverage": [
+      "All7levels show correct lock sprite and non-interactable buttons",
+      "Actual CanvasRenderer tint stays white, preserving blue base",
+      "Tool clicks preserve board, settings opens, replay retains open storage",
+      "720x1560/1080x1920 captures for levels1/3/7 and existing HUD bounds"
+    ]
+  },
+  "consoleErrors": 0,
+  "foundationValidator": "Passed with existing MenuNavigationSystem ownership advisory",
+  "visualReview": "Native Level7 capture matches centered lock with blue base and white/gold rim",
+  "performance": "One small direct-reference texture; lookup at HUD build only; no new per-frame work",
+  "unchanged": [
+    "settings",
+    "toolbar geometry",
+    "stash slots",
+    "idle hint",
+    "save/economy",
+    "level8+ branch"
+  ],
+  "physicalDevices": "Not tested"
+}

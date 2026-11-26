@@ -62,7 +62,15 @@ public sealed class ExtraStoragePlayModeTests
                 var testPoint=RectTransformUtility.WorldToScreenPoint(null,hud.TransformPoint(new Vector2(0,testY)));
                 Assert.That((bool)typeof(FirstLevelView).GetMethod("CanUseBoard",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,new object[]{testPoint,null}),Is.True,"The visible item band must accept board input.");
             }
-            for(var i=1;i<=4;i++)Click(hud.Find("Tool Navigation/Tool "+i));
+            for(var i=1;i<=4;i++)
+            {
+                var tool=hud.Find("Tool Navigation/Tool "+i);
+                Assert.That(tool.GetComponent<Button>().interactable,Is.False,"Level "+level+" tool "+i+" is locked.");
+                Assert.That(tool.Find("Icon").GetComponent<Image>().sprite.name,Is.EqualTo("ToolLock"));
+                Assert.That(tool.Find("Icon").GetComponent<Image>().color,Is.EqualTo(Color.white));
+                Assert.That(tool.GetComponent<Image>().canvasRenderer.GetColor(),Is.EqualTo(Color.white),"Locked base retains its blue art without disabled tint.");
+                Click(tool);
+            }
             Assert.That(m.RemainingCount,Is.EqualTo(remaining));
             Click(hud.Find("Level Settings"));yield return new WaitForSecondsRealtime(.76f);Assert.That(Object.FindObjectOfType<LevelSettingsPopupView>(),Is.Not.Null);
             var rail=Object.FindObjectOfType<LevelSettingsPopupView>();rail.Close();yield return new WaitForSecondsRealtime(.52f);yield return null;

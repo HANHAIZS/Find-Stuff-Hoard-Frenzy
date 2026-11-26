@@ -8,6 +8,37 @@ namespace ClutterHunt.Editor
     public static class LevelStorageHudBuilder
     {
         private const string Art="Assets/Sprites/UI/LevelStorage/";
+        private static Sprite ImportToolLock()
+        {
+            const string path = Art + "ToolLock.png";
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.alphaIsTransparency = true;
+            importer.mipmapEnabled = false;
+            importer.npotScale = TextureImporterNPOTScale.None;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+        [MenuItem("Clutter Hunt/Apply Level Tool Lock")]
+        public static void ApplyToolLock()
+        {
+            if (EditorApplication.isPlaying) throw new Exception("Stop Play Mode first");
+            var sprite = ImportToolLock();
+            const string path = "Assets/Resources/Prefabs/UI/LevelStorageHud.prefab";
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var image = root.transform.Find("ToolLock");
+                if (image == null) Add(root, "ToolLock", sprite);
+                else image.GetComponent<Image>().sprite = sprite;
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+        }
         private static void Crop(string source,string name,int x,int y,int w,int h)
         {
             var texture=new Texture2D(2,2,TextureFormat.RGBA32,false);texture.LoadImage(File.ReadAllBytes(source));
@@ -34,6 +65,7 @@ namespace ClutterHunt.Editor
                     importer.npotScale=TextureImporterNPOTScale.None;importer.maxTextureSize=2048;importer.SaveAndReimport();
                     Add(root,name,AssetDatabase.LoadAssetAtPath<Sprite>(path));
                 }
+                Add(root, "ToolLock", ImportToolLock());
                 var names=new[]{"Fan","Arrows","Freeze","Magnet"};
                 for(var i=0;i<4;i++)Add(root,"Tool"+i,AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Shop/StarterBundle/"+names[i]+".png"));
                 Directory.CreateDirectory("Assets/Resources/Prefabs/UI");
