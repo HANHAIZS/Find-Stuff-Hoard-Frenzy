@@ -11,6 +11,25 @@ namespace ClutterHunt.Tests
         private static FieldInfo App => typeof(Architecture<ClutterHuntApp>).GetField("mArchitecture", BindingFlags.Static|BindingFlags.NonPublic);
         [SetUp] public void Setup(){previous=App.GetValue(null);patch=ClutterHuntApp.OnRegisterPatch;App.SetValue(null,null);gateway=new Gateway();ClutterHuntApp.OnRegisterPatch=a=>{a.RegisterUtility<ISaveStore>(new MemorySaveStore());a.RegisterUtility<ISceneLoadingGateway>(gateway);};}
         [TearDown] public void Cleanup(){App.SetValue(null,previous);ClutterHuntApp.OnRegisterPatch=patch;}
+        [Test] public void EditorPlayResetDropsPreviousLoadingSessionAndTestOverrides()
+        {
+            var before=ClutterHuntApp.Interface;
+            Assert.That(StartOpening(),Is.True);
+            var stale=gateway.Op.Callback;
+            var oldMenu=before.GetModel<MenuModel>();
+            Assert.That(oldMenu.Loading.Value,Is.True);
+            typeof(ClutterHuntApp).GetMethod("ResetEditorPlaySession",BindingFlags.Static|BindingFlags.NonPublic).Invoke(null,null);
+            Assert.That(App.GetValue(null),Is.Null);
+            var cleanPatch=ClutterHuntApp.OnRegisterPatch;
+            Assert.That(cleanPatch.GetInvocationList(),Has.Length.EqualTo(1));
+            ClutterHuntApp.OnRegisterPatch=a=>a.RegisterUtility<ISaveStore>(new MemorySaveStore());
+            var after=ClutterHuntApp.Interface;
+            Assert.That(after,Is.Not.SameAs(before));
+            Assert.That(after.GetModel<MenuModel>().Loading.Value,Is.False);
+            Assert.That(after.GetSystem<MenuNavigationSystem>().PendingGeneration,Is.Zero);
+            stale();
+            Assert.That(after.GetModel<MenuModel>().Loading.Value,Is.False,"Previous session callbacks cannot affect the new session.");
+        }
         private static bool StartOpening()
         {
             var type=typeof(ClutterHuntApp).Assembly.GetType("ClutterHunt.StartGameCommand");

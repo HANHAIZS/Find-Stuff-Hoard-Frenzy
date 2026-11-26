@@ -236,6 +236,26 @@ namespace ClutterHunt
                 next.FullHold+=deltaTime;if(next.FullHold>=FullHoldSeconds)operation.AllowActivation=true;
             }
         }
+#if UNITY_EDITOR
+        // The Editor ended the previous Play session; abandon its callbacks without touching saves/UI.
+        internal void EndEditorSession()
+        {
+            var next = request;
+            if (next != null)
+            {
+                StopOwnerlessTick(next);
+                if (next.Operation != null && next.SceneCompleted != null) next.Operation.Completed -= next.SceneCompleted;
+                if (next.Cleanup != null && next.Cleaned != null) next.Cleanup.Completed -= next.Cleaned;
+                if (next.Content != null)
+                {
+                    if (next.Prepared != null) next.Content.Completed -= next.Prepared;
+                    next.Content.Dispose();
+                }
+                request = null;
+            }
+            ReleaseActive();
+        }
+#endif
         private static void StopOwnerlessTick(Request next)
         {
             if(next.OwnerlessTick==null)return;Application.onBeforeRender-=next.OwnerlessTick;next.OwnerlessTick=null;

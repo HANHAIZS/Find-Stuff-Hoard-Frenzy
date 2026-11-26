@@ -9,6 +9,18 @@ namespace ClutterHunt
 {
     public sealed class ClutterHuntApp : Architecture<ClutterHuntApp>
     {
+#if UNITY_EDITOR
+        // Scene Reload stays enabled. Domain Reload may be skipped only with a fresh project session.
+        [UnityEngine.RuntimeInitializeOnLoadMethod(UnityEngine.RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetEditorPlaySession()
+        {
+            if (mArchitecture != null)
+                mArchitecture.GetSystem<MenuNavigationSystem>()?.EndEditorSession();
+            mArchitecture = null;
+            OnRegisterPatch = architecture => { };
+        }
+#endif
+
         /// <summary>
         /// Registers shared infrastructure before project-owned models and systems.
         /// </summary>

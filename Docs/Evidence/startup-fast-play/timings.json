@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-26",
+  "scope": "Unity Editor Play entry; not physical-player cold start",
+  "fullReload": {
+    "exitingEditMode": 400196.849,
+    "enteredPlayMode": 400242.31,
+    "startupScene": 400242.867,
+    "mainMenuReady": 400245.948,
+    "playEntrySeconds": 45.461,
+    "totalSeconds": 49.099
+  },
+  "fastEntry1": {
+    "exitingEditMode": 400963.458,
+    "enteredPlayMode": 400964.66,
+    "startupScene": 400964.711,
+    "mainMenuReady": 400965.599,
+    "totalSeconds": 2.141
+  },
+  "fastEntry2": {
+    "exitingEditMode": 401049.283,
+    "enteredPlayMode": 401049.871,
+    "startupScene": 401049.93,
+    "mainMenuReady": 401050.912,
+    "totalSeconds": 1.629
+  },
+  "settings": "DisableDomainReload only; Scene Reload enabled",
+  "temporaryProbe": "Removed before final regression testing",
+  "editMode": {
+    "job": "9c0f91bef1b64776abfd773a84aaf160",
+    "passed": 3,
+    "failed": 0
+  },
+  "playMode": {
+    "job": "e7c6be4a2a5e4d9da023a76465f00caa",
+    "passed": 2,
+    "failed": 0
+  }
+}
