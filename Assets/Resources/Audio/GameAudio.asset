@@ -17,6 +17,7 @@ MonoBehaviour:
   correctPickup: {fileID: 8300000, guid: 2ee8c96eeac4d4cf28a6a85108d8cd1a, type: 3}
   stashPickup: {fileID: 8300000, guid: 7de5636034272433c931b8b19693f8fe, type: 3}
   basketComplete: {fileID: 8300000, guid: 4154e8282cd184043a8c38ce6d807800, type: 3}
+  blockedPickup: {fileID: 8300000, guid: 57c84e6f6f46842e79d0d28cd16e6c20, type: 3}
   musicVolume: 0.35
   victoryVolume: 0.65
   soundVolume: 0.8

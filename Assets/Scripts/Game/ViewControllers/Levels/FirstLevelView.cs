@@ -332,6 +332,7 @@ namespace ClutterHunt
             switch (pickup.Status)
             {
                 case PickupStatus.Covered:
+                    gameAudio?.PlayPickup(pickup.Status);
                     ShakeBlockedItem(pickup.Item);
                     ShowNotice("Blocked! Clear the items on top first.", 1.7f);
                     break;

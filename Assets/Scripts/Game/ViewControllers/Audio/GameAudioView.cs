@@ -12,7 +12,7 @@ namespace ClutterHunt
         private IArchitecture architecture;
         private UserSettingsModel settings;
         private GameAudioLibrary library;
-        private AudioSource music,correct,stash,complete;
+        private AudioSource music,correct,stash,complete,blocked;
         private readonly List<IUnRegister> subscriptions=new List<IUnRegister>();
         private bool sceneAllowed,applicationPaused,focused=true,musicStarted,victoryPlayed,missingWarning;
         private bool trackFinished,restorePending,restorePosition;
@@ -32,7 +32,7 @@ namespace ClutterHunt
             if(instance!=null&&instance!=this){Destroy(gameObject);return;}
             instance=this;DontDestroyOnLoad(gameObject);
             music=CreateSource("Music");correct=CreateSource("Correct Pickup");
-            stash=CreateSource("Stash Pickup");complete=CreateSource("Basket Complete");
+            stash=CreateSource("Stash Pickup");complete=CreateSource("Basket Complete");blocked=CreateSource("Blocked Pickup");
         }
         private AudioSource CreateSource(string name)
         {
@@ -63,9 +63,9 @@ namespace ClutterHunt
                 }
                 else
                 {
-                    missingWarning=false;correct.clip=library.correctPickup;stash.clip=library.stashPickup;complete.clip=library.basketComplete;
-                    correct.volume=stash.volume=complete.volume=library.soundVolume;
-                    if(library.backgroundLoop==null||correct.clip==null||stash.clip==null||complete.clip==null)
+                    missingWarning=false;correct.clip=library.correctPickup;stash.clip=library.stashPickup;complete.clip=library.basketComplete;blocked.clip=library.blockedPickup;
+                    correct.volume=stash.volume=complete.volume=blocked.volume=library.soundVolume;
+                    if(library.backgroundLoop==null||correct.clip==null||stash.clip==null||complete.clip==null||blocked.clip==null)
                         Debug.LogWarning("Game audio library has a missing clip: "+ResourceKey,this);
                 }
             }
@@ -141,12 +141,13 @@ namespace ClutterHunt
         {
             if(status==PickupStatus.Order)PlayEffect(correct);
             else if(status==PickupStatus.Stash)PlayEffect(stash);
+            else if(status==PickupStatus.Covered)PlayEffect(blocked);
         }
         public void PlayBasketComplete(){PlayEffect(complete);}
         private void PlayEffect(AudioSource source)
         {if(CanPlay&&settings!=null&&settings.Sound.Value&&source!=null&&source.clip!=null)source.Play();}
         private void StopEffects()
-        {if(correct!=null)correct.Stop();if(stash!=null)stash.Stop();if(complete!=null)complete.Stop();}
+        {if(correct!=null)correct.Stop();if(stash!=null)stash.Stop();if(complete!=null)complete.Stop();if(blocked!=null)blocked.Stop();}
         private void OnApplicationPause(bool paused)
         {applicationPaused=paused;if(paused)StopEffects();RenderMusic();}
 #if !UNITY_EDITOR

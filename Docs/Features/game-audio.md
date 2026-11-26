@@ -4,7 +4,7 @@ title: Supplied background music and collection feedback
 status: Verified
 owner: Project
 created: 2026-11-24
-updated: 2026-11-25
+updated: 2026-11-26
 ---
 
 # Supplied background music and collection feedback
@@ -84,3 +84,15 @@ User requested both supplied original video soundtracks replace the old victory 
 Acceptance: native imported clips each expose one original audio track; both players route to nonlooping 2D sources, track output is nonzero during playback, Music toggles mute both immediately without restarting the videos, Sound does not mute them, tap/owner cancellation stops them, and old music never overlaps. Run focused victory plus GameAudio PlayMode regressions and conventions. Physical device playback/loudness remains unverified.
 
 Verified2026-11-25: final25/25victory and GameAudio PlayMode cases passed, job e27e8ae490394e24be0a6eeb81f6cd02. Both native video tracks produced nonzero AudioSource output with timeScale0; Music mute/unmute without video restart, Sound independence, legacy music suppression and tap-stop passed. Native imports/source bindings read back correctly; conventions pass with existing advisory; read-only review approved. No new layout, resource key or standalone audio assets. Physical iPhone playback/loudness remains unverified. [Original audio evidence](../Evidence/victory-original-audio/README.md).
+
+
+## Blocked-click and basket-completion sounds (2026-11-26)
+
+User mapping: supplied `改编音效套件/sfx_fail.wav` plays only when an actual board click returns Covered (item remains stationary/blocked, existing shake and notice retained). Supplied `sfx_complete.wav` replaces BasketComplete at the existing receiving-basket completing arrival, including automatic stash transfer. This supersedes the original blocked-click exclusion. Correct/stash/music/victory mapping and timing remain unchanged.
+
+Copy fail byte-for-byte to Assets/Art/Audio/BlockedPickup.wav; replace Assets/Art/Audio/BasketComplete.wav byte-for-byte while preserving its GUID. Extend the existing GameAudioLibrary with blockedPickup, bind through native Unity APIs, and reuse one additional 2D AudioSource owned by GameAudioView. Existing Sound toggle, pause/disable/scene cleanup govern the new cue; no gameplay model writes, scene/UI edits or recurring dependency lookup. Existing Resources key Audio/GameAudio and first-use/cached lifetime remain unchanged.
+
+Verification: exact source hashes and imported clips/library; real covered-item click keeps item present and plays only blocked sound; Sound off and pause suppress/stop it; existing pickup/completing-arrival/audio lifecycle suite passes. No UI adaptation checks required for audio-only changes. Physical speaker balance remains an audition task.
+
+
+Verified 2026-11-26: GameAudioPlayModeTests **7/7 passed**, job `568a84be50924d3ca8d49e3c9905c4b3`, including actual blocked click, item retention, independent effect selection, Sound toggle and pause behavior, plus existing main/automatic completed arrivals, music and lifecycle checks. Both WAV assets match supplied bytes exactly; BasketComplete GUID is preserved. Native library binding/importers read back: BlockedPickup 0.683s, BasketComplete 0.840s, preloaded DecompressOnLoad. No scene/UI changes. One extra reused AudioSource; no per-click allocations or dependency lookups. Foundation checks pass with existing ownership advisory; physical-device listening remains unverified. [Replacement evidence](../Evidence/game-audio/blocked-and-complete-2026-11-26.json).

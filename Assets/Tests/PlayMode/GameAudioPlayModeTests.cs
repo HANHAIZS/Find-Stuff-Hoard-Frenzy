@@ -35,7 +35,7 @@ public sealed class GameAudioPlayModeTests
     {App.SendCommand(new SetSettingsOpenCommand(true));App.SendCommand(new ToggleUserSettingCommand(setting));App.SendCommand(new SetSettingsOpenCommand(false));}
     private static IEnumerator Idle()
     {var deadline=Time.realtimeSinceStartup+5;while((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View)&&Time.realtimeSinceStartup<deadline)yield return null;Assert.That((bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View),Is.False);yield return null;}
-    private static void StopEffects(){foreach(var name in new[]{"Correct Pickup","Stash Pickup","Basket Complete"})Source(name).Stop();}
+    private static void StopEffects(){foreach(var name in new[]{"Correct Pickup","Stash Pickup","Basket Complete","Blocked Pickup"})Source(name).Stop();}
     private static int Pick(int? category=null,bool activeOnly=true,int? specificItem=null)
     {
         var view=View;var model=Model;var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(App.GetSystem<LevelSystem>());
@@ -62,6 +62,40 @@ public sealed class GameAudioPlayModeTests
         }
         return -1;
     }
+    private static int ClickCovered()
+    {
+        var view=View;var model=Model;var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(App.GetSystem<LevelSystem>());
+        var remaining=typeof(LevelModel).GetProperty("RemainingItems",Private).GetValue(model,null);
+        var bounds=(Rect[])geometry.GetType().GetField("bounds",Private).GetValue(geometry);
+        var board=(RectTransform)typeof(FirstLevelView).GetField("board",Private).GetValue(view);
+        for(var item=0;item<bounds.Length;item++)
+        {
+            if(!model.HasItem(item)||!(bool)geometry.GetType().GetMethod("IsCovered").Invoke(geometry,new object[]{item,remaining}))continue;
+            for(var y=1;y<16;y++)for(var x=1;x<16;x++)
+            {
+                var local=bounds[item].min+Vector2.Scale(bounds[item].size,new Vector2(x/16f,y/16f));
+                if((int)geometry.GetType().GetMethod("Hit").Invoke(geometry,new object[]{local,remaining})!=item)continue;
+                var point=RectTransformUtility.WorldToScreenPoint(null,board.TransformPoint(local));
+                if(point.x<1||point.x>=Screen.width||point.y<1||point.y>=Screen.height)continue;
+                if(!(bool)typeof(FirstLevelView).GetMethod("CanUseBoard",Private).Invoke(view,new object[]{point,null}))continue;
+                view.OnPointerClick(new PointerEventData(EventSystem.current){position=point,pressPosition=point,button=PointerEventData.InputButton.Left});
+                return item;
+            }
+        }
+        return -1;
+    }
+    [UnityTest]public IEnumerator CoveredItemClickPlaysOnlyBlockedCueAndRespectsSoundAndPause()
+    {
+        yield return GameplayTestSupport.LoadLevel(2);yield return new WaitForSecondsRealtime(.8f);
+        var count=Model.RemainingCount;var item=ClickCovered();Assert.That(item,Is.GreaterThanOrEqualTo(0),"Need exposed pixels on a blocked lower item.");
+        Assert.That(Model.HasItem(item),Is.True);Assert.That(Model.RemainingCount,Is.EqualTo(count));
+        var blocked=Source("Blocked Pickup");Assert.That(blocked.clip.name,Is.EqualTo("BlockedPickup"));Assert.That(blocked.isPlaying,Is.True);
+        Assert.That(Source("Correct Pickup").isPlaying||Source("Stash Pickup").isPlaying||Source("Basket Complete").isPlaying,Is.False);
+        Toggle(UserSetting.Sound);Assert.That(blocked.isPlaying,Is.False);Assert.That(ClickCovered(),Is.GreaterThanOrEqualTo(0));Assert.That(blocked.isPlaying,Is.False);
+        Toggle(UserSetting.Sound);Assert.That(ClickCovered(),Is.GreaterThanOrEqualTo(0));Assert.That(blocked.isPlaying,Is.True);
+        Host.SendMessage("OnApplicationPause",true);Assert.That(blocked.isPlaying,Is.False);
+        Host.SendMessage("OnApplicationPause",false);yield return null;Assert.That(blocked.isPlaying,Is.False);
+    }
     [UnityTest]public IEnumerator LoopSurvivesScenesAndMusicAndSoundAreIndependentlyControlled()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();
@@ -74,7 +108,7 @@ public sealed class GameAudioPlayModeTests
         Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));Assert.That(Source("Stash Pickup").isPlaying,Is.False);yield return Idle();
         Toggle(UserSetting.Music);yield return null;Assert.That(music.isPlaying,Is.True);Assert.That(App.GetModel<UserSettingsModel>().Sound.Value,Is.False);
         yield return GameplayTestSupport.LoadLevel(2);Assert.That(Host.GetInstanceID(),Is.EqualTo(host));Assert.That(music.isPlaying,Is.True);
-        Assert.That(UnityEngine.Object.FindObjectsOfType<AudioSource>().Count(a=>a.transform.root.name=="Game Audio"),Is.EqualTo(4));
+        Assert.That(UnityEngine.Object.FindObjectsOfType<AudioSource>().Count(a=>a.transform.root.name=="Game Audio"),Is.EqualTo(5));
     }
     [UnityTest]public IEnumerator RealAcceptedPickupsChooseTheSuppliedCorrectAndStashClips()
     {

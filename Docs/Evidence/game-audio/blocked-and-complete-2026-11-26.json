@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-26",
+  "mapping": [
+    {
+      "source": "/Users/zhangshuai/Documents/音乐音效素材/改编音效套件/sfx_fail.wav",
+      "asset": "Assets/Art/Audio/BlockedPickup.wav",
+      "sha256": "3f660133fc62f4edbe3798395e3dd70df0cd8f1143b280aedcdde771b91034dd",
+      "byteIdentical": true
+    },
+    {
+      "source": "/Users/zhangshuai/Documents/音乐音效素材/改编音效套件/sfx_complete.wav",
+      "asset": "Assets/Art/Audio/BasketComplete.wav",
+      "sha256": "2bf19c1d2ed38c8509bc2f5139cd4ba63894251d2987b8adeae455b596745081",
+      "byteIdentical": true
+    }
+  ],
+  "basketCompleteGuidPreserved": true,
+  "red": {
+    "job": "400dcc489b3c49848ac8da19185480ad",
+    "result": "Missing Blocked Pickup source after actual covered-item click; item stays present"
+  },
+  "intermediate": {
+    "job": "573b01dccdd04f928f27ddfed36a3486",
+    "passed": 6,
+    "failed": 1,
+    "reason": "New audio library binding had not yet been authored; native editor API authoring corrected before final run"
+  },
+  "final": {
+    "job": "568a84be50924d3ca8d49e3c9905c4b3",
+    "suite": "GameAudioPlayModeTests",
+    "passed": 7,
+    "failed": 0,
+    "seconds": 30.4310815
+  },
+  "checks": [
+    "actual covered-item click plays only blocked cue",
+    "Sound off stops and suppresses cue",
+    "application pause stops short cue; resume does not replay it",
+    "correct and stash pickup sounds retained",
+    "primary and automatic completing-basket arrival cues retained",
+    "music scene continuity and lifecycle retained",
+    "foundation validator passed with existing MenuNavigationSystem ownership warning",
+    "source whitespace check passed",
+    "native settings authored through Editor APIs",
+    "no UI or scene layout modifications"
+  ],
+  "limitations": [
+    "Physical-device loudness not auditioned",
+    "Existing Unity Test Framework BackgroundWatcher exit exception may be logged separately from passing test result"
+  ]
+}
