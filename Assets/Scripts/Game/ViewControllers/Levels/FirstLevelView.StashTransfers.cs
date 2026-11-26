@@ -36,6 +36,9 @@ namespace ClutterHunt
                 var transfer=stashTransfers.Dequeue();
                 var sourceSlot=System.Array.IndexOf(displayedStashItems,transfer.Item);
                 if(sourceSlot<0||sourceSlot>=stashIcons.Length||stashIcons[sourceSlot]==null||transfer.Order==null)continue;
+                orderBoxes[transfer.Destination].gameObject.SetActive(true);
+                yield return WaitForBasketTransitions();
+                if(version!=stashFlightVersion||!isActiveAndEnabled)yield break;
                 var source=stashIcons[sourceSlot];
                 var from=(Vector2)effects.InverseTransformPoint(source.rectTransform.TransformPoint(source.rectTransform.rect.center));
                 var scale=ScaleInEffects(source.rectTransform);
@@ -45,9 +48,7 @@ namespace ClutterHunt
                 var slot=transfer.Destination;
                 orderBoxes[slot].gameObject.SetActive(true);
                 if(lockedOrder!=null)lockedOrder.gameObject.SetActive(model.OrderSlotCount==LevelModel.OpenOrders);
-                orderLabels[slot].text=CategoryName(transfer.Order.category);
-                orderCounts[slot].transform.parent.gameObject.SetActive(true);
-                orderCounts[slot].text=$"{transfer.Collected-1}/{transfer.Order.target}";
+                ShowBasketOrder(slot,transfer.Order,transfer.Collected-1);
                 var destination=OrderPosition(slot)+Vector2.up*53f;
                 var duration=Mathf.Clamp(Vector2.Distance(from,destination)/5200f,.14f,.22f);
                 var absoluteSize=Vector2.Scale(source.rectTransform.sizeDelta,new Vector2(Mathf.Abs(scale.x),Mathf.Abs(scale.y)));
@@ -67,8 +68,9 @@ namespace ClutterHunt
                 var complete=transfer.Collected>=transfer.Order.target;
                 if(complete)gameAudio?.PlayBasketComplete();
                 if(spineBaskets[slot]!=null)
-                    spineBaskets[slot].Receive(complete,model.OrderAt(slot)!=null||HasStashTransfersFor(slot));
+                    ReceiveBasketOrder(slot,complete);
                 else orderLandings[slot]=StartCoroutine(AnimateOrderLanding(slot));
+                yield return WaitForBasketTransitions();
             }
         }
         private IEnumerator AnimateUnlockedStashTransfers()
@@ -83,6 +85,7 @@ namespace ClutterHunt
             stashFlightVersion++;stashTransfers.Clear();
             if(collectionRoutine!=null)StopCoroutine(collectionRoutine);
             collectionRoutine=null;
+            foreach(var basket in spineBaskets)basket?.CancelTransition();
             if(collectionGhost!=null)Destroy(collectionGhost.gameObject);
             if(collectionMark!=null)Destroy(collectionMark.gameObject);
             collectionGhost=null;collectionMark=null;busy=false;

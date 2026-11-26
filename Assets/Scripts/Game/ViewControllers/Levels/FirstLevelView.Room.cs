@@ -147,6 +147,7 @@ namespace ClutterHunt
                 Destroy(complete.gameObject);
                 collectionMark=null;
             }
+            yield return WaitForBasketTransitions();
             yield return AnimateStashTransfers();
             FinishPickup(pickup);
             if (feedbackVersion == categoryFeedbackVersion) ShowStashCategory(pickup);

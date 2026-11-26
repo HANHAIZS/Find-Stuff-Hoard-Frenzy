@@ -1,6 +1,7 @@
 using System;
 using Spine;
 using Spine.Unity;
+using Spine.Unity.AttachmentTools;
 using UnityEngine;
 
 namespace ClutterHunt
@@ -10,6 +11,17 @@ namespace ClutterHunt
     {
         private readonly SkeletonGraphic graphic;
         private readonly int[] hiddenSlots;
+        private readonly Skin[] colorSkins = new Skin[4];
+        private static readonly string[] ColorNames = { "蓝", "红", "黄", "紫" };
+        private int motionVersion;
+        private Action pendingArrival;
+        private RectTransform categoryLabel, countBadge;
+        private Vector2 categoryHome, countHome, bodyHome;
+        private Slot bodySlot;
+        private float bodyFit;
+        private readonly float[] bodyVertices = new float[8];
+        public bool IsTransitioning { get; private set; }
+        public int ColorIndex { get; private set; }
         private static readonly string Body = "ChatGPT 图像 2026年11月17日 20_44_33";
 
         private SpineOrderBasket(SkeletonGraphic graphic, int index)
@@ -55,13 +67,64 @@ namespace ClutterHunt
                 min = Vector2.Min(min, point); max = Vector2.Max(max, point);
             }
             var fit = 200f / (max.x - min.x);
+            bodySlot = slot; bodyHome = (min + max) * .5f; bodyFit = fit;
             if (float.IsNaN(fit) || float.IsInfinity(fit)) throw new InvalidOperationException("Invalid basket bounds");
             // SkeletonGraphic scales its generated vertices by the Canvas reference PPU.
             graphic.rectTransform.localScale = Vector3.one * (fit / graphic.canvas.referencePixelsPerUnit);
             graphic.rectTransform.anchoredPosition = -(min + max) * (.5f * fit);
+            for (var color = 0; color < colorSkins.Length; color++)
+            {
+                var selected = data.FindSkin(ColorNames[color]);
+                if (selected == null) throw new InvalidOperationException("Missing basket skin: " + ColorNames[color]);
+                var variant = new Skin("Gameplay " + ColorNames[color]);
+                foreach (var entry in skin.GetAttachments())
+                {
+                    if (Array.IndexOf(hiddenSlots, entry.SlotIndex) >= 0) continue;
+                    var template = entry.Attachment as RegionAttachment;
+                    if (template == null) throw new InvalidOperationException("Unsupported normalized basket attachment: " + entry.Name);
+                    Attachment source = selected.GetAttachment(entry.SlotIndex, entry.Name) ?? entry.Attachment;
+                    if (index == 2 && entry.Name == Body)
+                    {
+                        // The right export puts all four bodies in the blue skin, with misleading aliases.
+                        var suffix = new[] { "26", "36", "30", "33" }[color];
+                        var sourceName = "ChatGPT 图像 2026年11月17日 20_44_" + suffix;
+                        source = blue.GetAttachment(data.FindSlotIndex(sourceName), sourceName);
+                    }
+                    var renderer = source as IHasRendererObject;
+                    var region = renderer == null ? null : renderer.RendererObject as AtlasRegion;
+                    if (region == null) throw new InvalidOperationException("Missing basket region: " + entry.Name);
+                    var copy = (RegionAttachment)template.Copy();
+                    copy.SetRegion(region);
+                    // Reuse the original fitted quad; differing export trim/margins must not move labels or mouth.
+                    Array.Copy(template.Offset, copy.Offset, template.Offset.Length);
+                    variant.SetAttachment(entry.SlotIndex, entry.Name, copy);
+                }
+                colorSkins[color] = variant;
+            }
+            ApplyColor(0);
             graphic.UpdateLocal += Filter;
+            graphic.UpdateComplete += FollowBody;
             graphic.Update(0);
             graphic.UpdateMesh();
+        }
+
+        public void BindLabels(RectTransform label, RectTransform badge)
+        {
+            categoryLabel = label; countBadge = badge;
+            categoryHome = label.anchoredPosition; countHome = badge.anchoredPosition;
+        }
+
+        private void FollowBody(ISkeletonAnimation animation)
+        {
+            if (categoryLabel == null || countBadge == null) return;
+            var body = bodySlot.Attachment as RegionAttachment;
+            if (body == null) return;
+            body.ComputeWorldVertices(bodySlot.Bone, bodyVertices, 0);
+            var center = Vector2.zero;
+            for (var i=0;i<8;i+=2) center += new Vector2(bodyVertices[i], bodyVertices[i+1]) * .25f;
+            var shift = (center - bodyHome) * bodyFit;
+            categoryLabel.anchoredPosition = categoryHome + shift;
+            countBadge.anchoredPosition = countHome + shift;
         }
 
         private void Filter(ISkeletonAnimation animation)
@@ -79,6 +142,7 @@ namespace ClutterHunt
                 instance = SkeletonGraphic.NewSkeletonGraphicGameObject(source.skeletonDataAsset, parent, source.material);
                 instance.name = "Spine Basket";
                 instance.raycastTarget = false;
+                instance.unscaledTime = true;
                 instance.transform.SetAsFirstSibling();
                 if (instance.Skeleton == null) throw new InvalidOperationException("Unable to initialize basket skeleton");
                 foreach (var animation in new[] { "luo", "qi", "wupin" })
@@ -93,17 +157,71 @@ namespace ClutterHunt
             }
         }
 
+        public void ApplyColor(int color)
+        {
+            if (color < 0 || color >= colorSkins.Length) throw new ArgumentOutOfRangeException(nameof(color));
+            ColorIndex = color;
+            graphic.Skeleton.SetSkin(colorSkins[color]);
+            graphic.Skeleton.SetSlotsToSetupPose();
+            Filter(graphic);
+        }
+
         public void Enter()
         {
+            motionVersion++;
+            pendingArrival = null;
+            IsTransitioning = false;
+            if (categoryLabel != null) categoryLabel.anchoredPosition = categoryHome;
+            if (countBadge != null) countBadge.anchoredPosition = countHome;
             graphic.AnimationState.ClearTracks();
             graphic.Skeleton.SetToSetupPose();
+            Filter(graphic);
             graphic.AnimationState.SetAnimation(0, "luo", false);
         }
 
-        public void Receive(bool completed, bool replacement)
+        public void Receive(bool completed, bool replacement, Action arrival = null)
         {
-            graphic.AnimationState.SetAnimation(0, completed ? "qi" : "wupin", false);
-            if (completed && replacement) graphic.AnimationState.AddAnimation(0, "luo", false, 0);
+            var version = ++motionVersion;
+            pendingArrival = arrival;
+            IsTransitioning = completed;
+            var exit = graphic.AnimationState.SetAnimation(0, completed ? "qi" : "wupin", false);
+            if (!completed) { pendingArrival = null; return; }
+            if (replacement)
+            {
+                var enter = graphic.AnimationState.AddAnimation(0, "luo", false, 0);
+                enter.Start += _ => { if (version == motionVersion) Arrive(); };
+                enter.Complete += _ => { if (version == motionVersion) IsTransitioning = false; };
+            }
+            else exit.Complete += _ =>
+            {
+                if (version != motionVersion) return;
+                Arrive(); IsTransitioning = false;
+            };
+        }
+
+        private void Arrive()
+        {
+            var callback = pendingArrival;
+            pendingArrival = null;
+            callback?.Invoke();
+        }
+
+        public void FinishTransition()
+        {
+            Arrive();
+            CancelTransition();
+        }
+
+        public void CancelTransition()
+        {
+            motionVersion++;
+            pendingArrival = null;
+            IsTransitioning = false;
+            graphic.AnimationState.ClearTracks();
+            graphic.Skeleton.SetToSetupPose();
+            Filter(graphic);
+            graphic.Skeleton.UpdateWorldTransform();
+            FollowBody(graphic);
         }
     }
 }

@@ -1,0 +1,39 @@
+{
+  "colors": [
+    "blue",
+    "red",
+    "yellow",
+    "purple"
+  ],
+  "positions": [
+    "Left",
+    "Middle",
+    "Right"
+  ],
+  "sourceFilesUnchanged": 9,
+  "bodyGeometry": "All four colors use the original normalized quads; independent skin/attachment copies",
+  "rightBodyMapping": {
+    "blue": "blue/20_44_26",
+    "red": "blue/20_44_36",
+    "yellow": "blue/20_44_30",
+    "purple": "blue/20_44_33"
+  },
+  "editMode": {
+    "job": "3fbfe72283124cc19a13696d6939fc60",
+    "passed": 1,
+    "failed": 0
+  },
+  "playMode": {
+    "job": "962667d74b48430d9a0d0d83e28ed683",
+    "passed": 9,
+    "failed": 0
+  },
+  "coverage": "12position/color combinations, seven levels,15iPhone11\u201314profiles, color timing/label motion/replay/hidden host/cancel/stash flights/full solve",
+  "captures": [
+    "iPhone11.jpg",
+    "iPhone14Pro.jpg",
+    "iPhone14ProMax-Level03.jpg"
+  ],
+  "review": "Read-only review follow-up confirmed cancellation and hidden-host fixes closed",
+  "limits": "Current authored categories occur once per level; future repeat-order color conflicts need explicit policy. Physical devices unverified."
+}

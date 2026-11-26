@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using ClutterHunt;
 using GameFoundation.Save;
@@ -30,6 +31,62 @@ public sealed class SpineBasketPlayModeTests
         AppField.SetValue(null, previous); ClutterHuntApp.OnRegisterPatch = previousPatch;
     }
 
+    [UnityTest] public IEnumerator DistinctCategoryColorsChangeOnlyAsTheReplacementEnters()
+    {
+        yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.6f);
+        var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var hud=view.transform.Find("Safe Area/Layers/HUD");
+        var graphics=hud.GetComponentsInChildren<SkeletonGraphic>();
+        Assert.That(graphics.Select(g=>g.Skeleton.Skin.Name).Distinct().Count(),Is.EqualTo(3));
+        var initial=graphics[0].Skeleton.Skin.Name;var label=hud.Find("Order 1/Category").GetComponent<Text>();var oldText=label.text;
+        var badge=(RectTransform)hud.Find("Order 1/Count Badge");var initialY=badge.anchoredPosition.y;
+        var model=ClutterHuntApp.Interface.GetModel<LevelModel>();
+        typeof(LevelModel).GetMethod("Advance",Private).Invoke(model,new object[]{0});
+        typeof(FirstLevelView).GetMethod("ReceiveBasketOrder",Private).Invoke(view,new object[]{0,true});
+        yield return new WaitForSecondsRealtime(.15f);
+        Assert.That(graphics[0].AnimationState.GetCurrent(0).Animation.Name,Is.EqualTo("qi"));
+        Assert.That(graphics[0].Skeleton.Skin.Name,Is.EqualTo(initial));Assert.That(label.text,Is.EqualTo(oldText));
+        Assert.That(badge.anchoredPosition.y,Is.GreaterThan(initialY+10f),"Old label and badge travel with the departing basket");
+        var deadline=Time.realtimeSinceStartup+2;
+        while(graphics[0].AnimationState.GetCurrent(0).Animation.Name=="qi"&&Time.realtimeSinceStartup<deadline)yield return null;
+        Assert.That(graphics[0].AnimationState.GetCurrent(0).Animation.Name,Is.EqualTo("luo"));
+        Assert.That(graphics[0].Skeleton.Skin.Name,Is.Not.EqualTo(initial));Assert.That(label.text,Is.Not.EqualTo(oldText));
+        Assert.That(graphics.Select(g=>g.Skeleton.Skin.Name).Distinct().Count(),Is.EqualTo(3));
+        yield return new WaitForSecondsRealtime(.6f);
+        Assert.That(badge.anchoredPosition.y,Is.EqualTo(initialY).Within(.1f),"Arrival returns the count badge to its authored anchor");
+    }
+
+    [UnityTest] public IEnumerator AllTwelveColorSkinsRenderCorrectRegionsWithoutChangingBodyGeometry()
+    {
+        yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.6f);
+        var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
+        var helpers=(Array)typeof(FirstLevelView).GetField("spineBaskets",Private).GetValue(view);
+        var graphics=view.transform.Find("Safe Area/Layers/HUD").GetComponentsInChildren<SkeletonGraphic>();
+        var apply=helpers.GetValue(0).GetType().GetMethod("ApplyColor");
+        Assert.That(apply,Is.Not.Null,"Multicolor skin API must exist");
+        var colors=new[]{"蓝","红","黄","紫"};
+        for(var i=0;i<3;i++)
+        {
+            var g=graphics[i];g.freeze=true;g.AnimationState.ClearTracks();g.Skeleton.SetToSetupPose();g.Skeleton.UpdateWorldTransform();
+            var bodyName=i==0?"ChatGPT 图像 2026年11月17日 20_44_26 拷贝 2":"ChatGPT 图像 2026年11月17日 20_44_33";
+            var bodySlot=g.Skeleton.FindSlot(bodyName);
+            float[] baseline=null;
+            for(var c=0;c<4;c++)
+            {
+                apply.Invoke(helpers.GetValue(i),new object[]{c});g.Skeleton.UpdateWorldTransform();g.UpdateMesh();
+                var body=(Spine.RegionAttachment)bodySlot.Attachment;var vertices=new float[8];body.ComputeWorldVertices(bodySlot.Bone,vertices,0);
+                if(baseline==null)baseline=vertices;else for(var k=0;k<8;k++)Assert.That(vertices[k],Is.EqualTo(baseline[k]).Within(.001f),"Color must not move body geometry");
+                var region=(Spine.AtlasRegion)body.RendererObject;
+                var expected=i==2?new[]{"20_44_26","20_44_36","20_44_30","20_44_33"}[c]:null;
+                if(i==2)Assert.That(region.name,Does.EndWith(expected),"Right export body mapping uses actual texture colors");
+                else Assert.That(region.name,Does.StartWith(colors[c]+"/"));
+                foreach(var slot in g.Skeleton.Slots)
+                    if(slot.Data.Name=="图层 884"||(i==2&&(slot.Data.Name=="紫/图层 3"||slot.Data.Name.EndsWith("20_44_26")||slot.Data.Name.EndsWith("20_44_36")||slot.Data.Name.EndsWith("20_44_30"))))Assert.That(slot.Attachment,Is.Null);
+                Assert.That(g.canvasRenderer.GetMesh().vertexCount,Is.GreaterThan(8));
+            }
+            g.freeze=false;
+        }
+    }
+
     [UnityTest] public IEnumerator ThreeAnimatedBasketsRenderInAllSevenScenesAndReplay()
     {
         for (var level = 1; level <= 7; level++)
@@ -40,6 +97,7 @@ public sealed class SpineBasketPlayModeTests
             var hud = view.transform.Find("Safe Area/Layers/HUD");
             var graphics = hud.GetComponentsInChildren<SkeletonGraphic>();
             Assert.That(graphics.Length, Is.EqualTo(3));
+            Assert.That(graphics.Select(g=>g.Skeleton.Skin.Name).Distinct().Count(),Is.EqualTo(3));
             for (var i = 0; i < 3; i++)
             {
                 var graphic = graphics[i]; Assert.That(graphic.IsValid, Is.True);

@@ -367,10 +367,8 @@ namespace ClutterHunt
             for (var i = 0; i < model.OrderSlotCount; i++)
             {
                 var order = model.OrderAt(i);
-                orderLabels[i].text = order == null ? "Done" : CategoryName(order.category);
-                orderCounts[i].transform.parent.gameObject.SetActive(order != null);
-                if (order != null)
-                    orderCounts[i].text = $"{model.CollectedAt(i)}/{order.target}";
+                if (spineBaskets[i] == null || !spineBaskets[i].IsTransitioning)
+                    ShowBasketOrder(i, order, model.CollectedAt(i));
             }
             for (var i = 0; i < stashIcons.Length; i++)
             {
@@ -413,7 +411,7 @@ namespace ClutterHunt
             victorySettlement?.ResetRound(); victoryConfetti?.Stop();timeExpiredPopup?.Close();
             this.SendCommand(new StartLevelCommand(definition,levelNumber));
             gameAudio?.BeginRound();
-            foreach (var basket in spineBaskets) basket?.Enter();
+            BeginBasketColors();
             CloseModal();
             RenderState();
             if (horizontalRoom)
