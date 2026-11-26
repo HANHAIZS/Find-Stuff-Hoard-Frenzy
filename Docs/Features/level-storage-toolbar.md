@@ -4,7 +4,7 @@ title: Levels 1–7 storage and bottom toolbar
 status: Verified
 owner: Project
 created: 2026-11-20
-updated: 2026-11-22
+updated: 2026-11-26
 ---
 # Levels 1–7 storage and bottom toolbar
 
@@ -159,3 +159,13 @@ Shared white-rim/button center alignment verified:4/4 bottom-HUD PlayMode tests 
 User requires less blue height on iPhone12/13/14 while preserving the white rim through all five button centers. Lower the common rim/button row24canvas units from the previous preset, with tray following and16unit tray gap preserved. Keep120/108button sizes. The prior full-rectangle-inside-safe-area rule would prevent this reduction; circular artwork may now extend into the bottom inset, while button centers and more than half of each clickable rectangle remain in the usable region. Clamp the row to physical bottom+half-height+2 to prevent cropping on devices without an inset. Settings expanded rail keeps its independent safe-area clearance so Close/toggles remain fully usable. Blue surface still reaches physical bottom. This supersedes prior row/white-line positions; no device-name branches. Verify updated existing safe-area expectations, actual button-center clicks/settings rail and native12profile alignment/coverage/captures.
 
 Shorter bar/shared line verified:4/4 existing bottom-HUD tests pass across seven levels and dynamic insets, including actual center clicks on all five controls and full settings rail safety. Twelve iPhone12/13/14 native profiles pass exact shared-center alignment and shortened height=inset+38, physical bounds, usable center/majority hit regions, tray clearance and bottom paint. Native screenshot inspected.0compile errors and0convention warnings. [Evidence](Evidence/level-storage-toolbar/lower-bar-shared-centerline/README.md). Restored Level02/iPhone13ProMax/Play/FileSaveStore; no Inspector work required.
+
+
+## Glossy mint quota badge (2026-11-26)
+
+User approved the generated mint/teal quota frame matching CategoryToastPanel's rounded glossy bevel. Replace Assets/Sprites/Level01/Counter.png with the approved generated PNG while preserving its GUID, existing Gameplay scene counter binding, 85×34 modern/77×35 fallback badge RectTransforms, text/font/color and all basket/label positioning. Shared Gameplay makes the same frame available in all seven levels, including additional live order slots. Original raster remains recoverable in Git. No scene, prefab, code, gameplay state or loading-key change.
+
+Source: /Users/zhangshuai/.codex/generated_images/01a20db2-d408-79d1-be78-ca79e656a426/exec-33dccbea-5cab-4889-b4d3-5802a4429c9d.png. Keep alpha, single Sprite, bilinear/no mipmaps; native importer max512 and uncompressed color preserve the small glossy rim with bounded runtime texture size. Existing cached counter reference/lifetime unchanged. Verify exact approved bytes and preserved GUID, native shared binding/import dimensions, existing 15-profile/seven-level HUD runtime/layout test and a native image. No new tests for this asset-only replacement; physical devices unverified.
+
+
+Verified 2026-11-26: approved PNG bytes exactly match the replacement, GUID c33e45ea451ea43919ee04fa5c857386 is preserved, native Sprite texture is 512×228 with alpha. Shared Gameplay counter binding is the only scene reference, so all seven levels reuse the updated frame without code/scene/prefab changes. Existing **15-profile/seven-level HUD** PlayMode test passed **1/1**, job `35bc81668c6645e2be6d17a6352a115a`. Native iPhone 14 Pro Max level03 capture visually confirms mint glossy frames, readable counts and unchanged label/basket layout. Foundation validator/diff checks passed with existing ownership advisory; fast Play settings remain 1/1. No new runtime load or object; only the shared texture changes. Physical-device check remains unverified. [Evidence](../Evidence/glossy-quota-badge/verification.json).

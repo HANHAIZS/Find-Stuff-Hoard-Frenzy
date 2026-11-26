@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-26",
+  "source": "/Users/zhangshuai/.codex/generated_images/01a20db2-d408-79d1-be78-ca79e656a426/exec-33dccbea-5cab-4889-b4d3-5802a4429c9d.png",
+  "asset": "Assets/Sprites/Level01/Counter.png",
+  "sha256": "5e3a1132936137f86cf82c6a7adb0e93c8354eebe712d28eec13614ae22f6c35",
+  "approvedSourceBytesMatch": true,
+  "guidPreserved": "c33e45ea451ea43919ee04fa5c857386",
+  "nativeImport": {
+    "textureSize": [
+      512,
+      228
+    ],
+    "alphaTransparency": true,
+    "maxTextureSize": 512,
+    "compression": "Uncompressed",
+    "singleSprite": true
+  },
+  "scope": "Existing Gameplay scene shared counter Sprite reference used by all seven levels; no runtime/scene/prefab/label/position/size changes",
+  "test": {
+    "job": "35bc81668c6645e2be6d17a6352a115a",
+    "name": "GameplayHeaderFitsFifteenIPhoneProfilesAndAllSevenLevels",
+    "passed": 1,
+    "failed": 0,
+    "seconds": 28.517109
+  },
+  "visualInspection": "Native iPhone14ProMax level03 frame shows glossy mint quotas with readable 0/5 and 0/6, original counts/positions and basket labels intact",
+  "checks": {
+    "foundation": "passed with pre-existing MenuNavigationSystem advisory",
+    "sourceNativeDiffWhitespace": "passed",
+    "fastPlayOptions": [
+      1,
+      1
+    ]
+  },
+  "limits": [
+    "No physical device verification",
+    "Asset-only change; no new tests added or full suite run"
+  ]
+}
