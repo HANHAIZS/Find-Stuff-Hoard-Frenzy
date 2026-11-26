@@ -29,6 +29,6 @@ namespace ClutterHunt
                 }
             }
         }
-        private void OnDisable() { energyShortage?.Close();settingsPopup?.Close();shopPurchasePopup?.Close();UiMotion.FinishClosures(transform); }
+        private void OnDisable() { ResetNavigationBounce();energyShortage?.Close();settingsPopup?.Close();shopPurchasePopup?.Close();UiMotion.FinishClosures(transform); }
     }
 }

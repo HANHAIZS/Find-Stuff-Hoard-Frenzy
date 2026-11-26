@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-26",
+  "reference": "/Users/zhangshuai/Movies/2026-11-26 15-28-11.mov",
+  "referenceInspection": "AVFoundation decoded original 1920x1080, duration 21.983s; 60fps contact sheet of navigation region at 1.10–1.70s reviewed",
+  "design": "Short bounded underdamped icon pop plus caption pop delayed 25ms, composing only visuals over existing responsive layout; selection crest keeps existing lateral motion",
+  "spring": {
+    "damping": 12,
+    "angularFrequency": 24,
+    "iconImpulse": 5,
+    "captionImpulse": 7,
+    "iconPositionBound": 0.14,
+    "captionPositionBound": 0.18,
+    "iconVerticalScale": "1 + 0.6 * position",
+    "captionScale": "1 + 0.8 * position"
+  },
+  "testRed": {
+    "job": "ca2c148c52044ab7bb2f2cca254eca88",
+    "failed": 1,
+    "reason": "Repeated selected tab icon scale stayed 1.0; expected overshoot >1.03"
+  },
+  "final": {
+    "job": "09558f3688c6469d97995ed023fb7b30",
+    "passed": 29,
+    "failed": 0,
+    "seconds": 52.7144132,
+    "suites": [
+      "MainMenuPlayModeTests",
+      "MainMenuBottomNavigationPlayModeTests",
+      "GameAudioPlayModeTests.AcceptedButtonsAndNavigationPlayClickButCancelledDisabledAndMutedDoNot"
+    ]
+  },
+  "coverage": [
+    "all five tabs and actual pointer hits",
+    "repeat-click icon overshoot and negative rebound",
+    "caption overshoot and exact scale/position restoration",
+    "rapid retargeting settles without drift at timeScale zero",
+    "fixed-height navigation, varied safe insets and authored resting icon geometry",
+    "selection/divider alignment and page behavior",
+    "button and navigation audio unchanged"
+  ],
+  "checks": {
+    "nativeScenePrefabArtEdits": false,
+    "foundation": "passed with existing MenuNavigationSystem ownership advisory",
+    "sourceWhitespace": "passed",
+    "fastPlayOptions": [
+      1,
+      1
+    ]
+  },
+  "lifecycle": "Owner disable/pause clears per-tab presentation state; no coroutine or extra components; cached rest transforms recomposed from layout",
+  "performance": "Fixed per-tab value arrays and closed-form spring math while active; no per-frame dependency lookups/scans/heap allocation",
+  "limitations": [
+    "No physical device test",
+    "No frame-time profiling or complete project test-suite claim"
+  ]
+}

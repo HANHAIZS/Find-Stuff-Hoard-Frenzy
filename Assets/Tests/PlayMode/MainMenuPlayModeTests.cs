@@ -33,6 +33,38 @@ public sealed class MainMenuPlayModeTests
     }
     private static Transform Root => UnityEngine.Object.FindObjectOfType<MainMenuView>().transform;
     private static Transform Control(string path)=>Root.Find("Content/Layers/Pages/SafeArea/"+path);
+    [UnityTest] public IEnumerator NavigationIconAndCaptionBounceOnRepeatClickAndSettleWithoutDrift()
+    {
+        yield return SceneManager.LoadSceneAsync("MainMenu");yield return new WaitForSecondsRealtime(.35f);
+        var view=UnityEngine.Object.FindObjectOfType<MainMenuView>();view.enabled=false;
+        var advance=typeof(MainMenuView).GetMethod("AdvanceSelection",BindingFlags.Instance|BindingFlags.NonPublic);
+        foreach(var name in new[]{"Shop","Rank","Home","Team","Levels"})
+        {
+            Click(Control("Navigation/"+name+"Tab"));for(var i=0;i<120;i++)advance.Invoke(view,new object[]{1f/120});
+            var icon=(RectTransform)Control("Navigation/"+name+"Tab/Icon");var caption=(RectTransform)Control("Navigation/"+name+"Tab/CaptionGroup");
+            var iconScale=icon.localScale;var captionScale=caption.localScale;var iconPosition=icon.anchoredPosition;var captionPosition=caption.anchoredPosition;
+            Click(Control("Navigation/"+name+"Tab"));var peak=icon.localScale.y;var trough=peak;var captionPeak=caption.localScale.y;
+            for(var i=0;i<120;i++)
+            {
+                advance.Invoke(view,new object[]{1f/120});peak=Mathf.Max(peak,icon.localScale.y);trough=Mathf.Min(trough,icon.localScale.y);captionPeak=Mathf.Max(captionPeak,caption.localScale.y);
+            }
+            Assert.That(peak,Is.GreaterThan(iconScale.y*1.03f),"Selected icon must visibly overshoot: "+name);
+            Assert.That(trough,Is.LessThan(iconScale.y*.999f),"A short rebound follows overshoot");
+            Assert.That(captionPeak,Is.GreaterThan(captionScale.y*1.05f),"Caption must have its own elastic pop");
+            Assert.That(icon.localScale,Is.EqualTo(iconScale));Assert.That(caption.localScale,Is.EqualTo(captionScale));
+            Assert.That(icon.anchoredPosition,Is.EqualTo(iconPosition));Assert.That(caption.anchoredPosition,Is.EqualTo(captionPosition));
+        }
+        var oldTime=Time.timeScale;Time.timeScale=0;
+        try
+        {
+            foreach(var name in new[]{"Shop","Team","Shop","Home"}){Click(Control("Navigation/"+name+"Tab"));advance.Invoke(view,new object[]{1f/60});}
+            for(var i=0;i<120;i++)advance.Invoke(view,new object[]{1f/120});
+            Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Selected.Value,Is.EqualTo(MenuTab.Home));
+            foreach(var name in new[]{"Shop","Rank","Home","Team","Levels"})
+                Assert.That(Control("Navigation/"+name+"Tab/Icon").localScale,Is.EqualTo(Vector3.one),"No stale stretch after interruption");
+        }
+        finally{Time.timeScale=oldTime;}
+    }
     [UnityTest] public IEnumerator AllTabsUseActualPointerHitsAndInterruptedAnimationSettles()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return null;

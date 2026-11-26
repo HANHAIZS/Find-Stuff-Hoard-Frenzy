@@ -73,6 +73,7 @@ namespace ClutterHunt
         private void AdvanceSelection(float deltaTime)
         {
             if (deltaTime <= 0f) return;
+            var bouncing=AdvanceNavigationBounce(deltaTime);
             var target = TargetCenter(safeArea.rect.width);
             // One critically damped surface keeps its velocity when a click changes the destination.
             var smoothTime = Mathf.Max(0.015f, transitionSeconds / 5f);
@@ -95,7 +96,7 @@ namespace ClutterHunt
                     selection[i] = i == selected ? 1f : 0f;
                     selectionVelocity[i] = 0f;
                 }
-                animating = false;
+                animating = bouncing;
             }
             LayoutTabs();
         }
@@ -126,10 +127,14 @@ namespace ClutterHunt
                 var originalIconY = visualBottom + iconOffset * contentScale - touchBottom;
                 var iconDrop = Mathf.Lerp(16f, Mathf.Min(18f, visualBottom + 6f), value);
                 iconDrop = Mathf.Min(iconDrop, Mathf.Max(0f, originalIconY + tab.icon.sizeDelta.y * .5f - 1f));
-                tab.icon.anchoredPosition = new Vector2(0f, originalIconY - iconDrop);
+                var iconBounce=iconSprings[i].Position;
+                tab.icon.anchoredPosition = new Vector2(0f, originalIconY - iconDrop+6f*iconBounce);
+                tab.icon.localScale=Vector3.Scale(iconRestScales[i],new Vector3(1f+.45f*iconBounce,1f+.6f*iconBounce,1f));
                 var captionDrop = Mathf.Min(16f, visualBottom);
-                navigationCaptions[i].anchoredPosition = captionPositions[i] + Vector2.up * (visualBottom - touchBottom - captionDrop);
-                navigationCaptions[i].localScale = Vector3.Scale(captionScales[i], new Vector3(contentScale, contentScale, 1f));
+                var captionBounce=captionSprings[i].Position;
+                navigationCaptions[i].anchoredPosition = captionPositions[i] + Vector2.up * (visualBottom - touchBottom - captionDrop+3f*captionBounce);
+                var captionScale=contentScale*(1f+.8f*captionBounce);
+                navigationCaptions[i].localScale = Vector3.Scale(captionScales[i], new Vector3(captionScale, captionScale, 1f));
                 tab.caption.alpha = Mathf.SmoothStep(0f, 1f, value);
                 left += tabWidth;
             }

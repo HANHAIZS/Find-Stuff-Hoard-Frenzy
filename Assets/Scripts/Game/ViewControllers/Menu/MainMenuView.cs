@@ -73,9 +73,10 @@ namespace ClutterHunt
                 navigationCaptions[i] = (RectTransform)tabs[i].caption.transform;
                 captionPositions[i] = navigationCaptions[i].anchoredPosition;
                 captionScales[i] = navigationCaptions[i].localScale;
+                iconRestScales[i] = tabs[i].icon.localScale;
                 UiButtonSound.Bind(tabs[i].button);
                 var tab = (MenuTab)i;
-                tabs[i].button.onClick.AddListener(() => this.SendCommand(new SelectMenuTabCommand(tab)));
+                tabs[i].button.onClick.AddListener(() => OnNavigationClicked(tab));
             }
             homePlayNavigationGap = ((RectTransform)playButton.transform).anchoredPosition.y - selectedHeight;
             playButton.onClick.AddListener(() => TryEnterLevel());
@@ -109,7 +110,9 @@ namespace ClutterHunt
         }
         private void OnSelected(MenuTab tab)
         {
+            var changed=selected!=(int)tab;
             selected = (int)tab;
+            if(initialized&&changed)KickNavigationBounce(selected);
             animating = true;
             RenderPage();
         }
@@ -170,6 +173,7 @@ namespace ClutterHunt
         {
             if (paused && initialized)
             {
+                ResetNavigationBounce();
                 this.SendCommand(new PersistProgressCommand());
                 this.SendCommand(new PersistWalletCommand());
                 this.SendCommand(new PersistSettingsCommand());
