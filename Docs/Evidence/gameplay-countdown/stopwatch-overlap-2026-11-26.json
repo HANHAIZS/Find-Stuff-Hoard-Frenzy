@@ -1,0 +1,27 @@
+{
+  "clockSize": [
+    49,
+    54
+  ],
+  "clockPosition": [
+    -78,
+    0
+  ],
+  "panelCenterY": 0,
+  "userApproved": true,
+  "nativeHeaderTest": {
+    "job": "fb35a0ea2f434713bff7f7e30101d205",
+    "passed": 1,
+    "failed": 0
+  },
+  "precedingCountdownAndHeader": {
+    "job": "48234cd17c794313bb8b877de6aa91af",
+    "passed": 2,
+    "failed": 0
+  },
+  "captures": [
+    "AppleiPhone11-StopwatchOverlap.jpg",
+    "AppleiPhone14Pro-StopwatchOverlap.jpg",
+    "AppleiPhone14ProMax-StopwatchOverlapLevel03.jpg"
+  ]
+}

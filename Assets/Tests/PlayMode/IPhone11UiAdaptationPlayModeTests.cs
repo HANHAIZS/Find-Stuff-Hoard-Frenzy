@@ -201,14 +201,26 @@ public sealed class IPhone11UiAdaptationPlayModeTests
         Assert.That(timer.rect.size,Is.EqualTo(new Vector2(250,35)));
         Assert.That(timer.GetComponentsInChildren<Graphic>(true).All(g=>!g.raycastTarget),Is.True);
         Assert.That(timer.Find("Time").GetComponent<Text>().font.name,Is.EqualTo("MikadoBlack"));
+        var watch=(RectTransform)timer.Find("Stopwatch");
+        var watchBounds=ScreenBounds(watch);
+        Assert.That(watch.rect.size,Is.EqualTo(new Vector2(49,54)));
+        Assert.That(watch.anchoredPosition.y,Is.EqualTo(((RectTransform)timer.Find("Timer Panel")).anchoredPosition.y),"Clock and panel share a vertical center");
+        Assert.That(watchBounds.Overlaps(ScreenBounds((RectTransform)timer.Find("Timer Panel"))),Is.True,"Clock overlaps panel left edge");
+        Assert.That(watchBounds.xMin,Is.GreaterThanOrEqualTo(safe.xMin));
+        Assert.That(watchBounds.yMax,Is.LessThanOrEqualTo(UnityEngine.Device.Screen.height));
+        // All supported portrait iPhones have a central top cutout; reserve an even wider70percent exclusion.
+        var notchExclusion=new Rect(safe.xMin+safe.width*.15f,safe.yMax,safe.width*.7f,UnityEngine.Device.Screen.height-safe.yMax);
+        Assert.That(watchBounds.Overlaps(notchExclusion),Is.False,label+" clock avoids notch");
         var timerText=timer.Find("Time").GetComponent<Text>();
         Assert.That(timerText.fontSize,Is.EqualTo(42));
-        var inkMin=float.PositiveInfinity;var inkMax=float.NegativeInfinity;
+        var inkMin=float.PositiveInfinity;var inkMax=float.NegativeInfinity;var inkLeft=float.PositiveInfinity;
         foreach(var vertex in timerText.cachedTextGenerator.verts)
         {
             var screen=RectTransformUtility.WorldToScreenPoint(null,timerText.rectTransform.TransformPoint(vertex.position/timerText.pixelsPerUnit));
             inkMin=Mathf.Min(inkMin,screen.y);inkMax=Mathf.Max(inkMax,screen.y);
+            if(vertex.color.a>0)inkLeft=Mathf.Min(inkLeft,screen.x);
         }
+        Assert.That(watchBounds.xMax,Is.LessThan(inkLeft),label+" clock avoids digits");
         Assert.That(inkMax,Is.LessThanOrEqualTo(safe.yMax+.5f),label+" numeral ink avoids notch");
         for(var i=1;i<=3;i++)
         {
@@ -217,6 +229,9 @@ public sealed class IPhone11UiAdaptationPlayModeTests
             Assert.That(box.rect.size,Is.EqualTo(new Vector2(200,138)),"Preserve basket size");
             Assert.That(bounds.yMin,Is.GreaterThan(boxBounds.yMax),label+" header/basket overlap");
             Assert.That(inkMin,Is.GreaterThan(boxBounds.yMax),label+" numeral ink avoids basket");
+            // The circular clock may extend beside the basket's transparent upper-left corner.
+            if(watchBounds.Overlaps(boxBounds))
+                Assert.That(watchBounds.xMax,Is.LessThan(boxBounds.xMin+50f*scale),label+" clock stays beside the basket corner");
             var badge=(RectTransform)box.Find("Count Badge");
             var point=RectTransformUtility.WorldToScreenPoint(null,badge.TransformPoint(new Vector2(0,badge.rect.yMin)))-Vector2.up*12f*scale;
             Assert.That((bool)typeof(FirstLevelView).GetMethod("CanUseBoard",Flags).Invoke(view,new object[]{point,null}),Is.True,label+" space beneath raised basket stays tappable");
