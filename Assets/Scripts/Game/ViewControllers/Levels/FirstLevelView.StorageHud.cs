@@ -60,7 +60,8 @@ namespace ClutterHunt
                 var control=button.gameObject.AddComponent<Button>();control.targetGraphic=button;UiMotion.BindButton(control);control.navigation=new Navigation{mode=Navigation.Mode.None};
                 if (toolsLocked) control.transition = Selectable.Transition.None;
                 control.interactable = !toolsLocked;
-                var icon=Picture("Icon",button.transform,toolsLocked && toolLock != null ? toolLock : art["Tool"+i],Vector2.zero,new Vector2(80,84) * (120f / 112f),Color.white);icon.preserveAspect=true;
+                var iconPosition = toolsLocked && toolLock != null ? new Vector2(4f, 0f) : Vector2.zero;
+                var icon=Picture("Icon",button.transform,toolsLocked && toolLock != null ? toolLock : art["Tool"+i],iconPosition,new Vector2(80,84) * (120f / 112f),Color.white);icon.preserveAspect=true;
             }
             var lowestTop=float.PositiveInfinity;
             var highestBottom=float.NegativeInfinity;

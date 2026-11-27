@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-27",
+  "change": "Locked inner Icons shift right4design units, vertical offset0; original image dimensions and button geometry retained",
+  "scope": "Four tool buttons in levels01\u201307 only",
+  "artReadback": {
+    "canvas": [
+      171,
+      207
+    ],
+    "visibleAlphaX": [
+      11,
+      152
+    ],
+    "visibleCenterX": 81.5,
+    "canvasCenterX": 85.5
+  },
+  "playMode": {
+    "job": "79770f43ab6b4193b835ffd0399ce819",
+    "passed": 2,
+    "failed": 0,
+    "coverage": "All7levels locked-state/settings/replay regression and720/1080captures for levels1/3/7"
+  },
+  "visualReview": "Native Level7 capture reviewed: lock optically centered in blue circular base",
+  "consoleErrors": 0,
+  "foundationValidator": "Passed with existing MenuNavigationSystem ownership warning",
+  "nativeAssetChanges": false,
+  "physicalDevices": "Not tested"
+}
