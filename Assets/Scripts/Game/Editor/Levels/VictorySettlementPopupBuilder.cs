@@ -158,7 +158,7 @@ namespace ClutterHunt.Editor
                 var button = Picture("Continue",settlement,"Assets/Sprites/UI/MainMenu/Shop/PurchasePopup/ContinueButton.png",new Vector2(250,112),new Vector2(0,-199));
                 var caption = Rect("Caption",button.transform,new Vector2(230,85),new Vector2(0,1)).gameObject.AddComponent<Text>();
                 caption.font = time.font; caption.text = "Continue"; caption.fontSize = 47; caption.color = Color.white; caption.alignment = TextAnchor.MiddleCenter; caption.raycastTarget = false;
-                var outline = caption.gameObject.AddComponent<Outline>(); outline.effectColor = new Color32(0,88,9,255); outline.effectDistance = new Vector2(2,-2);
+                PopupPurchasePriceStyling.Apply(caption);
                 var binding = new SerializedObject(view);
                 binding.FindProperty("content").objectReferenceValue = content;
                 binding.FindProperty("backdrop").objectReferenceValue = dim.rectTransform;

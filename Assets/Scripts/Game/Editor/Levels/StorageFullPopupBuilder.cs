@@ -34,7 +34,7 @@ namespace ClutterHunt.Editor
                 Label("Message",inset.transform,"Clear 3 items to\nkeep playing",40,new Vector2(490,104),new Vector2(0,-127),new Color32(157,88,25,255));
                 var clear=Picture("Clear",content.transform,"Assets/Sprites/UI/MainMenu/Shop/PurchasePopup/ContinueButton.png",new Vector2(370,167),new Vector2(0,-282));
                 Picture("Coin",clear.transform,"Assets/Sprites/UI/MainMenu/Wallet/Coins.png",new Vector2(103,103),new Vector2(-103,1));
-                Label("Price",clear.transform,"900",78,new Vector2(209,111),new Vector2(38,3),Color.white,new Color32(0,101,0,255));
+                PopupPurchasePriceStyling.Apply(Label("Price",clear.transform,"900",78,new Vector2(209,111),new Vector2(38,3),Color.white,new Color32(0,101,0,255)));
                 var close=Picture("Close",content.transform,common+"Close.png",new Vector2(100,103),new Vector2(288,340));
                 var view=root.gameObject.AddComponent<StorageFullFailurePopupView>();var so=new SerializedObject(view);
                 so.FindProperty("content").objectReferenceValue=content.rectTransform;so.FindProperty("backdrop").objectReferenceValue=dim.rectTransform;

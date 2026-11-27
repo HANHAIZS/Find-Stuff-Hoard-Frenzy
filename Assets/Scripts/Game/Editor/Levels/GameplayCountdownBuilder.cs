@@ -80,7 +80,7 @@ namespace ClutterHunt.Editor
                 Label("Message",inset.transform,"Get 10 minutes to\nkeep playing!",40,new Vector2(490,104),new Vector2(0,-112),new Color32(157,88,25,255));
                 var buy=Picture("Buy",content.transform,"Assets/Sprites/UI/MainMenu/Shop/PurchasePopup/ContinueButton.png",new Vector2(370,167),new Vector2(0,-282));
                 Picture("Coin",buy.transform,"Assets/Sprites/UI/MainMenu/Wallet/Coins.png",new Vector2(103,103),new Vector2(-103,1));
-                Label("Price",buy.transform,"900",78,new Vector2(209,111),new Vector2(38,3),Color.white,new Color32(0,101,0,255));
+                PopupPurchasePriceStyling.Apply(Label("Price",buy.transform,"900",78,new Vector2(209,111),new Vector2(38,3),Color.white,new Color32(0,101,0,255)));
                 var close=Picture("Close",content.transform,"Assets/Sprites/UI/MainMenu/Settings/Close.png",new Vector2(100,103),new Vector2(288,340));
                 var view=root.gameObject.AddComponent<TimeExpiredPopupView>();var data=new SerializedObject(view);
                 data.FindProperty("content").objectReferenceValue=content.rectTransform;data.FindProperty("backdrop").objectReferenceValue=dim.rectTransform;

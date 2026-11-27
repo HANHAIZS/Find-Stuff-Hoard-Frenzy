@@ -89,7 +89,7 @@ namespace ClutterHunt.Editor
                 var buy=Picture("Buy",content.transform,AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Shop/PurchasePopup/ContinueButton.png"),new Vector2(460,207),new Vector2(0,-265));
                 Label("Caption",buy.transform,"Refill",58,new Vector2(178,100),new Vector2(-117,3),Color.white,new Color32(0,101,0,255));
                 Picture("Coin",buy.transform,AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Sprites/UI/MainMenu/Wallet/Coins.png"),new Vector2(66,72),new Vector2(5,1));
-                Label("Price",buy.transform,"900",62,new Vector2(142,100),new Vector2(113,3),Color.white,new Color32(0,101,0,255));
+                PopupPurchasePriceStyling.Apply(Label("Price",buy.transform,"900",62,new Vector2(142,100),new Vector2(113,3),Color.white,new Color32(0,101,0,255)));
                 var close=Picture("Close",content.transform,Shared("Close"),new Vector2(100,103),new Vector2(288,340));
                 var binding=new SerializedObject(view);binding.FindProperty("content").objectReferenceValue=content.rectTransform;
                 binding.FindProperty("backdrop").objectReferenceValue=dim.rectTransform;binding.FindProperty("close").objectReferenceValue=Button(close);

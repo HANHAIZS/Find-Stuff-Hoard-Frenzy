@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-27",
+  "targets": [
+    "EnergyShortagePopup/PopupContent/Buy/Price",
+    "OutOfTimePopup/PopupContent/Buy/Price",
+    "StorageFullFailurePopup/PopupContent/Clear/Price",
+    "VictorySettlementPopup/PopupContent/Settlement/Continue/Caption"
+  ],
+  "style": {
+    "font": "MikadoBlack",
+    "fill": "#FFFEF2",
+    "stroke": "#0F5305",
+    "radiusRelativeToFontSize": 0.043,
+    "offsetRelativeToFontSize": [
+      0.007,
+      -0.01
+    ],
+    "effectsPerTarget": 1,
+    "legacyOutlineOrShadow": 0
+  },
+  "protectedNativeReadback": {
+    "allRectTransformsUnchanged": true,
+    "allImagesUnchanged": true,
+    "allButtonPropertiesAndPersistentEventCountsUnchanged": true,
+    "ShopAndMapStrokeOffset": [
+      0,
+      0
+    ],
+    "fontSizes": [
+      62,
+      78,
+      78,
+      47
+    ]
+  },
+  "tests": [
+    {
+      "job": "2f72b024b72a40a19e868847fd4c9398",
+      "passed": 1,
+      "failed": 0,
+      "purpose": "Native iPhone13 four-popup captures, text/font/effect count and clipping clearance"
+    },
+    {
+      "job": "577448761a244d12bbf0354e25a0549e",
+      "passed": 4,
+      "failed": 0,
+      "purpose": "900-coin timeout extension, full energy refill, clear storage and Continue reward/navigation"
+    }
+  ],
+  "consoleErrors": 0,
+  "validator": "Passed with pre-existing MenuNavigationSystem ownership warning",
+  "limitations": [
+    "Physical-device visual check not run"
+  ],
+  "temporaryVisualFixture": "Archived outside Assets in workspace Implementation/PopupPrice/VisualChecks.cs.txt and removed after capture"
+}

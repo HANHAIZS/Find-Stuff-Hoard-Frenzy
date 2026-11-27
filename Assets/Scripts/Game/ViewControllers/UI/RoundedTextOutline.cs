@@ -11,6 +11,7 @@ namespace ClutterHunt
         private const int Samples = 24;
         protected abstract float StrokeRadius { get; }
         protected abstract Color32 StrokeColor { get; }
+        protected virtual Vector2 StrokeOffset => Vector2.zero;
         private static readonly Vector2[] Offsets = BuildOffsets();
         private readonly List<UIVertex> original = new List<UIVertex>(32);
         private readonly List<UIVertex> outlined = new List<UIVertex>(800);
@@ -39,7 +40,7 @@ namespace ClutterHunt
             var radius = StrokeRadius;
             foreach (var direction in Offsets)
             {
-                var offset = direction * radius;
+                var offset = direction * radius + StrokeOffset;
                 for (var i = 0; i < original.Count; i++)
                 {
                     var vertex = original[i];
