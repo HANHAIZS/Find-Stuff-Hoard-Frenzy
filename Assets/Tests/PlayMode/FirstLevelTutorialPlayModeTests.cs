@@ -55,7 +55,7 @@ public sealed class FirstLevelTutorialPlayModeTests
         var sourcePoint=ScreenPoint(images[first].rectTransform);Assert.That(mask.Raycast(sourcePoint,null),Is.False);
         Assert.That(mask.Raycast(Vector2.one*2,null),Is.True,"The mask must cover the physical screen edges.");
         var levelSystem=ClutterHuntApp.Interface.GetSystem<LevelSystem>();
-        var wrong=Enumerable.Range(0,images.Length).First(i=>Model.Definition.shapes[Model.Definition.placements[i].shape].category==59 && levelSystem.CanCollectItemAt(i,images[i].rectTransform.localPosition));
+        var wrong=Enumerable.Range(0,images.Length).First(i=>Model.Definition.shapes[Model.Definition.placements[i].shape].category==422 && levelSystem.CanCollectItemAt(i,images[i].rectTransform.localPosition));
         var before=Model.RemainingCount;Click(ScreenPoint(images[wrong].rectTransform));yield return null;Assert.That(Model.RemainingCount,Is.EqualTo(before));
         var tray=Field<RectTransform>("storageTray");Click(ScreenPoint(tray));yield return null;Assert.That(Model.RemainingCount,Is.EqualTo(before));
         var targets=new HashSet<int>();Time.timeScale=0;
@@ -87,7 +87,7 @@ public sealed class FirstLevelTutorialPlayModeTests
         yield return Ready();var images=Field<Image[]>("boardItems");var first=Field<int>("tutorialTarget");
         Click(ScreenPoint(images[first].rectTransform));Assert.That(Field<bool>("busy"),Is.True);
         View.enabled=false;yield return null;Assert.That(Guide.gameObject.activeSelf,Is.False);View.enabled=true;yield return null;yield return null;
-        Assert.That(Field<int>("tutorialTarget"),Is.Not.EqualTo(first));Assert.That(Model.RemainingCount,Is.EqualTo(33));
+        Assert.That(Field<int>("tutorialTarget"),Is.Not.EqualTo(first));Assert.That(Model.RemainingCount,Is.EqualTo(23));
         // Model commands remain authoritative; an external developer action cannot leave a stale blocker.
         var board=Field<RectTransform>("board");var level=ClutterHuntApp.Interface.GetSystem<LevelSystem>();
         foreach(var item in Enumerable.Range(0,images.Length).Where(i=>Model.HasItem(i)&&Model.Definition.shapes[Model.Definition.placements[i].shape].category==236).ToArray())
@@ -110,7 +110,9 @@ public sealed class FirstLevelTutorialPlayModeTests
             group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{size});var index=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null)-1;
             try
             {
-                gameType.GetProperty("selectedSizeIndex").SetValue(window,index,null);window.Repaint();yield return Ready();yield return new WaitForSecondsRealtime(1.1f);for(var i=0;i<12;i++)yield return null;
+                gameType.GetProperty("selectedSizeIndex").SetValue(window,index,null);window.Show();window.Focus();
+                asm.GetType("UnityEditor.PlayModeView").GetMethod("SetFocus",BindingFlags.Static|BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic).Invoke(window,new object[]{true});
+                window.Repaint();yield return Ready();yield return new WaitForSecondsRealtime(1.1f);for(var i=0;i<12;i++)yield return null;
                 Assert.That(Screen.width,Is.EqualTo(viewport.x));Assert.That(Screen.height,Is.EqualTo(viewport.y));
                 var mask=Guide.Find("Mask").GetComponent<Graphic>();var source=Field<Image[]>("boardItems")[Field<int>("tutorialTarget")].rectTransform;
                 var sphere=ScreenPoint(source);Assert.That(mask.Raycast(sphere,null),Is.False);
@@ -132,8 +134,8 @@ public sealed class FirstLevelTutorialPlayModeTests
     [UnityTest]public IEnumerator RestartAndEveryEntryShowGuideButLaterLevelsNeverDo()
     {
         yield return Ready();var images=Field<Image[]>("boardItems");Click(ScreenPoint(images[Field<int>("tutorialTarget")].rectTransform));yield return Arrive();
-        Assert.That(Model.RemainingCount,Is.EqualTo(33));typeof(FirstLevelView).GetMethod("Restart",Private).Invoke(View,null);yield return null;yield return null;
-        Assert.That(Model.RemainingCount,Is.EqualTo(34));Assert.That(Guide.gameObject.activeSelf,Is.True);Assert.That(images[Field<int>("tutorialTarget")].sprite.name,Is.EqualTo("236-6"));
+        Assert.That(Model.RemainingCount,Is.EqualTo(23));typeof(FirstLevelView).GetMethod("Restart",Private).Invoke(View,null);yield return null;yield return null;
+        Assert.That(Model.RemainingCount,Is.EqualTo(24));Assert.That(Guide.gameObject.activeSelf,Is.True);Assert.That(images[Field<int>("tutorialTarget")].sprite.name,Is.EqualTo("236-6"));
         ClutterHuntApp.Interface.GetModel<ProgressModel>().CompletedThrough.Value=7;
         yield return GameplayTestSupport.LoadLevel(2,true);yield return null;Assert.That(View.transform.Find("Safe Area/Layers/Guides/First Level Tutorial"),Is.Null);
         yield return GameplayTestSupport.LoadLevel(1,true);yield return null;yield return null;Assert.That(Guide.gameObject.activeSelf,Is.True);

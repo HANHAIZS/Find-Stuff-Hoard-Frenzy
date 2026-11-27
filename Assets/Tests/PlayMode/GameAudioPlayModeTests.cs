@@ -143,7 +143,7 @@ public sealed class GameAudioPlayModeTests
         Toggle(UserSetting.Music);Assert.That(music.isPlaying,Is.False);Assert.That(App.GetModel<UserSettingsModel>().Sound.Value,Is.True);
         Assert.That(Pick(),Is.GreaterThanOrEqualTo(0));Assert.That(Source("Correct Pickup").isPlaying,Is.True);yield return Idle();
         Toggle(UserSetting.Sound);Assert.That(Source("Correct Pickup").isPlaying,Is.False);
-        Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));Assert.That(Source("Stash Pickup").isPlaying,Is.False);yield return Idle();
+        Assert.That(Pick(100,false),Is.GreaterThanOrEqualTo(0));Assert.That(Source("Stash Pickup").isPlaying,Is.False);yield return Idle();
         Toggle(UserSetting.Music);yield return null;Assert.That(music.isPlaying,Is.True);Assert.That(App.GetModel<UserSettingsModel>().Sound.Value,Is.False);
         yield return GameplayTestSupport.LoadLevel(2);Assert.That(Host.GetInstanceID(),Is.EqualTo(host));Assert.That(music.isPlaying,Is.True);
         Assert.That(UnityEngine.Object.FindObjectsOfType<AudioSource>().Count(a=>a.transform.root.name=="Game Audio"),Is.EqualTo(8));
@@ -151,35 +151,45 @@ public sealed class GameAudioPlayModeTests
     [UnityTest]public IEnumerator RealAcceptedPickupsChooseTheSuppliedCorrectAndStashClips()
     {
         yield return Load();StopEffects();
-        Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));var wrong=Source("Stash Pickup");Assert.That(wrong.clip.name,Is.EqualTo("StashPickup"));Assert.That(wrong.isPlaying,Is.True);Assert.That(Source("Correct Pickup").isPlaying,Is.False);Assert.That(Source("Basket Complete").isPlaying,Is.False);
+        Assert.That(Pick(100,false),Is.GreaterThanOrEqualTo(0));var wrong=Source("Stash Pickup");Assert.That(wrong.clip.name,Is.EqualTo("StashPickup"));Assert.That(wrong.isPlaying,Is.True);Assert.That(Source("Correct Pickup").isPlaying,Is.False);Assert.That(Source("Basket Complete").isPlaying,Is.False);
         yield return Idle();StopEffects();Assert.That(Pick(),Is.GreaterThanOrEqualTo(0));var correct=Source("Correct Pickup");Assert.That(correct.clip.name,Is.EqualTo("CorrectPickup"));Assert.That(correct.isPlaying,Is.True);Assert.That(wrong.isPlaying,Is.False);
         correct.Stop();wrong.Stop();View.OnPointerClick(new PointerEventData(EventSystem.current){position=Vector2.zero,button=PointerEventData.InputButton.Left});Assert.That(correct.isPlaying||wrong.isPlaying,Is.False,"Busy/rejected clicks cannot emit a second cue.");
         yield return Idle();
     }
+    private sealed class AudioFixtureProvider:ILevelPresentationProvider
+    {
+        private readonly PreparedLevel content;public AudioFixtureProvider(PreparedLevel value){content=value;}
+        public bool Contains(int level)=>level==1;
+        public ILevelPreparation Prepare(int level)=>new AudioFixturePreparation(content);
+        public ILevelResourceOperation CollectUnused()=>null;
+        private sealed class AudioFixturePreparation:ILevelPreparation
+        {
+            public AudioFixturePreparation(PreparedLevel value){Content=value;}
+            public PreparedLevel Content{get;private set;}public string Error=>null;public bool IsDone=>true;public float Progress=>1;
+            public event Action Completed{add{}remove{}}public void Dispose(){Content=null;}
+        }
+    }
     [UnityTest]public IEnumerator CompletingPrimaryAndAutomaticStashArrivalsEachPlayTheBoxCue()
     {
+        // The production first level has only one uncovered snack at entry. A two-snack
+        // in-memory order isolates automatic *completion* audio without changing production content.
+        var presentation=Resources.Load<LevelPresentation>("Levels/Presentations/Level01");var definition=presentation.Validate(1);
+        definition.placements=definition.placements.Where(p=>definition.shapes[p.shape].category!=100||
+            definition.shapes[p.shape].sprite=="100-1"||definition.shapes[p.shape].sprite=="100-6").ToArray();
+        definition.orders.Single(order=>order.category==100).target=2;
+        ClutterHuntApp.OnRegisterPatch=a=>{a.RegisterUtility<ISaveStore>(new MemorySaveStore());a.RegisterUtility<ILevelPresentationProvider>(new AudioFixtureProvider(new PreparedLevel(presentation,definition)));};
         yield return Load();var full=Source("Basket Complete");Assert.That(full.clip.name,Is.EqualTo("BasketComplete"));
-        var cans=Model.Definition.orders.Single(order=>order.category==5).target;
-        var clearedBalls=0;var clearHat=true;
-        for(var attempt=0;Model.Stash.Count<cans&&attempt<30;attempt++)
+        var red=Enumerable.Range(0,Model.Definition.placements.Length).Single(i=>Model.Definition.shapes[Model.Definition.placements[i].shape].sprite=="236-4");
+        Assert.That(Pick(236,true,red),Is.EqualTo(red));yield return Idle();
+        for(var attempt=0;Model.Stash.Count<2&&attempt<10;attempt++)
         {
-            var item=Pick(5,false);
-            if(item<0)
-            {
-                if(clearedBalls<3)
-                {
-                    var sprite=new[]{"236-1","236-5","236-6"}[clearedBalls];
-                    var ball=Enumerable.Range(0,Model.Definition.placements.Length).First(i=>Model.Definition.shapes[Model.Definition.placements[i].shape].sprite==sprite);
-                    item=Pick(236,true,ball);if(item>=0)clearedBalls++;
-                }
-                else{item=Pick(clearHat?11:59,true);clearHat=!clearHat;}
-            }
-            Assert.That(item,Is.GreaterThanOrEqualTo(0),"Expose waiting cans through real active-category pickups.");yield return Idle();
+            var item=Pick(100,false);if(item<0)item=Pick(422,true);
+            Assert.That(item,Is.GreaterThanOrEqualTo(0));yield return Idle();
             Assert.That(Model.Status,Is.EqualTo(LevelStatus.Playing));
         }
-        Assert.That(Model.Stash.Count,Is.EqualTo(cans));Assert.That(full.isPlaying,Is.False,"Filling temporary storage is not a completed receiving box.");
+        Assert.That(Model.Stash.Count,Is.EqualTo(2));Assert.That(full.isPlaying,Is.False,"Filling temporary storage is not a completed receiving box.");
         var transferred=false;
-        for(var attempt=0;attempt<34&&!transferred;attempt++)
+        for(var attempt=0;attempt<Model.Definition.placements.Length&&!transferred;attempt++)
         {
             full.Stop();var before=Model.Stash.Count;Assert.That(Pick(),Is.GreaterThanOrEqualTo(0));Assert.That(full.isPlaying,Is.False,"Box cue must wait for arrival.");
             transferred=before>Model.Stash.Count;
@@ -188,7 +198,7 @@ public sealed class GameAudioPlayModeTests
                 var deadline=Time.realtimeSinceStartup+4;while(!full.isPlaying&&Time.realtimeSinceStartup<deadline)yield return null;
                 Assert.That(full.isPlaying,Is.True,"Primary completing arrival needs a cue.");full.Stop();
                 while(!full.isPlaying&&(bool)typeof(FirstLevelView).GetField("busy",Private).GetValue(View)&&Time.realtimeSinceStartup<deadline)yield return null;
-                Assert.That(full.isPlaying,Is.True,"The final automatic can completing the replacement order needs its own cue.");
+                Assert.That(full.isPlaying,Is.True,"The final automatic snack completing the replacement order needs its own cue.");
             }
             yield return Idle();
         }
@@ -219,7 +229,7 @@ public sealed class GameAudioPlayModeTests
     }
     [UnityTest]public IEnumerator ApplicationPauseAndDisableResumeMusicWithoutStaleEffects()
     {
-        yield return Load();Assert.That(Pick(5,false),Is.GreaterThanOrEqualTo(0));var wrong=Source("Stash Pickup");Assert.That(wrong.isPlaying,Is.True);
+        yield return Load();Assert.That(Pick(100,false),Is.GreaterThanOrEqualTo(0));var wrong=Source("Stash Pickup");Assert.That(wrong.isPlaying,Is.True);
         Host.SendMessage("OnApplicationPause",true);Assert.That(Source("Music").isPlaying||wrong.isPlaying,Is.False);
         Host.SendMessage("OnApplicationPause",false);yield return null;Assert.That(Source("Music").isPlaying,Is.True);Assert.That(wrong.isPlaying,Is.False);
         var component=Host.GetComponents<MonoBehaviour>().Single();component.enabled=false;Assert.That(Source("Music").isPlaying,Is.False);component.enabled=true;yield return null;Assert.That(Source("Music").isPlaying,Is.True);

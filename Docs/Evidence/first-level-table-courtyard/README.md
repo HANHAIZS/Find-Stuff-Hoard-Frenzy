@@ -1,0 +1,9 @@
+# First-level table courtyard replacement
+
+Approved24-item native preview promoted into production on2026-11-27. Existing Courtyard.png path/GUID and Resources Level01 presentation retained. Full approved transforms read back from authenticated production data in production-transforms.csv (index,sprite,category,contactX,contactY,width,angle). Maximum deviation <0.001 background pixel/degree; background PNG bytes exactly match approved source. Native iPhone13 play-area mean absolute RGB difference from preview:0.0089 on0–255, excluding random basket colors/header. Twenty objects fit the tabletop, two fit the chair and two balls stay on paving; laptop validates its lower40% keyboard/base contact footprint. Four original balls remain uncovered.
+
+18/18EditMode and20/20PlayMode pass: full real-pointer solve, stash-return flights/cancellation, shadow lifecycle, victory/Continue/restart, four-ball guide and input gates, native portrait mask checks, shared level loading and sound rules. Initial red content test saw old34items before rebuilding; new24content then passed. Old audio fixture assumed6cans; the updated isolated memory order exercises2automatic snack arrivals completing a receiving basket. Production retains5Snacks.
+
+Native screenshots: [iPhone11](AppleiPhone11-ProductionTable24.jpg), [iPhone12](AppleiPhone12-ProductionTable24.jpg), [iPhone13](AppleiPhone13-ProductionTable24.jpg), [iPhone14Pro](AppleiPhone14Pro-ProductionTable24.jpg), [four-ball guide](AppleiPhone13-ProductionTableTutorial.jpg). All24transformed alpha outlines are clear of order badges, stash tray and physical screen edges on these four profiles.
+
+1166protected asset hashes unchanged, including later levels/scenes and original source Sprites. Foundation validator passes with its pre-existing MenuNavigationSystem ownership warning; Console has0errors. Unity is stopped. Physical-device/performance review remains unverified. See verification.json for exact test jobs.

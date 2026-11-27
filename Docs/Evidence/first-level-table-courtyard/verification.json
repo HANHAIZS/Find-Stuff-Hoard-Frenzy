@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-27",
+  "production": {
+    "level": 1,
+    "background": "Assets/Sprites/Level01/Courtyard.png",
+    "size": [
+      965,
+      1630
+    ],
+    "placements": 24,
+    "orders": {
+      "Books": 5,
+      "Clothes": 5,
+      "Balls": 4,
+      "Electronics": 5,
+      "Snacks": 5
+    },
+    "supports": {
+      "table": 20,
+      "chair": 2,
+      "floor": 2
+    },
+    "approvedPreview": "Previews/Level01Table/Spread/Unity-iPhone13-preview.jpg",
+    "maximumTransformDifference": 6.099999995967664e-05,
+    "playAreaMeanRgbDifference255": 0.0089,
+    "backgroundBytesMatchApproved": true
+  },
+  "tests": [
+    {
+      "mode": "EditMode",
+      "job": "2d6eadbb5b20424cb373c9500de4f2c9",
+      "passed": 18,
+      "failed": 0,
+      "classes": [
+        "FirstLevelTests",
+        "LevelPresentationTests"
+      ]
+    },
+    {
+      "mode": "PlayMode",
+      "job": "fec8ca62906246d5921e8dcbf69a5b68",
+      "passed": 11,
+      "failed": 0,
+      "classes": [
+        "CourtyardFirstLevelPlayModeTests",
+        "FirstLevelTutorialPlayModeTests",
+        "SharedGameplayPlayModeTests.SharedScenePreparesCorrectFirstAndHorizontalLevelContent"
+      ]
+    },
+    {
+      "mode": "PlayMode",
+      "job": "11ea27088982484e85a789d4e42c0a7f",
+      "passed": 9,
+      "failed": 0,
+      "classes": [
+        "CourtyardTableLayoutPlayModeTests",
+        "GameAudioPlayModeTests"
+      ]
+    }
+  ],
+  "redCheck": {
+    "job": "9d9be4f8aed54cbb8ec968a90b6065de",
+    "expected": "Production data still34; assertion expected24 failed before rebuild"
+  },
+  "protectedAssets": {
+    "count": 1166,
+    "changed": [],
+    "includes": "Scenes, all shared Sprites, Level02\u201307 data/presentations, original background meta/GUID"
+  },
+  "compileErrors": 0,
+  "validator": "Passed; existing MenuNavigationSystem ownership advisory only",
+  "nativeProfiles": [
+    "iPhone11",
+    "iPhone12",
+    "iPhone13",
+    "iPhone14Pro"
+  ],
+  "review": "Focused diff/asset reference self-review; no runtime rule or scene changes. Audio test uses isolated two-snack memory order to exercise automatic completion cue.",
+  "limitations": [
+    "Physical-device visual/performance checks not run"
+  ],
+  "editorStopped": true
+}

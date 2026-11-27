@@ -4,7 +4,7 @@ title: Layered34-item courtyard first level
 status: Verified
 owner: Project
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-11-27
 ---
 
 # Layered34-item courtyard first level
@@ -78,3 +78,22 @@ Each prop belongs to exactly one support surface: bench seat, tabletop ellipse, 
 Move the bench yellow cushion right on the existing seat, and gather the three outlying ground hats toward the central pile. Keep all Sprite sizes/angles, the other placements,34items, existing shadow following, and four-ball guide unchanged. Hats retain their full floor footprint without straddling a lower prop; update the authoring recipe and rebuild the authenticated Level01 data through Unity. Verify physical support, layering, ball access and the actual solve flow.
 
 Final anchor changes in910×1728art coordinates (lower opaque contact, top-left origin): bench yellow cushion(210,787)→(250,775), upper white hat(625,1000)→(565,1000), ground straw hat(210,1160)→(285,1300), lower white hat(345,1390)→(395,1380). The cushion follows the seat plane after shifting right; all sizes/angles remain unchanged. Only the recipe and authenticated Level01.bytes change; no scene, presentation, Sprite or runtime script changes. Native support/hat-footprint/layering tests passed3/3 (job1b83d82419834c7ea6071ddfe015a2c0); actual34-item stash/win/replay/Continue PlayMode flow passed1/1 (job2fd447c9ac534d78ae1e6ada98dd3ff4). Foundation validation passed with its existing MenuNavigationSystem ownership warning. No added runtime work; physical device visual review remains with the user.
+
+
+## Approved table composition replacement — 2026-11-27
+
+This revision supersedes the historical 34-item bench/chest recipe above. Install the approved native Unity preview from `Previews/Level01Table/Spread/Unity-iPhone13-preview.jpg`: 965×1630 table-focused background, same existing Courtyard.png path and GUID, exactly 24 independently collectable items. Books5 / Clothes5 / Balls4 open first; Electronics5 / Snacks5 follow. Preserve the four original ball artworks, teal-first four-ball tutorial, sizes and fitted contact coordinates from preview-layout.txt, including the final modest left/right spread. Twenty props belong to the table, two to the chair seat, two balls to the floor; no prop straddles support surfaces. For the upright laptop only the keyboard/base contact footprint lies on the tabletop. Reuse existing finished Sprite references and alpha outlines; no runtime generator, new scene, placement tool or new loading path.
+
+Authoring owner remains LevelOneCourtyardBuilder. Only first-level authenticated content, its LevelPresentation Sprite bindings, the existing background PNG, focused content tests and this spec change. Shared Gameplay hierarchy, HUD, countdown, tray, zoom, contact shadows, save/economy, levels2–7 and shared source Sprite files stay protected. Background/presentation are loaded through existing ResourcesLevelPresentationProvider with existing lifetime. No state/schema/SDK/network changes. Authoring rejects missing Sprites or inconsistent order counts. Fewer rendered collectible/shadow pairs (24 versus34); no new per-frame work.
+
+Acceptance and verification for replacement:
+- [x] Production PNG and all24 authored transforms match the approved native preview.
+- [x] All table/chair outlines (laptop base exception) have real support, four balls are uncovered, real layered coverage exists.
+- [x] Four-ball guide, full real-pointer solve, stash flights, victory/Continue and restart pass with new categories/counts.
+- [x] Native iPhone11–14 captures and actual alpha bounds avoid screen cropping, order badges and stash tray.
+- [x] Protected assets unchanged, Unity compiles, Foundation validator passes, scoped Git commit preserves unrelated staged work.
+
+Physical-device visual/performance review remains unverified. Native evidence will be recorded under Docs/Evidence/first-level-table-courtyard.
+
+
+Replacement verified: 18/18EditMode and20/20PlayMode pass. Exact authored transforms match the approved preview within0.001, native play-area RGB difference0.0089/255. [Production screenshots and evidence](../Evidence/first-level-table-courtyard/README.md). Protected1166assets unchanged; no new runtime script, scene or UI hierarchy changes. Foundation validator passes with existing ownership advisory; Console0errors.

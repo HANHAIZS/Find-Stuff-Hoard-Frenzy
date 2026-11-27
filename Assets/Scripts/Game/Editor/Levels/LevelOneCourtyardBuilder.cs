@@ -24,53 +24,35 @@ namespace ClutterHunt.Editor
         }
         private static Item Existing(int category, int level, string id, float u, float v, float width, float angle = 0f)
             => new Item(category, "Assets/Sprites/Level" + level.ToString("00") + "/Items/" + id + ".png", u, v, width, angle);
-        private static Item Pose(int category, string name, float u, float v, float width, float angle = 0f)
-            => new Item(category, "Assets/Sprites/Level01/CourtyardItems/" + name + ".png", u, v, width, angle);
-        // u/v anchor the lower opaque bounds. Validate the real lower contour against its support plane.
+        // Approved lower alpha-bound contacts in 965×1630 background pixels (top-left origin).
         private static Item On(int category, int level, string id, float x, float y, float width, float angle=0f)
-            => Existing(category,level,id,x/910f,y/1728f,width,angle);
-        private static Item OnPose(int category, string name, float x, float y, float width, float angle=0f)
-            => Pose(category,name,x/910f,y/1728f,width,angle);
+            => Existing(category,level,id,x/965f,y/1630f,width,angle);
         private static Item[] Recipe() => new[]
         {
-            // Bench seat only. Every opaque lower edge stays above its front lip.
-            On(200,6,"200-9",250,715,135,-8),
-            On(200,6,"200-8",335,710,170,10),
-            new Item(200,CushionPath,250f/910f,775f/1728f,145f,12f),
-            // Floor pile. Keep silhouettes left of the chest's vertical sides.
-            On(200,6,"200-8",410,1110,240,-18),
-            new Item(200,CushionPath,500f/910f,1180f/1728f,165f,-10f),
-            On(200,6,"200-8",390,1195,225,25),
-            On(4,4,"4-6",280,775,75,-12), // bench
-            On(4,6,"4-2",360,1160,100,20),
-            On(4,4,"4-3",470,1300,98,-16),
-            On(4,4,"4-4",430,1040,85,20),
-            On(4,3,"4-7",370,1240,92,-18),
-            On(11,4,"11-2",280,755,125,-5), // bench
-            On(11,4,"11-3",390,710,105,10), // bench
-            // Actual ellipse of the tabletop, clear of its hanging cloth.
-            On(4,4,"4-3",810,553,64,-13),
-            OnPose(5,"RedCanLying",730,557,90,-8),
-            On(5,3,"5-5",800,540,48,2),
-            On(59,6,"59-11",650,548,56,3),
-            OnPose(5,"BlueCanLying",285,930,100,10),
-            OnPose(5,"RedCanLying",455,1240,105,25),
-            OnPose(5,"GreenCanLying",335,1245,105,-25),
-            OnPose(5,"BrownCanLying",725,1105,105,18), // chest lid only
-            On(11,2,"11-4",565,1000,130,7),
-            On(11,4,"11-2",285,1300,100,-10),
-            On(11,4,"11-1",490,1290,150,-10),
-            On(11,4,"11-5",395,1380,125,-6),
-            On(59,6,"59-14",415,970,95,12),
-            On(59,6,"59-11",350,1080,65,-8),
-            On(59,6,"59-11",425,1270,70,-5),
-            OnPose(59,"WhiteCupLying",400,1210,95,-22),
-            On(59,6,"59-10",530,1380,65,5),
-            // Balls: three on paving and one on the chest; all remain on top for the guide.
-            On(236,7,"236-1",215,1020,110,-5),
-            On(236,7,"236-4",235,1390,85,13),
-            On(236,7,"236-5",795,1125,95,-9),
-            On(236,7,"236-6",615,1395,90,-12)
+            On(103,3,"24-4",384,953,310,8), // table
+            On(103,1,"103-2",456,845,275,-22), // table
+            On(103,1,"103-6",630,803,265,16), // table
+            On(103,3,"24-1",348,899,250,-10), // table
+            On(103,1,"103-3",575,1188,160,0), // chair
+            On(100,1,"100-1",210,917,145,-10), // table
+            On(100,1,"100-2",702,761,140,10), // table
+            On(100,1,"100-3",498,821,145,-12), // table
+            On(100,4,"4-3",576,611,140,8), // table
+            On(100,1,"100-6",641,1116,105,8), // chair
+            On(102,1,"102-1",660,743,320,-6), // table
+            On(102,1,"102-2",708,773,185,8), // table
+            On(102,1,"102-3",546,683,110,-12), // table
+            On(102,1,"102-5",318,1001,165,-5), // table
+            On(102,1,"102-6",588,845,210,-10), // table
+            On(422,1,"422-3",402,863,270,8), // table
+            On(422,1,"422-4",312,953,250,-8), // table
+            On(422,1,"422-5",708,791,200,4), // table
+            On(422,1,"422-2",264,899,220,-15), // table
+            On(422,3,"17-1",366,1031,210,-5), // table
+            On(236,7,"236-4",300,779,110,13), // table
+            On(236,7,"236-5",738,725,125,-9), // table
+            On(236,7,"236-1",380,1270,140,-5), // floor
+            On(236,7,"236-6",385,1410,115,-12), // floor
         };
 
         [MenuItem("Clutter Hunt/Build Courtyard First Level")]
@@ -80,7 +62,6 @@ namespace ClutterHunt.Editor
             if (Enumerable.Range(0,UnityEngine.SceneManagement.SceneManager.sceneCount).Any(i=>UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty))
                 throw new InvalidOperationException("Save existing scene changes before building the courtyard.");
             ImportOwnedSprite(BackgroundPath);
-            ImportOwnedSprite(CushionPath);
             var background = AssetDatabase.LoadAssetAtPath<Sprite>(BackgroundPath);
             var items = Recipe();
             foreach (var path in items.Select(item => item.path).Distinct().Where(path => path.Contains("/Level01/CourtyardItems/")))
@@ -91,12 +72,11 @@ namespace ClutterHunt.Editor
             {
                 title = "Courtyard Cleanup", coverageThreshold = 0f, tapToUnlockExtras = false,
                 orders = new[] {
-                    new LevelOrder { category=59,label="Paper Cups",target=6 },
-                    new LevelOrder { category=11,label="Hats",target=6 },
+                    new LevelOrder { category=422,label="Books",target=5 },
+                    new LevelOrder { category=103,label="Clothes",target=5 },
                     new LevelOrder { category=236,label="Balls",target=4 },
-                    new LevelOrder { category=5,label="Drink Cans",target=6 },
-                    new LevelOrder { category=4,label="Snack Bags",target=6 },
-                    new LevelOrder { category=200,label="Cushions",target=6 }
+                    new LevelOrder { category=102,label="Electronics",target=5 },
+                    new LevelOrder { category=100,label="Snacks",target=5 }
                 },
                 shapes = new LevelShape[items.Length], placements = new LevelPlacement[items.Length]
             };
@@ -114,9 +94,9 @@ namespace ClutterHunt.Editor
                     generate.Invoke(null,args);
                     var outlines = (Vector2[][])args[5];
                     if (outlines == null || outlines.Length == 0 || outlines.Any(p => p.Length < 3)) throw new InvalidDataException("Invalid alpha outline: " + item.path);
-                    var pixels=texture.GetPixels32();var minX=texture.width;var maxX=-1;
-                    for(var y=0;y<texture.height;y++)for(var x=0;x<texture.width;x++)if(pixels[y*texture.width+x].a>=32){minX=Math.Min(minX,x);maxX=Math.Max(maxX,x);}
-                    var scale=item.width/(maxX-minX+1f);
+                    // Match the approved native preview's alpha-outline width, not the texture canvas.
+                    var points=outlines.SelectMany(r=>r).ToArray();
+                    var scale=item.width/(points.Max(p=>p.x)-points.Min(p=>p.x)+1f);
                     definition.shapes[i] = new LevelShape { sprite=sprite.name,category=item.category,rings=outlines.Select(p=>new LevelRing{points=p}).ToArray() };
                     var minimum=Vector2.positiveInfinity;var maximum=Vector2.negativeInfinity;
                     var rotation=Quaternion.Euler(0,0,item.angle);
@@ -135,7 +115,7 @@ namespace ClutterHunt.Editor
             }
             var bytes = Encode(definition);
             var verified = EncryptedLevelReader.Read(bytes);
-            if (verified.placements.Length != 34 || verified.orders.Length != 6 || verified.orders.Any(order=>order.target!=(order.category==236?4:6)))
+            if (verified.placements.Length != 24 || verified.orders.Length != 5 || verified.orders.Any(order=>order.target!=(order.category==236?4:5)))
                 throw new InvalidOperationException("Invalid courtyard counts.");
             if(!File.Exists(LevelPath)||JsonUtility.ToJson(EncryptedLevelReader.Read(File.ReadAllBytes(LevelPath)))!=JsonUtility.ToJson(verified))
                 File.WriteAllBytes(LevelPath,bytes);
@@ -146,7 +126,7 @@ namespace ClutterHunt.Editor
             presentation.encryptedLevel=AssetDatabase.LoadAssetAtPath<TextAsset>(LevelPath);presentation.itemSprites=sprites.Distinct().ToArray();
             presentation.Validate(1);EditorUtility.SetDirty(presentation);
             AssetDatabase.SaveAssets();
-            Debug.Log("COURTYARD_LEVEL01_BUILT items=34 categories=6 opening=Paper Cups,Hats,Balls");
+            Debug.Log("COURTYARD_LEVEL01_BUILT items=24 categories=5 opening=Books,Clothes,Balls");
         }
 
         private static void ImportOwnedSprite(string path)

@@ -16,9 +16,9 @@ namespace ClutterHunt.Tests
             Assert.That(asset, Is.Not.Null);
             var level = EncryptedLevelReader.Read(asset.bytes);
             Assert.That(level.title, Is.EqualTo("Courtyard Cleanup"));
-            Assert.That(level.placements, Has.Length.EqualTo(34));
-            Assert.That(level.shapes, Has.Length.EqualTo(34));
-            Assert.That(level.orders.Select(order => order.target), Is.EqualTo(new[] { 6, 6, 4, 6, 6, 6 }));
+            Assert.That(level.placements, Has.Length.EqualTo(24));
+            Assert.That(level.shapes, Has.Length.EqualTo(24));
+            Assert.That(level.orders.Select(order => order.target), Is.EqualTo(new[] { 5, 5, 4, 5, 5 }));
             var altered = (byte[])asset.bytes.Clone();
             altered[32] ^= 1;
             Assert.Throws<InvalidDataException>(() => EncryptedLevelReader.Read(altered));
@@ -44,49 +44,24 @@ namespace ClutterHunt.Tests
         }
 
         [Test]
-        public void CourtyardOpaqueContactPointsBelongToExactlyOnePhysicalSupportSurface()
+        public void TableAndChairPropsFitTheirWholeSupportPlanesAndFloorBallsRemainSeparate()
         {
-            var level=EncryptedLevelReader.Read(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Levels/Level01.bytes").bytes);
-            var bench=new[]{0,1,2,6,11,12};var table=new[]{13,14,15,16};var chest=new[]{20,32};
-            var seat=new[]{new Vector2(40,785),new Vector2(365,648),new Vector2(505,698),new Vector2(143,840)};
-            var lid=new[]{new Vector2(590,1080),new Vector2(754,1040),new Vector2(910,1092),new Vector2(818,1168)};
+            var presentation=AssetDatabase.LoadAssetAtPath<LevelPresentation>("Assets/Resources/Levels/Presentations/Level01.asset");
+            var level=presentation.Validate(1);
+            Assert.That(presentation.background.rect.size,Is.EqualTo(new Vector2(965,1630)));
+            var table=new[]{new Vector2(130,760),new Vector2(575,465),new Vector2(895,680),new Vector2(265,1100),new Vector2(130,990)};
+            var seat=new[]{new Vector2(465,1142),new Vector2(667,1018),new Vector2(707,1058),new Vector2(622,1220)};
             for(var item=0;item<level.placements.Length;item++)
             {
                 var p=level.placements[item];var rotation=Quaternion.Euler(0,0,p.angle);
                 var points=level.shapes[p.shape].rings.SelectMany(r=>r.points).Select(v=>p.position+(Vector2)(rotation*Vector2.Scale(v,p.scale))).ToArray();
-                var bottom=points.Min(v=>v.y);
-                foreach(var point in points.Where(v=>v.y<=bottom+2f))
-                {
-                var contact=new Vector2(point.x+455,864-point.y);
-                if(bench.Contains(item))Assert.That(Inside(seat,contact),Is.True,"Bench item crosses its supporting seat: "+item+" "+contact);
-                else if(table.Contains(item))Assert.That(Mathf.Pow((contact.x-730)/168,2)+Mathf.Pow((contact.y-545)/44,2),Is.LessThan(1f),"Table contact outside tabletop: "+item);
-                else if(chest.Contains(item))Assert.That(Inside(lid,contact),Is.True,"Chest contact outside lid: "+item);
-                else
-                {
-                    Assert.That(contact.y,Is.InRange(880f,1430f),"Floor contact: "+item);
-                    Assert.That(contact.x,Is.InRange(180f,680f),"Floor contact: "+item);
-                    Assert.That(Inside(lid,contact)||Inside(seat,contact),Is.False,"Object cannot use two surfaces: "+item);
-                }
-                }
-            }
-        }
-        [Test]
-        public void HatBrimsHaveACompleteSeatOrUnobstructedFloorFootprint()
-        {
-            var level=EncryptedLevelReader.Read(AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/Levels/Level01.bytes").bytes);
-            var type=typeof(LevelSystem).Assembly.GetType("ClutterHunt.BoardGeometry");var geometry=Activator.CreateInstance(type,new object[]{level});
-            var contains=type.GetMethod("Contains",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic);
-            var seat=new[]{new Vector2(40,785),new Vector2(365,648),new Vector2(505,698),new Vector2(143,840)};
-            foreach(var item in new[]{11,12,21,22,24})
-            {
-                var p=level.placements[item];var rotation=Quaternion.Euler(0,0,p.angle);
-                var points=level.shapes[p.shape].rings.SelectMany(r=>r.points).Select(v=>p.position+(Vector2)(rotation*Vector2.Scale(v,p.scale))).ToArray();
                 var bottom=points.Min(v=>v.y);var top=points.Max(v=>v.y);
-                foreach(var point in points.Where(v=>item>12||v.y<=bottom+(top-bottom)*.35f))
+                var footprint=points.Where(v=>item!=10||v.y<=bottom+(top-bottom)*.4f);
+                foreach(var point in footprint)
                 {
-                    if(item==11||item==12)Assert.That(Inside(seat,new Vector2(point.x+455,864-point.y)),Is.True,"Entire bench brim must fit seat: "+item+" "+new Vector2(point.x+455,864-point.y));
-                    else for(var below=0;below<item;below++)
-                        Assert.That((bool)contains.Invoke(geometry,new object[]{below,point}),Is.False,"Ground hat brim straddles another prop: "+item+" over "+below);
+                    var art=new Vector2(point.x+482.5f,815-point.y);
+                    if(item>=22){Assert.That(art.y,Is.InRange(1120f,1420f));Assert.That(Inside(table,art)||Inside(seat,art),Is.False);}
+                    else Assert.That(Inside(item==4||item==9?seat:table,art),Is.True,"Unsupported alpha outline on item "+item+": "+art);
                 }
             }
         }
