@@ -10,6 +10,7 @@ namespace ClutterHunt
     internal sealed class SpineOrderBasket
     {
         private readonly SkeletonGraphic graphic;
+        private float? pausedTimeScale;
         private readonly int[] hiddenSlots;
         private readonly Skin[] colorSkins = new Skin[4];
         private static readonly string[] ColorNames = { "蓝", "红", "黄", "紫" };
@@ -23,6 +24,20 @@ namespace ClutterHunt
         public bool IsTransitioning { get; private set; }
         public int ColorIndex { get; private set; }
         private static readonly string Body = "ChatGPT 图像 2026年11月17日 20_44_33";
+
+        public void SetPaused(bool paused)
+        {
+            if (paused && !pausedTimeScale.HasValue)
+            {
+                pausedTimeScale = graphic.timeScale;
+                graphic.timeScale = 0;
+            }
+            else if (!paused && pausedTimeScale.HasValue)
+            {
+                graphic.timeScale = pausedTimeScale.Value;
+                pausedTimeScale = null;
+            }
+        }
 
         private SpineOrderBasket(SkeletonGraphic graphic, int index)
         {

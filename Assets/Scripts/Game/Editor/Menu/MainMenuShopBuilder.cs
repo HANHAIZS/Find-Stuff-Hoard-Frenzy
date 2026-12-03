@@ -11,6 +11,30 @@ namespace ClutterHunt.Editor
         private const string ArtRoot="Assets/Sprites/UI/MainMenu/Shop/";
         private static readonly string[] Quantities={"1000","5000","10000","25000","50000","100000"};
         private static readonly string[] Prices={"$1.99","$8.99","$16.99","$34.99","$64.99","$99.99"};
+        [MenuItem("Clutter Hunt/Show Coin Shop Only")]
+        public static void ShowCoinsOnly()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode before authoring Shop.");
+            var root = PrefabUtility.LoadPrefabContents(MainMenuBuilder.PrefabPath);
+            try
+            {
+                var host = root.transform.Find("Content/Layers/Pages/SafeArea/PageContent/ShopContent/ShopScroll/Viewport/Offers") as RectTransform;
+                if (host == null) throw new InvalidOperationException("Shop offers host is missing.");
+                var starter = host.Find("StarterBundle");
+                var bundles = host.Find("Bundles");
+                var coins = host.Find("CoinOffers") as RectTransform;
+                if (starter == null || bundles == null || coins == null) throw new InvalidOperationException("Shop sections are incomplete.");
+                starter.gameObject.SetActive(false);
+                bundles.gameObject.SetActive(false);
+                coins.gameObject.SetActive(true);
+                coins.anchoredPosition = Vector2.zero;
+                host.sizeDelta = new Vector2(host.sizeDelta.x, coins.sizeDelta.y + 20f);
+                PrefabUtility.SaveAsPrefabAsset(root, MainMenuBuilder.PrefabPath);
+            }
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+            AssetDatabase.SaveAssets();
+        }
+
         private static RectTransform Rect(string name,Transform parent,Vector2 size,Vector2 pos)
         {
             var r=new GameObject(name,typeof(RectTransform)).GetComponent<RectTransform>();r.SetParent(parent,false);

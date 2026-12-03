@@ -11,6 +11,7 @@ namespace ClutterHunt
         private bool disposingShopPurchase;
         private void ShowShopPurchasePopup()
         {
+            if(purchaseModel==null||string.IsNullOrEmpty(purchaseModel.Failure.Value))return;
             if(disposingShopPurchase||model.Selected.Value!=MenuTab.Shop||model.Loading.Value||model.SettingsOpen.Value||model.ShopPurchaseOpen.Value||model.EnergyShortageOpen.Value)return;
             try
             {
@@ -43,7 +44,7 @@ namespace ClutterHunt
         private void OnShopPurchaseClosed(ShopPurchasePopupView popup)
         {
             if(disposingShopPurchase)return;
-            popupRouter.NotifyClosed(popup);this.SendCommand(new SetShopPurchaseOpenCommand(false));
+            popupRouter.NotifyClosed(popup);this.SendCommand(new DismissShopPurchaseFailureCommand());this.SendCommand(new SetShopPurchaseOpenCommand(false));
         }
         private void DisposeShopPurchase()
         {

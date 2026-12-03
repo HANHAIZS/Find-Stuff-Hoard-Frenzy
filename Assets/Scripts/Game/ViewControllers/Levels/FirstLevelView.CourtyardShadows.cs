@@ -8,7 +8,7 @@ namespace ClutterHunt
 
         private void BuildCourtyardShadow(int item)
         {
-            if (levelNumber != 1) return;
+            if (LevelCatalog.LegacyNumber(levelNumber) != 1) return;
             if (courtyardShadows == null) courtyardShadows = new CourtyardContactShadowGraphic[definition.placements.Length];
             var placement = definition.placements[item];
             var shape = definition.shapes[placement.shape];

@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-30",
+  "playMode": {
+    "job": "c86d1702772e4f429dc8afef02343716",
+    "passed": 7,
+    "failed": 0
+  },
+  "redJob": "31db311255074a1c8280114c91473654",
+  "centralDegreesPerSecond": 45,
+  "normalDegreesPerSecond": 180,
+  "normalScale": 1,
+  "centering": "Arrow, arc and glow share center throughout; edge destination bounds adjusted",
+  "compilation": "Succeeded",
+  "validator": "Passed with existing Request advisory",
+  "environmentNote": "Stopped an existing PlayMode session after domain-reload stale UI references; fresh-scene tests passed",
+  "knownToolingException": "Unity test-framework PlaymodeLauncher exit null-reference",
+  "screenshots": [
+    "central-720x1560.png",
+    "central-1080x1920.png",
+    "swap-720x1560.png",
+    "swap-1080x1920.png"
+  ],
+  "device": "Physical iPhone performance unverified",
+  "buildPerformed": false
+}

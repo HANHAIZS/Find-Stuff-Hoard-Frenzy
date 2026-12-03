@@ -54,6 +54,10 @@ public sealed class ShopCoinsPlayModeTests
                 yield return SceneManager.LoadSceneAsync("MainMenu");for(var f=0;f<10;f++)yield return null;
                 Click(Control("Navigation/ShopTab"));yield return new WaitForSecondsRealtime(.3f);Canvas.ForceUpdateCanvases();
                 var shop=Control("PageContent/ShopContent");var scroll=shop.GetComponentInChildren<ScrollRect>();
+                Assert.That(scroll.content.Find("StarterBundle").gameObject.activeSelf,Is.False,"Special Offers must be hidden.");
+                Assert.That(scroll.content.Find("Bundles").gameObject.activeSelf,Is.False,"Bundles must be hidden.");
+                Assert.That(scroll.content.Find("CoinOffers").GetComponent<RectTransform>().anchoredPosition,Is.EqualTo(Vector2.zero),"Coins should start at the top without a bundle gap.");
+                Assert.That(scroll.content.rect.height,Is.EqualTo(780));
                 scroll.verticalNormalizedPosition=0;yield return null;Canvas.ForceUpdateCanvases();
                 var cards=scroll.content.Find("CoinOffers/Cards");
                 Assert.That(cards,Is.Not.Null,"SHOP must replace its empty shell with coin cards.");Assert.That(cards.childCount,Is.EqualTo(6));

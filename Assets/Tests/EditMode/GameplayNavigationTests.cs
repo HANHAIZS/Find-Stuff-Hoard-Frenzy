@@ -108,7 +108,7 @@ namespace ClutterHunt.Tests
             public bool IsDone{get;private set;}public float Progress=>IsDone?1:0;public event Action Completed;public Action Callback=>Completed;
             public void Finish()
             {
-                IsDone=true;var asset=Resources.Load<LevelPresentation>("Levels/Presentations/Level"+(Wrong?"02":"01"));
+                IsDone=true;var asset=Resources.Load<LevelPresentation>("Levels/Presentations/NewLevel"+(Wrong?"02":"01"));
                 Content=new PreparedLevel(asset,asset.Validate(Wrong?2:1));Completed?.Invoke();
             }
             public void Dispose(){Disposals++;Content=null;Completed=null;}

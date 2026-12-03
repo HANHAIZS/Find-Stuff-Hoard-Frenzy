@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "editMode": {
+    "job": "a98c5bbc3c574fdd983c24a800f40368",
+    "passed": 242,
+    "failed": 0
+  },
+  "fanPlayMode": {
+    "job": "1c5a0c7d65dc43118105345e29fb8c28",
+    "passed": 9,
+    "failed": 0
+  },
+  "redJob": "1ace6c55c232470b8ef981b35552f009",
+  "compilation": "Succeeded",
+  "consoleErrorsAtReadback": 0,
+  "nativePrefab": {
+    "images": [
+      "Wind",
+      "Swirl",
+      "FanBody",
+      "Blade",
+      "Ring"
+    ],
+    "raycastTargets": false,
+    "canvases": 0
+  },
+  "validator": "Passed with existing Request ownership advisory",
+  "screenshots": [
+    "fan-720x1560.png",
+    "fan-1080x1920.png"
+  ],
+  "remaining": [
+    "Physical iPhone performance unverified"
+  ],
+  "buildPerformed": false
+}

@@ -1,0 +1,719 @@
+{
+  "bg": "2002",
+  "bgPosX": 0,
+  "levelName": "花园露天影院",
+  "assetVersion": "2.0",
+  "content": [
+    {
+      "id": "2003-1",
+      "x": -336,
+      "y": 67,
+      "angle": 0,
+      "scaleX": 0.8020050125313283,
+      "scaleY": 0.5806451612903226,
+      "surfaceId": "sofa",
+      "sourceId": "02-01",
+      "storageType": 3009
+    },
+    {
+      "id": "2007-1",
+      "x": -309,
+      "y": 94,
+      "angle": -5,
+      "scaleX": 0.37307692,
+      "scaleY": 0.22756599,
+      "surfaceId": "sofa",
+      "sourceId": "05-01",
+      "storageType": 1019
+    },
+    {
+      "id": "2007-2",
+      "x": 246,
+      "y": 8,
+      "angle": 5,
+      "scaleX": 0.2894736842105263,
+      "scaleY": 0.2196969696969697,
+      "surfaceId": "chair-front",
+      "sourceId": "05-02",
+      "storageType": 1019
+    },
+    {
+      "id": "2003-2",
+      "x": -192,
+      "y": 172,
+      "angle": 1,
+      "scaleX": 0.47575757575757577,
+      "scaleY": 0.428125,
+      "surfaceId": "sofa-back",
+      "sourceId": "02-02",
+      "storageType": 3010
+    },
+    {
+      "id": "2002-1",
+      "x": -353,
+      "y": 144,
+      "angle": 4,
+      "scaleX": 0.46540880503144655,
+      "scaleY": 0.5,
+      "surfaceId": "sofa",
+      "sourceId": "01-03",
+      "storageType": 1006
+    },
+    {
+      "id": "2001-8",
+      "x": -249,
+      "y": 21,
+      "scaleX": 0.35,
+      "scaleY": 0.35,
+      "angle": 0,
+      "storageType": 1001,
+      "surfaceId": "sofa-edge",
+      "pose": "sofa-edge-drape"
+    },
+    {
+      "id": "2001-2",
+      "x": -250,
+      "y": 104,
+      "angle": -3,
+      "scaleX": 0.41036585,
+      "scaleY": 0.3648483,
+      "surfaceId": "sofa",
+      "sourceId": "01-02",
+      "storageType": 1003
+    },
+    {
+      "id": "2005-2",
+      "x": -75,
+      "y": -149,
+      "angle": 6,
+      "scaleX": 0.234375,
+      "scaleY": 0.20935961,
+      "surfaceId": "sofa",
+      "sourceId": "04-02",
+      "storageType": 1014
+    },
+    {
+      "id": "2003-3",
+      "x": 279,
+      "y": 67,
+      "angle": -16,
+      "scaleX": 0.35,
+      "scaleY": 0.35331230283911674,
+      "surfaceId": "chair-back",
+      "sourceId": "02-03",
+      "storageType": 3010
+    },
+    {
+      "id": "2001-7",
+      "x": -155,
+      "y": 128,
+      "angle": -9,
+      "scaleX": 0.30576923,
+      "scaleY": 0.28167159,
+      "surfaceId": "chair-back",
+      "sourceId": "01-08",
+      "storageType": 1003
+    },
+    {
+      "id": "2002-2",
+      "x": 237,
+      "y": 61,
+      "angle": -6,
+      "scaleX": 0.40388693,
+      "scaleY": 0.38505759,
+      "surfaceId": "chair-back",
+      "sourceId": "01-09",
+      "storageType": 1006
+    },
+    {
+      "id": "2001-5",
+      "x": -1,
+      "y": -225,
+      "angle": 96,
+      "scaleX": 0.4161676646706587,
+      "scaleY": 0.564625850340136,
+      "surfaceId": "chair-front",
+      "sourceId": "01-06",
+      "storageType": 1001
+    },
+    {
+      "id": "2001-3",
+      "x": 20,
+      "y": -81,
+      "angle": 0,
+      "scaleX": 0.4212454212454212,
+      "scaleY": 0.300187617260788,
+      "surfaceId": "table-edge",
+      "sourceId": "01-04",
+      "storageType": 1002,
+      "pose": "purple-table-edge-drape"
+    },
+    {
+      "id": "2003-4",
+      "x": -117,
+      "y": -54,
+      "angle": 0,
+      "scaleX": 0.36625514403292175,
+      "scaleY": 0.35249787285766376,
+      "surfaceId": "table-edge",
+      "sourceId": "02-04",
+      "storageType": 3007,
+      "pose": "round-table-edge-drape"
+    },
+    {
+      "id": "2004-1",
+      "x": -36,
+      "y": 77,
+      "angle": 0,
+      "scaleX": 0.33972602739726027,
+      "scaleY": 0.26366559485530544,
+      "surfaceId": "table",
+      "sourceId": "03-01",
+      "storageType": 3004
+    },
+    {
+      "id": "2004-4",
+      "x": -69,
+      "y": 15,
+      "angle": 2,
+      "scaleX": 0.3042168674698795,
+      "scaleY": 0.2096069868995633,
+      "surfaceId": "table",
+      "sourceId": "03-04",
+      "storageType": 1011
+    },
+    {
+      "id": "2004-4",
+      "x": 39,
+      "y": 41,
+      "angle": -2,
+      "scaleX": 0.2560240963855422,
+      "scaleY": 0.19213973799126638,
+      "surfaceId": "table",
+      "sourceId": "03-04",
+      "storageType": 1011
+    },
+    {
+      "id": "2004-8",
+      "x": -111,
+      "y": 34,
+      "angle": -135,
+      "scaleX": 0.33231293,
+      "scaleY": -0.28673154,
+      "surfaceId": "table",
+      "sourceId": "03-02",
+      "storageType": 1010,
+      "pose": "empty-cup-without-saucer"
+    },
+    {
+      "id": "2004-3",
+      "x": -118,
+      "y": 7,
+      "angle": -105,
+      "scaleX": 0.21673003802281368,
+      "scaleY": 0.23595505617977527,
+      "surfaceId": "table",
+      "sourceId": "03-03",
+      "storageType": 1010
+    },
+    {
+      "id": "2005-3",
+      "x": 55,
+      "y": 7,
+      "angle": -92,
+      "scaleX": 0.2027027,
+      "scaleY": 0.19518716,
+      "surfaceId": "table",
+      "sourceId": "04-03",
+      "storageType": 1016
+    },
+    {
+      "id": "2003-5",
+      "x": -144,
+      "y": -293,
+      "angle": -3,
+      "scaleX": 0.683698296836983,
+      "scaleY": 0.5368852459016393,
+      "surfaceId": "floor-left",
+      "sourceId": "02-05",
+      "storageType": 3007
+    },
+    {
+      "id": "2007-3",
+      "x": -151,
+      "y": -194,
+      "angle": 0,
+      "scaleX": 0.3255131964809384,
+      "scaleY": 0.27169811320754716,
+      "surfaceId": "floor-left",
+      "sourceId": "05-03",
+      "storageType": 3011
+    },
+    {
+      "id": "2007-4",
+      "x": -190,
+      "y": -211,
+      "angle": 0,
+      "scaleX": 0.3147410358565737,
+      "scaleY": 0.35454545454545455,
+      "surfaceId": "floor-left",
+      "sourceId": "05-04",
+      "storageType": 3011
+    },
+    {
+      "id": "2007-6",
+      "x": -18,
+      "y": -215,
+      "angle": 0,
+      "scaleX": 0.35443037974683544,
+      "scaleY": 0.2785234899328859,
+      "surfaceId": "floor-left",
+      "sourceId": "05-06",
+      "storageType": 3011
+    },
+    {
+      "id": "2003-7",
+      "x": 98,
+      "y": -357,
+      "angle": 5,
+      "scaleX": 0.698019801980198,
+      "scaleY": 0.6136363636363636,
+      "surfaceId": "floor-right",
+      "sourceId": "02-07",
+      "storageType": 3007
+    },
+    {
+      "id": "1022-3",
+      "x": -139,
+      "y": -251,
+      "scaleX": 0.45,
+      "scaleY": 0.45,
+      "angle": 0,
+      "storageType": 1022
+    },
+    {
+      "id": "2008-3",
+      "x": 68,
+      "y": -265,
+      "angle": 0,
+      "scaleX": 0.52356021,
+      "scaleY": 0.49032258,
+      "surfaceId": "floor-right",
+      "sourceId": "06-01",
+      "storageType": 1022
+    },
+    {
+      "id": "2005-4",
+      "x": 51,
+      "y": -222,
+      "scaleX": 0.2,
+      "scaleY": 0.2,
+      "angle": 60,
+      "storageType": 1017
+    },
+    {
+      "id": "2003-6",
+      "x": 83,
+      "y": -305,
+      "angle": 3,
+      "scaleX": 0.3789173789173789,
+      "scaleY": 0.38144329896907214,
+      "surfaceId": "box-front",
+      "sourceId": "02-06",
+      "storageType": 1021
+    },
+    {
+      "id": "2001-6",
+      "x": 228,
+      "y": -295,
+      "angle": 7,
+      "scaleX": 0.57647059,
+      "scaleY": 0.53591846,
+      "surfaceId": "floor-right",
+      "sourceId": "01-07",
+      "storageType": 1001
+    },
+    {
+      "id": "2005-4",
+      "x": 53,
+      "y": 122,
+      "angle": -90,
+      "scaleX": 0.18769231,
+      "scaleY": 0.2215909,
+      "surfaceId": "floor-right",
+      "sourceId": "04-04",
+      "storageType": 1017
+    },
+    {
+      "id": "2002-3",
+      "x": -79,
+      "y": -322,
+      "angle": 0,
+      "scaleX": 0.42507645259938837,
+      "scaleY": 0.3835616438356164,
+      "surfaceId": "floor-right",
+      "sourceId": "01-10",
+      "storageType": 1004
+    },
+    {
+      "id": "2002-4",
+      "x": 5,
+      "y": -360,
+      "angle": -15,
+      "scaleX": 0.3553113553113553,
+      "scaleY": 0.3090909090909091,
+      "surfaceId": "floor-right",
+      "sourceId": "01-11",
+      "storageType": 1005
+    },
+    {
+      "id": "2006-1",
+      "x": 170,
+      "y": -381,
+      "angle": -8,
+      "scaleX": 0.23660714285714285,
+      "scaleY": 0.228486646884273,
+      "surfaceId": "floor-right",
+      "sourceId": "04-05",
+      "storageType": 1015
+    },
+    {
+      "id": "1014-7",
+      "x": 96,
+      "y": 117,
+      "scaleX": -0.3,
+      "scaleY": 0.3,
+      "angle": 0,
+      "storageType": 1014
+    },
+    {
+      "id": "1010-6",
+      "x": -4,
+      "y": 16,
+      "scaleX": 0.25,
+      "scaleY": 0.25,
+      "angle": 90,
+      "storageType": 1010
+    },
+    {
+      "id": "2004-8",
+      "x": 32,
+      "y": -18,
+      "scaleX": 0.3,
+      "scaleY": 0.3,
+      "angle": -45,
+      "storageType": 1010
+    },
+    {
+      "id": "2007-1",
+      "x": -9,
+      "y": -34,
+      "angle": 0,
+      "scaleX": 0.34615384615384615,
+      "scaleY": 0.2078853046594982,
+      "surfaceId": "table",
+      "sourceId": "05-01",
+      "storageType": 1019
+    },
+    {
+      "id": "1015-2",
+      "x": -64,
+      "y": 34,
+      "scaleX": 0.2,
+      "scaleY": 0.2,
+      "angle": 30,
+      "storageType": 1015
+    },
+    {
+      "id": "1014-7",
+      "x": 117,
+      "y": -346,
+      "scaleX": 0.35,
+      "scaleY": 0.35,
+      "angle": -30,
+      "storageType": 1014
+    },
+    {
+      "id": "1015-3",
+      "x": 67,
+      "y": 100,
+      "scaleX": 0.25,
+      "scaleY": 0.25,
+      "angle": 0,
+      "storageType": 1015
+    },
+    {
+      "id": "1005-2",
+      "x": -355,
+      "y": 83,
+      "scaleX": 0.25,
+      "scaleY": 0.25,
+      "angle": 315,
+      "storageType": 1005
+    },
+    {
+      "id": "1004-1",
+      "x": 95,
+      "y": -246,
+      "scaleX": 0.25,
+      "scaleY": 0.25,
+      "angle": 0,
+      "storageType": 1004
+    }
+  ],
+  "order": [
+    {
+      "type": 1014,
+      "count": 3
+    },
+    {
+      "type": 1015,
+      "count": 3
+    },
+    {
+      "type": 1005,
+      "count": 2
+    },
+    {
+      "type": 1004,
+      "count": 2
+    },
+    {
+      "type": 1017,
+      "count": 2
+    },
+    {
+      "type": 1001,
+      "count": 3
+    },
+    {
+      "type": 1021,
+      "count": 1
+    },
+    {
+      "type": 1022,
+      "count": 2
+    },
+    {
+      "type": 3007,
+      "count": 3
+    },
+    {
+      "type": 3011,
+      "count": 3
+    },
+    {
+      "type": 1010,
+      "count": 4
+    },
+    {
+      "type": 1016,
+      "count": 1
+    },
+    {
+      "type": 1011,
+      "count": 2
+    },
+    {
+      "type": 3004,
+      "count": 1
+    },
+    {
+      "type": 1019,
+      "count": 3
+    },
+    {
+      "type": 1002,
+      "count": 1
+    },
+    {
+      "type": 1006,
+      "count": 2
+    },
+    {
+      "type": 1003,
+      "count": 2
+    },
+    {
+      "type": 3010,
+      "count": 2
+    },
+    {
+      "type": 3009,
+      "count": 1
+    }
+  ],
+  "playSettings": {
+    "difficulty": "easy",
+    "difficultyLabel": "简单",
+    "timeLimitSeconds": 180,
+    "maxLayers": 3
+  },
+  "boxGroupCounts": {
+    "1001": 1,
+    "1002": 1,
+    "1003": 1,
+    "1004": 1,
+    "1005": 1,
+    "1006": 1,
+    "1009": 1,
+    "1010": 1,
+    "1011": 1,
+    "1013": 1,
+    "1014": 1,
+    "1015": 1,
+    "1016": 1,
+    "1017": 1,
+    "1019": 1,
+    "1021": 1,
+    "1022": 1,
+    "3004": 1,
+    "3007": 1,
+    "3009": 1,
+    "3010": 1,
+    "3011": 1
+  },
+  "defaultBoxGroupSize": 5,
+  "surfaceZones": [
+    {
+      "id": "sofa",
+      "name": "沙发坐面",
+      "points": [
+        [
+          -417,
+          74
+        ],
+        [
+          -241,
+          143
+        ],
+        [
+          -87,
+          81
+        ],
+        [
+          -261,
+          -16
+        ]
+      ]
+    },
+    {
+      "id": "table",
+      "name": "圆桌桌面",
+      "points": [
+        [
+          -162,
+          44
+        ],
+        [
+          -52,
+          78
+        ],
+        [
+          88,
+          44
+        ],
+        [
+          132,
+          -46
+        ],
+        [
+          46,
+          -99
+        ],
+        [
+          -124,
+          -80
+        ]
+      ]
+    },
+    {
+      "id": "chair-back",
+      "name": "后侧折叠椅",
+      "points": [
+        [
+          176,
+          32
+        ],
+        [
+          258,
+          57
+        ],
+        [
+          339,
+          15
+        ],
+        [
+          280,
+          -20
+        ]
+      ]
+    },
+    {
+      "id": "chair-front",
+      "name": "前侧折叠椅",
+      "points": [
+        [
+          160,
+          -138
+        ],
+        [
+          250,
+          -114
+        ],
+        [
+          301,
+          -157
+        ],
+        [
+          227,
+          -191
+        ]
+      ]
+    },
+    {
+      "id": "floor-left",
+      "name": "设备摆放地面",
+      "points": [
+        [
+          -251,
+          -176
+        ],
+        [
+          -32,
+          -190
+        ],
+        [
+          12,
+          -323
+        ],
+        [
+          -221,
+          -330
+        ]
+      ]
+    },
+    {
+      "id": "floor-right",
+      "name": "前方地面",
+      "points": [
+        [
+          -44,
+          -282
+        ],
+        [
+          238,
+          -213
+        ],
+        [
+          330,
+          -408
+        ],
+        [
+          11,
+          -426
+        ]
+      ]
+    }
+  ]
+}

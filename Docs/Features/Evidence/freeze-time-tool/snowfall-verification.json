@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-27",
+  "scope": "Stronger falling snow in reused freeze effect",
+  "poolBefore": 20,
+  "poolAfter": 36,
+  "depthLayers": 3,
+  "sourceSpriteUnchanged": "Assets/Sprites/UI/FreezeTime/SnowflakeParticle.png",
+  "productionFile": "Assets/Scripts/Game/ViewControllers/Levels/FreezeTimePresentation.cs",
+  "behavior": [
+    "continuous downward fall",
+    "different size/speed/alpha at each depth",
+    "horizontal sway and alternating rotation",
+    "edge-biased lanes plus a smaller center population",
+    "fade on offscreen wrapping",
+    "retained arrival burst with eased transition",
+    "retained pause, timer foreground and cleanup"
+  ],
+  "redJob": "3db84eb22de04b4fb3e663b33b214e86",
+  "redSignal": "Only 2 of 16 visible flakes moved down after the initial burst",
+  "greenJob": "ed9f4739f96a4e72b6efa41478cc2642",
+  "passed": 1,
+  "failed": 0,
+  "checks": "Existing complete freeze PlayMode test plus sustained visible snowfall and majority downward movement over .25s after burst",
+  "conventions": "Passed, existing Request ownership advisory",
+  "physicalDeviceProfiling": false,
+  "newAssetsOrCanvas": false,
+  "extraResidentImagesPerActiveView": 16,
+  "preview": "No Simulator existed at start; no preview settings were changed."
+}

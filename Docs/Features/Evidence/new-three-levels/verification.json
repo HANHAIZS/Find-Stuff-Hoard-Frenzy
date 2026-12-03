@@ -1,0 +1,78 @@
+{
+  "date": "2026-11-27",
+  "unity": "2022.3.62f3c1",
+  "catalog_levels": 10,
+  "new_items": [
+    43,
+    75,
+    70
+  ],
+  "new_seconds": [
+    180,
+    240,
+    240
+  ],
+  "legacy_seconds": [
+    900,
+    900,
+    900,
+    900,
+    900,
+    900,
+    900
+  ],
+  "source_pngs_verified": 147,
+  "legacy_encrypted_definitions_unchanged": 7,
+  "legacy_presentations_only_ids_and_navigation_changed": 7,
+  "approved_size_overrides": {
+    "level1": {
+      "17": 0.22,
+      "36": 0.22,
+      "40": 0.25
+    },
+    "level2": {
+      "71": 0.25,
+      "73": 0.25
+    }
+  },
+  "progress_migration": {
+    "from_version": 1,
+    "to_version": 2,
+    "reset_only_completedThrough": true,
+    "observed_primary_completedThrough": 0,
+    "observed_backup_completedThrough": 4,
+    "other_slots_untouched_by_migration": true
+  },
+  "edit_mode": {
+    "total": 182,
+    "passed": 182,
+    "job": "d5d2f7ec7a844a64bce7b6cd612cc1e2"
+  },
+  "runtime_content_layout_clicks_and_legacy_recovery": {
+    "total": 11,
+    "passed": 11,
+    "job": "6f53e148d0324492acc7b19cef3eff49"
+  },
+  "shared_actual_gesture_verification": {
+    "levels": [
+      1,
+      2,
+      3,
+      10
+    ],
+    "passed": true,
+    "job": "8d3b2615c54f41c4a72a4360c10bfcdf",
+    "wheel": true,
+    "pinch": true,
+    "min_zoom": 1,
+    "max_zoom": 2,
+    "fixed_focus": true,
+    "hud_fixed": true,
+    "replay_reset": true
+  },
+  "screenshots": [
+    "720x1560",
+    "1080x1920"
+  ],
+  "physical_ios_profiling": "Not run"
+}

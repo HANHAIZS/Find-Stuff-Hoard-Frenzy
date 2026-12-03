@@ -5,7 +5,7 @@ namespace ClutterHunt
     {
         private void ApplyBackgroundExtension(RawImage image)
         {
-            if(levelNumber>1)image.material=backgroundExtension;
+            if(backgroundExtension!=null)image.material=backgroundExtension;
         }
     }
 }

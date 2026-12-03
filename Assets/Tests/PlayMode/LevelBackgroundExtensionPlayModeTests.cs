@@ -66,7 +66,7 @@ public sealed class LevelBackgroundExtensionPlayModeTests
     {
         for(var level=1;level<=7;level++)
         {
-            yield return GameplayTestSupport.LoadLevel(level);yield return new WaitForSecondsRealtime(.75f);
+            yield return GameplayTestSupport.LoadLevel(level+3);yield return new WaitForSecondsRealtime(.75f);
             var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var background=view.transform.Find("Study Background").GetComponent<RawImage>();
             var source=(Sprite)typeof(FirstLevelView).GetField("study",Private).GetValue(view);Assert.That(background.texture,Is.SameAs(source.texture));
             if(level==1){Assert.That(background.material.shader.name,Is.EqualTo("UI/Default"));continue;}
@@ -81,19 +81,19 @@ public sealed class LevelBackgroundExtensionPlayModeTests
     }
     [UnityTest] public IEnumerator MissingOrInvalidExtensionIsRejectedBeforeReplacingAPlayableBoard()
     {
-        yield return GameplayTestSupport.LoadLevel(2);
+        yield return GameplayTestSupport.LoadLevel(5);
         var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
         var background=view.transform.Find("Study Background").GetComponent<RawImage>();var original=background.material;
         var source=Resources.Load<LevelPresentation>("Levels/Presentations/Level02");var invalid=UnityEngine.Object.Instantiate(source);
         try
         {
             invalid.backgroundExtension=null;
-            Assert.Throws<System.IO.InvalidDataException>(()=>invalid.Validate(2));
+            Assert.Throws<System.IO.InvalidDataException>(()=>invalid.Validate(5));
             invalid.backgroundExtension=new Material(Shader.Find("UI/Default"));
-            Assert.Throws<System.IO.InvalidDataException>(()=>invalid.Validate(2));
+            Assert.Throws<System.IO.InvalidDataException>(()=>invalid.Validate(5));
             UnityEngine.Object.Destroy(invalid.backgroundExtension);invalid.backgroundExtension=source.backgroundExtension;
-            Assert.That(invalid.Validate(2),Is.Not.Null);Assert.That(background.material,Is.SameAs(original));
-            Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(2));
+            Assert.That(invalid.Validate(5),Is.Not.Null);Assert.That(background.material,Is.SameAs(original));
+            Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(5));
             Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().Status,Is.EqualTo(LevelStatus.Playing));
         }
         finally{UnityEngine.Object.Destroy(invalid);}

@@ -1,0 +1,8 @@
+{
+  "legacy_presentations_only_identity_navigation_changed": 7,
+  "archive_sha256": {
+    "com.unity.purchasing-5.4.2.tgz": "f7c516d0b6ee44aead758ac000cbec5fa451086da779c94b92005e52e26bb220",
+    "com.unity.services.core-1.18.0.tgz": "38fc4fb1b45b907e934d1c92c0bea4429e72e78dc6435f9744dc8dab428d5c56",
+    "com.unity.nuget.newtonsoft-json-3.2.2.tgz": "5db19a6ec4478ab974922d155aa32b952bc34abadaa78afc7973cf049b62db41"
+  }
+}

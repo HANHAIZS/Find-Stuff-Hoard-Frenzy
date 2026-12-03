@@ -30,11 +30,39 @@ public sealed class DeveloperPanelPlayModeTests
     {
         Canvas.ForceUpdateCanvases();Assert.That(target,Is.Not.Null);var rect=(RectTransform)target;
         var pointer=new PointerEventData(EventSystem.current){position=RectTransformUtility.WorldToScreenPoint(null,rect.TransformPoint(rect.rect.center)),button=PointerEventData.InputButton.Left};
-        var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(pointer,hits);Assert.That(hits,Is.Not.Empty);
+        var hits=new List<RaycastResult>();EventSystem.current.RaycastAll(pointer,hits);Assert.That(hits,Is.Not.Empty, $"{target.name} at {pointer.position}, screen {Screen.width}x{Screen.height}");
         Assert.That(ExecuteEvents.ExecuteHierarchy(hits[0].gameObject,pointer,ExecuteEvents.pointerClickHandler),Is.EqualTo(target.gameObject), "hit="+hits[0].gameObject.name+" active="+target.gameObject.activeInHierarchy+" depth="+target.GetComponent<Graphic>().depth+" enabled="+target.GetComponent<Button>().interactable);
     }
     private static IEnumerator Open()
-    {Assert.That(Root,Is.Not.Null,"Development-only persistent host is missing.");Click(Root.Find("Safe Area/DEV"));yield return null;Assert.That(App.GetModel<MenuModel>().DeveloperPanelOpen.Value,Is.True);}
+    {Assert.That(Root,Is.Not.Null,"Development-only persistent host is missing.");typeof(DeveloperPanelView).GetMethod("SetOpen",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(Root.GetComponent<DeveloperPanelView>(),new object[]{true});yield return null;Assert.That(App.GetModel<MenuModel>().DeveloperPanelOpen.Value,Is.True);}
+    [UnityTest]public IEnumerator GlobalEntryOpensFromMainMenuAndGameplay()
+    {
+        UnityEditor.EditorWindow.GetWindow(typeof(UnityEditor.Editor).Assembly.GetType("UnityEditor.GameView")).Repaint();
+        yield return SceneManager.LoadSceneAsync("MainMenu");
+        yield return GameplayTestSupport.WaitForMenuReady();
+        for (var frame = 0; frame < 8; frame++) yield return null;
+        var root = Root;
+        Assert.That(root, Is.Not.Null);
+        var entry = root.Find("Safe Area/DEV");
+        Assert.That(entry.gameObject.activeInHierarchy, Is.True, "The global DEV entry is visible on MainMenu.");
+        Assert.That(((RectTransform)entry).anchorMax.x, Is.Zero);
+        Click(entry);
+        Assert.That(App.GetModel<MenuModel>().DeveloperPanelOpen.Value, Is.True);
+        yield return null;
+        Click(Window.Find("Close"));
+        Assert.That(App.GetModel<MenuModel>().DeveloperPanelOpen.Value, Is.False);
+
+        yield return GameplayTestSupport.LoadLevel(1);
+        for (var frame = 0; frame < 8; frame++) yield return null;
+        Assert.That(Root, Is.SameAs(root));
+        Assert.That(entry.gameObject.activeInHierarchy, Is.True, "The same DEV entry is visible during gameplay.");
+        Assert.That(((RectTransform)entry).anchorMax.x, Is.EqualTo(1f));
+        Click(entry);
+        Assert.That(App.GetModel<MenuModel>().DeveloperPanelOpen.Value, Is.True);
+        yield return null;
+        Click(Window.Find("Close"));
+        Assert.That(App.GetModel<MenuModel>().DeveloperPanelOpen.Value, Is.False);
+    }
     [UnityTest]public IEnumerator PersistentActualButtonsGrantJumpRestartAndUnlockWithoutEnergyCharge()
     {
         yield return SceneManager.LoadSceneAsync("MainMenu");yield return GameplayTestSupport.WaitForMenuReady();yield return Open();var id=Root.GetInstanceID();

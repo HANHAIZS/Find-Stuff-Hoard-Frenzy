@@ -1,0 +1,504 @@
+{
+  "revision": "034b606d701e101b9810f9fc7d6e3dd20e9aec052cf00635bc0e2748da04655f",
+  "backgroundPath": "Assets/Sprites/HobbyRoom/Backgrounds/HobbyRoom.png",
+  "items": [
+    {
+      "id": "1001-7",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1001-7.png",
+      "reused": true,
+      "sha256": "57d1c93440028179c2c204faa63e08a2047e06421f9b1e266e79c844d4f0f506"
+    },
+    {
+      "id": "1010-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1010-1.png",
+      "reused": true,
+      "sha256": "70b2cee6cb200adaaf297c4aa2c9e3d00e6e37deb6f5d93b55c4f7653795b36d"
+    },
+    {
+      "id": "1010-2",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1010-2.png",
+      "reused": true,
+      "sha256": "2c3e3d44e10225d0bfa25a5bae01c28afd60bf13d9bdde53bc02710a5c212a39"
+    },
+    {
+      "id": "1010-3",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1010-3.png",
+      "reused": true,
+      "sha256": "8533b98b707bc8fb94843a0eb6ffdfc9cdb3aa9186cbd061df5a42603ead062a"
+    },
+    {
+      "id": "1010-4",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1010-4.png",
+      "reused": true,
+      "sha256": "ca3e0a1aa8c38a354573657058ce98efe2b70021bf66b6e7f6cbec916f0bcf42"
+    },
+    {
+      "id": "1011-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1011-1.png",
+      "reused": true,
+      "sha256": "ab0aefd63848c903db4bd71e9b2a9a52e1547a635d0cd34ba7cd52f56c03e429"
+    },
+    {
+      "id": "1011-2",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1011-2.png",
+      "reused": true,
+      "sha256": "344d28c0aaf23c22d4ffcb698bd08877fc64eb9e6865a17df6803a20f025ab85"
+    },
+    {
+      "id": "1011-3",
+      "path": "Assets/Sprites/HobbyRoom/Items/1011-3.png",
+      "reused": false,
+      "sha256": "f009619f64cf197580078401c79342211dfd50def6ce002b9adc3ba173f319cc"
+    },
+    {
+      "id": "1011-4",
+      "path": "Assets/Sprites/HobbyRoom/Items/1011-4.png",
+      "reused": false,
+      "sha256": "51c55e6d7a9577ce7e26fa4c120f045e75465b079a5b2e8f2b866e3768cffbe5"
+    },
+    {
+      "id": "1014-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1014-1.png",
+      "reused": true,
+      "sha256": "4885f5446d77e6cf85562cbbdf7085aeccfc83d8db30cf8d3b0ca45fb6581d7c"
+    },
+    {
+      "id": "1014-3",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1014-3.png",
+      "reused": true,
+      "sha256": "63f7442608f59acb9007c5dcf703a4c8574908aa0abf60aabe9e26353246eec0"
+    },
+    {
+      "id": "1014-5",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1014-5.png",
+      "reused": true,
+      "sha256": "6e913de4fc030881ff337ba97b2d22bdd2c184c48953e69133f27e0af1e0ce8a"
+    },
+    {
+      "id": "1015-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1015-1.png",
+      "reused": true,
+      "sha256": "a56a44ffa18063b30cbd86b308032abe15233f9cf045963767a9db00556ef72f"
+    },
+    {
+      "id": "1016-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1016-1.png",
+      "reused": true,
+      "sha256": "34c7e18295e9b50fb3e684d35240e1010d68cddc0a959dbbcd61248f75a4c3f6"
+    },
+    {
+      "id": "1016-2",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1016-2.png",
+      "reused": true,
+      "sha256": "6bae42a0c1b322a6e352f8640bb0d552a36b565ec402893d8aa3419feae4eb75"
+    },
+    {
+      "id": "1016-3",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1016-3.png",
+      "reused": true,
+      "sha256": "e0f500de3aca5f532f1e2e3b9e5fbc8f396099ce12fe2ebf238c9b4376e04b14"
+    },
+    {
+      "id": "1017-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1017-1.png",
+      "reused": true,
+      "sha256": "6984ca6a077a6cbf44703196f1dd3cac9f039d3096563f1462274f237279e25d"
+    },
+    {
+      "id": "1017-2",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1017-2.png",
+      "reused": true,
+      "sha256": "6d227847be9ef1a7bd527559a16f4a17f17ccd902b70a25e76527f0c8587fe94"
+    },
+    {
+      "id": "1019-4",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1019-4.png",
+      "reused": true,
+      "sha256": "4b504fecc798d9312aa6a5cd923fb95403a6b038ad22115bc8c71e226f57815b"
+    },
+    {
+      "id": "1020-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1020-1.png",
+      "reused": true,
+      "sha256": "e6cdd2633c0402e887b8250efa8285c583c0946932fe4b64b54794ce3baceda3"
+    },
+    {
+      "id": "1020-3",
+      "path": "Assets/Sprites/HobbyRoom/Items/1020-3.png",
+      "reused": false,
+      "sha256": "4b00256cac166a485ed652e7f2652a75dae5c9b8e1c31b547635c08705cf897b"
+    },
+    {
+      "id": "1021-2",
+      "path": "Assets/Sprites/HobbyRoom/Items/1021-2.png",
+      "reused": false,
+      "sha256": "6183e2d2fee7c4b5409f2c6b79def626e5e20c4fc93c869ced1ab8aad9805dcd"
+    },
+    {
+      "id": "1022-3",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/1022-3.png",
+      "reused": true,
+      "sha256": "03aae6f9c4e7b974d6a5ba28634d6fda75d3445c912da84798caa4f16301ba59"
+    },
+    {
+      "id": "2001-7",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/2001-7.png",
+      "reused": true,
+      "sha256": "97f4586fb06ab6e7284fce8eb677418ccba7f86e1fffaebbeb9b835aee66d4f8"
+    },
+    {
+      "id": "2002-2",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/2002-2.png",
+      "reused": true,
+      "sha256": "767e099880c4306bd679a55c04b290498a8b68aff41dd6e100211f4f3658d093"
+    },
+    {
+      "id": "2003-4",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/2003-4.png",
+      "reused": true,
+      "sha256": "b1c308126b05fa7a7405fcbd025b7af3cd473ddc75a07ebbf9b898748af26de2"
+    },
+    {
+      "id": "2004-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/2004-1.png",
+      "reused": true,
+      "sha256": "52acda927421f0a43ccd8b7e6f3c808d6cb92753dd4854bb8eb5634ed6683a46"
+    },
+    {
+      "id": "2004-2",
+      "path": "Assets/Sprites/HobbyRoom/Items/2004-2.png",
+      "reused": false,
+      "sha256": "42975d926d406ddac6ee34c727622864ffc1885fe98bcd32e6f0a4f1a46222e7"
+    },
+    {
+      "id": "2004-3",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/2004-3.png",
+      "reused": true,
+      "sha256": "edaeacea144cf04973bde38d0792ef0960884815d23998bb3e84a91841882cfa"
+    },
+    {
+      "id": "2004-4",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/2004-4.png",
+      "reused": true,
+      "sha256": "fa30df7de37d03e5df092349f2dca963d651db051828f5c5b97f0ee37ae7caf7"
+    },
+    {
+      "id": "2007-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/2007-1.png",
+      "reused": true,
+      "sha256": "254a6bea2a1472b169d5c665222309eb92e4d82b81d1860cf60e52320f83b8ff"
+    },
+    {
+      "id": "2008-5",
+      "path": "Assets/Sprites/HobbyRoom/Items/2008-5.png",
+      "reused": false,
+      "sha256": "51488e199d674252ed80c1b189653a4949ad9f91f5d63db6d81447275fa6bd68"
+    },
+    {
+      "id": "4101-10",
+      "path": "Assets/Sprites/HobbyRoom/Items/4101-10.png",
+      "reused": false,
+      "sha256": "413105e39b587e03ea82af672ed6ddfcb667880a7b280f547f499a92867d43d2"
+    },
+    {
+      "id": "4101-11",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4101-11.png",
+      "reused": true,
+      "sha256": "5e94efc8ad0694984957552dec20b5facf4512058c7ae52ef1ff6291ea4cf8c6"
+    },
+    {
+      "id": "4101-12",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4101-12.png",
+      "reused": true,
+      "sha256": "161de5a519087f01f3d34a4cceb3d32fa7c81d29eedd4db1008369e2e8d53e86"
+    },
+    {
+      "id": "4101-13",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4101-13.png",
+      "reused": true,
+      "sha256": "7a0f31f12a9f1fd3ffc195e5538c801df3a37529b8362b3ced5f19edede74547"
+    },
+    {
+      "id": "4101-3",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4101-3.png",
+      "reused": true,
+      "sha256": "5ad35eb5858402808ac887c9dc3faaa69e8665d57bf40a4fe345e55b247e3396"
+    },
+    {
+      "id": "4101-4",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4101-4.png",
+      "reused": true,
+      "sha256": "ac16eeba7f56c7a28cbd17f8de4e801ab4336a5297cead70174bbeaabd589105"
+    },
+    {
+      "id": "4101-5",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4101-5.png",
+      "reused": true,
+      "sha256": "1b8cc87ae2f018d9cc3f317488fffe38dc31164a96cdcffb4340d2d77cd4b806"
+    },
+    {
+      "id": "4101-6",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4101-6.png",
+      "reused": true,
+      "sha256": "937e4c997ce58e8c9590b76959654f974f433203fa12bf961de2a7276ebb4aa2"
+    },
+    {
+      "id": "4101-7",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4101-7.png",
+      "reused": true,
+      "sha256": "94e072126630b2b94b03ba7d0e0399b074c3ec0045e04169058378c3273b95e0"
+    },
+    {
+      "id": "4101-8",
+      "path": "Assets/Sprites/HobbyRoom/Items/4101-8.png",
+      "reused": false,
+      "sha256": "15c9d6d5e2b2584ed9df5e647e71b6600fc38109b99427a7715043a6a39369e2"
+    },
+    {
+      "id": "4102-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4102-1.png",
+      "reused": true,
+      "sha256": "f696ccc772d3777a75d90439fca808a5c51626554f920c0ac955c374241f3105"
+    },
+    {
+      "id": "4102-10",
+      "path": "Assets/Sprites/HobbyRoom/Items/4102-10.png",
+      "reused": false,
+      "sha256": "a1745fc9639f8f9ca2ca2daa0768e2421cb2654ae9afc7b9523fbc8f70236fcb"
+    },
+    {
+      "id": "4102-11",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4102-11.png",
+      "reused": true,
+      "sha256": "cb3a7dfcf545891578a3b417238bec6ac99b44c98cb0e1e643304348b424042f"
+    },
+    {
+      "id": "4102-15",
+      "path": "Assets/Sprites/HobbyRoom/Items/4102-15.png",
+      "reused": false,
+      "sha256": "fc08a0ac79c73d1a7ddce6a42ff4d8d7bf367606553a0591a7c2ef1e07c5ab64"
+    },
+    {
+      "id": "4102-2",
+      "path": "Assets/Sprites/HobbyRoom/Items/4102-2.png",
+      "reused": false,
+      "sha256": "92e29805a9b66731d991eeafa8456d161a1ba6dbfc495ab726723006559e3571"
+    },
+    {
+      "id": "4102-3",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4102-3.png",
+      "reused": true,
+      "sha256": "e96b22f0e2dfde2611d27bbf03e389f5d84524f384f7da89d559e6d900a55c6d"
+    },
+    {
+      "id": "4102-9",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4102-9.png",
+      "reused": true,
+      "sha256": "e948c0d7d35181fb2cce0334893e5082979875b8475d867224a9c90c7fafc5b7"
+    },
+    {
+      "id": "4103-6",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4103-6.png",
+      "reused": true,
+      "sha256": "d79cdb44e88ccbd4e8faeb28574a53e41dd9c8eaa0f57fd3325c79f1968151c0"
+    },
+    {
+      "id": "4104-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4104-1.png",
+      "reused": true,
+      "sha256": "ed972f12b0ec0b50e879b967c85720c28b6e7ff525317aad6f688e66d1df2452"
+    },
+    {
+      "id": "4104-5",
+      "path": "Assets/Sprites/HobbyRoom/Items/4104-5.png",
+      "reused": false,
+      "sha256": "c7114e5004c1566c72f09695b62004f9b01235fc4ba716f33555f975e67aaaca"
+    },
+    {
+      "id": "4104-6",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4104-6.png",
+      "reused": true,
+      "sha256": "df6e7dfdb3d309fe1c3ddd4f913bae949e4ad4af60b4e3e711b29a7fd0629872"
+    },
+    {
+      "id": "4105-13",
+      "path": "Assets/Sprites/HobbyRoom/Items/4105-13.png",
+      "reused": false,
+      "sha256": "d4803cd29d8f90601099a18214d632b465b7ffcc9dcf85b2834009b215773b13"
+    },
+    {
+      "id": "4105-15",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4105-15.png",
+      "reused": true,
+      "sha256": "afaa56dbbb0dab3d78cc27a626ca9c489782fc2a44664221614a39381aaec1de"
+    },
+    {
+      "id": "4105-5",
+      "path": "Assets/Sprites/HobbyRoom/Items/4105-5.png",
+      "reused": false,
+      "sha256": "372e8b0c7538fc5afe0a3b4d6f1bdd6ce2a5cd425c009a70ab491a099fa256b8"
+    },
+    {
+      "id": "4105-7",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4105-7.png",
+      "reused": true,
+      "sha256": "c1d1fd9c82da35d60d3979fc09e692c2f12e9e95db3c73cdd60411d67c006b7d"
+    },
+    {
+      "id": "4105-8",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/4105-8.png",
+      "reused": true,
+      "sha256": "416128f00a5126f274539a407eaa9e6aaba5809d4e978e12bd3a7d1945e3ac46"
+    },
+    {
+      "id": "5001-1",
+      "path": "Assets/Sprites/HobbyRoom/Items/5001-1.png",
+      "reused": false,
+      "sha256": "9a74198d391fa7a27b149e3a1353034d001627bfbaa38d30ae5e027abac90d8b"
+    },
+    {
+      "id": "5001-3",
+      "path": "Assets/Sprites/HobbyRoom/Items/5001-3.png",
+      "reused": false,
+      "sha256": "c98109c133e61bbc94596cf3bcab37e46715576a4dd513ba703ef29368605409"
+    },
+    {
+      "id": "5001-7",
+      "path": "Assets/Sprites/HobbyRoom/Items/5001-7.png",
+      "reused": false,
+      "sha256": "28a71d6240e51bcb983406baf1b917741055a01b69780392f387f1f65e83c3da"
+    },
+    {
+      "id": "5201-1",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/5201-1.png",
+      "reused": true,
+      "sha256": "fff35e2aabe0c602929ccdf5a1f13d46da839b6506db2c095b9033fa8af7ecc9"
+    },
+    {
+      "id": "5201-2",
+      "path": "Assets/Sprites/HobbyRoom/Items/5201-2.png",
+      "reused": false,
+      "sha256": "610e8057925e90e5397916484811ad9f3e2544ccc34d3c162c6d5f5c420cc7a1"
+    },
+    {
+      "id": "5201-3",
+      "path": "Assets/Sprites/HobbyRoom/Items/5201-3.png",
+      "reused": false,
+      "sha256": "12fc52fe37ab2810f1b5b8006ff21bf7cfdb021e70ed4ba70795cc868de321c3"
+    },
+    {
+      "id": "5201-4",
+      "path": "Assets/Sprites/HobbyRoom/Items/5201-4.png",
+      "reused": false,
+      "sha256": "7ee4c0f12b4197a9a8187f3ce62eab8f607de28a915128f857a48e06ace5a934"
+    },
+    {
+      "id": "5501-1",
+      "path": "Assets/Sprites/HobbyRoom/Items/5501-1.png",
+      "reused": false,
+      "sha256": "c77da8a70c0615b107035579e2ab2c6ffd97eecc9c781e21ce74af4605f47615"
+    },
+    {
+      "id": "5501-3",
+      "path": "Assets/Sprites/ImportedThreeLevels/Items/5501-3.png",
+      "reused": true,
+      "sha256": "1d9f4ca47fedb9ed0ccc82325e118fd088e730ab5326624a6f7603c76393c747"
+    },
+    {
+      "id": "5501-4",
+      "path": "Assets/Sprites/HobbyRoom/Items/5501-4.png",
+      "reused": false,
+      "sha256": "ce19ff60c595a2eeacaa33b63b042a16b8dd86e8c950434c425b60be8937de21"
+    },
+    {
+      "id": "5501-7",
+      "path": "Assets/Sprites/HobbyRoom/Items/5501-7.png",
+      "reused": false,
+      "sha256": "11bcb4dfc66cee9db0c1ca8e087883441f90df233217927deb3f1a9a4aac5c04"
+    },
+    {
+      "id": "5501-8",
+      "path": "Assets/Sprites/HobbyRoom/Items/5501-8.png",
+      "reused": false,
+      "sha256": "ad34d8f88d60749effda8a622e93c9a136e2b4a90e38b9a8aafae67ffd8745d0"
+    },
+    {
+      "id": "ref-blue-tote",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-blue-tote.png",
+      "reused": false,
+      "sha256": "a71934d1bf4c268a72ff65b5f5c96654d196466bfb20fba9cae625c956b85f33"
+    },
+    {
+      "id": "ref-book-stack",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-book-stack.png",
+      "reused": false,
+      "sha256": "b8182f1b1af3745837fb4fe93c0edbbe36da52a4a5795ac9781cd7789038872e"
+    },
+    {
+      "id": "ref-brown-satchel",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-brown-satchel.png",
+      "reused": false,
+      "sha256": "75a9938ac8c8ce94d499114abb9736e5040e8406c6fdb770b813819e64730c58"
+    },
+    {
+      "id": "ref-closed-yellow-bag",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-closed-yellow-bag.png",
+      "reused": false,
+      "sha256": "64f810918e5008b03ed19b59912a6bbd3985da96bae1abad035864d65ecba596"
+    },
+    {
+      "id": "ref-cream-knit",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-cream-knit.png",
+      "reused": false,
+      "sha256": "9cd0f1bfa22640176bffee3b64f920f6fc2bee8946f58d6ca578c90951bf0b86"
+    },
+    {
+      "id": "ref-flat-domino",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-flat-domino.png",
+      "reused": false,
+      "sha256": "e59562981f7522f11905ce294d358745f8edd93a7304ff775de7ed79d14185f5"
+    },
+    {
+      "id": "ref-floral-puzzle",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-floral-puzzle.png",
+      "reused": false,
+      "sha256": "ee6a5fbf55ef878a21b85ad24d1d4345ad4084e3243d457691f5f18fe4cbdc0b"
+    },
+    {
+      "id": "ref-gold-clock",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-gold-clock.png",
+      "reused": false,
+      "sha256": "63280dbac077e8d96b5ecda96d32f1d67a51c80a2d0c312fd8e3f8ad26de4f10"
+    },
+    {
+      "id": "ref-pink-pouch",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-pink-pouch.png",
+      "reused": false,
+      "sha256": "ebf1c82db671160adffd4e8c73cb697bf69b209ddf3f52ba5d57c1f836e5e648"
+    },
+    {
+      "id": "ref-plaid-roll",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-plaid-roll.png",
+      "reused": false,
+      "sha256": "03268c958086bbfa23e1af242b937c0f65153e40e56c5697c0de63bb32da754c"
+    },
+    {
+      "id": "ref-red-cap",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-red-cap.png",
+      "reused": false,
+      "sha256": "495a982d4933325fc540d9330f37ba0773dc0f4497ea402038b0f1c4ccd8efa8"
+    },
+    {
+      "id": "ref-standing-book",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-standing-book.png",
+      "reused": false,
+      "sha256": "7410782db37da6252a8df5d99a9acb793123f0d2e15d31397dba6afec5e7f4d5"
+    },
+    {
+      "id": "ref-yellow-umbrella",
+      "path": "Assets/Sprites/HobbyRoom/Items/ref-yellow-umbrella.png",
+      "reused": false,
+      "sha256": "9ca79f565042630ac32e9711fcc858090938857f89f9d0c1e7534876849aed71"
+    }
+  ]
+}

@@ -147,6 +147,8 @@ namespace ClutterHunt
             TickViewportInput();
             TickLevelClock(true);
             TickCountdown();
+            TickTimeFreeze();
+            TickBasketToolSuspension();
             TickIdleHint(Time.unscaledDeltaTime);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(navigation.DeveloperKeyboardBlocked)return;
@@ -195,8 +197,9 @@ namespace ClutterHunt
             input.canvasRenderer.cullTransparentMesh = false;
             input.raycastTarget = true;
 
-            var room = Rect("Room", pages, Vector2.zero, DesignSize);
-            board = Rect("Board", room, Vector2.zero, DesignSize);
+            var boardSize = definition.fitArtwork ? definition.artworkSize : DesignSize;
+            var room = Rect("Room", pages, Vector2.zero, boardSize);
+            board = Rect("Board", room, Vector2.zero, boardSize);
 
             var safeRoot = Rect("Safe Area", transform, Vector2.zero, Vector2.zero);
             var layerRoot = Rect("Layers", safeRoot, Vector2.zero, DesignSize);
@@ -209,6 +212,7 @@ namespace ClutterHunt
             var toasts = Layer("Toasts", layerRoot, false);
             Layer("Blockers", layerRoot, true);
             portraitScale = gameObject.AddComponent<PortraitScale>();
+            portraitScale.ConfigureArtwork(definition);
             portraitScale.Initialize(canvas, background, safeRoot, layerRoot, board, horizontalRoom);
 
             var toast = Picture("Hint", toasts, null, new Vector2(0, 300), new Vector2(660, 96),
@@ -224,10 +228,12 @@ namespace ClutterHunt
             for (var i = 0; i < boardItems.Length; i++)
             {
                 var placement = definition.placements[i];
-                var sprite = sprites[definition.shapes[placement.shape].sprite];
+                var shape = definition.shapes[placement.shape];
+                var sprite = sprites[shape.sprite];
+                var displaySize = shape.displaySize.x > 0f && shape.displaySize.y > 0f ? shape.displaySize : sprite.rect.size;
                 BuildCourtyardShadow(i);
                 var image = Picture($"Item {i + 1:00} · {sprite.name}", board, sprite, placement.position,
-                    sprite.rect.size, Color.white);
+                    displaySize, Color.white);
                 image.rectTransform.localScale = new Vector3(placement.scale.x, placement.scale.y, 1);
                 image.rectTransform.localRotation = Quaternion.Euler(0, 0, placement.angle);
                 boardItems[i] = image;
@@ -401,6 +407,10 @@ namespace ClutterHunt
                 return;
             }
             ResetIdleHint();
+            StopFanReturn();
+            StopBasketSwap();
+            StopMagnet();
+            StopTimeFreeze();
             CancelViewportInput();portraitScale.ResetViewport();
             roundStarted = true;
             for (var i = 0; i < orderBoxes.Length; i++)
@@ -420,7 +430,7 @@ namespace ClutterHunt
                 dragPointer = null;
                 portraitScale.PanTo(0);
             }
-            BeginFirstLevelTutorial();
+            EndFirstLevelTutorial(); // The original four-ball guide is retired for all levels.
             BeginSecondLevelTutorial();
             if (!FirstLevelTutorialActive && !zoomTutorialRunning) ShowNotice(horizontalRoom ? "Swipe to explore. Tap items to fill the boxes." : "Tap items to fill the boxes.");
         }
@@ -527,9 +537,10 @@ namespace ClutterHunt
 
         private void SetPageInput(bool enabled)
         {
-            pageInput.interactable = pageInput.blocksRaycasts = enabled;
-            hudInput.interactable = hudInput.blocksRaycasts = enabled && !viewportHudBlocked;
-            panelInput.interactable = panelInput.blocksRaycasts = enabled;
+            // Failed content initialization may tear down before any of these hosts exist.
+            if (pageInput != null) pageInput.interactable = pageInput.blocksRaycasts = enabled;
+            if (hudInput != null) hudInput.interactable = hudInput.blocksRaycasts = enabled && !viewportHudBlocked;
+            if (panelInput != null) panelInput.interactable = panelInput.blocksRaycasts = enabled;
         }
 
         private bool CanUseBoard(Vector2 position, Camera camera)

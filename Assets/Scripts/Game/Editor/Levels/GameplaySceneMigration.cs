@@ -11,7 +11,7 @@ namespace ClutterHunt.Editor
     {
         public const string GameplayPath="Assets/Scenes/Gameplay.unity";
         public const string CatalogPath="Assets/Resources/Levels/LevelPresentationCatalog.asset";
-        public static string PresentationPath(int level)=>"Assets/Resources/Levels/Presentations/Level"+level.ToString("00")+".asset";
+        public static string PresentationPath(int level)=>"Assets/Resources/Levels/Presentations/"+(level==12?"Level12":level<=4?"NewLevel"+level.ToString("00"):"Level"+LevelCatalog.LegacyNumber(level).ToString("00"))+".asset";
         // Legacy per-scene export is complete. Keep the entry point for existing tooling,
         // but validate the current independent presentations instead of reopening retired scenes.
         [MenuItem("Clutter Hunt/Levels/Validate Shared Gameplay Presentations")]

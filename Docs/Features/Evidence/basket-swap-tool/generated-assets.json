@@ -1,0 +1,30 @@
+[
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/BasketSwap/Arc.png",
+    "sha256": "dd1313c3ab58bfc09d09c7e2a2b42365274c5c92bac951a02e62800623f80694",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Create ONE production 2D mobile casual-game VFX Sprite: an orange and cyan two-tone swirling arc around a large EMPTY transparent center. A pair of short tapered curved luminous strokes on opposing sides, orange upper-right and cyan lower-left, suggesting a half-turn exchange. Plump soft cartoon energy, smooth rounded edges, gentle warm-white inner highlight, airy translucent outer glow, elegant short wisps, moderate intensity. Centered ring-shaped composition with generous transparent padding. Entire background genuinely transparent alpha, and center transparent. No arrowhead icons, no object, no basket, no text, no UI panel, no particles outside the single cohesive arc effect. It will overlay a colorful rounded cartoon order basket.",
+    "nativeAlpha": {
+      "width": 1536,
+      "height": 1024,
+      "zeroAlpha": 1038422,
+      "partialAlpha": 534442
+    },
+    "import": "Sprite Single FullRect, alpha transparency, max512, uncompressed, no mips, NPOT None"
+  },
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/BasketSwap/Glow.png",
+    "sha256": "1b96965ea7bad0307990416868a5f52b576cd9d42fbb2d3ce6256a43ced37f88",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Create ONE production 2D mobile casual-game VFX Sprite: a very SOFT orange-and-cyan exchange glow halo. Single oval airy luminous halo, cyan left/lower and golden-orange right/upper, softly blending into a pearly white inner rim. Broad very translucent glow with a mostly EMPTY transparent central opening to keep UI labels readable. Rounded friendly polished casual cartoon energy matching colorful glossy game UI. No hard rim, no detailed electric lightning. Centered isolated composition, generous fully transparent padding. Background genuinely transparent alpha, including center; no baked checkerboard or black. No text, no icons, no basket, no extra objects. This is a subtle overlay behind an order basket.",
+    "nativeAlpha": {
+      "width": 1536,
+      "height": 1024,
+      "zeroAlpha": 88901,
+      "partialAlpha": 1483963
+    },
+    "import": "Sprite Single FullRect, alpha transparency, max512, uncompressed, no mips, NPOT None"
+  }
+]

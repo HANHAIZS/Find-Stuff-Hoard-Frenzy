@@ -45,7 +45,7 @@ namespace ClutterHunt
 
         private void OpenLevelSettings()
         {
-            if (busy || GameplayModalOpen || model.Status != LevelStatus.Playing ||
+            if ((busy && !BasketToolPresentationRunning) || GameplayModalOpen || model.Status != LevelStatus.Playing ||
                 navigation.Loading.Value || navigation.SettingsOpen.Value)
                 return;
 
@@ -117,6 +117,10 @@ namespace ClutterHunt
             CancelViewportInput();
             ResetIdleHint();
             TickLevelClock(false);
+            StopFanReturn();
+            StopBasketSwap();
+            StopMagnet();
+            StopTimeFreeze();
             CancelBlockedShake();
             CancelCollectionFeedback();
             CancelCategoryFeedback();
@@ -139,6 +143,7 @@ namespace ClutterHunt
             if(sceneNavigation!=null&&gameplayGeneration!=0)this.SendCommand(new ReleaseGameplayViewCommand(gameplayGeneration));
             sprites.Clear();itemSprites=null;study=null;backgroundExtension=null;
             DisposeVictory();
+            DisposeTimeFreeze();
             DisposeStorageFullFailure();DisposeCountdown();
             energyShortage?.Dispose();
             DisposeLevelQuit();

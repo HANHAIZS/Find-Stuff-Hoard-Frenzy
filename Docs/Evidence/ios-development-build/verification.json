@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-24",
+  "scope": "Local iPhone14 Development self-test build",
+  "source_settings": {
+    "minimum_iOS": "15.0",
+    "automatic_signing": true,
+    "team_matches_selected_Xcode_team": true
+  },
+  "exported_project": {
+    "targets": [
+      "Unity-iPhone",
+      "UnityFramework",
+      "Unity-iPhone Tests",
+      "GameAssembly"
+    ],
+    "configurations": [
+      "Debug",
+      "Release",
+      "ReleaseForProfiling",
+      "ReleaseForRunning"
+    ],
+    "all_minimums": "15.0"
+  },
+  "before_errors": [
+    "UnityFramework minimum iOS12 unsupported by current Xcode SDK",
+    "Unity-iPhone minimum iOS12 unsupported by current Xcode SDK",
+    "Unity-iPhone missing provisioning profile"
+  ],
+  "after_minimum_fix": "Both minimum-version errors removed; only development team was missing.",
+  "signing_setup": "User signed into Xcode; sole Personal Team selected; valid Apple Development identity and Xcode Managed Profile observed.",
+  "compile_only": {
+    "result": "BUILD SUCCEEDED",
+    "signing_disabled_for_compile_check_only": true,
+    "log": "workspace Builds/xcode-device-compile.log"
+  },
+  "device_run": {
+    "state": "Waiting for macOS keychain authorization",
+    "Xcode_progress": "127/134",
+    "installation_verified": false
+  },
+  "limitations": [
+    "No unsigned installation attempted.",
+    "Signing credentials, passwords, certificates and provisioning profiles are excluded from Git.",
+    "Selected development team ID is a non-secret build configuration persisted in ProjectSettings."
+  ],
+  "runtime_changes": false,
+  "validation": "Game Foundation validator passed; pre-existing MenuNavigationSystem ownership advisory remains."
+}

@@ -1,0 +1,15 @@
+{
+  "productName": "Find Stuff: Hoard Frenzy",
+  "version": "1.0.1",
+  "bundleId": "com.room.diy.design",
+  "development": false,
+  "exportErrors": 0,
+  "exportWarnings": 0,
+  "iconSourceSHA256": "2a914596640a6f92c05b6f7cc4da876fefe126ce9033ba1813dcd6a9d230b7c0",
+  "iconSlotsVerified": 19,
+  "generatedIconImages": 19,
+  "releaseDeveloperPanelReferences": 0,
+  "hiddenEntryTest": "50c2d205b78d4b2cbecc82a7f65efacb:1/1 passed",
+  "exportJob": "build-3194fddf09",
+  "nativeXcodeArchiveOrIPA": false
+}

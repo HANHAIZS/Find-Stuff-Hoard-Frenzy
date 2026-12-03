@@ -88,7 +88,7 @@ public sealed class CourtyardFirstLevelPlayModeTests
     private int[] returnedItems;
     private IEnumerator TriggerStashReturn()
     {
-        yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.8f);
+        yield return GameplayTestSupport.LoadLevel(4);yield return new WaitForSecondsRealtime(.8f);
         // Only the chair snack is initially uncovered. Clear the red ball and books to expose a second.
         Assert.That(Pick(View,236,true,20),Is.EqualTo(20));yield return Idle(View);
         for(var attempt=0;Model.Stash.Count<2&&attempt<10;attempt++)
@@ -108,7 +108,7 @@ public sealed class CourtyardFirstLevelPlayModeTests
     }
     [UnityTest] public IEnumerator ContactShadowsFollowPickupDisableAndReplayWithoutInterceptingInput()
     {
-        yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.8f);
+        yield return GameplayTestSupport.LoadLevel(4);yield return new WaitForSecondsRealtime(.8f);
         var view=View;var board=(RectTransform)typeof(FirstLevelView).GetField("board",Private).GetValue(view);
         var shadows=board.Cast<Transform>().Where(t=>t.name.StartsWith("Contact Shadow ")).ToArray();
         Assert.That(shadows.Length,Is.EqualTo(24));
@@ -119,7 +119,7 @@ public sealed class CourtyardFirstLevelPlayModeTests
         Assert.That(shadows[item].gameObject.activeSelf,Is.False);
         typeof(FirstLevelView).GetMethod("Restart",Private).Invoke(view,null);yield return null;
         Assert.That(shadows.All(t=>t.gameObject.activeSelf),Is.True);
-        yield return GameplayTestSupport.LoadLevel(2);yield return null;
+        yield return GameplayTestSupport.LoadLevel(5);yield return null;
         Assert.That(View.GetComponentsInChildren<Graphic>(true).Any(g=>g.name.StartsWith("Contact Shadow ")),Is.False,"Other levels retain original rendering.");
     }
     [UnityTest] public IEnumerator WaitingItemsVisiblyFlyFromStashToReplacementBasketExactlyOnce()
@@ -173,7 +173,7 @@ public sealed class CourtyardFirstLevelPlayModeTests
     }
     [UnityTest] public IEnumerator CourtyardItemsRemainVisibleAndPlayThroughStashWinReplayAndContinue()
     {
-        yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.8f);
+        yield return GameplayTestSupport.LoadLevel(4);yield return new WaitForSecondsRealtime(.8f);
         var view=View;var model=Model;var board=(RectTransform)typeof(FirstLevelView).GetField("board",Private).GetValue(view);
         Assert.That(model.Definition.title,Is.EqualTo("Courtyard Cleanup"));Assert.That(model.RemainingCount,Is.EqualTo(24));Assert.That(((Image[])typeof(FirstLevelView).GetField("boardItems",Private).GetValue(view)).Length,Is.EqualTo(24));
         Assert.That(view.transform.Find("Study Background").GetComponent<RawImage>().texture.name,Is.EqualTo("Courtyard"));
@@ -200,9 +200,9 @@ public sealed class CourtyardFirstLevelPlayModeTests
         var popup=view.transform.Find("Safe Area/Layers/Popups/Victory Settlement Popup");Assert.That(popup,Is.Not.Null);
         Click(popup.Find("DimBackground"));yield return new WaitForSecondsRealtime(.4f);var energy=ClutterHuntApp.Interface.GetModel<WalletModel>().Energy.Value;
         var beforeContinue=model.ReadyGeneration;Click(popup.Find("PopupContent/Settlement/Continue"));
-        yield return GameplayTestSupport.WaitForLevelReady(2,beforeContinue);
-        Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(2));Assert.That(ClutterHuntApp.Interface.GetModel<WalletModel>().Energy.Value,Is.EqualTo(energy-1));
-        yield return GameplayTestSupport.LoadLevel(1);yield return new WaitForSecondsRealtime(.8f);view=View;
+        yield return GameplayTestSupport.WaitForLevelReady(5,beforeContinue);
+        Assert.That(ClutterHuntApp.Interface.GetModel<LevelModel>().CurrentLevel,Is.EqualTo(5));Assert.That(ClutterHuntApp.Interface.GetModel<WalletModel>().Energy.Value,Is.EqualTo(energy-1));
+        yield return GameplayTestSupport.LoadLevel(4);yield return new WaitForSecondsRealtime(.8f);view=View;
         Assert.That(Pick(view,null,true),Is.GreaterThanOrEqualTo(0));yield return Idle(view);
         typeof(FirstLevelView).GetMethod("Restart",Private).Invoke(view,null);yield return null;
         Assert.That(Model.RemainingCount,Is.EqualTo(24));Assert.That(Model.Stash,Is.Empty);Assert.That(Model.Status,Is.EqualTo(LevelStatus.Playing));

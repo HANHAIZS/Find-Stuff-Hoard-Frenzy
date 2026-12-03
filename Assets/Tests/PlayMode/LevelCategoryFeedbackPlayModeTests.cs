@@ -36,7 +36,7 @@ public sealed class LevelCategoryFeedbackPlayModeTests
         }
         App.SetValue(null, previous); ClutterHuntApp.OnRegisterPatch = patch;
     }
-    private IEnumerator Load(string name = "Level03")
+    private IEnumerator Load(string name = "Level06")
     {
         yield return GameplayTestSupport.LoadLevel(LevelCatalog.Number(name)); loaded = SceneManager.GetActiveScene();
         yield return new WaitForSecondsRealtime(.78f);
@@ -126,7 +126,7 @@ public sealed class LevelCategoryFeedbackPlayModeTests
     }
     [UnityTest] public IEnumerator IdleHintAppearsAfterFifteenActiveSecondsAndRealItemClickResetsIt()
     {
-        yield return Load("Level01");Time.timeScale=0;var view=View;var items=(Image[])typeof(FirstLevelView).GetField("boardItems",Private).GetValue(view);
+        yield return Load("Level04");Time.timeScale=0;var view=View;var items=(Image[])typeof(FirstLevelView).GetField("boardItems",Private).GetValue(view);
         var positions=items.Select(i=>i.rectTransform.anchoredPosition).ToArray();var scales=items.Select(i=>i.rectTransform.localScale).ToArray();var count=Model.RemainingCount;
         SetIdleElapsed(14);yield return new WaitForSecondsRealtime(.15f);Assert.That(ActiveIdleHalo(),Is.Null);
         SetIdleElapsed(14.95f);yield return new WaitForSecondsRealtime(.18f);var halo=ActiveIdleHalo();Assert.That(halo,Is.Not.Null);
@@ -142,7 +142,7 @@ public sealed class LevelCategoryFeedbackPlayModeTests
     }
     [UnityTest] public IEnumerator IdleHintWaitsThroughModalsAndPauseAndNeverAppearsAfterWin()
     {
-        yield return Load("Level01");var menu=ClutterHuntApp.Interface.GetModel<MenuModel>();SetIdleElapsed(14.5f);menu.SettingsOpen.Value=true;
+        yield return Load("Level04");var menu=ClutterHuntApp.Interface.GetModel<MenuModel>();SetIdleElapsed(14.5f);menu.SettingsOpen.Value=true;
         yield return new WaitForSecondsRealtime(.3f);Assert.That((float)typeof(FirstLevelView).GetField("idleHintElapsed",Private).GetValue(View),Is.EqualTo(14.5f).Within(.05));Assert.That(ActiveIdleHalo(),Is.Null);
         menu.SettingsOpen.Value=false;Invoke(View,"OnApplicationPause",true);yield return new WaitForSecondsRealtime(.3f);Assert.That(ActiveIdleHalo(),Is.Null);
         Invoke(View,"OnApplicationPause",false);SetIdleElapsed(15);yield return new WaitForSecondsRealtime(.1f);Assert.That(ActiveIdleHalo(),Is.Not.Null);

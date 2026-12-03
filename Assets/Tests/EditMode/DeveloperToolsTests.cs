@@ -61,8 +61,8 @@ namespace ClutterHunt.Tests
         }
         [Test]public void UnlockOpensLastLevelWithoutRegressingAnAlreadyCompletedFinalLevel()
         {
-            Assert.That(Open(),Is.True);Assert.That(Act("UnlockAll"),Is.True);Assert.That(App.GetModel<ProgressModel>().PlayableLevel,Is.EqualTo(7));Assert.That(App.GetModel<ProgressModel>().CompletedThrough.Value,Is.EqualTo(6));
-            App.GetModel<ProgressModel>().CompletedThrough.Value=7;Assert.That(Act("UnlockAll"),Is.True);Assert.That(App.GetModel<ProgressModel>().CompletedThrough.Value,Is.EqualTo(7));
+            Assert.That(Open(),Is.True);Assert.That(Act("UnlockAll"),Is.True);Assert.That(App.GetModel<ProgressModel>().PlayableLevel,Is.EqualTo(LevelCatalog.Count));Assert.That(App.GetModel<ProgressModel>().CompletedThrough.Value,Is.EqualTo(LevelCatalog.Count-1));
+            App.GetModel<ProgressModel>().CompletedThrough.Value=LevelCatalog.Count;Assert.That(Act("UnlockAll"),Is.True);Assert.That(App.GetModel<ProgressModel>().CompletedThrough.Value,Is.EqualTo(LevelCatalog.Count));
         }
         [Test]public void ResetRequiresConfirmationCancelPreservesDataAndConfirmedResetRemovesOldBackups()
         {
@@ -79,7 +79,7 @@ namespace ClutterHunt.Tests
             Assert.That(Open(),Is.True);Act("Coins");Act("Coins");Act("UnlockAll");store.TryRead("clutter-hunt-wallet",out var primary);store.TryReadBackup("clutter-hunt-wallet",out var backup);
             store.FailNextWalletWrite=true;Act("ResetSave");Assert.That(Command("ConfirmDeveloperResetCommand",true),Is.False);
             store.TryRead("clutter-hunt-wallet",out var restored);store.TryReadBackup("clutter-hunt-wallet",out var restoredBackup);
-            Assert.That(restored,Is.EqualTo(primary));Assert.That(restoredBackup,Is.EqualTo(backup));Assert.That(App.GetModel<WalletModel>().Coins.Value,Is.EqualTo(3600));Assert.That(App.GetModel<ProgressModel>().CompletedThrough.Value,Is.EqualTo(6));
+            Assert.That(restored,Is.EqualTo(primary));Assert.That(restoredBackup,Is.EqualTo(backup));Assert.That(App.GetModel<WalletModel>().Coins.Value,Is.EqualTo(3600));Assert.That(App.GetModel<ProgressModel>().CompletedThrough.Value,Is.EqualTo(LevelCatalog.Count-1));
             gateway.ActiveSceneName="MainMenu";gateway.Operation.Finish();Assert.That(App.GetModel<MenuModel>().Loading.Value,Is.False);Assert.That(App.GetModel<MenuModel>().Notice.Value,Does.Contain("reset"));
         }
         [Test]public void FailedNavigationNeverChargesUnlocksOrResetsStorage()

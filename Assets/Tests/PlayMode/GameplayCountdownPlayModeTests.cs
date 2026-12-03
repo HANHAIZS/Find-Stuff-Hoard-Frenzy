@@ -46,7 +46,7 @@ public sealed class GameplayCountdownPlayModeTests
     }
     private IEnumerator Load(int level=3)
     {
-        yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<10;i++)yield return null;
+        yield return GameplayTestSupport.LoadLevel(level+3);for(var i=0;i<10;i++)yield return null;
         typeof(FirstLevelView).GetMethod("OnApplicationFocus",Private).Invoke(View,new object[]{true});
     }
     private static void Click(Transform target)

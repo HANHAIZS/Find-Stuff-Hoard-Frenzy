@@ -21,6 +21,35 @@ namespace ClutterHunt.Editor
             r.anchorMin=Vector2.zero;r.anchorMax=Vector2.one;r.offsetMin=r.offsetMax=Vector2.zero;return r;
         }
         private static void Bind(SerializedObject data,string field,UnityEngine.Object value){data.FindProperty(field).objectReferenceValue=value;}
+        private static void AddSkipControl(GameObject startup)
+        {
+            var host=startup.transform.Find("Content/Layers/Blockers/Transition");
+            var existing=host.Find("Skip");
+            Button button;
+            if(existing!=null)button=existing.GetComponent<Button>();
+            else
+            {
+                var rect=Stretch("Skip",host);rect.anchorMin=rect.anchorMax=rect.pivot=Vector2.one;
+                rect.sizeDelta=new Vector2(150,60);rect.anchoredPosition=new Vector2(-24,-16);
+                var hit=rect.gameObject.AddComponent<Image>();hit.color=Color.clear;hit.raycastTarget=true;hit.canvasRenderer.cullTransparentMesh=false;
+                button=rect.gameObject.AddComponent<Button>();button.targetGraphic=hit;button.transition=Selectable.Transition.None;button.navigation=new Navigation{mode=Navigation.Mode.None};
+                var caption=Stretch("Caption",rect).gameObject.AddComponent<Text>();caption.rectTransform.offsetMax=new Vector2(-40,0);
+                caption.font=AssetDatabase.LoadAssetAtPath<Font>("Assets/Art/Fonts/MikadoBlack.otf");caption.text="Skip";caption.fontSize=38;
+                caption.color=Color.white;caption.alignment=TextAnchor.MiddleLeft;caption.raycastTarget=false;
+                var icon=Stretch("Next Icon",rect);icon.anchorMin=icon.anchorMax=new Vector2(1,.5f);icon.pivot=new Vector2(.5f,.5f);
+                icon.sizeDelta=new Vector2(28,24);icon.anchoredPosition=new Vector2(-18,0);
+                var symbol=icon.gameObject.AddComponent<StartupSkipIcon>();symbol.color=Color.white;symbol.raycastTarget=false;
+            }
+            var data=new SerializedObject(startup.GetComponent<StartupView>());Bind(data,"skipButton",button);data.ApplyModifiedPropertiesWithoutUndo();
+        }
+        public static void ApplySkipButton()
+        {
+            if(Application.isPlaying)throw new InvalidOperationException("Stop Play Mode first.");
+            var root=PrefabUtility.LoadPrefabContents(StartupPrefab);
+            try{AddSkipControl(root);PrefabUtility.SaveAsPrefabAsset(root,StartupPrefab);}
+            finally{PrefabUtility.UnloadPrefabContents(root);}
+            AssetDatabase.SaveAssets();
+        }
         [MenuItem("Clutter Hunt/Build Startup and Level Transition")]
         public static void Apply()
         {
@@ -63,6 +92,7 @@ namespace ClutterHunt.Editor
                 Bind(data,"transitionTrack",transition.transform.Find("ProgressFrame/Track"));Bind(data,"transitionFill",transition.transform.Find("ProgressFrame/Track/Fill").GetComponent<Image>());
                 Bind(data,"transitionPercent",transition.transform.Find("ProgressFrame/Percent").GetComponent<Text>());Bind(data,"retryButton",button);Bind(data,"failureMessage",failure);data.ApplyModifiedPropertiesWithoutUndo();
                 failure.gameObject.SetActive(false);retry.gameObject.SetActive(false);
+                AddSkipControl(startup);
                 PrefabUtility.SaveAsPrefabAsset(startup,StartupPrefab);
                 var levelBackground=menu.transform.Find("Content/Layers/Blockers/Transition/Background").GetComponent<Image>();levelBackground.sprite=art;
                 levelBackground.GetComponent<AspectRatioFitter>().aspectRatio=art.rect.width/art.rect.height;

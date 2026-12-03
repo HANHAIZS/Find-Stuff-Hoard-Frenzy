@@ -96,3 +96,7 @@ Two supplied PNGs total 456886 bytes (about 446 KiB); CreamInset.asset is 4835 b
 ## Decision log
 - 2026-11-20: User explicitly limits triggers to purchase buttons inside Shop. Reference text retained literally, including Setting title. Other purchase-related controls are not triggers.
 - 2026-11-20: Existing Settings Inset is blue, so the new popup uses a native cream Sprite referencing the wallet texture instead of modifying existing Settings assets.
+
+## 2026-11-27 purchase integration
+
+The former click-time placeholder policy is superseded by [shop-iap.md](shop-iap.md). Only actual purchase initialization/payment/persistence failures open this existing popup. Purchases in progress, successful purchases and user cancellations do not open it. The runtime message is now Purchase failed!; retain the existing authored art, Setting title, close/Continue controls, Resources lifecycle and modal gates. Hidden bundles no longer have purchase callbacks.

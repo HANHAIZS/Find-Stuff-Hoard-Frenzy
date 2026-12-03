@@ -14,16 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   entries:
   - levelId: 1
-    resourceKey: Levels/Presentations/Level01
+    resourceKey: Levels/Presentations/NewLevel01
   - levelId: 2
-    resourceKey: Levels/Presentations/Level02
+    resourceKey: Levels/Presentations/NewLevel02
   - levelId: 3
-    resourceKey: Levels/Presentations/Level03
+    resourceKey: Levels/Presentations/NewLevel03
   - levelId: 4
-    resourceKey: Levels/Presentations/Level04
+    resourceKey: Levels/Presentations/NewLevel04
   - levelId: 5
-    resourceKey: Levels/Presentations/Level05
+    resourceKey: Levels/Presentations/Level01
   - levelId: 6
-    resourceKey: Levels/Presentations/Level06
+    resourceKey: Levels/Presentations/Level02
   - levelId: 7
+    resourceKey: Levels/Presentations/Level03
+  - levelId: 8
+    resourceKey: Levels/Presentations/Level04
+  - levelId: 9
+    resourceKey: Levels/Presentations/Level05
+  - levelId: 10
+    resourceKey: Levels/Presentations/Level06
+  - levelId: 11
     resourceKey: Levels/Presentations/Level07

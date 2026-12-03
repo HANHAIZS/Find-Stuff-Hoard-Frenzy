@@ -1,0 +1,58 @@
+[
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/Fan/Wind.png",
+    "sha256": "21e319bdb6cff5c61a21283eedc97450334b2956aa48687cc654945f06195aff",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Production 2D casual mobile-game VFX sprite matching polished rounded colorful cartoon UI. Genuine transparent alpha background, generous transparent padding. No text, no checkerboard, no black rectangle, no scene or extra objects. Create one soft cyan-white wind ribbon blowing horizontally from LEFT to RIGHT. Three closely grouped flowing tapered wisps forming ONE cohesive short airflow band, translucent broad pale cyan center, rounded white highlights, slightly curling at the right tips, gentle airy glow, subtle motion streaks. Friendly and soft rather than electric or icy. Landscape composition. Used as a fan gust over a stash tray; no fan or item pictured.",
+    "reference": null,
+    "nativeAlpha": {
+      "width": 1774,
+      "height": 887,
+      "zeroAlpha": 1010079,
+      "partialAlpha": 563459
+    }
+  },
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/Fan/Swirl.png",
+    "sha256": "a927505337d3c365bf4ed3231210fd24389bcad4e6b7f456c0d82edebe048329",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Production 2D casual mobile-game VFX sprite matching polished rounded colorful cartoon UI. Genuine transparent alpha background, generous transparent padding. No text, no checkerboard, no black rectangle, no scene or extra objects. Create ONE short curled wind tail, a compact C-shaped cyan-white spiral wisp with an open empty center. A broad transparent pale-cyan stroke tapering into a thin soft tail, creamy white inner highlight, tiny airy wisps all attached to the main curl. Gentle low-intensity glow. It trails behind a small flying object, readable at 50px; no sparkles, no fan, no object. Centered isolated composition.",
+    "reference": null,
+    "nativeAlpha": {
+      "width": 1536,
+      "height": 1024,
+      "zeroAlpha": 1281677,
+      "partialAlpha": 291187
+    }
+  },
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/Fan/FanBody.png",
+    "sha256": "5442fbb57a3765c08ea1fca048d88e23b88baae3299fd04e2f552b9d22704f13",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Edit this supplied handheld fan icon into its STATIC BODY LAYER for animation. Preserve exactly the same red rounded rear fan housing, red tilted handle, small white switch button, glossy soft 3D cartoon rendering, colors and viewing angle. Remove ALL three white blades AND the entire cyan/yellow center hub; reconstruct the simple smooth red rear housing behind them. No blades and no hub on this layer. Keep the same handle-to-housing proportions and pose; isolate centered with generous transparent padding on a genuinely transparent background. No extra parts, text, shadows outside the body or scenery.",
+    "reference": "Assets/Sprites/UI/MainMenu/Shop/StarterBundle/Fan.png",
+    "nativeAlpha": {
+      "width": 1104,
+      "height": 1425,
+      "zeroAlpha": 1051903,
+      "partialAlpha": 521019
+    }
+  },
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/Fan/Blade.png",
+    "sha256": "6679f6c8d8892de1cec2d8b7feef002abca00bf05cdf2d099d8da52a8040c4b7",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Edit this supplied handheld fan icon into an isolated ROTOR LAYER for animation. Keep ONLY the exact three plump white fan blades, cyan circular center hub, and golden-yellow center cap. Remove ALL red rear housing, handle and white handle switch. Preserve the original rounded glossy casual-game cartoon material and blade shapes, slight perspective and same colors. Recenter the cyan/yellow hub EXACTLY at image center, with three blades balanced around it, no cast shadow outside the rotor. Generous equal transparent padding and genuinely transparent background. No extra blades, rings, red parts, text or scene.",
+    "reference": "Assets/Sprites/UI/MainMenu/Shop/StarterBundle/Fan.png",
+    "nativeAlpha": {
+      "width": 1285,
+      "height": 1224,
+      "zeroAlpha": 1129096,
+      "partialAlpha": 443149
+    }
+  }
+]

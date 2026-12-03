@@ -1,0 +1,86 @@
+{
+  "checkedInstances": 188,
+  "unexpectedVisualOrPlacementDifferences": [],
+  "approvedFivePreserved": [
+    {
+      "level": 1,
+      "index": 17,
+      "sprite": "2004-8",
+      "visualSizePreserved": true
+    },
+    {
+      "level": 1,
+      "index": 36,
+      "sprite": "2004-8",
+      "visualSizePreserved": true
+    },
+    {
+      "level": 1,
+      "index": 40,
+      "sprite": "1015-3",
+      "visualSizePreserved": true
+    },
+    {
+      "level": 2,
+      "index": 71,
+      "sprite": "1002-1",
+      "visualSizePreserved": true
+    },
+    {
+      "level": 2,
+      "index": 73,
+      "sprite": "1015-3",
+      "visualSizePreserved": true
+    }
+  ],
+  "method": "Current authored display rectangle multiplied by current root scale versus original delivery display-size/root-scale chain; five manual exceptions compare to their prior approved raw-size visual dimensions.",
+  "positionTolerancePixels": 0.0001,
+  "sourceOutlinesAndTypes": "Match original delivery (float32 tolerance)",
+  "legacyEncryptedDefinitionsUnchanged": 7,
+  "editMode": {
+    "total": 185,
+    "passed": 185,
+    "job": "dc279312fc7444008d9edd7894d3b64f"
+  },
+  "playMode": {
+    "total": 10,
+    "passed": 10,
+    "job": "34d3cce89c2b4176908d8ed6cbc38dbe"
+  },
+  "independentReview": "No actionable issues found; display/collider coordinates, approved size preservation, old fallback and pickup animation reviewed.",
+  "repairedNoReviveRuns": [
+    {
+      "level": 1,
+      "won": true,
+      "clicks": 43,
+      "peakStash": 3,
+      "elapsedSeconds": 30.6300764083862,
+      "budgetSeconds": 180,
+      "revivals": 0,
+      "tools": 0,
+      "timeExtensions": 0
+    },
+    {
+      "level": 2,
+      "won": true,
+      "clicks": 75,
+      "peakStash": 3,
+      "elapsedSeconds": 41.0724487304688,
+      "budgetSeconds": 240,
+      "revivals": 0,
+      "tools": 0,
+      "timeExtensions": 0
+    },
+    {
+      "level": 3,
+      "won": true,
+      "clicks": 70,
+      "peakStash": 6,
+      "elapsedSeconds": 47.9954528808594,
+      "budgetSeconds": 240,
+      "revivals": 0,
+      "tools": 0,
+      "timeExtensions": 0
+    }
+  ]
+}

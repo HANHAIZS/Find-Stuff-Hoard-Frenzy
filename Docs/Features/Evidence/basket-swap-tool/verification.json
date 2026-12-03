@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-30",
+  "editMode": {
+    "job": "7159ce7753364ca8a428122626f0cb67",
+    "passed": 224,
+    "failed": 0
+  },
+  "swapPlayMode": {
+    "job": "b6ed7af644e1468ca9a71c5a53c08a1c",
+    "passed": 5,
+    "failed": 0
+  },
+  "broaderPlayMode": {
+    "job": "dc43b4049d7b404ba5226a7598d28c60",
+    "passed": 14,
+    "failed": 1,
+    "failure": "Obsolete locked Tool2 assertion in all-level HUD fixture; corrected for unlocked swap."
+  },
+  "hudFreezeRerun": {
+    "job": "e505526d00ae4888875c13c033079fb5",
+    "passed": 4,
+    "failed": 0
+  },
+  "finalDistinctScopedPlayModeCases": 20,
+  "red": {
+    "rulesJob": "ec8c2d6a2f484d3fbb0b31f26891d02f",
+    "rulesFailed": 16,
+    "pointerJob": "24a364558a3a4fcd95058b8c9e872a39",
+    "pointerFailed": 1
+  },
+  "compilation": "Succeeded",
+  "validator": "Passed, pre-existing MenuNavigationSystem.Request advisory",
+  "review": "Independent read-only scoped review; no actionable findings",
+  "nativeTemplate": {
+    "path": "Assets/Resources/Prefabs/UI/Effects/BasketSwap.prefab",
+    "images": [
+      "Arc",
+      "Glow",
+      "Sparkle"
+    ],
+    "raycasts": false,
+    "canvases": 0
+  },
+  "screenshots": [
+    "swap-720x1560.png",
+    "swap-1080x1920.png"
+  ],
+  "knownToolingException": "Unity test-framework1.1.33 PlaymodeLauncher.BackgroundWatcher.OnPlayModeStateChanged null-reference on PlayMode exit",
+  "remaining": [
+    "Physical iPhone performance and TestFlight interaction not verified"
+  ],
+  "buildPerformed": false
+}

@@ -46,9 +46,11 @@ public sealed class LevelBoardLiftPlayModeTests
             {
                 for(var level=1;level<=7;level++)
                 {
-                    yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<10;i++)yield return null;Canvas.ForceUpdateCanvases();
+                    yield return GameplayTestSupport.LoadLevel(level+3);yield return new WaitForSecondsRealtime(1.2f);Canvas.ForceUpdateCanvases();
                     var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var board=Board(view);var room=(RectTransform)board.parent;
-                    var originalLift=room.anchoredPosition.y;var layout=Layout(view);var type=layout.GetType();
+                    var layout=Layout(view);var type=layout.GetType();
+                    type.GetField("lastPixels",Private).SetValue(layout,Rect.zero);type.GetMethod("Refresh",Private).Invoke(layout,null);
+                    var originalLift=room.anchoredPosition.y;
                     var additional=type.GetField("additionalRoomLift",Private);var invalidation=type.GetField("lastPixels",Private);var refresh=type.GetMethod("Refresh",Private);
                     additional.SetValue(layout,0f);invalidation.SetValue(layout,Rect.zero);refresh.Invoke(layout,null);
                     var extra=originalLift-room.anchoredPosition.y;
@@ -73,7 +75,7 @@ public sealed class LevelBoardLiftPlayModeTests
     {
         foreach(var level in new[]{2,7})
         {
-            yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<10;i++)yield return null;
+            yield return GameplayTestSupport.LoadLevel(level+3);for(var i=0;i<10;i++)yield return null;
             var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();var board=Board(view);var app=ClutterHuntApp.Interface;var model=app.GetModel<LevelModel>();
             var system=app.GetSystem<LevelSystem>();var geometry=typeof(LevelSystem).GetField("board",Private).GetValue(system);
             var remaining=typeof(LevelModel).GetProperty("RemainingItems",Private).GetValue(model,null);var canUse=typeof(FirstLevelView).GetMethod("CanUseBoard",Private);

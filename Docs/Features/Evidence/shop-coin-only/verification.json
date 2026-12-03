@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-27",
+  "scope": "Hide Shop bundle regions and relock freeze tool",
+  "nativePrefab": "Assets/Prefabs/UI/MainMenuPage.prefab",
+  "nativeChanges": {
+    "StarterBundle.activeSelf": false,
+    "Bundles.activeSelf": false,
+    "CoinOffers.anchoredPosition": [
+      0,
+      0
+    ],
+    "Offers.sizeDelta": [
+      720,
+      780
+    ]
+  },
+  "nativeDiffFields": 4,
+  "idempotentApply": true,
+  "coinQuantities": [
+    1000,
+    5000,
+    10000,
+    25000,
+    50000,
+    100000
+  ],
+  "pricesUnchanged": true,
+  "artAndBindingsRetained": true,
+  "redShopJob": "00b7e86f04234c739db3a7e7f527d353",
+  "initialVerification": {
+    "job": "ceeda7fdfe794f26883587d280a7577c",
+    "passed": 5,
+    "failed": 1,
+    "fixedFailure": "Resetting a freeze presentation initially re-enabled the product-locked button. Availability is now cached at binding and restored rather than forcing true."
+  },
+  "passedShopTests": {
+    "job": "ceeda7fdfe794f26883587d280a7577c",
+    "count": 4,
+    "classes": [
+      "ShopCoinsPlayModeTests",
+      "StarterBundlePlayModeTests",
+      "SmallBundlePlayModeTests"
+    ],
+    "viewports": [
+      [
+        720,
+        1560
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1170,
+        2532
+      ]
+    ]
+  },
+  "finalAffectedTests": {
+    "job": "bca2225e9887416c80add9a9eb846ecd",
+    "passed": 5,
+    "failed": 0,
+    "coverage": [
+      "All seven levels: four locked icons, disabled controls, direct event freeze rejected, working Settings and replay",
+      "Retained freeze ability checked in explicitly unlocked disposable fixture",
+      "Coin purchase popup reuse, missing-resource retry, gates, teardown and portrait presentation"
+    ]
+  },
+  "distinctRelevantTestsPassed": 9,
+  "validator": "Pass, existing MenuNavigationSystem Request ownership advisory",
+  "newResourceOrCanvas": false,
+  "runtimePerformance": "No additional per-frame work; native section hiding and authored content bounds. One cached availability flag for freeze input/reset.",
+  "physicalDeviceTested": false
+}

@@ -1,0 +1,15 @@
+{
+  "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/Fan/Ring.png",
+  "mode": "built-in image_gen",
+  "prompt": "ONE soft ring-shaped wind field VFX sprite for a polished casual 2D mobile game. Gentle cyan-white airy wind, three rounded tapered translucent swirling arcs forming a loose circular ring, large completely empty transparent center. Pearly white inner wisps fading into pale aqua, broad feather-soft edges, light elegant motion, low intensity so scene objects remain readable. Slight oval perspective. Generous clear transparent padding around the whole isolated ring. GENUINELY TRANSPARENT alpha background, no black, no checkerboard, no solid backdrop, no text, no fan, no ice, no electric bolts, no extra objects or scattered sparkles. Production overlay asset to rotate slowly behind a red/white handheld fan in the center of a portrait game.",
+  "transparent_background": true,
+  "sha256": "753d715fdc3d9ed27bd9e3a005487339bd588f8cd7cb65506c6b17669ab9de2c",
+  "alpha": {
+    "width": 1536,
+    "height": 1024,
+    "emptyPixels": 1181815,
+    "partialPixels": 391049,
+    "centerAlpha": 0
+  },
+  "import": "Sprite Single FullRect, alpha transparency, max512, no mips, uncompressed"
+}

@@ -5,10 +5,10 @@ namespace ClutterHunt.Tests
     // Synchronous authenticated content for scene-gateway unit tests; real Resources timing is tested in PlayMode.
     internal sealed class EditLevelPresentationProvider:ILevelPresentationProvider
     {
-        public bool Contains(int level)=>level>=1&&level<=7;
+        public bool Contains(int level)=>level>=1&&level<=LevelCatalog.Count;
         public ILevelPreparation Prepare(int level)
         {
-            var asset=Resources.Load<LevelPresentation>("Levels/Presentations/Level"+level.ToString("00"));
+            var asset=Resources.Load<LevelPresentation>(Resources.Load<LevelPresentationCatalog>(LevelPresentationCatalog.ResourceKey).KeyFor(level));
             return new Preparation{Content=new PreparedLevel(asset,asset.Validate(level))};
         }
         public ILevelResourceOperation CollectUnused()=>new Cleaned();

@@ -30,17 +30,17 @@ public sealed class ShopPurchasePopupPlayModeTests
         Click(Safe.Find("WalletHud/Coins/Add"));Assert.That(Popup,Is.Null);Assert.That(wallet.Coins.Value,Is.EqualTo(balance));Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Selected.Value,Is.EqualTo(MenuTab.Shop));
         Click(Safe.Find("Navigation/ShopTab"));yield return new WaitForSecondsRealtime(.4f);
         var scroll=Safe.Find("PageContent/ShopContent").GetComponentInChildren<ScrollRect>();
-        Click(scroll.content.Find("StarterBundle/Card/PriceButton"));yield return null;
+        Click(scroll.content.Find("CoinOffers/Cards/Offer1000/PriceButton"));yield return null;
         Assert.That(Popup,Is.Not.Null,"Only Shop purchase should open the requested modal.");Assert.That(Popup.gameObject.activeInHierarchy,Is.True);
         var content=Popup.Find("PopupContent");Assert.That(content.Find("TitleBar/Title").GetComponent<Text>().text,Is.EqualTo("Setting"));
-        Assert.That(content.Find("Inset/Message").GetComponent<Text>().text,Is.EqualTo("No internet connection!"));
+        Assert.That(content.Find("Inset/Message").GetComponent<Text>().text,Is.EqualTo("Purchase failed!"));
         Assert.That(content.Find("Continue/Caption").GetComponent<Text>().text,Is.EqualTo("Continue"));
         var menu=ClutterHuntApp.Interface.GetModel<MenuModel>();
         Click(Safe.Find("Navigation/HomeTab"));Assert.That(menu.Selected.Value,Is.EqualTo(MenuTab.Shop));
         Safe.Find("Navigation/HomeTab").GetComponent<Button>().onClick.Invoke();Assert.That(menu.Selected.Value,Is.EqualTo(MenuTab.Shop));
         Safe.Find("WalletHud/Coins/Add").GetComponent<Button>().onClick.Invoke();Assert.That(wallet.Coins.Value,Is.EqualTo(balance));
         Click(content.Find("Continue"));yield return new WaitForSecondsRealtime(.18f);yield return null;Assert.That(Popup.gameObject.activeSelf,Is.False);
-        var id=Popup.GetInstanceID();Click(scroll.content.Find("StarterBundle/Card/PriceButton"));yield return null;Assert.That(Popup.GetInstanceID(),Is.EqualTo(id));
+        var id=Popup.GetInstanceID();Click(scroll.content.Find("CoinOffers/Cards/Offer1000/PriceButton"));yield return null;Assert.That(Popup.GetInstanceID(),Is.EqualTo(id));
         Click(Popup.Find("PopupContent/Close"));yield return new WaitForSecondsRealtime(.18f);yield return null;Assert.That(Popup.gameObject.activeSelf,Is.False);
         Click(Safe.Find("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.3f);Assert.That(menu.Selected.Value,Is.EqualTo(MenuTab.Home));
     }
@@ -53,7 +53,7 @@ public sealed class ShopPurchasePopupPlayModeTests
         var hostField=typeof(MainMenuView).GetField("popupHost",BindingFlags.Instance|BindingFlags.NonPublic);
         var host=hostField.GetValue(view);
         var scroll=Safe.Find("PageContent/ShopContent").GetComponentInChildren<ScrollRect>();
-        var purchase=scroll.content.Find("StarterBundle/Card/PriceButton");
+        var purchase=scroll.content.Find("CoinOffers/Cards/Offer1000/PriceButton");
         var menu=ClutterHuntApp.Interface.GetModel<MenuModel>();
         foreach(var key in new[]{"Prefabs/UI/Popups/MissingPurchasePopup",SettingsPopupView.ResourceKey})
         {

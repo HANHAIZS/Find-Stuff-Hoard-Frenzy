@@ -32,17 +32,20 @@ namespace ClutterHunt
             FoundationSdkModule.Register(this);
             FoundationUiModule.Register(this);
 
+            RegisterUtility<IShopPurchaseStore>(new UnityShopPurchaseStore());
             RegisterUtility<ISceneLoadingGateway>(new SceneLoadingGateway());
             RegisterUtility<ILevelPresentationProvider>(new ResourcesLevelPresentationProvider());
 
             RegisterModel(new LevelModel());
             RegisterModel(new ProgressModel());
             RegisterModel(new MenuModel());
+            RegisterModel(new ShopPurchaseModel());
             RegisterModel(new WalletModel());
             RegisterModel(new UserSettingsModel());
             RegisterSystem(new UserSettingsSystem());
             RegisterSystem(new WalletSystem());
             RegisterSystem(new ProgressSystem());
+            RegisterSystem(new ShopPurchaseSystem());
             RegisterSystem(new MenuNavigationSystem());
             RegisterSystem(new LevelSystem());
 #if UNITY_EDITOR || DEVELOPMENT_BUILD

@@ -9,7 +9,8 @@
     "GameFoundation.HotUpdate",
     "GameFoundation.Sdk",
     "GameFoundation.UI",
-    "spine-unity"
+    "spine-unity",
+    "Unity.Purchasing"
   ],
   "autoReferenced": true
 }

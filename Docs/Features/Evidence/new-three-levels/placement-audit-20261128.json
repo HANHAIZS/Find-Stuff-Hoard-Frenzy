@@ -1,0 +1,350 @@
+{
+  "levels": [
+    {
+      "level": 1,
+      "items": 43,
+      "mirrors": 2,
+      "nonuniform": 32,
+      "backgroundId": "2002",
+      "backgroundScale": 1
+    },
+    {
+      "level": 2,
+      "items": 75,
+      "mirrors": 2,
+      "nonuniform": 0,
+      "backgroundId": "1002",
+      "backgroundScale": 1
+    },
+    {
+      "level": 3,
+      "items": 70,
+      "mirrors": 2,
+      "nonuniform": 0,
+      "backgroundId": "4001",
+      "backgroundScale": 1.15
+    }
+  ],
+  "approvedOverrides": [
+    {
+      "level": 1,
+      "index0": 17,
+      "sprite": "2004-8",
+      "name": "金边空茶杯_无杯碟",
+      "factor": 0.22
+    },
+    {
+      "level": 1,
+      "index0": 36,
+      "sprite": "2004-8",
+      "name": "金边空茶杯_无杯碟",
+      "factor": 0.22
+    },
+    {
+      "level": 1,
+      "index0": 40,
+      "sprite": "1015-3",
+      "name": "西瓜皮",
+      "factor": 0.25
+    },
+    {
+      "level": 2,
+      "index0": 71,
+      "sprite": "1002-1",
+      "name": "紫色围巾_叠放",
+      "factor": 0.25
+    },
+    {
+      "level": 2,
+      "index0": 73,
+      "sprite": "1015-3",
+      "name": "西瓜皮",
+      "factor": 0.25
+    }
+  ],
+  "basis": "Original delivery zip JSON + original native prefabs + original PNG/meta, compared independently to current decrypted definitions and imported native Sprite readback",
+  "date": "2026-11-28",
+  "nativeRootAndDataUnexpectedDifferences": [],
+  "visualSizeDifferences": [
+    {
+      "level": 1,
+      "index0": 5,
+      "id": "2001-8",
+      "name": "绿色长裤_沙发弯折垂搭",
+      "raw": [
+        1192,
+        1319
+      ],
+      "authoredDisplay": [
+        400,
+        443
+      ],
+      "currentVisualSize": [
+        417.2,
+        461.65
+      ],
+      "originalVisualSize": [
+        140.0,
+        155.05
+      ],
+      "userSizeChange": false
+    },
+    {
+      "level": 1,
+      "index0": 12,
+      "id": "2001-3",
+      "name": "紫色针织围巾_桌沿垂搭",
+      "raw": [
+        875,
+        1543
+      ],
+      "authoredDisplay": [
+        312,
+        533
+      ],
+      "currentVisualSize": [
+        368.59,
+        463.19
+      ],
+      "originalVisualSize": [
+        131.43,
+        160.0
+      ],
+      "userSizeChange": false
+    },
+    {
+      "level": 1,
+      "index0": 13,
+      "id": "2003-4",
+      "name": "蓝白格纹桌布巾_圆桌垂搭",
+      "raw": [
+        1212,
+        1297
+      ],
+      "authoredDisplay": [
+        405,
+        433
+      ],
+      "currentVisualSize": [
+        443.9,
+        457.19
+      ],
+      "originalVisualSize": [
+        148.33,
+        152.63
+      ],
+      "userSizeChange": false
+    },
+    {
+      "level": 1,
+      "index0": 17,
+      "id": "2004-8",
+      "name": "金边空茶杯_无杯碟",
+      "raw": [
+        1406,
+        1119
+      ],
+      "authoredDisplay": [
+        294,
+        234
+      ],
+      "currentVisualSize": [
+        102.79,
+        70.59
+      ],
+      "originalVisualSize": [
+        97.7,
+        67.1
+      ],
+      "userSizeChange": true
+    },
+    {
+      "level": 1,
+      "index0": 36,
+      "id": "2004-8",
+      "name": "金边空茶杯_无杯碟",
+      "raw": [
+        1406,
+        1119
+      ],
+      "authoredDisplay": [
+        294,
+        234
+      ],
+      "currentVisualSize": [
+        92.8,
+        73.85
+      ],
+      "originalVisualSize": [
+        88.2,
+        70.2
+      ],
+      "userSizeChange": true
+    },
+    {
+      "level": 1,
+      "index0": 40,
+      "id": "1015-3",
+      "name": "西瓜皮",
+      "raw": [
+        1523,
+        1033
+      ],
+      "authoredDisplay": [
+        327,
+        222
+      ],
+      "currentVisualSize": [
+        95.19,
+        64.56
+      ],
+      "originalVisualSize": [
+        81.75,
+        55.5
+      ],
+      "userSizeChange": true
+    },
+    {
+      "level": 2,
+      "index0": 2,
+      "id": "1009-6",
+      "name": "黄柄烧烤刷_平放",
+      "raw": [
+        2172,
+        724
+      ],
+      "authoredDisplay": [
+        418,
+        139
+      ],
+      "currentVisualSize": [
+        258.97,
+        86.32
+      ],
+      "originalVisualSize": [
+        49.84,
+        16.57
+      ],
+      "userSizeChange": false
+    },
+    {
+      "level": 2,
+      "index0": 26,
+      "id": "1009-3",
+      "name": "黄柄锅铲_平放",
+      "raw": [
+        2170,
+        725
+      ],
+      "authoredDisplay": [
+        434,
+        145
+      ],
+      "currentVisualSize": [
+        277.49,
+        92.71
+      ],
+      "originalVisualSize": [
+        55.5,
+        18.54
+      ],
+      "userSizeChange": false
+    },
+    {
+      "level": 2,
+      "index0": 53,
+      "id": "1021-4",
+      "name": "白色毛巾_桌沿垂搭",
+      "raw": [
+        1289,
+        1221
+      ],
+      "authoredDisplay": [
+        359,
+        340
+      ],
+      "currentVisualSize": [
+        315.89,
+        299.23
+      ],
+      "originalVisualSize": [
+        87.98,
+        83.32
+      ],
+      "userSizeChange": false
+    },
+    {
+      "level": 2,
+      "index0": 71,
+      "id": "1002-1",
+      "name": "紫色围巾_叠放",
+      "raw": [
+        1684,
+        934
+      ],
+      "authoredDisplay": [
+        304,
+        169
+      ],
+      "currentVisualSize": [
+        179.53,
+        99.58
+      ],
+      "originalVisualSize": [
+        129.64,
+        72.07
+      ],
+      "userSizeChange": true
+    },
+    {
+      "level": 2,
+      "index0": 73,
+      "id": "1015-3",
+      "name": "西瓜皮",
+      "raw": [
+        1523,
+        1033
+      ],
+      "authoredDisplay": [
+        327,
+        222
+      ],
+      "currentVisualSize": [
+        84.2,
+        57.11
+      ],
+      "originalVisualSize": [
+        72.31,
+        49.09
+      ],
+      "userSizeChange": true
+    },
+    {
+      "level": 3,
+      "index0": 1,
+      "id": "2003-4",
+      "name": "蓝白格纹桌布巾_圆桌垂搭",
+      "raw": [
+        1212,
+        1297
+      ],
+      "authoredDisplay": [
+        405,
+        433
+      ],
+      "currentVisualSize": [
+        606.0,
+        648.5
+      ],
+      "originalVisualSize": [
+        202.5,
+        216.5
+      ],
+      "userSizeChange": false
+    }
+  ],
+  "visualSizeMismatchCount": 12,
+  "userAdjustedInstances": 5,
+  "otherUnexpectedSizeInstances": 7,
+  "finding": "Not fully compliant with the delivered native prefabs: missing SpriteSize(displayWidth/rawWidth,displayHeight/rawHeight) in imported rendering. Source colliderPoints are already in display-size coordinates, so image and click footprint differ. No gameplay assets changed during this audit."
+}

@@ -1,0 +1,46 @@
+{
+  "date": "2026-11-28",
+  "environment": "Unity Editor PlayMode",
+  "startup": {
+    "job": "4f9b31c6150d4baa841b5bdc30436a4a",
+    "passed": 3,
+    "checks": [
+      "real startup reaches MainMenu with full-progress hold",
+      "startup costs no energy",
+      "entering level charges once and reaches gameplay readiness",
+      "returning home does not replay startup",
+      "owner teardown releases held loading",
+      "load failure/retry and both portrait layouts"
+    ]
+  },
+  "basketEntry": {
+    "job": "e60f598365874aac86d4b825575d34ca",
+    "passed": 1,
+    "levels_checked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "checks": [
+      "three valid Spine graphics",
+      "actual animation mesh movement",
+      "restart begins luo entry clip",
+      "filtered reference layers remain hidden",
+      "pickup and replacement animation hooks"
+    ]
+  },
+  "visuals_reviewed": [
+    "Startup-720x1560.png",
+    "LevelEntry-1080x1920.png"
+  ],
+  "startup_presentation": "static illustrated background and logo with animated loading progress; no Animator/legacy Animation components on startup prefab",
+  "console_errors": 0,
+  "compilation_errors": false,
+  "editor_stopped": true,
+  "runtime_changes": false,
+  "physical_device_test": "Not run"
+}

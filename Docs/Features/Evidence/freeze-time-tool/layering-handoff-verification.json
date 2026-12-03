@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-27",
+  "scope": "Countdown foreground layering and arrival-time normal icon hide",
+  "redJob": "88e402783d964e1b8ed998162f81a3ef",
+  "redFailure": "Keep the normal clock visible throughout the flight: expected True, was False",
+  "greenJob": "068091e58d814406afa2eb5ca01f4f8f",
+  "passed": 1,
+  "failed": 0,
+  "checks": [
+    "normal gold icon enabled during .5-second flight sample",
+    "purple settled icon active before normal icon hidden",
+    "timer Effects sibling greater than screen-effect root",
+    "actual absoluteDepth for watch/frame/text/panel greater than screen frost",
+    "world position/scale preserved",
+    "original HUD parent and sibling restored after thaw and disable",
+    "Settings pause/resume, repeat gating and clock resume retained"
+  ],
+  "consoleErrors": 0,
+  "validator": "Passed with existing MenuNavigationSystem Request advisory",
+  "previewRestored": {
+    "device": "Apple iPhone 11",
+    "scale": 43,
+    "fitToScreen": true,
+    "rotationDegree": 0,
+    "playMode": false
+  },
+  "changedProductionFiles": [
+    "Assets/Scripts/Game/ViewControllers/Levels/FreezeTimePresentation.cs",
+    "Assets/Scripts/Game/ViewControllers/Levels/FirstLevelView.Freeze.cs"
+  ],
+  "changedExistingTests": [
+    "Assets/Tests/PlayMode/ExtraStoragePlayModeTests.cs"
+  ],
+  "newCanvasOrAssets": false,
+  "physicalDeviceChecked": false
+}

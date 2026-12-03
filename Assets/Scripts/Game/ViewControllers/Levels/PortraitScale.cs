@@ -68,9 +68,9 @@ namespace ClutterHunt
             safeArea.anchorMin = anchors.min;
             safeArea.anchorMax = anchors.max;
             var safeSize = Vector2.Scale(anchors.size, viewport.size);
-            var scale = Mathf.Min(safeSize.x / designSize.x, safeSize.y / designSize.y);
+            var scale = Mathf.Min(safeSize.x / hud.sizeDelta.x, safeSize.y / hud.sizeDelta.y);
             hud.localScale = new Vector3(scale, scale, 1f);
-            hud.anchoredPosition = Vector2.up * ((safeSize.y - designSize.y * scale) * 0.5f);
+            hud.anchoredPosition = Vector2.up * ((safeSize.y - hud.sizeDelta.y * scale) * 0.5f);
 
             baseRoomScale = RoomScale(viewport.size, artworkSize, designSize, scrolls);
             var roomScale = baseRoomScale*zoomFactor;
@@ -84,12 +84,16 @@ namespace ClutterHunt
             if(storageTray!=null)
             {
                 var floor=((RectTransform)room.parent).InverseTransformPoint(storageTray.TransformPoint(new Vector3(0,storageTray.rect.yMax,0))).y;
+                if(fitArtwork) FitSquareArtwork(floor);
+                else
+                {
                 var clearanceShift=Mathf.Max(80f,floor+24f-lowestItemTop*baseRoomScale.y);
                 var topLimit=RoomInputTop()-highestItemBottom*baseRoomScale.y;
                 // The requested lift uses available play space; keep every upper item below the order HUD.
                 verticalShift=clearanceShift+Mathf.Min(additionalRoomLift,Mathf.Max(0f,topLimit-clearanceShift));
                 room.anchoredPosition=Vector2.up*verticalShift;
                 UpdateBackground();
+                }
             }
             FitQuit();
         }
@@ -106,6 +110,7 @@ namespace ClutterHunt
         private void UpdateBackground()
         {
             var scale = (Vector2)room.localScale;
+            if(fitArtwork) { UpdateSquareArtwork(scale); return; }
             var size = Vector2.Scale(designSize, scale);
             var center = lastViewport.center + room.anchoredPosition + Vector2.Scale(board.anchoredPosition, scale);
             background.uvRect = BackgroundUv(lastViewport, new Rect(center - size * 0.5f, size),
@@ -131,7 +136,7 @@ namespace ClutterHunt
         {
             storageToolbar=toolbar;storageTray=tray;lowestItemTop=itemTop;highestItemBottom=itemBottom;
             CacheBottomHud();
-            additionalRoomLift=levelNumber>1?120f:0f;
+            additionalRoomLift=LevelCatalog.LegacyNumber(levelNumber)>1?120f:0f;
             verticalShift=80f+additionalRoomLift;lastPixels=Rect.zero;Refresh();
         }
 

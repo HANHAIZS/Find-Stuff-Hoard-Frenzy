@@ -1,0 +1,62 @@
+{
+  "product": "Find Stuff: Hoard Frenzy",
+  "version": "1.0.1",
+  "build": "1",
+  "bundleIdentifier": "com.room.diy.design",
+  "minimumOS": "15.0",
+  "architecture": "arm64",
+  "developmentBuild": false,
+  "developerPanelCompiled": false,
+  "iconSourceSha256": "2a914596640a6f92c05b6f7cc4da876fefe126ce9033ba1813dcd6a9d230b7c0",
+  "iconSlots": 19,
+  "encryptionDeclaration": false,
+  "unityExport": {
+    "state": "succeeded",
+    "path": "/Users/zhangshuai/Documents/ChatGPT/Hunt/Builds/FindStuff-HoardFrenzy-1.0.1-Xcode-20261128",
+    "result": "Succeeded",
+    "error": "",
+    "errors": 0,
+    "warnings": 0,
+    "bytes": 1254151139,
+    "seconds": 26.013105499999998
+  },
+  "xcodeNativeBuild": "BUILD SUCCEEDED (CODE_SIGNING_ALLOWED=NO)",
+  "signedIPA": false,
+  "signingTeam": "CY5PTS6XYU",
+  "signingLimitation": "No local identity for requested team; configured workstation SSH alias unresolved and known address timed out. No upload attempted.",
+  "reset": {
+    "progress": "new level1",
+    "coins": 1600,
+    "energy": 5,
+    "oneTimeMigration": true,
+    "purchaseTransactionHistory": "retained",
+    "settings": "retained"
+  },
+  "enabledScenes": [
+    "Startup",
+    "MainMenu",
+    "Gameplay"
+  ],
+  "levels": 10,
+  "newLevelTimers": [
+    180,
+    240,
+    240
+  ],
+  "editModeTests": {
+    "total": 187,
+    "passed": 187,
+    "job": "bdd50cdae3904a42b7bb5ffaedbbb1d5"
+  },
+  "deviceRuntimeTest": "Not performed; native unsigned compilation and Unity runtime tests only.",
+  "post_config_runtime_tests": {
+    "total": 4,
+    "passed": 4,
+    "job": "fe10daa7dea143efb131caef777fa5ab"
+  },
+  "zip": {
+    "path": "/Users/zhangshuai/Documents/ChatGPT/Hunt/Builds/FindStuff-HoardFrenzy-1.0.1-Xcode-20261128.zip",
+    "bytes": 371598159,
+    "sha256": "8f3eb69509dd608d4033492387e588271145252d8237f900317b01e9ea8a370b"
+  }
+}

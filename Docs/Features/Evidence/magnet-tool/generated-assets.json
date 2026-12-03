@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/Magnet/Glow.png",
+    "sha256": "8d71bade5c9911c0e001af5640e655297fe1d33d071f7c6a058ba8badf92c30e",
+    "prompt": "A single soft circular magnetic energy halo, cyan left/coral right, translucent airy wisps, transparent center and padded transparent background.",
+    "mode": "built-in image_gen",
+    "alpha": "Native pixel inspection confirmed zero and partial alpha; original PNG preserved"
+  },
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/Magnet/Trail.png",
+    "sha256": "81eb843c97d1a482514acf6cf462f63e96376b1a3db02277a0ffc39f6c3c6552",
+    "prompt": "One short horizontal cyan/coral comet trail, brighter rounded head right, tapered wispy tail left, pale center, transparent background.",
+    "mode": "built-in image_gen",
+    "alpha": "Native pixel inspection confirmed zero and partial alpha; original PNG preserved"
+  },
+  {
+    "path": "/Users/zhangshuai/Clutter Hunt/Assets/Sprites/UI/Magnet/Sparkle.png",
+    "sha256": "ecba1f5742c54f8f04d3ad1d26eaec71c48d6251d04d9bcaed3b1a0e6250cd97",
+    "prompt": "One plump white four-point sparkle with warm core and faint cyan/coral tips, small soft halo, padded transparent background.",
+    "mode": "built-in image_gen",
+    "alpha": "Native pixel inspection confirmed zero and partial alpha; original PNG preserved"
+  }
+]

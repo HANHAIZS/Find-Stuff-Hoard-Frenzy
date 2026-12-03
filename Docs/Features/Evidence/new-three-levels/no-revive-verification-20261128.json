@@ -1,0 +1,49 @@
+{
+  "date": "2026-11-28",
+  "result": "All three levels won without revival, tools or purchased time extensions",
+  "method": "Search using exact BoardGeometry coverage samples and current order/stash rules, then replay every pickup through EventSystem raycast and pointer events in Unity PlayMode; pan within permitted bounds",
+  "job": "34d3cce89c2b4176908d8ed6cbc38dbe",
+  "tests": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "total_pickups": 188,
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "clicks": 43,
+      "peakStash": 3,
+      "elapsedSeconds": 30.6300764083862,
+      "budgetSeconds": 180,
+      "revivals": 0,
+      "tools": 0,
+      "timeExtensions": 0
+    },
+    {
+      "level": 2,
+      "won": true,
+      "clicks": 75,
+      "peakStash": 3,
+      "elapsedSeconds": 41.0724487304688,
+      "budgetSeconds": 240,
+      "revivals": 0,
+      "tools": 0,
+      "timeExtensions": 0
+    },
+    {
+      "level": 3,
+      "won": true,
+      "clicks": 70,
+      "peakStash": 6,
+      "elapsedSeconds": 47.9954528808594,
+      "budgetSeconds": 240,
+      "revivals": 0,
+      "tools": 0,
+      "timeExtensions": 0
+    }
+  ],
+  "caveat": "Known-solution automated playback proves solvability; these are test playback times, not expected first-play human times. Peak stash values describe the verified paths, not proven minimum requirements.",
+  "geometryRevision": "After display-size and click-footprint repair"
+}

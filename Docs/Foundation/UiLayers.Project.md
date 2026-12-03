@@ -207,3 +207,47 @@ Storage-full return transition: UiSceneFade is a lazy, transaction-local cross-s
 Failure returns now reuse the native-extracted MainMenu Transition art at Resources key Prefabs/UI/FailureSceneTransition, under the same transient UiSceneFade Blockers canvas. Both timeout and full-stash failures share .85 dim and press/popup feedback, with independent popup routers and existing Commands. No black fill is used in the return curtain; actual scene readiness and failure cleanup retain the existing lifecycle.
 
 All modal popup shades now match the MainMenu Settings source: black alpha .97, including timeout, storage failure, runtime Result fallback and Developer overlay. Guides and Toasts retain their own presentation policy.
+
+
+## Freeze countdown foreground and icon handoff (2026-11-27)
+
+For the active freeze sequence only, the existing Gameplay Countdown root moves from HUD to the existing Effects host immediately after Frozen Watch Effects, preserving world-space bounds and the cached PortraitScale safe-area fit. Thus its icon, digits, original panel and temporary icy rim all render above the physical screen ice. No child Canvas, sorting override or input bypass is added; all countdown Graphics remain noninteractive under Effects. FreezeTimePresentation restores the original HUD parent and sibling on thaw, reset/cancel and disposal. The original gold icon remains enabled during flight; the arrival sample activates the purple covering icon before the controller hides gold in the same frame. Stop/cleanup restores gold. Other HUD components, layer owners and modal gates are unchanged. See Docs/Features/freeze-time-tool.md for current checks and evidence.
+
+## Inserted three-level layout (2026-11-27)
+
+Levels1–10 share the existing Pages/HUD, Guides, Effects and Popups owners, input gates and first-use resource leases. New1–3 render a full-viewport background with synchronized world UVs and horizontal exploration; no extra Canvas or opaque surround. Original1–7 are now4–10, preserving background extensions and courtyard shadows. HUD stays720×1560 independently of the1254-square source board. Stable authored basket bounds and the live storage tray define initial vertical item clearance. Background3 has1.15× UV magnification only; it does not scale item world poses. Both original four-ball guide entry and its replay entry are retired. The nonblocking pinch guide appears only on new2. All ten levels retain open storage and locked tool controls. See Docs/Features/new-three-levels.md.
+
+## Coin IAP failures (2026-11-27)
+
+Six existing Shop coin Buttons send BuyShopCoinsCommand with catalog SKU; ShopPurchaseModel.Busy disables those buttons without adding a modal or Canvas. Native App Store owns payment UI. Only nonempty purchase failure state opens the existing cached ShopPurchasePopup on Popups/Replace; pending, success and cancellation do not. Modal ownership, loading/settings/energy gates, close animation and scene cleanup remain in MainMenuView. Failures wait while another modal or tab owns input and can appear when Shop becomes available. No popup is preloaded at startup. The architecture-owned purchase System handles callbacks after the menu is destroyed; it persists wallet transaction/balance before confirming.
+
+
+## Magnet attraction (2026-11-30)
+
+The existing FirstLevelView HUD fourth tool now activates the magnet. Its cached Resources template `Prefabs/UI/Effects/Magnet` references generated Sprite art; the scene's existing Effects host owns noninteractive magnet, item ghosts, trails and sparkles, with no extra Canvas. First-use template caching and owner destruction follow the current view lifetime. Commands reserve/commit/cancel the order and hold the gameplay clock; existing busy, modal, loading, developer and application gates suspend presentation. Cancellation restores source visuals, original tool feedback and basket pose. The third freeze tool remains enabled, with its hold suspended during attraction. The first two tools remain locked. See Docs/Features/magnet-tool.md for verification, assets and device limits.
+
+
+## Basket swap (2026-11-30)
+
+FirstLevelView's existing second toolbar button activates the orange/cyan two-arrow swap. The first tool remains locked; freeze and magnet remain available. The existing Effects host owns noninteractive arrow, arc, glow and eight sparkles, with no extra Canvas or modal. First-use `Prefabs/UI/Effects/BasketSwap` is a native-authored reference template for Sprite art; the view caches Sprites and destroys activation instances on completion/disable. Commands reserve and exchange order identities while LevelModel retains per-order counts. Existing gameplay busy and clock gates hold input, countdown and freeze; Settings/developer/background gates suspend presentation and native Spine time. Stash auto-transfers reuse the shared nested transition driver. Cancellation before commit changes no orders; cleanup after commit reconciles from model and resets box pose. Existing Inspector values and authored scene/prefab hierarchies are retained. See Docs/Features/basket-swap-tool.md.
+
+
+## Fan return (2026-11-30)
+
+FirstLevelView's existing first toolbar button now activates the fan; all four tools are available. The Resources reference template `Prefabs/UI/Effects/Fan` directly owns Wind, Swirl, FanBody and Blade Sprite references under `Assets/Sprites/UI/Fan`. First use caches sprites in the existing view. Existing Effects owns one noninteractive fan with independently rotated blades, three gust Images and up to three real-item ghosts/tails; no Canvas or popup is added. Begin/Complete/CancelFanReturn Commands reserve the latest stash tail and atomically restore original board instances after all endpoints. Empty activation has zero flights and the same brief fan sequence. Existing scene input/clock/basket-tool gates suspend countdown and freeze; Settings/developer/background hold animation. Before commit, disable/replay/navigation/terminal cleanup restores stash and board visuals from model without changing orders. All authored board transforms, input/occlusion and camera remain unchanged. New prefab is authored through Unity APIs; no Inspector step. See Docs/Features/fan-return-tool.md.
+
+
+## Central fan wind field (2026-11-30)
+The existing Effects-owned fan now flies from its toolbar slot to viewport center, shows a short enlarged charge with a generated Ring Sprite, connects to the stash with6low-opacity wind segments, then lifts0–3items and returns to the button. Existing Commands, transient clock/input holds and cancel/disable ownership remain. Ring is directly referenced by the native-authored Resources Fan template, first-use cached alongside original art. No Canvas/modal or input host is added. See fan-return-tool.md for current timing and local verification.
+
+
+## Growing freeze border and one-minute hold (2026-11-30)
+Existing Frozen Watch Effects uses FreezeFrostGraphic (Image subclass) for the original cracked Sprite. Physical viewport edge distance controls a .7s feathered inward reveal and white-to-blue-to-transparent tint, with no new Canvas/material/shader or input surface. Original timer stays above physical ice, gold-to-purple handoff is unchanged. Existing owner-scoped clock and application/modal/tool gates hold the60-second duration and presentation; thaw/reset/disposal restore parents and visuals. Airborne flyer uses slow envelope-controlled rocking before flight. See freeze-time-tool.md for final test and screenshot evidence.
+
+
+## Central swap scan (2026-11-30)
+Existing Effects now presents the swap arrows at viewport center, sweeps one cached glow across the basket row and retains a selection glow on only the reserved slot, then flies arrows to the target and reuses the established replacement/stash flow. All new Images are noninteractive and use existing Sprite references. No new Canvas, modal, resource key or authored asset. Existing busy, clock/freeze and settings/background lifecycle gates remain in FirstLevelView and Commands. See basket-swap-tool.md for stage and verification evidence.
+
+
+## Central magnet charging and centered docking (2026-11-30)
+The existing Effects host presents the enlarged magnet at viewport center, then highlights only the reserved basket, shrinks/flys to its mouth and starts staggered real-item flights. Magnet/halo share one point; docking and landing retain the selected basket horizontal centerline, with vertical clearance only. Preserve the supplied icon orientation, returning its gentle charging sway to zero at docking. Reuse cached Glow/Trail/Sparkle sprites, the existing busy/input/countdown/freeze holds and modal/background lifecycle gates. No new Canvas, input surface, prefab or resource key. See magnet-tool.md for verified stage timing and local evidence.

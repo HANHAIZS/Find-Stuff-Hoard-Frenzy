@@ -49,6 +49,47 @@ public sealed class StartupTransitionPlayModeTests
         Assert.That(app.SendCommand<bool>(new OpenGameSceneCommand(0)),Is.True);yield return WaitScene("MainMenu");
         Assert.That(UnityEngine.Object.FindObjectOfType<StartupView>(),Is.Null);Assert.That(menu.Loading.Value||menu.TransitionVisible.Value,Is.False);Assert.That(wallet.Energy.Value,Is.EqualTo(4));
     }
+    [UnityTest]public IEnumerator ColdLoadTimeBeforeBeginCannotSkipTheVisibleOpeningSweep()
+    {
+        var gateway=new Gateway{Available=false};
+        ClutterHuntApp.OnRegisterPatch=a=>{a.RegisterUtility<ISaveStore>(new MemorySaveStore());a.RegisterUtility<ISceneLoadingGateway>(gateway);};
+        yield return SceneManager.LoadSceneAsync("Startup");yield return null;
+        var view=UnityEngine.Object.FindObjectOfType<StartupView>();view.enabled=false;
+        var app=ClutterHuntApp.Interface;var menu=app.GetModel<MenuModel>();
+        // A cold scene/texture load can make the preceding frame longer than the whole sweep.
+        System.Threading.Thread.Sleep(1100);yield return null;
+        Assert.That(Time.unscaledDeltaTime,Is.GreaterThan(.85f),"Fixture must reproduce a genuinely long preceding frame.");
+        gateway.Available=true;
+        typeof(StartupView).GetMethod("Begin",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,null);
+        gateway.Op.Progress=.9f;
+        typeof(StartupView).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,null);
+        Assert.That(menu.LoadingProgress.Value,Is.LessThan(.1f),"Time spent before Begin must not skip the visible startup animation.");
+        Assert.That(gateway.Op.AllowActivation,Is.False);
+        var started=Time.realtimeSinceStartup;view.enabled=true;var intermediateFrames=0;
+        while(menu.LoadingProgress.Value<1&&Time.realtimeSinceStartup-started<5)
+        {
+            if(menu.LoadingProgress.Value>0&&menu.LoadingProgress.Value<1)intermediateFrames++;
+            yield return null;
+        }
+        Assert.That(menu.LoadingProgress.Value,Is.EqualTo(1));Assert.That(intermediateFrames,Is.GreaterThan(2));
+        Assert.That(Time.realtimeSinceStartup-started,Is.GreaterThan(.75f));
+        Assert.That(app.GetModel<WalletModel>().Energy.Value,Is.EqualTo(5));
+    }
+    [UnityTest]public IEnumerator StartupSkipButtonUsesRealPointerAndReachesMenuWithoutCharge()
+    {
+        yield return SceneManager.LoadSceneAsync("Startup");yield return null;
+        var view=UnityEngine.Object.FindObjectOfType<StartupView>();Assert.That(view,Is.Not.Null);
+        var button=view.transform.Find("Content/Layers/Blockers/Transition/Skip");
+        Assert.That(button,Is.Not.Null,"The startup opening needs the requested top-right Skip control.");
+        Canvas.ForceUpdateCanvases();
+        var corners=new Vector3[4];((RectTransform)button).GetWorldCorners(corners);
+        foreach(var point in corners){Assert.That(point.x,Is.InRange(0f,(float)Screen.width));Assert.That(point.y,Is.InRange(0f,(float)Screen.height));}
+        Assert.That(button.GetComponent<Button>().interactable,Is.True);Click(button);
+        yield return WaitScene("MainMenu");
+        Assert.That(UnityEngine.Object.FindObjectOfType<StartupView>(),Is.Null);
+        Assert.That(ClutterHuntApp.Interface.GetModel<MenuModel>().Loading.Value,Is.False);
+        Assert.That(ClutterHuntApp.Interface.GetModel<WalletModel>().Energy.Value,Is.EqualTo(5));
+    }
     [UnityTest]public IEnumerator DestroyingStartupReleasesRealHeldActivation()
     {
         yield return SceneManager.LoadSceneAsync("Startup");yield return null;

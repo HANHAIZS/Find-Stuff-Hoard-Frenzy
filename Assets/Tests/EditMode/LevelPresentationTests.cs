@@ -9,21 +9,21 @@ namespace ClutterHunt.Tests
     {
         [Test] public void EveryPresentationExistsAndMatchesItsOriginalSpriteCount()
         {
-            var counts=new[]{24,65,126,112,103,131,104};
+            var counts=new[]{38,70,61,83,24,65,126,112,103,131,104};
             var catalog=Resources.Load<LevelPresentationCatalog>(LevelPresentationCatalog.ResourceKey);
             Assert.That(catalog,Is.Not.Null,"Shared-scene light catalog is missing.");catalog.Validate();
             Assert.That(AssetDatabase.GetDependencies(AssetDatabase.GetAssetPath(catalog),true),Has.None.EndsWith(".png"));
-            for(var n=1;n<=7;n++)
+            for(var n=1;n<=LevelCatalog.Count;n++)
             {
                 var asset=Resources.Load<LevelPresentation>(catalog.KeyFor(n));Assert.That(asset,Is.Not.Null);
                 Assert.That(asset.levelId,Is.EqualTo(n));Assert.That(asset.itemSprites.Length,Is.EqualTo(counts[n-1]));
                 Assert.That(asset.Validate(n).placements.Length,Is.GreaterThan(0));
-                Assert.That(asset.nextLevel,Is.EqualTo(n==7?0:n+1));
+                Assert.That(asset.nextLevel,Is.EqualTo(n==LevelCatalog.Count?0:n+1));
             }
         }
         [Test] public void WrongIdentityMissingAndDuplicateSpritesAndDamagedEnvelopeAreRejected()
         {
-            var source=Resources.Load<LevelPresentation>("Levels/Presentations/Level01");
+            var source=Resources.Load<LevelPresentation>("Levels/Presentations/NewLevel01");
             var copy=UnityEngine.Object.Instantiate(source);TextAsset broken=null;
             try
             {

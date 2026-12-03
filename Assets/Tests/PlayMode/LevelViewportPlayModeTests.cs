@@ -24,7 +24,7 @@ public sealed class LevelViewportPlayModeTests
     private static object Layout=>typeof(FirstLevelView).GetField("portraitScale",Private).GetValue(View);
     [SetUp]public void Setup(){previous=AppField.GetValue(null);patch=ClutterHuntApp.OnRegisterPatch;AppField.SetValue(null,null);ClutterHuntApp.OnRegisterPatch=a=>a.RegisterUtility<ISaveStore>(new MemorySaveStore());}
     [UnityTearDown]public IEnumerator Cleanup(){yield return SceneManager.LoadSceneAsync("MainMenu");FirstLevelView.EditorPreviewLevel=1;AppField.SetValue(null,previous);ClutterHuntApp.OnRegisterPatch=patch;}
-    private static IEnumerator Load(int n){yield return GameplayTestSupport.LoadLevel(n);yield return new WaitForSecondsRealtime(.4f);}
+    private static IEnumerator Load(int n){yield return GameplayTestSupport.LoadLevel(n+3);yield return new WaitForSecondsRealtime(.4f);}
     private static PointerEventData Pointer(Vector2 p)=>new PointerEventData(EventSystem.current){pointerId=-1,position=p,pressPosition=p,button=PointerEventData.InputButton.Left,eligibleForClick=true};
     private static Vector2 Focus=>RectTransformUtility.WorldToScreenPoint(null,Board.TransformPoint(new Vector2(0,-100)));
     private static void Contacts(params ViewportContact[] contacts)

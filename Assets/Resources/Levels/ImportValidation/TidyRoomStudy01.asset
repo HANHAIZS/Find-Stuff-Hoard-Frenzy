@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00be40c4b27344c01a000f68ca2518b4, type: 3}
+  m_Name: TidyRoomStudy01
+  m_EditorClassIdentifier: 
+  levelId: 1
+  encryptedLevel: {fileID: 4900000, guid: 749d363d2be8546e4b23cd7f92c0a9a0, type: 3}
+  background: {fileID: 21300000, guid: 1e78f808ec9d5a8db8c2066c2a1bd2bc, type: 3}
+  itemSprites:
+  - {fileID: 21300000, guid: ec41a41d689c5dce89a136883492aaad, type: 3}
+  - {fileID: 21300000, guid: 97eb4360dd785000916702eefe198c9d, type: 3}
+  - {fileID: 21300000, guid: cb4cce93220d59c6b5e9b65e2aece952, type: 3}
+  - {fileID: 21300000, guid: a7a4997259da54d9a3f5645f5c7a61e8, type: 3}
+  - {fileID: 21300000, guid: 4f1172d469d85f169f025ed819f4c533, type: 3}
+  - {fileID: 21300000, guid: 4a7736eaae7256f48e289b3e4b6250b7, type: 3}
+  - {fileID: 21300000, guid: 9d7f5199a3f5582995d600b518fcac26, type: 3}
+  - {fileID: 21300000, guid: 0196dacc7fe55d6b875316333ca667ee, type: 3}
+  - {fileID: 21300000, guid: 316d3ad869525d2d94f9e0aeb95f5afa, type: 3}
+  - {fileID: 21300000, guid: 92005e6d3bee589ab187523a9922ef66, type: 3}
+  - {fileID: 21300000, guid: 8627b96b914d592690380a86824b67ab, type: 3}
+  - {fileID: 21300000, guid: 49d6af520dad56d4aeb382796ee2e2cc, type: 3}
+  - {fileID: 21300000, guid: cb088104ea9b5702b7490847e24f184c, type: 3}
+  - {fileID: 21300000, guid: b9302e98e3c25ee9acae8d22ae2913da, type: 3}
+  - {fileID: 21300000, guid: c821d50ef76e52588a7df533fd349d1e, type: 3}
+  - {fileID: 21300000, guid: 2b83e083f81854d1adb1fe4024d76a19, type: 3}
+  - {fileID: 21300000, guid: f9d41457e9e9501c902ee8710d5f1241, type: 3}
+  - {fileID: 21300000, guid: e4ee197e97aa5dde833fe4ff0684565e, type: 3}
+  - {fileID: 21300000, guid: a1742326bbd65e8fb91931b872c4a41d, type: 3}
+  - {fileID: 21300000, guid: 9996cf83ec5f59288e78bf8da2f155a8, type: 3}
+  - {fileID: 21300000, guid: 82071fc3500c506ab1c98141fc255711, type: 3}
+  - {fileID: 21300000, guid: fc23af215f4f5d0da1e6ed27d02f7a8a, type: 3}
+  - {fileID: 21300000, guid: 69a024a1f6525a7a88a650e199b32122, type: 3}
+  - {fileID: 21300000, guid: 117e260a813d5c52a48c6afb4c818b81, type: 3}
+  - {fileID: 21300000, guid: 028c8fc0924657f79b344e7cf4d3ec5c, type: 3}
+  horizontalRoom: 1
+  nextLevel: 2
+  backgroundExtension: {fileID: 2100000, guid: c723f7cef2dd9454c99418ba8e697fad, type: 2}

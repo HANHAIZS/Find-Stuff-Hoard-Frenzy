@@ -1,0 +1,36 @@
+[
+  {
+    "source": "/Users/zhangshuai/ARROWFALL/Assets/Sprites/UI/Level8Freeze/SnowflakeParticle.png",
+    "target": "Assets/Sprites/UI/FreezeTime/SnowflakeParticle.png",
+    "sha256": "071bea7d6012e8dd87f9cfead584e8b07c9a7cdd47a526ce77451f8cde66ecb9"
+  },
+  {
+    "source": "/Users/zhangshuai/ARROWFALL/Assets/Sprites/UI/Level8Freeze/ImpactSnowflake.png",
+    "target": "Assets/Sprites/UI/FreezeTime/ImpactSnowflake.png",
+    "sha256": "1a5ec221fd4b466145f97d3820c190dc3457f1c29c5d22cdcd787971289fce30"
+  },
+  {
+    "source": "/Users/zhangshuai/ARROWFALL/Assets/Art/Audio/Level8FreezeImpact.wav",
+    "target": "Assets/Art/Audio/FreezeTime/Impact.wav",
+    "sha256": "0c1013642a607700645d047b1d1bd2586008bae393b6d288b526b581f6b157d5"
+  },
+  {
+    "source": "/Users/zhangshuai/ARROWFALL/Assets/Art/Audio/Level8FreezeThaw.wav",
+    "target": "Assets/Art/Audio/FreezeTime/Thaw.wav",
+    "sha256": "a94c96c7ab68153c0989a2d4458d76f28e55c5f5094de64a6d7b1c63c7407e85"
+  },
+  {
+    "source": "/Users/zhangshuai/ARROWFALL/Assets/Scripts/Game/ViewControllers/LevelFreezePresentation.cs",
+    "sha256": "1095c9ac11c17e23a7dbf45f95ff45c4e950fd1a5c717aa6412a73f9b5479eef",
+    "target": "Assets/Scripts/Game/ViewControllers/Levels/FreezeTimePresentation.cs",
+    "adaptations": "Namespace, viewport bounds, compact countdown geometry and ice opacity; original flight/burst/snow/thaw retained"
+  },
+  {
+    "source": "/Users/zhangshuai/ARROWFALL/Assets/Sprites/UI/Level8Freeze/UserIceFrame.png",
+    "sourceSha256": "1e15bf57e719c0311ff111dc3ccfd9f2da7eceab125d8f067807d3996217cfd4",
+    "target": "Assets/Sprites/UI/FreezeTime/CrackedScreenFrame.png",
+    "targetSha256": "5d9e3adc1f0ceef2a8a27bbf720910b1313c2f8f6d455f623701fee347238eb2",
+    "method": "Built-in imagegen edit of original: add approximately six small cracks, preserve outline/color/thickness/transparent center. Rejected realistic and cartoon redesigns were not imported.",
+    "derivedCountdown": "CountdownIceFrame.asset is a native sliced Sprite over the same texture, border 100 on each side, Image pixels-per-unit multiplier 12."
+  }
+]

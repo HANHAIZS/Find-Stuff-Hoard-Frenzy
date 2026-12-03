@@ -5,6 +5,7 @@ namespace ClutterHunt
 {
     public sealed class ProgressRepository
     {
+        public const int CurrentVersion = 4;
         private readonly VersionedSaveService<ProgressSaveData> service;
         private readonly ISaveStore store;
         private readonly ISaveSerializer serializer;
@@ -13,8 +14,49 @@ namespace ClutterHunt
         public ProgressRepository(ISaveStore store, ISaveSerializer serializer, IFoundationClock clock)
         {
             this.store = store; this.serializer = serializer;
-            service = new VersionedSaveService<ProgressSaveData>("clutter-hunt-progress", 1,
-                store, serializer, clock, null);
+            service = new VersionedSaveService<ProgressSaveData>("clutter-hunt-progress", CurrentVersion,
+                store, serializer, clock, null, new ISaveMigration[] { new NewLevelSetMigration(serializer),new Release101Migration(serializer),new HobbyRoomMigration(serializer) });
+        }
+        private sealed class NewLevelSetMigration : ISaveMigration
+        {
+            private readonly ISaveSerializer serializer;
+            public int FromVersion => 1;
+            public int ToVersion => 2;
+            public NewLevelSetMigration(ISaveSerializer serializer) { this.serializer = serializer; }
+            public string Migrate(string payload)
+            {
+                var previous = serializer.Deserialize<ProgressSaveData>(payload);
+                if (previous == null || previous.completedThrough < 0 || previous.completedThrough > 100000)
+                    throw new InvalidOperationException("Invalid legacy level progress.");
+                // The user chose a fresh start for the inserted level set. Other slots are separate.
+                return serializer.Serialize(new ProgressSaveData { completedThrough = 0 });
+            }
+        }
+        private sealed class Release101Migration:ISaveMigration
+        {
+            private readonly ISaveSerializer serializer;
+            public int FromVersion=>2;public int ToVersion=>3;
+            public Release101Migration(ISaveSerializer serializer){this.serializer=serializer;}
+            public string Migrate(string payload)
+            {
+                var data=serializer.Deserialize<ProgressSaveData>(payload);
+                if(data==null||data.completedThrough<0||data.completedThrough>100000)throw new InvalidOperationException("Invalid progress.");
+                return serializer.Serialize(new ProgressSaveData());
+            }
+        }
+        private sealed class HobbyRoomMigration : ISaveMigration
+        {
+            private readonly ISaveSerializer serializer;
+            public int FromVersion => 3;
+            public int ToVersion => 4;
+            public HobbyRoomMigration(ISaveSerializer serializer) { this.serializer=serializer; }
+            public string Migrate(string payload)
+            {
+                var data=serializer.Deserialize<ProgressSaveData>(payload);
+                if(data==null || data.completedThrough<0 || data.completedThrough>100000) throw new InvalidOperationException("Invalid progress.");
+                if(data.completedThrough>=4) data.completedThrough++;
+                return serializer.Serialize(data);
+            }
         }
         public int Load()
         {
@@ -25,7 +67,7 @@ namespace ClutterHunt
                 {
                     SaveEnvelope envelope = null;
                     try { envelope = serializer.Deserialize<SaveEnvelope>(raw); } catch (Exception) { }
-                    if (envelope != null && envelope.Version > 1)
+                    if (envelope != null && envelope.Version > CurrentVersion)
                     {
                         writable = false;
                         Error = "This save needs a newer game version. Your save was kept.";

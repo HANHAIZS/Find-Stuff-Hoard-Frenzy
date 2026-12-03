@@ -81,4 +81,34 @@ public sealed class GameplayCountdownTests
         app.SendCommand(new PickLevelItemCommand(Vector2.zero));Assert.That(model.Status,Is.EqualTo(LevelStatus.Won));Assert.That(model.VictoryStars,Is.EqualTo(1));
         var remaining=Number("RemainingSeconds");clock.Now=9999;Tick();Assert.That(Number("RemainingSeconds"),Is.EqualTo(remaining));
     }
+    private bool BeginFreeze()
+    {
+        var t=typeof(LevelModel).Assembly.GetType("ClutterHunt.BeginLevelTimeFreezeCommand");
+        Assert.That(t,Is.Not.Null,"Missing freeze command");
+        return app.SendCommand<bool>((ICommand<bool>)Activator.CreateInstance(t));
+    }
+    [Test] public void FreezeHoldsImmediatelyAndChargesOnlyTimeAfterItsEnd()
+    {
+        clock.Now=2;Assert.That(BeginFreeze(),Is.True);Assert.That(model.ElapsedSeconds,Is.EqualTo(2));
+        Assert.That(BeginFreeze(),Is.False);clock.Now=62;Tick();
+        Assert.That(model.ElapsedSeconds,Is.EqualTo(2));Assert.That(Number("FreezeSecondsRemaining"),Is.EqualTo(1.4).Within(.001));
+        clock.Now=65;Tick();Assert.That(model.ElapsedSeconds,Is.EqualTo(3.6).Within(.001));
+        Assert.That(Number("FreezeSecondsRemaining"),Is.Zero);
+    }
+    [Test] public void FreezeSuspendsWithInactiveClockAndResetCancelsIt()
+    {
+        Assert.That(BeginFreeze(),Is.True);clock.Now=1;Tick(false);var frozen=Number("FreezeSecondsRemaining");
+        clock.Now=100;Tick();Assert.That(Number("FreezeSecondsRemaining"),Is.EqualTo(frozen));
+        clock.Now=101;Tick();Assert.That(Number("FreezeSecondsRemaining"),Is.EqualTo(frozen-1));
+        Start();Assert.That(Number("FreezeSecondsRemaining"),Is.Zero);Assert.That(model.ElapsedSeconds,Is.Zero);
+        app.GetModel<MenuModel>().SettingsOpen.Value=true;Tick();Assert.That(BeginFreeze(),Is.False);
+    }
+    [Test] public void FreezeCannotReviveTimeoutAndWinningClearsIt()
+    {
+        Assert.That(BeginFreeze(),Is.True);app.SendCommand(new PickLevelItemCommand(Vector2.zero));
+        Assert.That(model.Status,Is.EqualTo(LevelStatus.Won));Assert.That(Number("FreezeSecondsRemaining"),Is.Zero);
+        Assert.That(BeginFreeze(),Is.False);Start();clock.Now=900;Tick();Assert.That(Expired,Is.True);
+        Assert.That(BeginFreeze(),Is.False);Assert.That(Expired,Is.True);
+    }
+
 }

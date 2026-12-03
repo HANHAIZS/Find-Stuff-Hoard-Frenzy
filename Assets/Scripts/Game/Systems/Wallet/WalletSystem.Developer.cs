@@ -18,7 +18,7 @@ namespace ClutterHunt
         }
         internal void DeveloperReload()
         {
-            var data=model.Repository.Load();model.NextEnergyAtTicks=data.nextEnergyAtTicks;
+            var data=model.Repository.Load();model.PurchaseTransactions.Clear();model.PurchaseTransactions.AddRange(data.purchaseTransactions??new string[0]);model.NextEnergyAtTicks=data.nextEnergyAtTicks;
             model.Coins.Value=data.coins;model.Energy.Value=data.energy;model.SaveNotice.Value=model.Repository.Error;
             pending=model.Repository.NeedsRepair;
         }

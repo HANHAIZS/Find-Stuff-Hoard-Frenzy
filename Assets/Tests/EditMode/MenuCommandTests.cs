@@ -32,7 +32,7 @@ namespace ClutterHunt.Tests
             var p = ClutterHuntApp.Interface.GetModel<ProgressModel>();
             Assert.That(p.CompletedThrough.Value, Is.Zero);
             Assert.That(p.PlayableLevel, Is.EqualTo(1));
-            Assert.That(LevelCatalog.SceneName(8), Is.Null);
+            Assert.That(LevelCatalog.SceneName(LevelCatalog.Count+1), Is.Null);
         }
         [Test] public void VictoryAdvancesOnceAndReplayCannotRegressProgress()
         {
@@ -52,12 +52,12 @@ namespace ClutterHunt.Tests
                 app.GetUtility<GameFoundation.Core.IFoundationClock>());
             Assert.That(repo.Load(), Is.EqualTo(1));
         }
-        [Test] public void LastInstalledLevelDoesNotExposeMissingEighthLevel()
+        [Test] public void LastInstalledLevelDoesNotExposeMissingEleventhLevel()
         {
             var app=ClutterHuntApp.Interface;
-            app.SendCommand(new StartLevelCommand(MiniLevel(), 7));
+            app.SendCommand(new StartLevelCommand(MiniLevel(), LevelCatalog.Count));
             app.SendCommand<Pickup>(new PickLevelItemCommand(Vector2.zero));
-            Assert.That(app.GetModel<ProgressModel>().PlayableLevel, Is.EqualTo(7));
+            Assert.That(app.GetModel<ProgressModel>().PlayableLevel, Is.EqualTo(LevelCatalog.Count));
         }
         [Test] public void InvalidOrLockedSceneKeepsSelectionAndInputAvailable()
         {

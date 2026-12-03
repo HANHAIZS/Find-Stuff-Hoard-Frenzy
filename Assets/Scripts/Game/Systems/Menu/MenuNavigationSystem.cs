@@ -51,6 +51,16 @@ namespace ClutterHunt
             if(!gateway.CanLoad("MainMenu")){menu.Notice.Value="Unable to open this page. Please try again.";return false;}
             return Begin("MainMenu",0,false,true,MenuTab.Home,false);
         }
+        internal bool SkipStartup()
+        {
+            var next=request;
+            if(gateway.ActiveSceneName!="Startup"||next==null||next.Abandoned||next.OwnerReleased||
+                next.Level!=0||next.Scene!="MainMenu"||next.Operation==null||!menu.Loading.Value)return false;
+            // Native loading still waits for readiness; only the decorative sweep/hold is skipped.
+            menu.LoadingProgress.Value=1;next.FullBarRendered=true;next.FullHold=FullHoldSeconds;
+            next.Operation.AllowActivation=true;
+            return true;
+        }
         internal bool ConfirmLevelQuit()
         {
             if(request!=null||!menu.LevelQuitOpen.Value||menu.Loading.Value||menu.SettingsOpen.Value||

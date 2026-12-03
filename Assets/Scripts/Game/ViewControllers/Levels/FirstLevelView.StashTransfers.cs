@@ -69,6 +69,7 @@ namespace ClutterHunt
                 if(complete)gameAudio?.PlayBasketComplete();
                 if(spineBaskets[slot]!=null)
                     ReceiveBasketOrder(slot,complete);
+                else if (BasketToolPresentationRunning) yield return AnimateOrderLanding(slot);
                 else orderLandings[slot]=StartCoroutine(AnimateOrderLanding(slot));
                 yield return WaitForBasketTransitions();
             }

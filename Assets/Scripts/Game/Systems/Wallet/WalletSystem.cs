@@ -130,7 +130,7 @@ namespace ClutterHunt
         {
             if(!pending)return;
             pending=!model.Repository.Save(new WalletSaveData{
-                coins=model.Coins.Value,energy=model.Energy.Value,nextEnergyAtTicks=model.NextEnergyAtTicks});
+                coins=model.Coins.Value,energy=model.Energy.Value,nextEnergyAtTicks=model.NextEnergyAtTicks,purchaseTransactions=model.PurchaseTransactions.ToArray()});
             model.SaveNotice.Value=model.Repository.Error;
         }
     }

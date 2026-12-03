@@ -55,6 +55,7 @@ namespace ClutterHunt
             var scaler=GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;scaler.referenceResolution=new Vector2(720,1560);scaler.screenMatchMode=CanvasScaler.ScreenMatchMode.Expand;
             entrySafe=Stretch("Safe Area",transform);
             entry=Button("DEV",entrySafe,"DEV",new Vector2(56,-38),new Vector2(90,52),()=>SetOpen(!menu.DeveloperPanelOpen.Value));
+            entry.gameObject.SetActive(false);
             entry.GetComponent<RectTransform>().anchorMin=entry.GetComponent<RectTransform>().anchorMax=new Vector2(0,1);
             overlay=Stretch("Overlay",transform).gameObject;
             var shade=Stretch("Backdrop",overlay.transform).gameObject.AddComponent<Image>();shade.color=new Color(0,0,0,.97f);shade.raycastTarget=true;
@@ -105,14 +106,19 @@ namespace ClutterHunt
             actions[DeveloperAction.Win].interactable=!waiting&&!reset&&ready&&level.Status!=LevelStatus.Won;
             actions[DeveloperAction.Restart].interactable=!waiting&&!reset&&ready;
             yes.interactable=no.interactable=!waiting;message.text=menu.DeveloperMessage.Value??string.Empty;
-            entry.interactable=!waiting&&tools.CanShow&&(gameplay==null||!gameplay.DeveloperBusy);
+            RefreshEntry();
+        }
+        private void RefreshEntry()
+        {
+            var visible = tools.CanShow && !menu.Loading.Value
+                && (gameplay == null || gameplay.DeveloperEntryAvailable);
+            if (entry.gameObject.activeSelf != visible) entry.gameObject.SetActive(visible);
+            entry.interactable = visible && !menu.DeveloperBusy.Value && (gameplay == null || !gameplay.DeveloperBusy);
         }
         private void Update()
         {
             if(menu==null)return;
-            var showEntry=gameplay==null||gameplay.DeveloperEntryAvailable;
-            if(entry.gameObject.activeSelf!=showEntry)entry.gameObject.SetActive(showEntry);
-            entry.interactable=!menu.Loading.Value&&!menu.DeveloperBusy.Value&&tools.CanShow&&(gameplay==null||!gameplay.DeveloperBusy);
+            RefreshEntry();
             if(Input.GetKeyDown(KeyCode.F9))SetOpen(!menu.DeveloperPanelOpen.Value);
             if(menu.DeveloperPanelOpen.Value&&Input.GetKeyDown(KeyCode.Escape))SetOpen(false);
             Layout(false);

@@ -120,11 +120,11 @@ namespace ClutterHunt.Editor
             if(!File.Exists(LevelPath)||JsonUtility.ToJson(EncryptedLevelReader.Read(File.ReadAllBytes(LevelPath)))!=JsonUtility.ToJson(verified))
                 File.WriteAllBytes(LevelPath,bytes);
             AssetDatabase.ImportAsset(LevelPath,ImportAssetOptions.ForceSynchronousImport);
-            var presentation=AssetDatabase.LoadAssetAtPath<LevelPresentation>(GameplaySceneMigration.PresentationPath(1));
+            var presentation=AssetDatabase.LoadAssetAtPath<LevelPresentation>(GameplaySceneMigration.PresentationPath(5));
             if(presentation==null)throw new InvalidOperationException("Export level presentations before rebuilding the courtyard.");
-            presentation.levelId=1;presentation.background=background;presentation.horizontalRoom=false;presentation.nextLevel=2;
+            presentation.levelId=5;presentation.background=background;presentation.horizontalRoom=false;presentation.nextLevel=6;
             presentation.encryptedLevel=AssetDatabase.LoadAssetAtPath<TextAsset>(LevelPath);presentation.itemSprites=sprites.Distinct().ToArray();
-            presentation.Validate(1);EditorUtility.SetDirty(presentation);
+            presentation.Validate(5);EditorUtility.SetDirty(presentation);
             AssetDatabase.SaveAssets();
             Debug.Log("COURTYARD_LEVEL01_BUILT items=24 categories=5 opening=Books,Clothes,Balls");
         }

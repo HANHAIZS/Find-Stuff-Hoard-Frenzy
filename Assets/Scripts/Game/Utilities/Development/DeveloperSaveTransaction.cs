@@ -16,8 +16,8 @@ namespace ClutterHunt
             try
             {
                 var stage=new MemorySaveStore();
-                new VersionedSaveService<ProgressSaveData>(Slots[0],1,stage,serializer,clock,null).Save(new ProgressSaveData());
-                new VersionedSaveService<WalletSaveData>(Slots[1],1,stage,serializer,clock,null).Save(new WalletSaveData());
+                new VersionedSaveService<ProgressSaveData>(Slots[0],ProgressRepository.CurrentVersion,stage,serializer,clock,null).Save(new ProgressSaveData());
+                new VersionedSaveService<WalletSaveData>(Slots[1],WalletRepository.CurrentVersion,stage,serializer,clock,null).Save(new WalletSaveData());
                 new VersionedSaveService<UserSettingsData>(Slots[2],1,stage,serializer,clock,null).Save(new UserSettingsData());
                 foreach(var slot in Slots)
                 {

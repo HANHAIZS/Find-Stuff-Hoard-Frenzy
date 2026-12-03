@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-28",
+  "unity": "2022.3.62f3c1",
+  "initial_state": "Editor stopped, Startup scene",
+  "tests": [
+    {
+      "name": "NewLevelsUseExistingPointerOcclusionOrdersAndTemporaryStorage",
+      "passed": true,
+      "job": "4b4aedb8b2344ce281207b1756774d05",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "order_and_stash_pickups": 6
+    },
+    {
+      "name": "NewThreeClicksPassThroughEventSystemBeforeAndAfterWheelDragAndPinch",
+      "passed": true,
+      "job": "96d7ad0e036d4765b30f1b9f099e914b",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "successful_pickups": 15,
+      "stages": [
+        "initial",
+        "wheel zoom",
+        "drag right",
+        "drag left",
+        "pinch and touch-release"
+      ],
+      "route": "EventSystem.RaycastAll -> first-hit event handler -> PointerDown -> PointerClick"
+    }
+  ],
+  "finding": "No whole-level click failure reproduced. Initial, zoomed, dragged and post-pinch pickups route correctly to board and remove expected items. Existing occlusion gates remain in effect.",
+  "device_touch_hardware": "Not tested; Unity PlayMode uses real event/gesture handlers with simulated pointer/contact input.",
+  "runtime_behavior_changes": false
+}

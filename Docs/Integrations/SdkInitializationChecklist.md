@@ -46,3 +46,17 @@
 - 未完成项、负责人和下一步：待填写
 
 没有实际证据就保留未验证；确实不适用的项注明理由，不能用不适用替代未完成。
+
+## Unity IAP coin purchases — 2026-11-27
+
+- Installed UnityIAP5.4.2, services.core1.18.0, Newtonsoft3.2.2 from unchanged official Unity tarballs under Packages/Archives; manifest uses relative file archives so the expired registry login token does not block project setup. No credentials or account state changed.
+- Single project registration: ClutterHuntApp → UnityShopPurchaseStore; lazy first purchase connects store and subscribes once before requests. Fetch products, fetch/recover old orders, durably settle/confirm, then allow new native purchase.
+- Native callbacks route through project Commands and ShopPurchaseSystem; no Foundation edits, additional Architecture, analytics vendor, attribution or login dependency.
+- iOS consumables: com.room.diy.design.coins.1000/5000/10000/25000/50000/100000. Store-localized prices replace fallback authored captions after fetch. Editor does not grant FakeStore coins.
+- Local evidence: compilation, injected-store UI tests, atomic wallet persistence/restart duplicate tests, offline/idle-disconnect/restore-failure/native-confirm callback tests. See Docs/Features/shop-iap.md.
+- Outstanding device check: signed iPhone sandbox availability, actual StoreKit purchase/cancel/deferred flow, product metadata and native receipt/order delivery. No real payment was initiated by the agent. No server receipt service was configured or claimed verified.
+
+### First-purchase catalog callback fix — 2026-11-28
+
+- IAP5.4.2 reports partial product retrieval as success for available SKUs followed by failure listing unavailable SKUs. Preserve the selected request and restoration readiness when only other SKUs are missing; retain failure handling for selected-SKU/unspecified catalog errors, disconnect, order restore and timeout.
+- No SDK upgrade, extra initialization, consent/identity changes, payment or publication. Native adapter callback regression reproduced before correction; local verification recorded in shop-iap Feature Spec evidence. Signed-device sandbox remains a device check.

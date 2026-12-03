@@ -1,0 +1,15 @@
+{
+  "scope": "Only cyan/white wind placement, orientation and motion; fan and item paths preserved",
+  "playMode": {
+    "job": "3467ffa5b58745108d025ac70d1f0cfe",
+    "passed": 8,
+    "failed": 0
+  },
+  "redJob": "818c6f335af04c7abef639bf9134daa3",
+  "sourceComparison": "All code outside wind sampling loop identical to task-start snapshot",
+  "assets": "Existing transparent PNGs reused without modification",
+  "compile": "Succeeded",
+  "validator": "Passed with existing Request ownership advisory",
+  "knownToolingException": "Unity test-framework1.1.33 PlaymodeLauncher null-reference on exiting PlayMode",
+  "device": "iPhone not tested"
+}

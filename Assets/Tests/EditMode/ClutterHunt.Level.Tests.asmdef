@@ -1,16 +1,17 @@
 {
-    "name": "ClutterHunt.Level.Tests",
-    "references": [
-        "ClutterHunt.Game",
-        "QFramework",
-        "GameFoundation.Save",
-        "GameFoundation.Core"
-    ],
-    "includePlatforms": [
-        "Editor"
-    ],
-    "optionalUnityReferences": [
-        "TestAssemblies"
-    ],
-    "autoReferenced": false
+  "name": "ClutterHunt.Level.Tests",
+  "references": [
+    "ClutterHunt.Game",
+    "QFramework",
+    "GameFoundation.Save",
+    "GameFoundation.Core",
+    "Unity.Purchasing"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "autoReferenced": false
 }

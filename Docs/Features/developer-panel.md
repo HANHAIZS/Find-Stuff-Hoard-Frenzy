@@ -4,7 +4,7 @@ title: Minimal global developer panel
 status: Verified
 owner: Project
 created: 2026-11-23
-updated: 2026-11-23
+updated: 2026-11-30
 ---
 
 # Minimal global developer panel
@@ -15,7 +15,7 @@ Implement the user-approved seven-function testing panel across MainMenu and Gam
 
 ## User-visible behavior
 
-- F9 or a small safe-area DEV button opens/closes one global panel. During the tap-anywhere victory celebration only, touch DEV is hidden until settlement; F9 remains available. English MikadoBlack controls: +1,000 Coins; +1 Energy (cap5); Win Level; Reset Save; Restart Level; Unlock All Levels; Play Level01–N (currently01–07).
+- The on-screen DEV button and F9 open the global panel in the Editor and Development Builds. The button is at the upper left on MainMenu and the upper right during gameplay. The entry is hidden during loading, on the Startup screen, and during the victory celebration. English MikadoBlack controls: +1,000 Coins; +1 Energy (cap5); Win Level; Reset Save; Restart Level; Unlock All Levels; Play Level01–N (currently01–07).
 - Grants save immediately. Win completes board/orders/stash consistently, records normal victory progress, uses existing time/star rules and two-stage victory presentation. Repeat win is rejected.
 - Restart/Play use the shared Gameplay transaction without energy charge; Play bypasses progress lock but does not itself alter progress. Catalog entries determine buttons. Win/Restart disabled outside a ready gameplay round.
 - Unlock advances playable progress to the final configured level using the current completedThrough schema (at leastN−1, never regressing an existing completion).
@@ -72,3 +72,15 @@ Full114EditMode+104PlayMode passed. Development/release macOS builds succeeded w
 During Gameplay only, the existing DEV entry moves to the safe upper-right in a90×28header slot, preserving its caption/font, actions, keyboard access and input gating. MainMenu retains the original upper-left entry. No developer window redesign or additional device polish is introduced.
 
 Verification: DEV gameplay interaction/pause/victory regression passed (job44f3a614a88d42fca524adad1113c1de); shared header checks passed on15iPhone11–14Simulator configurations and all7levels (job71d594f236ce401182d096785193fb78). MainMenu entry placement remains unchanged.
+
+## 2026-11-27 export identity update
+
+Set PlayerSettings product name to exactly Find Stuff: Hoard Frenzy and version to exactly1.0.1. Import the supplied opaque1254px square ICON.png at Assets/Art/AppIcon/ICON.png as a normal texture and assign it to all iOS platform icon slots plus the default application icon. Unity generates the required native sizes; preserve original source pixels. Hide only the developer touch entry; retain F9 and all existing diagnostic tools for Editor/Development. Export a non-Development iOS Xcode ZIP using com.room.diy.design. No new Canvas, save mutation, resource key, scene/prefab edit or Foundation change. Verification: native settings/icon-slot readback, hidden entry before/after Update, Unity release export and generated asset-catalog/plist inspection.
+
+Verification completed: hidden-entry PlayMode case1/1 passed (job50c2d205b78d4b2cbecc82a7f65efacb); native export0errors/0warnings (build-3194fddf09). Exported plist confirms exact display name and1.0.1;4main-target configurations confirmcom.room.diy.design. All19generated icon images exist;1024marketing icon is opaque. Source icon bytes match the supplied file; release IL2CPP output contains0DeveloperPanelView references. Convention validator passes with the pre-existing ownership advisory. Evidence: Docs/Evidence/app-identity-1.0.1/verification.json. Xcode archive/IPA generation and physical-device installation are outside this export delivery.
+
+## Restore the global DEV entry — 2026-11-30
+
+Restore the existing runtime button on MainMenu and ready Gameplay. The existing view and safe-area layout own visibility and placement. Loading, busy state and developer actions keep their existing guards. Editor and Development Build are the enabled configurations. Verify actual pointer opening and closing in both scenes and the single shared owner.
+
+Local verification passed in job `f72f88a3ec734bedb12d3813985cde46`. The same DEV view opened and closed from actual pointer input on MainMenu and Gameplay. The existing gameplay input gate released on host disable. No Player export was part of this change.

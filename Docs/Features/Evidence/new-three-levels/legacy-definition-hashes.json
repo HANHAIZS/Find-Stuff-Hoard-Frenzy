@@ -1,0 +1,30 @@
+{
+  "Assets/Levels/Level01.bytes": {
+    "head_sha256": "16f251318324bba5f24e0d563a6d8f3941ebb0676f20ae6c12cc29ccc099a39c",
+    "current_sha256": "16f251318324bba5f24e0d563a6d8f3941ebb0676f20ae6c12cc29ccc099a39c"
+  },
+  "Assets/Levels/Level02.bytes": {
+    "head_sha256": "8f153620471da159b666d50bbc108899513d738715fbcdaebeb5cc6882d0510f",
+    "current_sha256": "8f153620471da159b666d50bbc108899513d738715fbcdaebeb5cc6882d0510f"
+  },
+  "Assets/Levels/Level03.bytes": {
+    "head_sha256": "be25ff1a49d2cab54b0683d010b7b9bffed0050d0ff523fb8a31f9735b171c3f",
+    "current_sha256": "be25ff1a49d2cab54b0683d010b7b9bffed0050d0ff523fb8a31f9735b171c3f"
+  },
+  "Assets/Levels/Level04.bytes": {
+    "head_sha256": "a8045e294f746a06ba7162e741f23526306d93144874b297e6c1a83435020edc",
+    "current_sha256": "a8045e294f746a06ba7162e741f23526306d93144874b297e6c1a83435020edc"
+  },
+  "Assets/Levels/Level05.bytes": {
+    "head_sha256": "de659849d2ff42c1b373aeccf79f48aff0acd2b900a25c6215e292c03744a632",
+    "current_sha256": "de659849d2ff42c1b373aeccf79f48aff0acd2b900a25c6215e292c03744a632"
+  },
+  "Assets/Levels/Level06.bytes": {
+    "head_sha256": "bbd81e910bc0330571648811f9d269efb9144cf5559affa0ade1006b0399fb41",
+    "current_sha256": "bbd81e910bc0330571648811f9d269efb9144cf5559affa0ade1006b0399fb41"
+  },
+  "Assets/Levels/Level07.bytes": {
+    "head_sha256": "2081dd959106dc8313d019f50acd6c82a58e5a51517dc609c07ffa4970e6e219",
+    "current_sha256": "2081dd959106dc8313d019f50acd6c82a58e5a51517dc609c07ffa4970e6e219"
+  }
+}

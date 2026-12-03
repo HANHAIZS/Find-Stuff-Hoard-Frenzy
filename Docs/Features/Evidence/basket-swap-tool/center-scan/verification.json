@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-30",
+  "editMode": {
+    "job": "d080598f4a67482c87d388af567318b8",
+    "passed": 245,
+    "failed": 0
+  },
+  "swapPlayMode": {
+    "job": "ef131c90c499429abafa3bc77f5f0111",
+    "passed": 6,
+    "failed": 0
+  },
+  "redJob": "1ae6878564124ce7821e6c3d225aaef6",
+  "review": "Independent read-only scoped comparison found no newly introduced bug",
+  "commitSeconds": 1.1,
+  "presentationEndSeconds": 2.0,
+  "newAssets": false,
+  "newImages": 4,
+  "canvasesAdded": 0,
+  "compilation": "Succeeded",
+  "consoleErrorsAtReadback": 0,
+  "validator": "Passed with existing Request advisory",
+  "screenshots": [
+    "central-720x1560.png",
+    "central-1080x1920.png",
+    "swap-720x1560.png",
+    "swap-1080x1920.png"
+  ],
+  "device": "Physical iPhone performance unverified",
+  "buildPerformed": false
+}

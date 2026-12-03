@@ -27,9 +27,9 @@ public sealed class ExtraStoragePlayModeTests
         AppField.SetValue(null,previous);ClutterHuntApp.OnRegisterPatch=previousPatch;
     }
 
-    [UnityTest] public IEnumerator AllSevenLevelsHaveOpenStorageAndInertToolsAndWorkingSettings()
+    [UnityTest] public IEnumerator AllLevelsHaveOpenStorageAvailableFreezeAndWorkingSettings()
     {
-        for(var level=1;level<=7;level++)
+        for(var level=1;level<=LevelCatalog.Count;level++)
         {
             yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<8;i++)yield return null;
             var view=Object.FindObjectOfType<FirstLevelView>();var hud=view.transform.Find("Safe Area/Layers/HUD");
@@ -65,11 +65,11 @@ public sealed class ExtraStoragePlayModeTests
             for(var i=1;i<=4;i++)
             {
                 var tool=hud.Find("Tool Navigation/Tool "+i);
-                Assert.That(tool.GetComponent<Button>().interactable,Is.False,"Level "+level+" tool "+i+" is locked.");
-                Assert.That(tool.Find("Icon").GetComponent<Image>().sprite.name,Is.EqualTo("ToolLock"));
-                Assert.That(tool.Find("Icon").GetComponent<Image>().color,Is.EqualTo(Color.white));
-                Assert.That(tool.GetComponent<Image>().canvasRenderer.GetColor(),Is.EqualTo(Color.white),"Locked base retains its blue art without disabled tint.");
-                Click(tool);
+                var isFreeze = i == 3;
+                var isMagnet = i == 4;
+                Assert.That(tool.GetComponent<Button>().interactable, Is.True, "Level " + level + ", tool " + i);
+                Assert.That(tool.Find("Icon").GetComponent<Image>().sprite.name, Is.EqualTo(isFreeze ? "Freeze" : isMagnet ? "Magnet" : i == 2 ? "Arrows" : "Fan"));
+                Assert.That(tool.Find("Icon").GetComponent<Image>().color, Is.EqualTo(Color.white));
             }
             Assert.That(m.RemainingCount,Is.EqualTo(remaining));
             Click(hud.Find("Level Settings"));yield return new WaitForSecondsRealtime(.76f);Assert.That(Object.FindObjectOfType<LevelSettingsPopupView>(),Is.Not.Null);
@@ -78,8 +78,101 @@ public sealed class ExtraStoragePlayModeTests
             typeof(FirstLevelView).GetMethod("ShowResult",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(view,null);yield return null;
             Click(view.transform.Find("Safe Area/Layers/Popups/Result Modal/PopupContent/Replay"));yield return null;
             Assert.That(m.OrderSlotCount,Is.EqualTo(3));Assert.That(m.CurrentStashCapacity,Is.EqualTo(7));
+            Assert.That(hud.Find("Tool Navigation/Tool 3").GetComponent<Button>().interactable, Is.True, "Freeze remains available after replay.");
+            Assert.That(hud.Find("Tool Navigation/Tool 2").GetComponent<Button>().interactable, Is.True, "Swap remains available after replay.");
+            Assert.That(hud.Find("Tool Navigation/Tool 1").GetComponent<Button>().interactable, Is.True, "Fan remains available after replay.");
         }
     }
+    [UnityTest] public IEnumerator AllAvailableToolsRespectSettingsModalGate()
+    {
+        foreach(var level in new[]{1,2,10})
+        {
+            yield return GameplayTestSupport.LoadLevel(level);for(var i=0;i<12;i++)yield return null;
+            var view=Object.FindObjectOfType<FirstLevelView>();var hud=view.transform.Find("Safe Area/Layers/HUD");
+            var model=ClutterHuntApp.Interface.GetModel<LevelModel>();var remaining=model.RemainingCount;
+            Click(hud.Find("Level Settings"));yield return new WaitForSecondsRealtime(.8f);
+            Assert.That(Object.FindObjectOfType<LevelSettingsPopupView>().IsOpen,Is.True);
+            for(var i=1;i<=4;i++)hud.Find("Tool Navigation/Tool "+i).GetComponent<Button>().onClick.Invoke();
+            Assert.That(model.FanActive,Is.False);Assert.That(model.MagnetActive,Is.False);Assert.That(model.SwapActive,Is.False);
+            Assert.That(model.FreezeSecondsRemaining,Is.Zero);Assert.That(model.RemainingCount,Is.EqualTo(remaining));
+            Object.FindObjectOfType<LevelSettingsPopupView>().Close();yield return new WaitForSecondsRealtime(.6f);
+        }
+    }
+    [UnityTest] public IEnumerator FreezeReusesPurpleWatchHoldsTimerAndCleansUpAfterThaw()
+    {
+        yield return GameplayTestSupport.LoadLevel(3);
+        for(var i=0;i<8;i++)yield return null;
+        var view=Object.FindObjectOfType<FirstLevelView>();var hud=view.transform.Find("Safe Area/Layers/HUD");
+        var model=ClutterHuntApp.Interface.GetModel<LevelModel>();
+        var tool=hud.Find("Tool Navigation/Tool 3");var icon=tool.Find("Icon").GetComponent<Image>();
+        Assert.That(tool.GetComponent<Button>().interactable, Is.True, "Freeze must be enabled in the production HUD.");
+        Assert.That(icon.sprite.name, Is.EqualTo("Freeze"));
+        Assert.That(tool.GetComponent<EventTrigger>(), Is.Null, "The unlocked tool must not show the locked-tool notice.");
+        var timer=hud.Find("Gameplay Countdown");var originalSibling=timer.GetSiblingIndex();
+        var originalPosition=timer.position;var originalScale=timer.lossyScale;
+        var initial=model.ElapsedSeconds;
+        Click(tool);yield return new WaitForSecondsRealtime(.5f);
+        var fx=view.transform.Find("Safe Area/Layers/Effects/Frozen Watch Effects");
+        Assert.That(fx,Is.Not.Null);Assert.That(fx.Find("Flying Frozen Watch").GetComponent<Image>().sprite,Is.SameAs(icon.sprite));
+        Assert.That(tool.GetComponent<Button>().interactable,Is.False);
+        Assert.That(timer.Find("Stopwatch").GetComponent<Image>().enabled,Is.True,"Keep the normal clock visible throughout the flight.");
+        Assert.That(Vector3.Distance(timer.position,originalPosition),Is.LessThan(.01f));
+        Assert.That(Vector3.Distance(timer.lossyScale,originalScale),Is.LessThan(.001f));
+        Assert.That(model.ElapsedSeconds,Is.EqualTo(initial).Within(.1));
+        System.IO.Directory.CreateDirectory("/private/tmp/clutter-freeze-evidence");
+        ScreenCapture.CaptureScreenshot("/private/tmp/clutter-freeze-evidence/flight.png");
+        yield return new WaitForSecondsRealtime(1.3f);
+        var frozen=timer.Find("Frozen Watch HUD");
+        Assert.That(fx.Find("Screen Frost").gameObject.activeInHierarchy,Is.True);
+        Assert.That(frozen.gameObject.activeInHierarchy,Is.True);
+        Assert.That(frozen.Find("Iced Pocket Watch").GetComponent<Image>().sprite,Is.SameAs(icon.sprite));
+        Assert.That(timer.Find("Stopwatch").GetComponent<Image>().enabled,Is.False);
+        Assert.That(timer.parent,Is.SameAs(fx.parent),"Countdown must share the Effects host with the screen frost.");
+        Assert.That(timer.GetSiblingIndex(),Is.GreaterThan(fx.GetSiblingIndex()));
+        Canvas.ForceUpdateCanvases();
+        var frostDepth=fx.Find("Screen Frost").GetComponent<Image>().canvasRenderer.absoluteDepth;
+        foreach(var target in new[]{frozen.Find("Iced Pocket Watch"),frozen.Find("Clock Backplate"),timer.Find("Time"),timer.Find("Timer Panel")})
+            Assert.That(target.GetComponent<Graphic>().canvasRenderer.absoluteDepth,Is.GreaterThan(frostDepth),target.name);
+        Assert.That(Vector3.Distance(timer.position,originalPosition),Is.LessThan(.01f));
+        Assert.That(model.FreezeSecondsRemaining,Is.InRange(59,60));
+        var frostGraphic=fx.Find("Screen Frost").GetComponent<Image>();
+        Assert.That((float)frostGraphic.GetType().GetProperty("Reveal").GetValue(frostGraphic),Is.InRange(.25f,.95f),"Ice is still spreading inward shortly after arrival.");
+        ScreenCapture.CaptureScreenshot("/private/tmp/clutter-freeze-evidence/growing.png");
+        foreach(var graphic in fx.GetComponentsInChildren<Graphic>(true))Assert.That(graphic.raycastTarget,Is.False);
+        foreach(var graphic in frozen.GetComponentsInChildren<Graphic>(true))Assert.That(graphic.raycastTarget,Is.False);
+        Assert.That(timer.Find("Time").GetComponent<Text>().text,Is.Not.Empty);
+        yield return new WaitForSecondsRealtime(.8f); // Sample sustained snowfall after the arrival burst.
+        var flakes=new System.Collections.Generic.List<Image>();
+        foreach(var image in fx.GetComponentsInChildren<Image>())if(image.name=="Snow"&&image.color.a>.15f)flakes.Add(image);
+        Assert.That(flakes.Count,Is.GreaterThan(5),"A sustained visible snowfall is expected.");
+        var flakePositions=new Vector2[flakes.Count];
+        for(var i=0;i<flakes.Count;i++)flakePositions[i]=flakes[i].rectTransform.anchoredPosition;
+        yield return new WaitForSecondsRealtime(.25f);
+        var falling=0;
+        for(var i=0;i<flakes.Count;i++)
+            if(flakes[i].rectTransform.anchoredPosition.y<flakePositions[i].y-1f)falling++;
+        Assert.That(falling,Is.GreaterThan(flakes.Count/2),"Most visible snowflakes must drift downward.");
+        ScreenCapture.CaptureScreenshot("/private/tmp/clutter-freeze-evidence/frozen.png");
+        Click(hud.Find("Level Settings"));yield return new WaitForSecondsRealtime(.9f);
+        var held=model.FreezeSecondsRemaining;yield return new WaitForSecondsRealtime(.3f);
+        Assert.That(model.FreezeSecondsRemaining,Is.EqualTo(held).Within(.01));
+        Object.FindObjectOfType<LevelSettingsPopupView>().Close();yield return new WaitForSecondsRealtime(.6f);
+        Assert.That(model.FreezeSecondsRemaining,Is.LessThan(held));
+        var freezeDeadline=Time.realtimeSinceStartup+(float)model.FreezeSecondsRemaining+5f;
+        while(fx.gameObject.activeSelf&&Time.realtimeSinceStartup<freezeDeadline)yield return null;
+        Assert.That(model.FreezeSecondsRemaining,Is.Zero,"One-minute hold must expire before thaw completes.");
+        Assert.That(fx.gameObject.activeSelf,Is.False,"Thaw must finish after its active animation frames.");Assert.That(frozen.gameObject.activeSelf,Is.False);
+        Assert.That(timer.parent,Is.SameAs(hud));Assert.That(timer.GetSiblingIndex(),Is.EqualTo(originalSibling));
+        Assert.That(tool.GetComponent<Button>().interactable,Is.True);
+        Assert.That(timer.Find("Stopwatch").GetComponent<Image>().enabled,Is.True);
+        Assert.That(model.ElapsedSeconds,Is.GreaterThan(initial));
+        Click(tool);yield return null;Assert.That(model.FreezeSecondsRemaining,Is.GreaterThan(0));
+        view.enabled=false;yield return null;
+        Assert.That(model.FreezeSecondsRemaining,Is.Zero);Assert.That(fx.gameObject.activeSelf,Is.False);
+        Assert.That(timer.parent,Is.SameAs(hud));Assert.That(timer.GetSiblingIndex(),Is.EqualTo(originalSibling));
+        Assert.That(timer.Find("Stopwatch").GetComponent<Image>().enabled,Is.True);
+    }
+
     [UnityTest] public IEnumerator StorageToolbarPortraitCaptures()
     {
 #if UNITY_EDITOR

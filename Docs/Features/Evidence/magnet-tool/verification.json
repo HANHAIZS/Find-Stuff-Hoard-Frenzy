@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-30",
+  "editMode": {
+    "job": "3d48f177978f4eeeac62a23dcd72622e",
+    "passed": 208,
+    "failed": 0
+  },
+  "magnetPlayMode": {
+    "job": "e59e14cdd40c40a6b747bf8e2e7867f9",
+    "passed": 6,
+    "failed": 0
+  },
+  "broaderPlayMode": {
+    "job": "7bf0e40b346740cfb23da3a169a6311a",
+    "passed": 13,
+    "failed": 0
+  },
+  "validator": "Passed; existing MenuNavigationSystem.Request ownership warning",
+  "compilation": "Succeeded",
+  "screenshots": [
+    "attracting.png",
+    "magnet-720x1560.png",
+    "magnet-1080x1920.png"
+  ],
+  "remaining": [
+    "Physical iPhone performance and TestFlight behavior not verified"
+  ],
+  "toolingNote": "Unity test-framework1.1.33 BackgroundWatcher emitted an Editor-only null-reference on returning from PlayMode; completed tests passed."
+}

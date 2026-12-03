@@ -6,7 +6,9 @@
     "Unity.ugui",
     "GameFoundation.UI",
     "GameFoundation.UI.Editor",
-    "spine-unity"
+    "spine-unity",
+    "GameFoundation.Core",
+    "GameFoundation.Save"
   ],
   "includePlatforms": [
     "Editor"

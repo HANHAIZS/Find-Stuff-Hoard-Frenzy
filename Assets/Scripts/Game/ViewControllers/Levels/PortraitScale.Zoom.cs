@@ -34,7 +34,7 @@ namespace ClutterHunt
         private void RecalculatePanLimit()
         {
             panLimit=scrolls||Mathf.Abs(zoomFactor-1f)>.0001f
-                ?HorizontalLimit(artworkSize.x,lastViewport.width/Mathf.Max(.0001f,baseRoomScale.x*zoomFactor)):0f;
+                ?HorizontalLimit(artworkSize.x*(fitArtwork?artworkBackgroundScale:1f),lastViewport.width/Mathf.Max(.0001f,baseRoomScale.x*zoomFactor)):0f;
         }
         private void ApplyZoomPose()
         {

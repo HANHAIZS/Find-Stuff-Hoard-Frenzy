@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 00be40c4b27344c01a000f68ca2518b4, type: 3}
   m_Name: Level04
   m_EditorClassIdentifier: 
-  levelId: 4
+  levelId: 8
   encryptedLevel: {fileID: 4900000, guid: 7aadc07ab1f214633acabc719e0b2e32, type: 3}
   background: {fileID: 21300000, guid: 766afe8e801dc495cbf41fc6a6b64bde, type: 3}
   itemSprites:
@@ -129,5 +129,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 109967e1c44c548159f9e05bbd04c24f, type: 3}
   - {fileID: 21300000, guid: 9e3175bee5d5d4ad89115422571fffba, type: 3}
   horizontalRoom: 1
-  nextLevel: 5
+  nextLevel: 9
   backgroundExtension: {fileID: 2100000, guid: 1ea60882b932a4b2ba30179af0b63741, type: 2}

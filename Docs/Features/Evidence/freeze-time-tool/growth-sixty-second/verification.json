@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "holdSeconds": 60,
+  "launchProtectionSeconds": 1.4,
+  "shakeHz": 3.5,
+  "growthSeconds": 0.7,
+  "editMode": {
+    "job": "1e451c42ab034af1ae6ca6a7e68dc487",
+    "passed": 245,
+    "failed": 0
+  },
+  "playMode": {
+    "job": "045d32a665f04696a93494f267eb697f",
+    "passed": 4,
+    "failed": 0,
+    "includesRealMinute": true
+  },
+  "initialCombinedPlayMode": {
+    "job": "2627febde4dc42d18b89a3850559024c",
+    "passed": 3,
+    "failed": 1,
+    "correction": "Fixed-duration fixture wait replaced by real thaw completion polling"
+  },
+  "review": "Independent read-only review: no actionable findings",
+  "assets": "Existing cracked Sprite unchanged; no new native prefab or texture",
+  "compilation": "Succeeded",
+  "validator": "Passed with existing Request ownership advisory",
+  "knownToolingException": "Unity test-framework1.1.33 PlaymodeLauncher.BackgroundWatcher exit null-reference",
+  "screenshots": [
+    "flight.png",
+    "growing.png",
+    "frozen.png"
+  ],
+  "device": "Physical iPhone performance not verified",
+  "buildPerformed": false
+}

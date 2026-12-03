@@ -33,7 +33,8 @@ namespace ClutterHunt
         private readonly List<int> stash = new List<int>(MaxStashCapacity);
         private readonly List<int> openStashSlots = new List<int>(MaxStashCapacity);
         private readonly int[] orderIndices = new int[MaxOpenOrders];
-        private readonly int[] collected = new int[MaxOpenOrders];
+        private readonly List<int> pendingOrders = new List<int>();
+        private int[] orderProgress;
         private bool[] remaining;
 
         public LevelDefinition Definition { get; private set; }
@@ -42,6 +43,10 @@ namespace ClutterHunt
         public LevelStatus Status { get; internal set; }
         public int RemainingCount { get; private set; }
         public double ElapsedSeconds { get; internal set; }
+        public double FreezeSecondsRemaining { get; internal set; }
+        public bool MagnetActive { get; internal set; }
+        public bool SwapActive { get; internal set; }
+        public bool FanActive { get; internal set; }
         public double TimeLimitSeconds { get; internal set; }
         public double RemainingSeconds => System.Math.Max(0, TimeLimitSeconds-ElapsedSeconds);
         public bool TimeExpired { get; internal set; }
@@ -52,11 +57,13 @@ namespace ClutterHunt
         internal IReadOnlyList<bool> RemainingItems => remaining;
         public IReadOnlyList<int> Stash => stash;
         internal List<int> MutableStash => stash;
-        internal int NextOrder { get; set; }
+        internal IReadOnlyList<int> PendingOrders => pendingOrders;
+        internal int OrderIndexAt(int slot) => orderIndices[slot];
+        internal int ProgressForOrder(int index) => orderProgress[index];
 
         public LevelOrder OrderAt(int slot) =>
             slot >= OrderSlotCount || orderIndices[slot] < 0 ? null : Definition.orders[orderIndices[slot]];
-        public int CollectedAt(int slot) => collected[slot];
+        public int CollectedAt(int slot) => orderIndices[slot] < 0 ? 0 : orderProgress[orderIndices[slot]];
         public bool HasItem(int index) => remaining[index];
         public bool IsStashSlotOpen(int slot) => openStashSlots.Contains(slot);
         public int StashSlotAt(int index) => openStashSlots[index];
@@ -74,7 +81,11 @@ namespace ClutterHunt
             Definition = definition;
             Status = LevelStatus.Playing;
             ElapsedSeconds = 0;
-            TimeLimitSeconds = InitialTimeLimitSeconds;
+            FreezeSecondsRemaining = 0;
+            MagnetActive = false;
+            SwapActive = false;
+            FanActive = false;
+            TimeLimitSeconds = definition.timeLimitSeconds > 0 ? definition.timeLimitSeconds : InitialTimeLimitSeconds;
             TimeExpired = false;
             VictoryStars = 0;
             VictoryRewardClaimed=false;
@@ -86,7 +97,10 @@ namespace ClutterHunt
             openStashSlots.Clear();
             for (var slot = 0; slot < StashCapacity; slot++)
                 openStashSlots.Add(slot);
-            NextOrder = 0;
+            pendingOrders.Clear();
+            orderProgress = new int[definition.orders.Length];
+            for (var i = 0; i < definition.orders.Length; i++) pendingOrders.Add(i);
+            for (var i = 0; i < orderIndices.Length; i++) orderIndices[i] = -1;
             OrderSlotCount = OpenOrders;
             for (var slot = 0; slot < OrderSlotCount; slot++)
                 Advance(slot);
@@ -114,8 +128,8 @@ namespace ClutterHunt
 
         internal void Advance(int slot)
         {
-            orderIndices[slot] = NextOrder < Definition.orders.Length ? NextOrder++ : -1;
-            collected[slot] = 0;
+            orderIndices[slot] = pendingOrders.Count > 0 ? pendingOrders[0] : -1;
+            if (pendingOrders.Count > 0) pendingOrders.RemoveAt(0);
         }
 
         internal void RemoveItem(int index)
@@ -131,6 +145,13 @@ namespace ClutterHunt
             RemainingCount++;
         }
 
-        internal void AddToOrder(int slot) => collected[slot]++;
+        internal void AddToOrder(int slot) => orderProgress[orderIndices[slot]]++;
+
+        internal void SwapPendingOrder(int slot, int pendingIndex)
+        {
+            var previous = orderIndices[slot];
+            orderIndices[slot] = pendingOrders[pendingIndex];
+            pendingOrders[pendingIndex] = previous;
+        }
     }
 }

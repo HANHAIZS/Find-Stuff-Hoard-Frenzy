@@ -1,0 +1,2521 @@
+{
+  "items": [
+    {
+      "id": "1001-7",
+      "type": 1001,
+      "name": "衣物",
+      "url": "/assets/assets_items/texture/type/1001-7.png",
+      "width": 528,
+      "height": 417,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "紫色毛衣",
+      "sourceId": "01-08",
+      "storageType": 1001,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1010-1",
+      "type": 3004,
+      "name": "茶壶",
+      "url": "/assets/assets_items/texture/type/1010-1.png",
+      "width": 324,
+      "height": 264,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "白色茶壶",
+      "sourceId": "02-09",
+      "storageType": 3004,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1010-2",
+      "type": 1010,
+      "name": "杯子",
+      "url": "/assets/assets_items/texture/type/1010-2.png",
+      "width": 239,
+      "height": 225,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝色马克杯",
+      "sourceId": "02-10",
+      "storageType": 1010,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1010-3",
+      "type": 1010,
+      "name": "杯子",
+      "url": "/assets/assets_items/texture/type/1010-3.png",
+      "width": 239,
+      "height": 231,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "黄色马克杯",
+      "sourceId": "02-11",
+      "storageType": 1010,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1010-4",
+      "type": 1010,
+      "name": "杯子",
+      "url": "/assets/assets_items/texture/type/1010-4.png",
+      "width": 242,
+      "height": 232,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "绿色马克杯",
+      "sourceId": "02-12",
+      "storageType": 1010,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1011-1",
+      "type": 1011,
+      "name": "盘子",
+      "url": "/assets/assets_items/texture/type/1011-1.png",
+      "width": 303,
+      "height": 205,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "白色陶瓷盘",
+      "sourceId": "02-14",
+      "storageType": 1011,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1011-2",
+      "type": 1011,
+      "name": "盘子",
+      "url": "/assets/assets_items/texture/type/1011-2.png",
+      "width": 285,
+      "height": 239,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "白色纸盘",
+      "sourceId": "02-15",
+      "storageType": 1011,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1011-3",
+      "type": 1011,
+      "name": "盘子",
+      "url": "/assets/assets_items/texture/type/1011-3.png",
+      "width": 266,
+      "height": 223,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "陶瓷盘叠放",
+      "sourceId": "02-16",
+      "storageType": 1011,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1011-4",
+      "type": 1011,
+      "name": "盘子",
+      "url": "/assets/assets_items/texture/type/1011-4.png",
+      "width": 281,
+      "height": 251,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "纸盘叠放",
+      "sourceId": "02-17",
+      "storageType": 1011,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1014-1",
+      "type": 1014,
+      "name": "食品",
+      "url": "/assets/assets_items/texture/type/1014-1.png",
+      "width": 309,
+      "height": 302,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "汉堡",
+      "sourceId": "03-01",
+      "storageType": 1014,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1014-3",
+      "type": 1014,
+      "name": "食品",
+      "url": "/assets/assets_items/texture/type/1014-3.png",
+      "width": 325,
+      "height": 255,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "玉米棒",
+      "sourceId": "03-03",
+      "storageType": 1014,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1014-5",
+      "type": 1014,
+      "name": "食品",
+      "url": "/assets/assets_items/texture/type/1014-5.png",
+      "width": 347,
+      "height": 260,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "面包",
+      "sourceId": "03-05",
+      "storageType": 1014,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1015-1",
+      "type": 1015,
+      "name": "果皮",
+      "url": "/assets/assets_items/texture/type/1015-1.png",
+      "width": 362,
+      "height": 253,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "香蕉皮",
+      "sourceId": "03-07",
+      "storageType": 1015,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1016-1",
+      "type": 1016,
+      "name": "易拉罐",
+      "url": "/assets/assets_items/texture/type/1016-1.png",
+      "width": 176,
+      "height": 287,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "红色易拉罐_直立",
+      "sourceId": "04-01",
+      "storageType": 1016,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1016-2",
+      "type": 1016,
+      "name": "易拉罐",
+      "url": "/assets/assets_items/texture/type/1016-2.png",
+      "width": 175,
+      "height": 287,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝色易拉罐_直立",
+      "sourceId": "04-02",
+      "storageType": 1016,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1016-3",
+      "type": 1016,
+      "name": "易拉罐",
+      "url": "/assets/assets_items/texture/type/1016-3.png",
+      "width": 176,
+      "height": 287,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "绿色易拉罐_直立",
+      "sourceId": "04-03",
+      "storageType": 1016,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1017-1",
+      "type": 1017,
+      "name": "饮料瓶",
+      "url": "/assets/assets_items/texture/type/1017-1.png",
+      "width": 133,
+      "height": 313,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "绿色玻璃瓶_直立",
+      "sourceId": "04-06",
+      "storageType": 1017,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1017-2",
+      "type": 1017,
+      "name": "饮料瓶",
+      "url": "/assets/assets_items/texture/type/1017-2.png",
+      "width": 268,
+      "height": 188,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "绿色玻璃瓶_横放",
+      "sourceId": "04-07",
+      "storageType": 1017,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1019-4",
+      "type": 1019,
+      "name": "书籍",
+      "url": "/assets/assets_items/texture/type/1019-4.png",
+      "width": 353,
+      "height": 283,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝色书本",
+      "sourceId": "05-05",
+      "storageType": 1019,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1020-1",
+      "type": 1020,
+      "name": "纸巾",
+      "url": "/assets/assets_items/texture/type/1020-1.png",
+      "width": 272,
+      "height": 327,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝色纸巾盒",
+      "sourceId": "05-07",
+      "storageType": 1020,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1020-3",
+      "type": 1020,
+      "name": "纸巾",
+      "url": "/assets/assets_items/texture/type/1020-3.png",
+      "width": 342,
+      "height": 275,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "米色餐巾",
+      "sourceId": "05-09",
+      "storageType": 1020,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1021-2",
+      "type": 1021,
+      "name": "毛巾",
+      "url": "/assets/assets_items/texture/type/1021-2.png",
+      "width": 396,
+      "height": 220,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝白毛巾_叠放",
+      "sourceId": "06-02",
+      "storageType": 1021,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "1022-3",
+      "type": 1022,
+      "name": "箱子",
+      "url": "/assets/assets_items/texture/type/1022-3.png",
+      "width": 384,
+      "height": 354,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "纸箱_封闭",
+      "sourceId": "07-03",
+      "storageType": 1022,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2001-7",
+      "type": 1003,
+      "name": "帽子",
+      "url": "/assets/assets_items/texture/type/2001-7.png",
+      "width": 312,
+      "height": 238,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝色棒球帽",
+      "sourceId": "01-08",
+      "storageType": 1003,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2002-2",
+      "type": 1006,
+      "name": "提包",
+      "url": "/assets/assets_items/texture/type/2002-2.png",
+      "width": 283,
+      "height": 321,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "米色斜挎小包",
+      "sourceId": "01-09",
+      "storageType": 1006,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2003-4",
+      "type": 3007,
+      "name": "餐布",
+      "url": "/assets/assets_items/texture/type/2003-4.png",
+      "width": 405,
+      "height": 433,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝白格纹桌布巾_圆桌垂搭",
+      "sourceId": "02-04",
+      "storageType": 3007,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2004-1",
+      "type": 3004,
+      "name": "茶壶",
+      "url": "/assets/assets_items/texture/type/2004-1.png",
+      "width": 365,
+      "height": 311,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "花朵茶壶",
+      "sourceId": "03-01",
+      "storageType": 3004,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2004-2",
+      "type": 1010,
+      "name": "杯子",
+      "url": "/assets/assets_items/texture/type/2004-2.png",
+      "width": 294,
+      "height": 234,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "茶杯与碟子",
+      "sourceId": "03-02",
+      "storageType": 1010,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2004-3",
+      "type": 1010,
+      "name": "杯子",
+      "url": "/assets/assets_items/texture/type/2004-3.png",
+      "width": 263,
+      "height": 267,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "粉色马克杯",
+      "sourceId": "03-03",
+      "storageType": 1010,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2004-4",
+      "type": 1011,
+      "name": "盘子",
+      "url": "/assets/assets_items/texture/type/2004-4.png",
+      "width": 332,
+      "height": 229,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "金边白盘",
+      "sourceId": "03-04",
+      "storageType": 1011,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2007-1",
+      "type": 1019,
+      "name": "书籍",
+      "url": "/assets/assets_items/texture/type/2007-1.png",
+      "width": 338,
+      "height": 279,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "橙色书本",
+      "sourceId": "05-01",
+      "storageType": 1019,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "2008-5",
+      "type": 1022,
+      "name": "箱子",
+      "url": "/assets/assets_items/texture/type/2008-5.png",
+      "width": 400,
+      "height": 143,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "长扁纸箱_封箱",
+      "sourceId": "extra-box-2008-5",
+      "storageType": 1022,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-10",
+      "type": 4003,
+      "name": "包袋",
+      "url": "/assets/assets_items/texture/type/4101-10.png",
+      "width": 312,
+      "height": 292,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "米色束口袋",
+      "sourceId": "01-10",
+      "storageType": 4003,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-11",
+      "type": 4004,
+      "name": "靠垫",
+      "url": "/assets/assets_items/texture/type/4101-11.png",
+      "width": 320,
+      "height": 310,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "粉色圆靠垫",
+      "sourceId": "01-11",
+      "storageType": 4004,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-12",
+      "type": 4004,
+      "name": "靠垫",
+      "url": "/assets/assets_items/texture/type/4101-12.png",
+      "width": 335,
+      "height": 310,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "橙色方靠垫",
+      "sourceId": "01-12",
+      "storageType": 4004,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-13",
+      "type": 4004,
+      "name": "靠垫",
+      "url": "/assets/assets_items/texture/type/4101-13.png",
+      "width": 275,
+      "height": 248,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "紫色圆靠垫",
+      "sourceId": "01-13",
+      "storageType": 4004,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-3",
+      "type": 4004,
+      "name": "靠垫",
+      "url": "/assets/assets_items/texture/type/4101-3.png",
+      "width": 349,
+      "height": 241,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝色星星颈枕",
+      "sourceId": "01-03",
+      "storageType": 4004,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-4",
+      "type": 4002,
+      "name": "帽子",
+      "url": "/assets/assets_items/texture/type/4101-4.png",
+      "width": 342,
+      "height": 242,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "米白空顶帽",
+      "sourceId": "01-04",
+      "storageType": 4002,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-5",
+      "type": 4002,
+      "name": "帽子",
+      "url": "/assets/assets_items/texture/type/4101-5.png",
+      "width": 336,
+      "height": 244,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "格纹报童帽",
+      "sourceId": "01-05",
+      "storageType": 4002,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-6",
+      "type": 4001,
+      "name": "衣物",
+      "url": "/assets/assets_items/texture/type/4101-6.png",
+      "width": 362,
+      "height": 347,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "橙色灯芯绒衬衫",
+      "sourceId": "01-06",
+      "storageType": 4001,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-7",
+      "type": 4001,
+      "name": "衣物",
+      "url": "/assets/assets_items/texture/type/4101-7.png",
+      "width": 352,
+      "height": 343,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "彩色拼接开衫",
+      "sourceId": "01-07",
+      "storageType": 4001,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4101-8",
+      "type": 4001,
+      "name": "衣物",
+      "url": "/assets/assets_items/texture/type/4101-8.png",
+      "width": 332,
+      "height": 351,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "棕色咖啡师围裙",
+      "sourceId": "01-08",
+      "storageType": 4001,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4102-1",
+      "type": 4007,
+      "name": "咖啡用品",
+      "url": "/assets/assets_items/texture/type/4102-1.png",
+      "width": 269,
+      "height": 367,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "手摇磨豆机",
+      "sourceId": "02-01",
+      "storageType": 4007,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4102-10",
+      "type": 4008,
+      "name": "烘焙工具",
+      "url": "/assets/assets_items/texture/type/4102-10.png",
+      "width": 347,
+      "height": 203,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "粉色硅胶刮刀",
+      "sourceId": "02-10",
+      "storageType": 4008,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4102-11",
+      "type": 4008,
+      "name": "烘焙工具",
+      "url": "/assets/assets_items/texture/type/4102-11.png",
+      "width": 332,
+      "height": 209,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "六孔玛芬烤盘",
+      "sourceId": "02-11",
+      "storageType": 4008,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4102-15",
+      "type": 4008,
+      "name": "烘焙工具",
+      "url": "/assets/assets_items/texture/type/4102-15.png",
+      "width": 314,
+      "height": 233,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "花形饼干模具",
+      "sourceId": "02-15",
+      "storageType": 4008,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4102-2",
+      "type": 4007,
+      "name": "咖啡用品",
+      "url": "/assets/assets_items/texture/type/4102-2.png",
+      "width": 212,
+      "height": 356,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "法压咖啡壶",
+      "sourceId": "02-02",
+      "storageType": 4007,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4102-3",
+      "type": 4007,
+      "name": "咖啡用品",
+      "url": "/assets/assets_items/texture/type/4102-3.png",
+      "width": 238,
+      "height": 355,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "手冲滤杯与分享壶",
+      "sourceId": "02-03",
+      "storageType": 4007,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4102-9",
+      "type": 4008,
+      "name": "烘焙工具",
+      "url": "/assets/assets_items/texture/type/4102-9.png",
+      "width": 348,
+      "height": 223,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "金属打蛋器",
+      "sourceId": "02-09",
+      "storageType": 4008,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4103-6",
+      "type": 4011,
+      "name": "食品包装",
+      "url": "/assets/assets_items/texture/type/4103-6.png",
+      "width": 243,
+      "height": 320,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "咖啡外卖纸袋",
+      "sourceId": "03-06",
+      "storageType": 4011,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4104-1",
+      "type": 4012,
+      "name": "纸本票据",
+      "url": "/assets/assets_items/texture/type/4104-1.png",
+      "width": 317,
+      "height": 294,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "线圈素描本",
+      "sourceId": "04-01",
+      "storageType": 4012,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4104-5",
+      "type": 4013,
+      "name": "文具",
+      "url": "/assets/assets_items/texture/type/4104-5.png",
+      "width": 319,
+      "height": 254,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝色订书机",
+      "sourceId": "04-05",
+      "storageType": 4013,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4104-6",
+      "type": 4012,
+      "name": "纸本票据",
+      "url": "/assets/assets_items/texture/type/4104-6.png",
+      "width": 340,
+      "height": 218,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "摊开账本",
+      "sourceId": "04-06",
+      "storageType": 4012,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4105-13",
+      "type": 4017,
+      "name": "娱乐用品",
+      "url": "/assets/assets_items/texture/type/4105-13.png",
+      "width": 317,
+      "height": 267,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "玩具消防车",
+      "sourceId": "05-13",
+      "storageType": 4017,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4105-15",
+      "type": 4017,
+      "name": "娱乐用品",
+      "url": "/assets/assets_items/texture/type/4105-15.png",
+      "width": 227,
+      "height": 189,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "白色羽毛球",
+      "sourceId": "05-15",
+      "storageType": 4017,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4105-5",
+      "type": 4016,
+      "name": "雨具",
+      "url": "/assets/assets_items/texture/type/4105-5.png",
+      "width": 222,
+      "height": 337,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "红色单只雨靴",
+      "sourceId": "05-05",
+      "storageType": 4016,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4105-7",
+      "type": 4006,
+      "name": "护理用品",
+      "url": "/assets/assets_items/texture/type/4105-7.png",
+      "width": 317,
+      "height": 292,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "木柄发梳",
+      "sourceId": "05-07",
+      "storageType": 4006,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "4105-8",
+      "type": 4006,
+      "name": "护理用品",
+      "url": "/assets/assets_items/texture/type/4105-8.png",
+      "width": 250,
+      "height": 307,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "粉色粉饼盒",
+      "sourceId": "05-08",
+      "storageType": 4006,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5001-1",
+      "type": 5001,
+      "name": "动物玩偶",
+      "url": "/assets/assets_items/texture/type/5001-1.png",
+      "width": 240,
+      "height": 358,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "白兔玩偶_粉蝴蝶结",
+      "sourceId": "5001-1",
+      "storageType": 5001,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5001-3",
+      "type": 5001,
+      "name": "动物玩偶",
+      "url": "/assets/assets_items/texture/type/5001-3.png",
+      "width": 297,
+      "height": 343,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "橘猫玩偶_绿围兜",
+      "sourceId": "5001-3",
+      "storageType": 5001,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5001-7",
+      "type": 5001,
+      "name": "动物玩偶",
+      "url": "/assets/assets_items/texture/type/5001-7.png",
+      "width": 275,
+      "height": 353,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "熊猫玩偶_紫围巾",
+      "sourceId": "5001-7",
+      "storageType": 5001,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5201-1",
+      "type": 5002,
+      "name": "体育器材",
+      "url": "/assets/assets_items/texture/type/5201-1.png",
+      "width": 265,
+      "height": 273,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "橙色篮球",
+      "sourceId": "5201-1",
+      "storageType": 5002,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5201-2",
+      "type": 5002,
+      "name": "体育器材",
+      "url": "/assets/assets_items/texture/type/5201-2.png",
+      "width": 265,
+      "height": 271,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝黄白排球",
+      "sourceId": "5201-2",
+      "storageType": 5002,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5201-3",
+      "type": 5002,
+      "name": "体育器材",
+      "url": "/assets/assets_items/texture/type/5201-3.png",
+      "width": 265,
+      "height": 270,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "黑白足球",
+      "sourceId": "5201-3",
+      "storageType": 5002,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5201-4",
+      "type": 5002,
+      "name": "体育器材",
+      "url": "/assets/assets_items/texture/type/5201-4.png",
+      "width": 259,
+      "height": 263,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "单只乒乓球拍",
+      "sourceId": "5201-4",
+      "storageType": 5002,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5501-1",
+      "type": 5501,
+      "name": "乐器",
+      "url": "/assets/assets_items/texture/type/5501-1.png",
+      "width": 295,
+      "height": 367,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "古典六弦吉他",
+      "sourceId": "5501-1",
+      "storageType": 5501,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5501-3",
+      "type": 5501,
+      "name": "乐器",
+      "url": "/assets/assets_items/texture/type/5501-3.png",
+      "width": 347,
+      "height": 272,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "金色小号",
+      "sourceId": "5501-3",
+      "storageType": 5501,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5501-4",
+      "type": 5501,
+      "name": "乐器",
+      "url": "/assets/assets_items/texture/type/5501-4.png",
+      "width": 248,
+      "height": 322,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "金色萨克斯",
+      "sourceId": "5501-4",
+      "storageType": 5501,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5501-7",
+      "type": 5501,
+      "name": "乐器",
+      "url": "/assets/assets_items/texture/type/5501-7.png",
+      "width": 323,
+      "height": 296,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "红色手风琴",
+      "sourceId": "5501-7",
+      "storageType": 5501,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "5501-8",
+      "type": 5501,
+      "name": "乐器",
+      "url": "/assets/assets_items/texture/type/5501-8.png",
+      "width": 325,
+      "height": 205,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "displayName": "蓝银色口琴",
+      "sourceId": "5501-8",
+      "storageType": 5501,
+      "originalAssetPack": "2.0"
+    },
+    {
+      "id": "ref-blue-tote",
+      "type": 4003,
+      "name": "包袋",
+      "displayName": "蓝提手米白帆布包",
+      "url": "/assets/reference-cutouts/blue-tote.png",
+      "width": 539.8385650224216,
+      "height": 539.8385650224216,
+      "nativePixelWidth": 1254,
+      "nativePixelHeight": 1254,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0.0,
+          "y": 0.0,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4003,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-book-stack",
+      "type": 1019,
+      "name": "书籍",
+      "displayName": "叠放橙色书本",
+      "url": "/assets/reference-cutouts/book-stack.png",
+      "width": 552.9350649350649,
+      "height": 276.46753246753246,
+      "nativePixelWidth": 1774,
+      "nativePixelHeight": 887,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": -0.3116883116883117,
+          "y": -0.935064935064935,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 1019,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-brown-satchel",
+      "type": 4003,
+      "name": "包袋",
+      "displayName": "闭合棕色斜挎包",
+      "url": "/assets/reference-cutouts/brown-satchel.png",
+      "width": 467.05722599418044,
+      "height": 467.05722599418044,
+      "nativePixelWidth": 1254,
+      "nativePixelHeight": 1254,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 1.6760426770126091,
+          "y": -2.0484966052376334,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4003,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-closed-yellow-bag",
+      "type": 4003,
+      "name": "包袋",
+      "displayName": "闭合黄色保温包",
+      "url": "/assets/reference-cutouts/closed-yellow-bag.png",
+      "width": 559.2752613240418,
+      "height": 559.2752613240418,
+      "nativePixelWidth": 1254,
+      "nativePixelHeight": 1254,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 1.5609756097560976,
+          "y": -9.588850174216027,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4003,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-cream-knit",
+      "type": 4001,
+      "name": "衣物",
+      "displayName": "米白折叠针织毛衣",
+      "url": "/assets/reference-cutouts/cream-knit.png",
+      "width": 516.0314960629921,
+      "height": 344.0209973753281,
+      "nativePixelWidth": 1536,
+      "nativePixelHeight": 1024,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": -0.1679790026246719,
+          "y": -1.5118110236220472,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4001,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-flat-domino",
+      "type": 4017,
+      "name": "益智玩具",
+      "displayName": "平放多米诺骨牌盘",
+      "url": "/assets/reference-cutouts/flat-domino.png",
+      "width": 416.64587155963306,
+      "height": 208.32293577981653,
+      "nativePixelWidth": 1774,
+      "nativePixelHeight": 887,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0.11743119266055047,
+          "y": 3.522935779816514,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4017,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-floral-puzzle",
+      "type": 4017,
+      "name": "益智玩具",
+      "displayName": "蓝色花卉拼图盒",
+      "url": "/assets/reference-cutouts/floral-puzzle.png",
+      "width": 667.9773499433749,
+      "height": 445.31823329558324,
+      "nativePixelWidth": 1536,
+      "nativePixelHeight": 1024,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 5.436013590033975,
+          "y": 3.0441676104190263,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4017,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-gold-clock",
+      "type": 4014,
+      "name": "闹钟",
+      "displayName": "金色双铃闹钟",
+      "url": "/assets/reference-cutouts/gold-clock.png",
+      "width": 566.5129411764706,
+      "height": 566.5129411764706,
+      "nativePixelWidth": 1254,
+      "nativePixelHeight": 1254,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 4.969411764705883,
+          "y": 0.9035294117647059,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4014,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-pink-pouch",
+      "type": 4003,
+      "name": "包袋",
+      "displayName": "粉色拉链笔袋",
+      "url": "/assets/reference-cutouts/pink-pouch.png",
+      "width": 455.05410821643284,
+      "height": 227.52705410821642,
+      "nativePixelWidth": 1774,
+      "nativePixelHeight": 887,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 0.1282565130260521,
+          "y": 2.3086172344689375,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4003,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-plaid-roll",
+      "type": 1002,
+      "name": "围巾与毛毯",
+      "displayName": "红蓝格纹卷毯",
+      "url": "/assets/reference-cutouts/plaid-roll.png",
+      "width": 490.2942643391521,
+      "height": 326.8628428927681,
+      "nativePixelWidth": 1536,
+      "nativePixelHeight": 1024,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 9.097256857855362,
+          "y": 1.2768079800498753,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 1002,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-red-cap",
+      "type": 4002,
+      "name": "帽子",
+      "displayName": "红白格纹棒球帽",
+      "url": "/assets/reference-cutouts/red-cap.png",
+      "width": 453.7107692307693,
+      "height": 302.4738461538462,
+      "nativePixelWidth": 1536,
+      "nativePixelHeight": 1024,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 2.3630769230769233,
+          "y": 0.2953846153846154,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4002,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-standing-book",
+      "type": 1019,
+      "name": "书籍",
+      "displayName": "直立蓝色精装书",
+      "url": "/assets/reference-cutouts/standing-book.png",
+      "width": 498.6407766990291,
+      "height": 685.0485436893204,
+      "nativePixelWidth": 1070,
+      "nativePixelHeight": 1470,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 3.7281553398058254,
+          "y": -4.893203883495146,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 1019,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    },
+    {
+      "id": "ref-yellow-umbrella",
+      "type": 4016,
+      "name": "雨具",
+      "displayName": "黄色长柄收拢伞",
+      "url": "/assets/reference-cutouts/yellow-umbrella.png",
+      "width": 1146.402332361516,
+      "height": 1719.603498542274,
+      "nativePixelWidth": 1024,
+      "nativePixelHeight": 1536,
+      "anchorX": 0.5,
+      "anchorY": 0.5,
+      "transforms": [
+        {
+          "x": 49.81924198250729,
+          "y": 3.358600583090379,
+          "angle": 0,
+          "sx": 1,
+          "sy": 1
+        }
+      ],
+      "assetPack": "HobbyRoom-reference-v2",
+      "storageType": 4016,
+      "artWidth": 384,
+      "provenance": "Generated individual cutout from approved overall composition; kept as an independent sprite"
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "9001",
+      "url": "/assets/assets_level/texture/gamebg/9001.png",
+      "width": 1254,
+      "height": 1254,
+      "assetPack": "HobbyRoom-reference-v2"
+    }
+  ]
+}

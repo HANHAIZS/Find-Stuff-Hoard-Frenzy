@@ -1,0 +1,28 @@
+{
+  "date": "2026-11-30",
+  "scope": "central charging, target locking, centered upright docking and staggered attraction",
+  "red": {
+    "job": "c2e02d46f1034a4b846b514c8fd64e7a",
+    "result": "Expected center distance <3; actual438.628601 before implementation"
+  },
+  "playmode": {
+    "job": "19d5526aecba48a98df555f1d124ca72",
+    "passed": 7,
+    "failed": 0,
+    "durationSeconds": 41.9316117
+  },
+  "editmode": {
+    "job": "b1d587ea8f5c4293b51c460a1f51a25a",
+    "passed": 245,
+    "failed": 0,
+    "durationSeconds": 4.718875
+  },
+  "validator": "passed; existing MenuNavigationSystem.Request ownership advisory",
+  "compile": "no compiler errors; Editor console returned zero errors after final PlayMode",
+  "review": "scoped independent read-only review found no issues; final upright orientation, 50-unit vertical clearance and foreground/background test reviewed",
+  "device": "not verified; no build/export requested",
+  "sourceSha256": {
+    "Assets/Scripts/Game/ViewControllers/Levels/FirstLevelView.Magnet.cs": "571ff9e4cea9ad0bbbb22e70fe67b7155adb42c20e94fd9bf241274765eeda8f",
+    "Assets/Tests/PlayMode/MagnetToolPlayModeTests.cs": "04654fef147ff0ecf76cf70b256d0c917e5456cec7ac48ff92acde985a122323"
+  }
+}

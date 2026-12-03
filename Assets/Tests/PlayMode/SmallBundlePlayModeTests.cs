@@ -35,9 +35,9 @@ public sealed class SmallBundlePlayModeTests
     {
         Scroll.StopMovement();Scroll.content.anchoredPosition=new Vector2(0,490*Scroll.content.localScale.y);Canvas.ForceUpdateCanvases();
     }
-    [UnityTest]public IEnumerator SuppliedSmallBundleHasExactContentsAndUsesExistingPurchasePopup()
+    [UnityTest]public IEnumerator HiddenSmallBundleRetainsAuthoredContentsAndStaysHiddenOnReentry()
     {
-        yield return Ready();RevealSmall();yield return null;var card=Card;
+        yield return Ready();var card=Card;Assert.That(card.gameObject.activeInHierarchy,Is.False);
         Assert.That(Scroll.content.Find("Bundles/Header/Title").GetComponent<Text>().text,Is.EqualTo("Bundles"));
         Assert.That(card.Find("Title").GetComponent<Text>().text,Is.EqualTo("Small Bundle"));
         Assert.That(card.Find("Coins/Quantity").GetComponent<Text>().text,Is.EqualTo("2000"));
@@ -48,15 +48,15 @@ public sealed class SmallBundlePlayModeTests
         Assert.That(UnityEditor.AssetDatabase.GetAssetPath(card.GetComponent<Image>().sprite),Is.EqualTo("Assets/Sprites/UI/MainMenu/Shop/Bundles/Background.png"));
         Assert.That(UnityEditor.AssetDatabase.GetAssetPath(card.Find("Coins").GetComponent<Image>().sprite),Is.EqualTo("Assets/Sprites/UI/MainMenu/Shop/Bundles/Coins.png"));
         Assert.That(card.Find("DiscountBadge"),Is.Null);Assert.That(Scroll.content.Find("StarterBundle/Card/Coins/Quantity").GetComponent<Text>().text,Is.EqualTo("4000"));
-        foreach(var text in card.GetComponentsInChildren<Text>()){Assert.That(text.font.name,Does.Contain("Mikado"));Assert.That(text.cachedTextGenerator.vertexCount,Is.GreaterThan(0),text.text);}
+        foreach(var text in card.GetComponentsInChildren<Text>(true))Assert.That(text.font.name,Does.Contain("Mikado"));
         var wallet=ClutterHuntApp.Interface.GetModel<WalletModel>();var coins=wallet.Coins.Value;var energy=wallet.Energy.Value;var id=card.GetInstanceID();
-        Click(card.Find("PriceButton"));yield return new WaitForSecondsRealtime(.4f);var popup=UnityEngine.Object.FindObjectOfType<ShopPurchasePopupView>();Assert.That(popup,Is.Not.Null);Assert.That(popup.IsOpen,Is.True);
-        Assert.That(wallet.Coins.Value,Is.EqualTo(coins));Assert.That(wallet.Energy.Value,Is.EqualTo(energy));Click(popup.transform.Find("PopupContent/Continue"));yield return new WaitForSecondsRealtime(.3f);
-        Click(Safe.Find("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.3f);card.Find("PriceButton").GetComponent<Button>().onClick.Invoke();Assert.That(popup.IsOpen,Is.False);
-        Click(Safe.Find("Navigation/ShopTab"));yield return new WaitForSecondsRealtime(.3f);Assert.That(Card.GetInstanceID(),Is.EqualTo(id));
+        Click(Safe.Find("Navigation/HomeTab"));yield return new WaitForSecondsRealtime(.3f);
+        Click(Safe.Find("Navigation/ShopTab"));yield return new WaitForSecondsRealtime(.3f);
+        Assert.That(Card.GetInstanceID(),Is.EqualTo(id));Assert.That(Card.gameObject.activeInHierarchy,Is.False);
+        Assert.That(wallet.Coins.Value,Is.EqualTo(coins));Assert.That(wallet.Energy.Value,Is.EqualTo(energy));
         Assert.That(Root.GetComponentsInChildren<Canvas>(true).Length,Is.EqualTo(1));
     }
-    [UnityTest]public IEnumerator ThreePortraitLayoutsScrollToBundleAndLastCoinAboveNavigation()
+    [UnityTest]public IEnumerator ThreePortraitLayoutsKeepBundlesHiddenAndAllCoinsReachable()
     {
         var asm=typeof(UnityEditor.Editor).Assembly;var sizesType=asm.GetType("UnityEditor.GameViewSizes");var sizes=typeof(UnityEditor.ScriptableSingleton<>).MakeGenericType(sizesType).GetProperty("instance").GetValue(null,null);
         var group=sizesType.GetProperty("currentGroup").GetValue(sizes,null);var gameType=asm.GetType("UnityEditor.GameView");var window=UnityEditor.EditorWindow.GetWindow(gameType);var original=(int)gameType.GetProperty("selectedSizeIndex").GetValue(window,null);
@@ -66,10 +66,12 @@ public sealed class SmallBundlePlayModeTests
             var size=Activator.CreateInstance(asm.GetType("UnityEditor.GameViewSize"),Enum.Parse(asm.GetType("UnityEditor.GameViewSizeType"),"FixedResolution"),viewport.x,viewport.y,"Small Bundle verification");group.GetType().GetMethod("AddCustomSize").Invoke(group,new[]{size});var index=(int)group.GetType().GetMethod("GetTotalCount").Invoke(group,null)-1;
             try
             {
-                gameType.GetProperty("selectedSizeIndex").SetValue(window,index,null);window.Repaint();yield return Ready();RevealSmall();yield return null;
-                var clip=Bounds(Scroll.viewport);var card=Bounds((RectTransform)Card);Assert.That(card.xMin,Is.GreaterThanOrEqualTo(clip.xMin));Assert.That(card.xMax,Is.LessThanOrEqualTo(clip.xMax));Assert.That(card.yMin,Is.GreaterThanOrEqualTo(clip.yMin));Assert.That(card.yMax,Is.LessThanOrEqualTo(clip.yMax));
+                gameType.GetProperty("selectedSizeIndex").SetValue(window,index,null);window.Repaint();yield return Ready();yield return null;
+                var clip=Bounds(Scroll.viewport);
+                Assert.That(Card.gameObject.activeInHierarchy,Is.False);
+                Assert.That(Scroll.content.Find("StarterBundle").gameObject.activeSelf,Is.False);
+                Assert.That(Scroll.content.Find("CoinOffers").GetComponent<RectTransform>().anchoredPosition,Is.EqualTo(Vector2.zero));
                 Assert.That(clip.yMin,Is.GreaterThan(Bounds((RectTransform)Safe.Find("Navigation")).yMax));
-                Assert.That(Bounds((RectTransform)Card.Find("ToolsInset")).xMax,Is.LessThan(Bounds((RectTransform)Card.Find("EnergyInset")).xMin));
                 var file=dir+"/small-"+viewport.x+"x"+viewport.y+".png";if(System.IO.File.Exists(file))System.IO.File.Delete(file);ScreenCapture.CaptureScreenshot(file);for(var i=0;i<120&&!System.IO.File.Exists(file);i++)yield return null;
                 Scroll.verticalNormalizedPosition=0;yield return null;Canvas.ForceUpdateCanvases();var coins=Scroll.content.Find("CoinOffers");Assert.That(coins.Find("Cards").childCount,Is.EqualTo(6));var last=Bounds((RectTransform)coins.Find("Cards/Offer100000/PriceButton"));Assert.That(last.yMin,Is.GreaterThanOrEqualTo(clip.yMin-1));Assert.That(last.yMax,Is.LessThanOrEqualTo(clip.yMax+1));
             }

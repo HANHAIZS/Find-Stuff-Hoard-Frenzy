@@ -28,7 +28,7 @@ namespace ClutterHunt.Tests
         public void CourtyardHasRealLayeringUncoveredTutorialBallsAndUniqueSpriteBindings()
         {
             var presentation=AssetDatabase.LoadAssetAtPath<LevelPresentation>("Assets/Resources/Levels/Presentations/Level01.asset");
-            presentation.Validate(1);
+            presentation.Validate(4);
             Assert.That(presentation.itemSprites.Select(sprite=>sprite.name).Distinct().Count(),Is.EqualTo(presentation.itemSprites.Length));
             var level=EncryptedLevelReader.Read(presentation.encryptedLevel.bytes);
             foreach(var order in level.orders)
@@ -47,7 +47,7 @@ namespace ClutterHunt.Tests
         public void TableAndChairPropsFitTheirWholeSupportPlanesAndFloorBallsRemainSeparate()
         {
             var presentation=AssetDatabase.LoadAssetAtPath<LevelPresentation>("Assets/Resources/Levels/Presentations/Level01.asset");
-            var level=presentation.Validate(1);
+            var level=presentation.Validate(4);
             Assert.That(presentation.background.rect.size,Is.EqualTo(new Vector2(965,1630)));
             var table=new[]{new Vector2(130,760),new Vector2(575,465),new Vector2(895,680),new Vector2(265,1100),new Vector2(130,990)};
             var seat=new[]{new Vector2(465,1142),new Vector2(667,1018),new Vector2(707,1058),new Vector2(622,1220)};

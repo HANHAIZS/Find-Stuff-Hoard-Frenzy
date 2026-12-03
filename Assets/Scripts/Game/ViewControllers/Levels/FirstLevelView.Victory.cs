@@ -19,7 +19,7 @@ namespace ClutterHunt
         private void TickLevelClock(bool enabled)
         {
             if (model != null && roundStarted)
-                this.SendCommand(enabled && !applicationPaused && applicationFocused && !GameplayModalOpen ? activeClock : inactiveClock);
+                this.SendCommand(enabled && !BasketToolPresentationRunning && !applicationPaused && applicationFocused && !GameplayModalOpen ? activeClock : inactiveClock);
         }
         private bool TryOpenVictory()
         {

@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-27",
+  "referenceVideo": "/Users/zhangshuai/Movies/2026-11-27 16-03-30.mov",
+  "videoDurationSeconds": 14.366,
+  "referenceFramesInspected": [
+    0,
+    1.574,
+    3.148,
+    11.018,
+    14.166
+  ],
+  "editMode": {
+    "job": "77b404164d8d4dd58c4c6fe3b5417ec7",
+    "passed": 18,
+    "failed": 0
+  },
+  "freezePlayMode": {
+    "job": "0a1a9a3be01f424a98436f0570d36aa6",
+    "passed": 1,
+    "failed": 0
+  },
+  "countdownPlayMode": {
+    "job": "762461f814cb42688d40bcdd7c21a164",
+    "passed": 4,
+    "failed": 0
+  },
+  "totalFocusedPassed": 23,
+  "redEvidence": "6edefaf624414d06b4b102dd73ccebff failed for missing freeze command before implementation",
+  "assetReadback": {
+    "centerAlpha": 0,
+    "size": [
+      944,
+      1665
+    ],
+    "templateCanvasCount": 0,
+    "templateImageRaycasts": false,
+    "flightAndSettledSprite": "Assets/Sprites/UI/MainMenu/Shop/StarterBundle/Freeze.png"
+  },
+  "restoredPreview": {
+    "window": "SimulatorWindow",
+    "device": "Apple iPhone 14 Pro",
+    "pixels": [
+      1179,
+      2556
+    ],
+    "scene": "Gameplay",
+    "level": 3
+  },
+  "consoleErrors": 0,
+  "validation": "Passed with existing Request ownership warning in MenuNavigationSystem",
+  "limits": [
+    "No physical-device testing or GPU profiling.",
+    "Full project suite not run; focused tests cover changed clock and effect boundary.",
+    "Initial regression launch while Play Mode was active was rejected by the runner; stopped Play Mode and reran successfully."
+  ]
+}

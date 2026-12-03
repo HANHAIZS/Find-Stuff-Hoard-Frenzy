@@ -5,17 +5,31 @@ namespace ClutterHunt
 {
     public sealed class WalletRepository
     {
+        public const int CurrentVersion=2;
         private const string Slot="clutter-hunt-wallet";
         private readonly RepairableStore store;
         private readonly ISaveSerializer serializer;
         private readonly VersionedSaveService<WalletSaveData> service;
         private bool writable;
         public string Error { get; private set; }
+        public bool CanWrite=>writable;
         public bool NeedsRepair=>store.NeedsRepair;
         public WalletRepository(ISaveStore store,ISaveSerializer serializer,IFoundationClock clock)
         {
             this.store=new RepairableStore(store);this.serializer=serializer;
-            service=new VersionedSaveService<WalletSaveData>(Slot,1,this.store,serializer,clock,null);
+            service=new VersionedSaveService<WalletSaveData>(Slot,CurrentVersion,this.store,serializer,clock,null,new ISaveMigration[]{new Release101Migration(serializer)});
+        }
+        private sealed class Release101Migration:ISaveMigration
+        {
+            private readonly ISaveSerializer serializer;
+            public int FromVersion=>1;public int ToVersion=>2;
+            public Release101Migration(ISaveSerializer serializer){this.serializer=serializer;}
+            public string Migrate(string payload)
+            {
+                var old=serializer.Deserialize<WalletSaveData>(payload);
+                if(!Valid(old))throw new InvalidOperationException("Invalid wallet.");
+                return serializer.Serialize(new WalletSaveData{purchaseTransactions=old.purchaseTransactions??new string[0]});
+            }
         }
         // Loading a valid backup must not lose it merely because repairing the primary is temporarily unwritable.
         private sealed class RepairableStore : ISaveStore
@@ -47,7 +61,7 @@ namespace ClutterHunt
                 {
                     SaveEnvelope envelope=null;
                     try {envelope=serializer.Deserialize<SaveEnvelope>(raw);}catch(Exception){}
-                    if(envelope!=null&&envelope.Version>1)
+                    if(envelope!=null&&envelope.Version>CurrentVersion)
                     {
                         writable=false;Error="This wallet needs a newer game version. Your save was kept.";
                         return new WalletSaveData();

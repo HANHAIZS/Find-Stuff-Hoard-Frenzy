@@ -70,7 +70,7 @@ public sealed class SharedGameplayPlayModeTests
         public ILevelResourceOperation CollectUnused()=>null;
         private sealed class BrokenContent:ILevelPreparation
         {
-            public PreparedLevel ContentValue=new PreparedLevel(Resources.Load<LevelPresentation>("Levels/Presentations/Level01"),null);
+            public PreparedLevel ContentValue=new PreparedLevel(Resources.Load<LevelPresentation>("Levels/Presentations/NewLevel01"),null);
             public PreparedLevel Content=>ContentValue;public string Error=>null;public float Progress=>1;public bool IsDone=>true;
             public event Action Completed{add{}remove{}}public void Dispose(){ContentValue=null;}
         }
@@ -85,16 +85,16 @@ public sealed class SharedGameplayPlayModeTests
             public event Action Completed{add{}remove{}}public void Dispose(){}
         }
     }
-    [UnityTest]public IEnumerator SharedScenePreparesCorrectFirstAndHorizontalLevelContent()
+    [UnityTest]public IEnumerator SharedScenePreparesShiftedCourtyardAndHorizontalLevelContent()
     {
         Assert.That(Application.CanStreamedLevelBeLoaded("Gameplay"),Is.True,"Shared Gameplay is not installed.");
-        yield return GameplayTestSupport.LoadLevel(1);
+        yield return GameplayTestSupport.LoadLevel(4);
         var model=ClutterHuntApp.Interface.GetModel<LevelModel>();var view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();
         Assert.That(model.Definition.title,Is.EqualTo("Courtyard Cleanup"));Assert.That(model.RemainingCount,Is.EqualTo(24));
         Assert.That(view.transform.Find("Study Background").GetComponent<RawImage>().texture.name,Is.EqualTo("Courtyard"));
         var first=model.ReadyGeneration;
-        yield return GameplayTestSupport.LoadLevel(2);
-        Assert.That(model.CurrentLevel,Is.EqualTo(2));Assert.That(model.ReadyGeneration,Is.GreaterThan(first));Assert.That(model.RemainingCount,Is.EqualTo(80));
+        yield return GameplayTestSupport.LoadLevel(5);
+        Assert.That(model.CurrentLevel,Is.EqualTo(5));Assert.That(model.ReadyGeneration,Is.GreaterThan(first));Assert.That(model.RemainingCount,Is.EqualTo(80));
         view=UnityEngine.Object.FindObjectOfType<FirstLevelView>();Assert.That(view.transform.Find("Study Background").GetComponent<RawImage>().material.name,Does.Contain("Level02"));
     }
 }

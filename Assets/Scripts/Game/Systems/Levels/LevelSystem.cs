@@ -33,11 +33,14 @@ namespace ClutterHunt
         {
             if (model.Definition != definition)
                 board = new BoardGeometry(definition);
+            pendingMagnet = null;
+            pendingSwap = null;
+            pendingFan = null;
             this.levelNumber = levelNumber;
             model.Reset(definition);
             clockCheckpoint = clock.RealtimeSinceStartup;
             clockRunning = true;
-            if (levelNumber >= 1 && levelNumber <= 7)
+            if (levelNumber >= 1 && levelNumber <= LevelCatalog.Count)
             {
                 model.OpenExtraOrderBox();
                 model.OpenExtraStashSlot(5);model.OpenExtraStashSlot(6);
@@ -49,7 +52,7 @@ namespace ClutterHunt
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if(menu.DeveloperPanelOpen.Value||menu.DeveloperBusy.Value)return new Pickup(PickupStatus.Ignored);
 #endif
-            if (board == null || model.Status != LevelStatus.Playing)
+            if (model.MagnetActive || model.SwapActive || model.FanActive || board == null || model.Status != LevelStatus.Playing)
                 return new Pickup(PickupStatus.Ignored);
 
             UpdateClock(clockRunning);
@@ -103,7 +106,7 @@ namespace ClutterHunt
         internal bool UnlockStorage(int? stashSlot)
         {
             UpdateClock(clockRunning);
-            if (levelNumber >= 1 && levelNumber <= 7) return false;
+            if (model.SwapActive || model.MagnetActive || model.FanActive || (levelNumber >= 1 && levelNumber <= LevelCatalog.Count)) return false;
             if (model.Definition?.tapToUnlockExtras != true || model.Status != LevelStatus.Playing)
                 return false;
 
@@ -121,15 +124,22 @@ namespace ClutterHunt
 
         internal void UpdateClock(bool active)
         {
+            if (model.MagnetActive) magnetClockRequestedActive = active;
+            if (model.SwapActive) swapClockRequestedActive = active;
+            if (model.FanActive) fanClockRequestedActive = active;
             var now = (double)clock.RealtimeSinceStartup;
-            if (clockRunning && model.Definition != null && model.Status == LevelStatus.Playing)
+            if (clockRunning && !model.MagnetActive && !model.SwapActive && !model.FanActive && model.Definition != null && model.Status == LevelStatus.Playing)
             {
-                model.ElapsedSeconds=System.Math.Min(model.TimeLimitSeconds,model.ElapsedSeconds+System.Math.Max(0,now-clockCheckpoint));
+                var delta = System.Math.Max(0, now - clockCheckpoint);
+                var frozen = System.Math.Min(delta, model.FreezeSecondsRemaining);
+                model.FreezeSecondsRemaining -= frozen;
+                model.ElapsedSeconds=System.Math.Min(model.TimeLimitSeconds,model.ElapsedSeconds+delta-frozen);
                 if(model.ElapsedSeconds>=model.TimeLimitSeconds)
                 {model.TimeExpired=true;model.Status=LevelStatus.Failed;}
             }
+            if (model.Status != LevelStatus.Playing) model.FreezeSecondsRemaining = 0;
             clockCheckpoint = now;
-            clockRunning = active && model.Definition != null && model.Status == LevelStatus.Playing &&
+            clockRunning = active && !model.MagnetActive && !model.SwapActive && !model.FanActive && model.Definition != null && model.Status == LevelStatus.Playing &&
                 !menu.SettingsOpen.Value && !menu.LevelQuitOpen.Value && !menu.EnergyShortageOpen.Value && !menu.Loading.Value
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                 && !menu.DeveloperPanelOpen.Value && !menu.DeveloperBusy.Value
@@ -150,6 +160,7 @@ namespace ClutterHunt
             model.TimeExpired=false;
             model.VictoryStars = model.ElapsedSeconds <= 300 ? 3 : model.ElapsedSeconds <= 900 ? 2 : 1;
             model.Status = LevelStatus.Won;
+            model.FreezeSecondsRemaining = 0;
             clockRunning = false;
             wallet.RefundEnergy();
             progress.RecordVictory(levelNumber);

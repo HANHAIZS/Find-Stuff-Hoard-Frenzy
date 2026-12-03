@@ -65,15 +65,21 @@ namespace ClutterHunt
 
         private IEnumerator WaitForBasketTransitions()
         {
-            var deadline=Time.realtimeSinceStartup+3f;
+            var elapsed = 0f;
+            var previous = Time.realtimeSinceStartup;
             for(;;)
             {
+                var now = Time.realtimeSinceStartup;
+                var delta = Mathf.Max(0, now - previous);
+                previous = now;
+                if (BasketToolPresentationRunning && !BasketToolCanAdvance) { yield return null; continue; }
+                elapsed += BasketToolPresentationRunning ? Mathf.Min(delta, .1f) : delta;
                 var moving=false;
                 for(var slot=0;slot<spineBaskets.Length;slot++)
                     if(spineBaskets[slot]!=null&&spineBaskets[slot].IsTransitioning)
                     { orderBoxes[slot].gameObject.SetActive(true); moving=true; }
                 if(!moving||!isActiveAndEnabled)yield break;
-                if(Time.realtimeSinceStartup>=deadline)
+                if(elapsed >= 3f)
                 {
                     foreach(var basket in spineBaskets)if(basket!=null&&basket.IsTransitioning)basket.FinishTransition();
                     yield break;

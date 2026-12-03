@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-27",
+  "bundle_identifier": "com.room.diy.design",
+  "packages": {
+    "com.unity.purchasing": "5.4.2",
+    "com.unity.services.core": "1.18.0",
+    "com.unity.nuget.newtonsoft-json": "3.2.2"
+  },
+  "skus": [
+    "com.room.diy.design.coins.1000",
+    "com.room.diy.design.coins.5000",
+    "com.room.diy.design.coins.10000",
+    "com.room.diy.design.coins.25000",
+    "com.room.diy.design.coins.50000",
+    "com.room.diy.design.coins.100000"
+  ],
+  "edit_mode": {
+    "total": 182,
+    "passed": 182,
+    "job": "d5d2f7ec7a844a64bce7b6cd612cc1e2"
+  },
+  "runtime_shop_popup_wallet_freeze_and_countdown_regression": {
+    "total": 9,
+    "passed": 9,
+    "job": "6e8250fbb419426bba0038322a8e70b9"
+  },
+  "fake_store_ui": {
+    "total": 3,
+    "passed": 3,
+    "job": "97474f99e39747f7ac1bf0e9b444340a",
+    "six_real_button_skus": true,
+    "pending_no_popup": true,
+    "success_no_popup": true,
+    "cancel_no_popup": true,
+    "failure_popup": true,
+    "callback_after_owner_destroyed": true
+  },
+  "native_adapter_regressions": [
+    "idle disconnect silent",
+    "failed restore invalidates readiness",
+    "async acknowledgment retains order",
+    "duplicate finished acknowledgment retires durable transaction"
+  ],
+  "wallet": [
+    "atomic balance+transaction history",
+    "duplicates after restart",
+    "ordinary saves preserve history",
+    "failed saves do not acknowledge",
+    "unwritable/overflow prevents opening payment"
+  ],
+  "actual_store_purchase": "Not run; signed iPhone sandbox verification required",
+  "server_receipt_service": "Not configured; not claimed verified",
+  "real_money_charged_by_agent": false
+}

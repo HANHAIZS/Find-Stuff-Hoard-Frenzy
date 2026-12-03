@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "editMode": {
+    "job": "a69cf4d8b30546f196666ba96b8f78af",
+    "passed": 242,
+    "failed": 0
+  },
+  "scopedPlayMode": {
+    "job": "6e3213ff76754d65b7c582cb0e3bfe09",
+    "passed": 22,
+    "failed": 0,
+    "fan": 7,
+    "swap": 5,
+    "magnet": 6,
+    "hudFreeze": 4
+  },
+  "redRules": {
+    "job": "e53f610eab9c4436b3348df235b26e2a",
+    "failed": 18
+  },
+  "redLifecycle": {
+    "job": "879eab90547440f199fe63237a2e3270",
+    "passed": 1,
+    "failed": 1,
+    "fixed": "Terminal round now cancels fan and restores reserved stash visuals"
+  },
+  "compilation": "Succeeded",
+  "consoleErrorsAtFinalReadback": 0,
+  "validator": "Passed; existing MenuNavigationSystem.Request ownership advisory",
+  "review": "Scoped source review against task-start backup completed; no independent review result returned or claimed",
+  "screenshots": [
+    "fan-720x1560.png",
+    "fan-1080x1920.png"
+  ],
+  "nativePrefab": {
+    "path": "Assets/Resources/Prefabs/UI/Effects/Fan.prefab",
+    "images": [
+      "Wind",
+      "Swirl",
+      "FanBody",
+      "Blade"
+    ],
+    "raycastTargets": false,
+    "canvases": 0
+  },
+  "remaining": [
+    "Physical iPhone/TestFlight behavior and device performance not verified"
+  ],
+  "buildPerformed": false,
+  "metaFiles": "New source, template and generated PNG metas present",
+  "unityPlayMode": "Stopped"
+}

@@ -1,0 +1,13 @@
+{
+  "firstThreePresentationFilesIdentical": true,
+  "legacySevenOnlyIdentityAndNextLinkChanged": true,
+  "legacyPaths": [
+    "Assets/Resources/Levels/Presentations/Level01.asset",
+    "Assets/Resources/Levels/Presentations/Level02.asset",
+    "Assets/Resources/Levels/Presentations/Level03.asset",
+    "Assets/Resources/Levels/Presentations/Level04.asset",
+    "Assets/Resources/Levels/Presentations/Level05.asset",
+    "Assets/Resources/Levels/Presentations/Level06.asset",
+    "Assets/Resources/Levels/Presentations/Level07.asset"
+  ]
+}

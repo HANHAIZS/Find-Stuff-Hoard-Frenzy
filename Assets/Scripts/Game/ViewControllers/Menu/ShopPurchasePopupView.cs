@@ -12,6 +12,7 @@ namespace ClutterHunt
         [SerializeField] private RectTransform content;
         [SerializeField] private Button closeButton;
         [SerializeField] private Button continueButton;
+        private Text failureMessage;
         private Action<ShopPurchasePopupView> closed;
         private MenuModel menu;
         private Canvas canvas;
@@ -29,6 +30,7 @@ namespace ClutterHunt
                 throw new InvalidOperationException("Shop purchase popup bindings are incomplete.");
             canvas=GetComponentInParent<Canvas>();
             if(canvas==null)throw new InvalidOperationException("Shop purchase popup Canvas is missing.");
+            failureMessage=content.Find("Inset/Message")?.GetComponent<Text>();
             root=(RectTransform)transform;menu=this.GetModel<MenuModel>();closed=onClosed;
             closeButton.onClick.AddListener(CloseFromInput);continueButton.onClick.AddListener(CloseFromInput);
             initialized=true;
@@ -43,6 +45,7 @@ namespace ClutterHunt
         public void Open(object arguments)
         {
             if(!initialized)throw new InvalidOperationException("Initialize Shop purchase popup before opening.");
+            if(failureMessage!=null)failureMessage.text="Purchase failed!";
             IsOpen=true;gameObject.SetActive(true);Fit(true);motion=UiPopupMotion.Bind(gameObject,content,(RectTransform)transform.Find("DimBackground"));motion.Show();
         }
         public void Close()

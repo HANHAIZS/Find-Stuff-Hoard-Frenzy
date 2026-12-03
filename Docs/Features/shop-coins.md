@@ -118,3 +118,18 @@ The original CoinOffers and six product objects are retained intact under ShopSc
 ## 2026-11-20 Shop purchase popup supersession
 
 The seven Shop purchase buttons (Starter Bundle and six coin offers) now open the shared no-internet popup instead of the former Purchases coming soon. notice. The earlier evidence above remains historical. Product art, quantities, prices and offer order are retained; controls outside Shop do not trigger this popup. See [shop-purchase-popup.md](shop-purchase-popup.md) for current behavior, lifecycle/gates, verification and remaining manual checks.
+
+
+## Coin-only Shop and freeze tool relock — 2026-11-27
+User requests hiding Special Offers/Starter Bundle and Bundles/Small Bundle, leaving only existing coin products; relock the gameplay freeze icon. Keep both bundle roots and every asset/binding authored, but set the two roots inactive in MainMenuPage. Set CoinOffers anchored position to zero, keep its720×760size, and shorten Offers height to780(coin section plus20bottom padding). Preserve viewport, awning, wallet, six card quantities/prices, purchase popup, navigation and all other authored UI. Scoped idempotent native authoring method in MainMenuShopBuilder applies only these four fields. No new resources, state, persistence, payment behavior, Canvas or runtime searches.
+
+All four gameplay tools now show the existing lock and disable interaction on levels1–7. Keep freeze ability code/assets developed, but reject activation from a locked button. Existing freeze ability test explicitly unlocks its isolated fixture; production is locked. Update obsolete visible-bundle expectations to verify hidden sections retain authored content and stay hidden on Shop reentry, and run coin purchase/gating and seven-level lock checks. UI layer ownership remains unchanged. Stop Play Mode after validation; preserve unrelated iOS and other changes.
+
+
+Coin-only/relock verification completed:9distinct focused PlayMode cases passed. The four coin/hidden-bundle cases passed in `ceeda7fdfe794f26883587d280a7577c`; the final five affected lock/retained-ability/purchase-popup cases passed in `bca2225e9887416c80add9a9eb846ecd`. The first combined run also identified a real reset issue (the new locked freeze button was re-enabled on StartRound); binding now caches product availability and every thaw/reset restores that state. Actual seven-level pointer/replay checks and direct-event rejection pass. Existing ability regression explicitly unlocks only its test fixture and still verifies full freeze lifecycle.
+
+Native prefab diff contains only four fields: inactive StarterBundle, inactive Bundles, CoinOffers position(-1026→0 onY), Offers height1806→780. Native authoring applied twice with identical serialized output. All six prices/quantities/Sprites, inactive bundle hierarchy/refs, wallet, viewport and navigation remain authored. Three portrait layouts720×1560/1080×1920/1170×2532pass; the final1170×2532coin-only screenshot was inspected. No new art/Resources/Canvas or per-frame lookup/allocation. Compile and final Console error checks are clean; project validation and diff check pass with the existing Request advisory. Play Mode stopped; no physical-device claim. [Evidence](Evidence/shop-coin-only/verification.json) and [Shop screenshot](Evidence/shop-coin-only/Shop-Coins-1170x2532.png).
+
+## 2026-11-27 real SKU binding
+
+The layout remains the six authored coin offers. Purchase behavior is now owned by [shop-iap.md](shop-iap.md): six exact consumable SKUs, store-localized prices when fetched, durable successful grants, and failure-only popup. Earlier no-IAP/no-grant acceptance describes the original art-only milestone and is superseded for runtime behavior.
